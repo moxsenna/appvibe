@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PromotorClass — Client Education OS dan funnel edukator untuk praktisi parenting, konsultan karier, dan trainer korporat dengan trigger WhatsApp otomatis." />
+  <title>PromotorClass — Client Education OS &amp; Funnel Edukator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-tint: #ECFDF5;
+      --surface-slate: #F1F5F9;
+      --ink: #0F172A;
+      --ink-soft: #334155;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --emerald: #047857;
+      --emerald-hover: #065F46;
+      --emerald-soft: #D1FAE5;
+      --amber: #9A4206;
+      --amber-soft: #FEF3C7;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 12px 30px -10px rgba(15, 23, 42, 0.08);
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: #D1FAE5; color: #064E3B; }
+    input, select, textarea { caret-color: var(--emerald); font-family: inherit; }
+    :focus-visible { outline: 3px solid var(--emerald); outline-offset: 2px; border-radius: 6px; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; border: 2px solid #F1F5F9; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: min(1200px, calc(100% - 32px)); margin-inline: auto; }
+    h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+    .serif-display { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.015em; }
+    p { margin: 0; }
+    button { font-family: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; text-underline-offset: 3px; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--emerald);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .brand-title strong { display: block; font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+    .brand-title span { display: block; font-size: 12px; color: var(--muted); }
+
+    .nav-tabs { display: flex; align-items: center; gap: 4px; }
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .nav-tab:hover { background: var(--surface-tint); color: var(--emerald); }
+    .nav-tab.active { background: var(--ink); color: #FFFFFF; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-emerald { background: var(--emerald); color: #FFFFFF; }
+    .btn-emerald:hover { background: var(--emerald-hover); }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: #CBD5E1; }
+    .btn-outline:hover { border-color: var(--emerald); color: var(--emerald); }
+    .btn-sm { padding: 7px 13px; font-size: 13px; }
+
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      place-items: center;
+    }
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .nav-drawer.open { display: flex; justify-content: flex-end; }
+    .nav-drawer-panel {
+      width: min(320px, 86vw);
+      height: 100%;
+      background: var(--surface);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer-link {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .drawer-link.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .view-panel { display: none; padding-bottom: 64px; }
+    .view-panel.active { display: block; animation: viewUp 0.25s ease-out; }
+    @keyframes viewUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* View 1: Program Landing */
+    .hero { padding: 40px 0 36px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.8vw, 3.9rem);
+      font-weight: 400;
+      line-height: 1.08;
+      max-width: 15ch;
+      text-wrap: balance;
+    }
+    .hero-lead {
+      margin-top: 16px;
+      font-size: 16.5px;
+      color: var(--ink-soft);
+      max-width: 56ch;
+    }
+    .speaker-strip {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .speaker-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+    .speaker-pill img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: top;
+    }
+    .speaker-pill b { display: block; font-size: 13.5px; }
+    .speaker-pill span { display: block; font-size: 12px; color: var(--muted); }
+
+    .reg-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 14px;
+    }
+    .reg-cover {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 9;
+    }
+    .reg-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .field { display: grid; gap: 5px; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #64748B; }
+
+    .syllabus-section { padding: 36px 0 0; }
+    .syllabus-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      margin-top: 20px;
+      align-items: start;
+    }
+    .syllabus-list { display: grid; gap: 10px; }
+    .syllabus-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .duration-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .testimonial-stack { display: grid; gap: 12px; }
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .quote-card p { font-size: 14.5px; color: var(--ink-soft); }
+    .quote-author {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .quote-author img { width: 38px; height: 38px; border-radius: 999px; object-fit: cover; object-position: top; }
+
+    /* View 2: Portal Belajar Klien */
+    .portal-shell {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      padding-top: 28px;
+      align-items: start;
+    }
+    .module-rail {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .progress-bar-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-tint);
+      border: 1px solid #A7F3D0;
+    }
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--emerald);
+      transition: width 0.25s ease;
+    }
+    .module-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      display: grid;
+      gap: 4px;
+    }
+    .module-btn.active { border-color: var(--emerald); background: var(--surface-tint); }
+    .module-btn.completed strong::after {
+      content: " · Selesai";
+      color: var(--emerald);
+      font-size: 12px;
+    }
+
+    .lesson-stage {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 20px;
+    }
+    .video-frame {
+      border-radius: 14px;
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .check-row input { width: 18px; height: 18px; accent-color: var(--emerald); margin-top: 2px; flex: none; }
+
+    /* View 3: Dashboard Konsultan */
+    .dash-head {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 22px;
+      margin-top: 22px;
+      align-items: start;
+    }
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    th { background: var(--surface-slate); font-weight: 700; color: var(--ink); }
+    .signal-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .signal-pill.hot { background: var(--emerald-soft); color: var(--emerald); }
+    .signal-pill.warm { background: var(--amber-soft); color: var(--amber); }
+
+    .trigger-log {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+    .trigger-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      margin-top: 32px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .syllabus-grid, .portal-shell, .dash-grid { grid-template-columns: 1fr; }
+      .nav-tabs, .header-cta-desktop { display: none; }
+      .nav-toggle { display: grid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#program" class="brand" data-nav-view="program">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </span>
+        <span class="brand-title">
+          <strong>PromotorClass</strong>
+          <span>Client Education OS &amp; Funnel Edukator</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Navigasi utama">
+        <button type="button" class="nav-tab active" data-nav-view="program">Halaman Program</button>
+        <button type="button" class="nav-tab" data-nav-view="portal">Portal Belajar Klien</button>
+        <button type="button" class="nav-tab" data-nav-view="konsultan">Dashboard Konsultan</button>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" class="btn btn-emerald btn-sm header-cta-desktop" data-nav-view="portal">Buka Portal Belajar</button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+    <div class="nav-drawer-panel" role="dialog" aria-label="Menu navigasi">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--line);">
+        <strong>PromotorClass</strong>
+        <button type="button" class="btn btn-outline btn-sm" id="nav-drawer-close">Tutup</button>
+      </div>
+      <button type="button" class="drawer-link active" data-nav-view="program">Halaman Program</button>
+      <button type="button" class="drawer-link" data-nav-view="portal">Portal Belajar Klien</button>
+      <button type="button" class="drawer-link" data-nav-view="konsultan">Dashboard Konsultan</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- VIEW 1: HALAMAN PROGRAM -->
+    <section id="view-program" class="view-panel active">
+      <div class="container hero">
+        <div class="hero-grid">
+          <div>
+            <h1>Ubah materi edukasi Anda menjadi kelas mikro yang memicu konsultasi nyata.</h1>
+            <p class="hero-lead">
+              Kelas Eksekutif 5 Hari: <strong>"Peta Potensi Karier &amp; Gaya Komunikasi Anak Usia Sekolah"</strong> oleh praktisi asesmen STIFIn &amp; konseling keluarga. Peserta mendaftar cukup dengan nomor WhatsApp, belajar langsung di browser HP, dan otomatis terhubung ke jadwal konsultasi privat.
+            </p>
+            <div class="speaker-strip">
+              <div class="speaker-pill">
+                <img src="/images/demo/speaker-alif.webp" alt="Alif Pratama, Licensed Assessment Practitioner" />
+                <div>
+                  <b>Alif Pratama, M.Psi.</b>
+                  <span>Lead Edukator &amp; Career Coach</span>
+                </div>
+              </div>
+              <div class="speaker-pill">
+                <img src="/images/demo/speaker-dina.webp" alt="Dina Maharani, Konsultan Parenting" />
+                <div>
+                  <b>Dina Maharani</b>
+                  <span>Praktisi Parenting &amp; STIFIn</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="syllabus-section">
+              <h2 style="font-size:26px;">Silabus 5 Modul Micro-Learning</h2>
+              <div class="syllabus-grid">
+                <div class="syllabus-list" id="landing-syllabus"></div>
+                <div class="testimonial-stack">
+                  <article class="quote-card">
+                    <p>"Biasanya peserta webinar cuma minta slide PDF lalu hilang. Dengan portal PromotorClass, 74% peserta mengisi lembar refleksi di modul ke-3 dan langsung lanjut booking sesi 1-on-1."</p>
+                    <div class="quote-author">
+                      <img src="/images/demo/kelaspintar-ai-mentor-1.webp" alt="Rizky Nugraha" loading="lazy" />
+                      <div>
+                        <strong style="display:block; font-size:13.5px;">Rizky Nugraha</strong>
+                        <span style="font-size:12px; color:var(--muted);">Founder RuangKarier &amp; Praktisi Asesmen</span>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="quote-card">
+                    <p>"Orang tua jauh lebih paham konteks sebelum sesi konseling dimulai karena video ringkasnya bisa ditonton di sela istirahat tanpa login yang ribet."</p>
+                    <div class="quote-author">
+                      <img src="/images/demo/kelaspintar-ai-mentor-2.webp" alt="Sari Wulandari" loading="lazy" />
+                      <div>
+                        <strong style="display:block; font-size:13.5px;">Sari Wulandari</strong>
+                        <span style="font-size:12px; color:var(--muted);">Konsultan Tumbuh Kembang &amp; Keluarga</span>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="reg-card">
+            <div class="reg-cover">
+              <img src="/images/demo/promotor-class-hero.webp" alt="Tampilan portal belajar mobile-first PromotorClass" loading="eager" />
+            </div>
+            <h2 style="font-size:22px;">Akses Instan Via WhatsApp (Tanpa Password)</h2>
+            <p style="font-size:13.5px; color:var(--muted);">Masukkan nama dan nomor WhatsApp aktif untuk membuka Portal Belajar Klien secara langsung dan mencatat progres Anda di Dashboard Konsultan.</p>
+            <form id="pc-reg-form" style="display:grid; gap:12px;" novalidate>
+              <div class="field">
+                <label for="pc-name">Nama Lengkap Peserta</label>
+                <input id="pc-name" type="text" placeholder="Contoh: Ibu Kartika Dewi" required />
+              </div>
+              <div class="field">
+                <label for="pc-wa">Nomor WhatsApp</label>
+                <input id="pc-wa" type="tel" placeholder="0812-3456-7890" required />
+              </div>
+              <div class="field">
+                <label for="pc-track">Fokus Pendampingan</label>
+                <select id="pc-track">
+                  <option value="Parenting & Gaya Belajar Anak">Parenting &amp; Gaya Belajar Anak</option>
+                  <option value="Pemetaan Karier & Kekuatan Kerja">Pemetaan Karier &amp; Kekuatan Kerja</option>
+                  <option value="Onboarding Tim Korporat">Onboarding Tim Korporat</option>
+                </select>
+              </div>
+              <div id="pc-reg-err" style="display:none; padding:9px 12px; border-radius:8px; background:#FEE2E2; color:#991B1B; font-size:13px; font-weight:600;"></div>
+              <button type="submit" class="btn btn-emerald">Masuk ke Portal Belajar Klien →</button>
+            </form>
+            <div id="pc-reg-status" style="font-size:13px; color:var(--emerald); font-weight:600;"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PORTAL BELAJAR KLIEN -->
+    <section id="view-portal" class="view-panel">
+      <div class="container portal-shell">
+        <aside class="module-rail">
+          <div>
+            <strong id="portal-learner-label" style="display:block; font-size:15px;">Peserta: Ibu Kartika Dewi</strong>
+            <span id="portal-track-label" style="font-size:12.5px; color:var(--muted);">Track: Parenting &amp; Gaya Belajar Anak</span>
+          </div>
+
+          <div class="progress-bar-box">
+            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+              <span>Progres Belajar</span>
+              <span class="tabular" id="portal-pct-text">20%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="portal-pct-bar" style="width:20%;"></div></div>
+          </div>
+
+          <div id="portal-module-list" style="display:grid; gap:8px;"></div>
+        </aside>
+
+        <div class="lesson-stage" id="portal-lesson-stage"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DASHBOARD KONSULTAN -->
+    <section id="view-konsultan" class="view-panel">
+      <div class="container">
+        <div class="dash-head">
+          <div>
+            <h2 style="font-size:28px;">Dashboard Sinyal Peserta &amp; Otomasi WhatsApp</h2>
+            <p style="color:var(--ink-soft); margin-top:4px;">Setiap kali peserta menyelesaikan modul, mencentang aksi, atau mengirim refleksi di Portal Belajar, sinyal minat tercatat langsung di sini.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-nav-view="portal">Simulasikan Belajar di Portal →</button>
+        </div>
+
+        <div class="dash-grid">
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Peserta &amp; WhatsApp</th>
+                  <th>Track Program</th>
+                  <th>Progres</th>
+                  <th>Sinyal Minat</th>
+                  <th>Aksi Follow-up</th>
+                </tr>
+              </thead>
+              <tbody id="dash-learners-body"></tbody>
+            </table>
+          </div>
+
+          <aside class="trigger-log">
+            <h3 style="font-size:18px;">Log Trigger WhatsApp Otomatis</h3>
+            <p style="font-size:13px; color:var(--muted);">Template pesan kontekstual yang dikirim engine saat ambang batas modul terpenuhi.</p>
+            <div id="dash-triggers-list" style="display:grid; gap:10px;"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>© 2026 PromotorClass — Client Education OS untuk Edukator &amp; Konsultan Indonesia.</span>
+      <span>Portal Klien Tanpa Password · Sinyal Belajar Real-Time · Follow-up WhatsApp</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const MODULES = [
+        {
+          id: 1,
+          title: "Mengenal Mesin Kecerdasan & Ritme Energi",
+          duration: "06 mnt",
+          summary: "Memahami perbedaan cara otak memproses informasi (Sensing, Thinking, Intuiting, Feeling, Instinct) tanpa melabeli anak atau rekan kerja secara kaku.",
+          takeaways: [
+            "Bedakan hambatan kemampuan vs ketidaksesuaian metode belajar.",
+            "Catat 2 aktivitas yang membuat peserta bersemangat tanpa disuruh."
+          ],
+          reflectionPrompt: "Aktivitas apa yang paling cepat membuat Anda atau anak kehilangan fokus minggu ini?"
+        },
+        {
+          id: 2,
+          title: "Bahasa Instruksi Harian yang Tepat Sasaran",
+          duration: "08 mnt",
+          summary: "Mengubah kalimat instruksi yang terlalu abstrak menjadi langkah konkret atau visual sesuai profil komunikasi lawan bicara.",
+          takeaways: [
+            "Gunakan instruksi maksimal 2 langkah per waktu untuk tipe kinestetik.",
+            "Berikan alasan logis singkat sebelum memberi tugas pada tipe analitis."
+          ],
+          reflectionPrompt: "Tuliskan 1 kalimat instruksi harian yang ingin Anda ubah mulai besok."
+        },
+        {
+          id: 3,
+          title: "Membaca Sinyal Kelelahan & Demotivasi",
+          duration: "07 mnt",
+          summary: "Modul kunci sebelum konsultasi: mengenali pola prokrastinasi yang berasal dari kelelahan emosional atau beban ekspektasi yang keliru.",
+          takeaways: [
+            "Tiga tanda kelelahan kognitif pada anak maupun profesional.",
+            "Protokol jeda 15 menit yang memulihkan regulasi emosi."
+          ],
+          reflectionPrompt: "Sinyal kelelahan apa yang paling sering muncul sebelum konflik terjadi?"
+        },
+        {
+          id: 4,
+          title: "Menyusun Rencana Aksi 14 Hari di Rumah/Kantor",
+          duration: "09 mnt",
+          summary: "Menetapkan satu kebiasaan mikro yang terukur selama dua pekan penuh agar perubahan tidak berhenti di catatan seminar.",
+          takeaways: [
+            "Pilih 1 indikator perilaku yang bisa diamati setiap sore.",
+            "Evaluasi ringan 5 menit setiap Minggu malam."
+          ],
+          reflectionPrompt: "Kebiasaan 14 hari apa yang paling realistis Anda jalankan?"
+        },
+        {
+          id: 5,
+          title: "Persiapan Sesi Asesmen & Konsultasi Privat",
+          duration: "05 mnt",
+          summary: "Checklist dokumen dan pertanyaan kunci agar sesi konsultasi 1-on-1 bersama praktisi berjalan padat, personal, dan langsung menghasilkan solusi.",
+          takeaways: [
+            "Kumpulkan ringkasan refleksi Modul 1–4 sebagai bahan diskusi.",
+            "Tentukan prioritas masalah yang ingin diselesaikan bulan ini."
+          ],
+          reflectionPrompt: "Apa 1 pertanyaan utama yang ingin Anda bawa ke sesi konsultasi privat?"
+        }
+      ];
+
+      let state = {
+        view: "program",
+        activeModuleId: 1,
+        learner: {
+          name: "Ibu Kartika Dewi",
+          wa: "6281298001122",
+          track: "Parenting & Gaya Belajar Anak",
+          checkedActions: new Set(["1-0"]),
+          reflections: { 1: "Saat jadwal belajar terlalu panjang tanpa jeda gerak." },
+          completedModules: new Set([1]),
+          requestedConsult: false
+        },
+        cohort: [
+          { name: "Bapak Hendra Wijaya", wa: "6281320004411", track: "Pemetaan Karier", pct: 100, signal: "Siap Konsultasi", hot: true, note: "Selesai Modul 5 + kirim refleksi" },
+          { name: "Ibu Ratna Sari", wa: "6281578009932", track: "Parenting & Gaya Belajar", pct: 80, signal: "Minat Tinggi", hot: true, note: "Aktif centang checklist Modul 4" },
+          { name: "Nadia Permata", wa: "6281244007788", track: "Onboarding Tim Korporat", pct: 60, signal: "Dalam Progres", hot: false, note: "Menonton Modul 3 (07 mnt)" }
+        ],
+        triggers: [
+          { time: "Baru saja", target: "Bapak Hendra Wijaya", msg: "Halo Pak Hendra, selamat telah menyelesaikan seluruh 5 modul! Klik link berikut untuk memilih slot sesi 1-on-1 bersama Coach Alif." },
+          { time: "14 menit lalu", target: "Ibu Ratna Sari", msg: "Halo Bu Ratna, refleksi Modul 3 Anda sudah diterima tim konsultan Dina. Ingin kami kirimkan ringkasan panduan pendampingan?" }
+        ]
+      };
+
+      function getLearnerPct() {
+        const done = state.learner.completedModules.size;
+        return Math.round((done / MODULES.length) * 100);
+      }
+
+      function renderLandingSyllabus() {
+        const el = document.getElementById("landing-syllabus");
+        el.innerHTML = MODULES.map((m) => `
+          <div class="syllabus-item">
+            <div>
+              <strong style="font-size:15px;">Modul ${m.id}: ${m.title}</strong>
+              <p style="font-size:13.5px; color:var(--ink-soft); margin-top:4px;">${m.summary}</p>
+            </div>
+            <span class="duration-pill tabular">${m.duration}</span>
+          </div>
+        `).join("");
+      }
+
+      function renderPortal() {
+        document.getElementById("portal-learner-label").textContent = "Peserta: " + state.learner.name;
+        document.getElementById("portal-track-label").textContent = "Track: " + state.learner.track;
+        const pct = getLearnerPct();
+        document.getElementById("portal-pct-text").textContent = pct + "%";
+        document.getElementById("portal-pct-bar").style.width = pct + "%";
+
+        const rail = document.getElementById("portal-module-list");
+        rail.innerHTML = MODULES.map((m) => {
+          const isDone = state.learner.completedModules.has(m.id);
+          const isActive = state.activeModuleId === m.id;
+          return `
+            <button type="button" class="module-btn ${isActive ? "active" : ""} ${isDone ? "completed" : ""}" data-mod-id="${m.id}">
+              <strong style="font-size:13.5px;">Modul ${m.id} · ${m.duration}</strong>
+              <span style="font-size:12.5px; color:var(--ink-soft);">${m.title}</span>
+            </button>
+          `;
+        }).join("");
+
+        rail.querySelectorAll("[data-mod-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.activeModuleId = Number(btn.dataset.modId);
+            renderPortal();
+          });
+        });
+
+        const mod = MODULES.find((m) => m.id === state.activeModuleId) || MODULES[0];
+        const stage = document.getElementById("portal-lesson-stage");
+        const existingRef = state.learner.reflections[mod.id] || "";
+        const isCompleted = state.learner.completedModules.has(mod.id);
+
+        stage.innerHTML = `
+          <div class="video-frame">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span style="font-size:12.5px; padding:4px 10px; border-radius:999px; background:#064E3B; color:#D1FAE5; font-weight:700;">MODUL ${mod.id} DARI 5 · ${mod.duration}</span>
+              <span style="font-size:12.5px; color:#CBD5E1;">Pemateri: Alif Pratama &amp; Dina Maharani</span>
+            </div>
+            <div style="margin-top:24px;">
+              <h2 style="font-family:var(--font-serif); font-size:32px; color:#FFFFFF; font-weight:400;">${mod.title}</h2>
+              <p style="margin-top:8px; color:#CBD5E1; font-size:14.5px; max-width:58ch;">${mod.summary}</p>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-size:17px;">Checklist Aksi Modul ${mod.id}</h3>
+            <div style="margin-top:10px; display:grid; gap:8px;">
+              ${mod.takeaways.map((t, i) => {
+                const key = `${mod.id}-${i}`;
+                return `
+                  <label class="check-row">
+                    <input type="checkbox" data-act-key="${key}" ${state.learner.checkedActions.has(key) ? "checked" : ""} />
+                    <span style="font-size:14px;">${t}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <form id="portal-reflect-form" style="display:grid; gap:10px;">
+            <div class="field">
+              <label for="portal-reflect-input">Lembar Refleksi: ${mod.reflectionPrompt}</label>
+              <textarea id="portal-reflect-input" rows="3" placeholder="Tulis jawaban singkat Anda (tersinkron ke konsultan)...">${existingRef}</textarea>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <button type="submit" class="btn btn-emerald">${isCompleted ? "Perbarui Refleksi Modul Ini" : "Tandai Modul Selesai & Kirim Refleksi"}</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nav-view="konsultan">Cek Sinyal di Dashboard Konsultan →</button>
+            </div>
+          </form>
+        `;
+
+        stage.querySelectorAll("[data-act-key]").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            if (cb.checked) state.learner.checkedActions.add(cb.dataset.actKey);
+            else state.learner.checkedActions.delete(cb.dataset.actKey);
+            renderDashboard();
+          });
+        });
+
+        stage.querySelector("[data-nav-view='konsultan']").addEventListener("click", () => switchView("konsultan"));
+
+        document.getElementById("portal-reflect-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = document.getElementById("portal-reflect-input").value.trim();
+          state.learner.reflections[mod.id] = val || "Sudah dipelajari & siap didiskusikan.";
+          state.learner.completedModules.add(mod.id);
+          if (mod.id >= 3) state.learner.requestedConsult = true;
+          state.triggers.unshift({
+            time: "Baru saja",
+            target: state.learner.name,
+            msg: `Trigger Otomatis Modul ${mod.id}: "${state.learner.name} baru menyelesaikan Modul ${mod.id} (${getLearnerPct()}%). Siap dihubungi untuk pendampingan ${state.learner.track}."`
+          });
+          if (mod.id < MODULES.length) state.activeModuleId = mod.id + 1;
+          renderPortal();
+          renderDashboard();
+        });
+      }
+
+      function renderDashboard() {
+        const pct = getLearnerPct();
+        const isHot = pct >= 60 || state.learner.requestedConsult;
+        const rows = [
+          {
+            name: state.learner.name,
+            wa: state.learner.wa,
+            track: state.learner.track,
+            pct: pct,
+            signal: isHot ? "Siap Follow-up WA" : "Sedang Belajar",
+            hot: isHot,
+            note: `Selesai ${state.learner.completedModules.size}/5 modul · ${state.learner.checkedActions.size} aksi`
+          },
+          ...state.cohort
+        ];
+
+        const body = document.getElementById("dash-learners-body");
+        body.innerHTML = rows.map((r) => {
+          const waText = `Halo ${r.name}, saya dari tim konsultan PromotorClass melihat progres Anda sudah ${r.pct}% (${r.note}). Apakah ada jadwal yang nyaman untuk sesi diskusi singkat?`;
+          return `
+            <tr>
+              <td>
+                <strong>${r.name}</strong>
+                <div class="tabular" style="font-size:12px; color:var(--muted);">+${r.wa}</div>
+              </td>
+              <td>${r.track}<div style="font-size:12px; color:var(--muted);">${r.note}</div></td>
+              <td class="tabular"><strong>${r.pct}%</strong></td>
+              <td><span class="signal-pill ${r.hot ? "hot" : "warm"}">${r.signal}</span></td>
+              <td><a class="btn btn-emerald btn-sm" href="https://wa.me/${r.wa}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">Follow-up WA</a></td>
+            </tr>
+          `;
+        }).join("");
+
+        document.getElementById("dash-triggers-list").innerHTML = state.triggers.slice(0, 5).map((t) => `
+          <div class="trigger-item">
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--emerald); font-weight:700;">
+              <span>${t.target}</span>
+              <span>${t.time}</span>
+            </div>
+            <p style="margin-top:4px; color:var(--ink-soft);">${t.msg}</p>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("pc-reg-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("pc-name").value.trim();
+        const wa = document.getElementById("pc-wa").value.trim();
+        const track = document.getElementById("pc-track").value;
+        const err = document.getElementById("pc-reg-err");
+        if (!name || !wa) {
+          err.textContent = "Mohon isi nama lengkap dan nomor WhatsApp aktif Anda.";
+          err.style.display = "block";
+          return;
+        }
+        err.style.display = "none";
+        state.learner.name = name;
+        state.learner.wa = wa.replace(/[^0-9]/g, "") || "6281200000000";
+        state.learner.track = track;
+        document.getElementById("pc-reg-status").textContent = "Akses dibuka! Mengarahkan ke Portal Belajar Klien...";
+        renderPortal();
+        renderDashboard();
+        switchView("portal");
+      });
+
+      const drawer = document.getElementById("nav-drawer");
+      const toggleBtn = document.getElementById("nav-toggle");
+      function openDrawer() { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); toggleBtn.setAttribute("aria-expanded", "true"); }
+      function closeDrawer() { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); toggleBtn.setAttribute("aria-expanded", "false"); }
+      toggleBtn.addEventListener("click", openDrawer);
+      document.getElementById("nav-drawer-close").addEventListener("click", closeDrawer);
+      drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+      function switchView(viewName) {
+        state.view = viewName;
+        document.querySelectorAll(".view-panel").forEach((p) => p.classList.toggle("active", p.id === "view-" + viewName));
+        document.querySelectorAll("[data-nav-view]").forEach((b) => {
+          if (b.classList.contains("nav-tab") || b.classList.contains("drawer-link")) {
+            b.classList.toggle("active", b.dataset.navView === viewName);
+          }
+        });
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.querySelectorAll("[data-nav-view]").forEach((b) => {
+        b.addEventListener("click", (e) => {
+          if (b.tagName === "A") e.preventDefault();
+          switchView(b.dataset.navView);
+        });
+      });
+
+      renderLandingSyllabus();
+      renderPortal();
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>

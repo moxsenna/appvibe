@@ -5,6 +5,9 @@ export type Speaker = {
   name: string;
   image: string;
   role: Localized<string>;
+  credential: Localized<string>;
+  sessionTitle: Localized<string>;
+  sessionSlot: Localized<string>;
   bio: Localized<string>;
   expertise: Localized<string[]>;
   color: string;
@@ -16,35 +19,59 @@ export const speakers: Speaker[] = [
     name: "Alif Pratama",
     image: "/images/demo/speaker-alif.webp",
     role: {
-      id: "Digital Talent Mentor",
-      en: "Digital Talent Mentor",
+      id: "AI Workflow Architect · SkillPath Studio",
+      en: "AI Workflow Architect · SkillPath Studio",
+    },
+    credential: {
+      id: "7+ tahun di EdTech & otomasi operasional untuk 1.200+ praktisi",
+      en: "7+ years in EdTech & ops automation across 1,200+ practitioners",
+    },
+    sessionTitle: {
+      id: "Arsitektur Prompt SOP, Riset Penawaran & Pipeline WhatsApp",
+      en: "SOP Prompt Architecture, Proposal Research & WhatsApp Pipelines",
+    },
+    sessionSlot: {
+      id: "19.00 – 20.15 WIB · Live Build",
+      en: "19:00 – 20:15 WIB · Live Build",
     },
     bio: {
-      id: "Praktisi pelatihan skill digital yang sudah membantu 1.200+ peserta pemula memahami jalur belajar, portofolio, dan persiapan karier digital. Berpengalaman 7 tahun di industri edutech dan konten kreator.",
-      en: "A digital skills trainer who has helped 1,200+ beginners map learning paths, portfolios, and career preparation. Seven years in edtech and creator industries.",
+      id: "Praktisi sistem kerja berbasis AI yang membantu UMKM jasa dan tim produk memangkas pekerjaan repetitif hingga 8 jam per minggu tanpa coding.",
+      en: "AI systems practitioner helping Indonesian service SMEs and product teams cut repetitive admin work by up to 8 hours weekly with zero code.",
     },
     expertise: {
-      id: ["Skill Digital Pemula", "Portofolio", "Career Mapping"],
-      en: ["Beginner Digital Skills", "Portfolio", "Career Mapping"],
+      id: ["Claude & Prompt Ops", "Pipeline Sheets", "Otomasi Penjualan"],
+      en: ["Claude & Prompt Ops", "Sheets Pipelines", "Sales Automation"],
     },
-    color: "#4C1D95",
+    color: "#18181B",
   },
   {
     initials: "DK",
-    name: "Dina Kartika, S.Pd.",
+    name: "Dina Kartika",
     image: "/images/demo/speaker-dina.webp",
     role: {
-      id: "Learning Coach & Former School Counselor",
-      en: "Learning Coach & Former School Counselor",
+      id: "Operations & Adoption Lead",
+      en: "Operations & Adoption Lead",
+    },
+    credential: {
+      id: "10 tahun mendampingi adopsi sistem kerja tim & manajemen perubahan",
+      en: "10 years coaching teams through workflow design and adoption",
+    },
+    sessionTitle: {
+      id: "Menjaga Kualitas Brand Voice & Adopsi AI Tim Tanpa Gesekan",
+      en: "Preserving Brand Voice & Zero-Friction Team AI Adoption",
+    },
+    sessionSlot: {
+      id: "20.15 – 21.30 WIB · Clinic & Q&A",
+      en: "20:15 – 21:30 WIB · Clinic & Q&A",
     },
     bio: {
-      id: "Mantan konselor sekolah dengan 10 tahun pengalaman mendampingi siswa SMA/SMK. Sekarang fokus membantu orang tua dan anak berdiskusi tentang rencana karier dengan cara yang sehat.",
-      en: "Former school counselor with ten years supporting high-school students. Now helps parents and children discuss career plans in a healthy way.",
+      id: "Mantan konselor dan learning coach dengan 10 tahun pengalaman merancang kerangka adopsi kebiasaan baru agar tim non-teknis benar-benar memakai SOP yang dibuat.",
+      en: "Former counselor and learning coach with 10 years designing team adoption frameworks so non-technical staff actually run the workflows you build.",
     },
     expertise: {
-      id: ["Diskusi Keluarga", "Bimbingan Karier", "Komunikasi Orang Tua-Anak"],
-      en: ["Family Discussions", "Career Guidance", "Parent–Child Communication"],
+      id: ["Adopsi Tim Non-Teknis", "Brand Voice System", "Live Case Clinic"],
+      en: ["Team AI Adoption", "Brand Voice System", "Live Case Clinic"],
     },
-    color: "#0E7490",
+    color: "#18181B",
   },
 ];

@@ -10,48 +10,48 @@ export type Bonus = {
 export const bonuses: Bonus[] = [
   {
     title: {
-      id: "Checklist Minat Skill Digital",
-      en: "Digital Skills Interest Checklist",
+      id: "Pustaka 25 Prompt & SOP AI Bisnis",
+      en: "25 Business AI Prompts & SOP Library",
     },
     description: {
-      id: "PDF 8 halaman dengan 30+ pertanyaan untuk menggali minat dan kecenderungan skill yang cocok — bisa dipakai orang tua dan anak bersama.",
-      en: "An 8-page PDF with 30+ questions to explore interests and suitable skills—for parents and children together.",
+      id: "Kumpulan prompt siap salin untuk penyusunan SOP divisi, balasan komplain CS, ringkasan rapat, hingga draf penawaran B2B.",
+      en: "Copy-ready prompts for departmental SOPs, support escalations, meeting briefs, and B2B proposal drafts.",
     },
-    format: { id: "PDF · 8 halaman", en: "PDF · 8 pages" },
-    highlight: { id: "Bisa langsung dipakai", en: "Ready to use" },
+    format: { id: "Notion + Google Docs", en: "Notion + Google Docs" },
+    highlight: { id: "Paket VIP & Corporate", en: "VIP & Corporate" },
   },
   {
     title: {
-      id: "Template Roadmap Belajar 30 Hari",
-      en: "30-Day Learning Roadmap Template",
+      id: "Template Pelacak Lead & Follow-Up WhatsApp",
+      en: "WhatsApp Lead Tracker & Follow-Up Sheet",
     },
     description: {
-      id: "Template terstruktur untuk 30 hari pertama belajar skill digital pilihan Anda. Termasuk target mingguan, resource, dan cara tracking progress.",
-      en: "A structured template for your first 30 days—weekly targets, resources, and progress tracking.",
+      id: "Spreadsheet siap pakai dengan status pipeline, pengingat otomatis H+1/H+3/H+7, dan 6 skrip balasan yang menjaga konversi.",
+      en: "Ready-to-run spreadsheet with pipeline stages, Day-1/3/7 reminders, and 6 high-converting reply scripts.",
     },
-    format: { id: "Notion / Google Sheet", en: "Notion / Google Sheet" },
+    format: { id: "Google Sheets", en: "Google Sheets" },
+    highlight: { id: "Siap pakai Senin", en: "Monday-ready" },
   },
   {
     title: {
-      id: "Panduan Diskusi Orang Tua dan Anak",
-      en: "Parent–Child Discussion Guide",
+      id: "Kanvas Audit Proses Otomasi Tim",
+      en: "Team Workflow Automation Audit Canvas",
     },
     description: {
-      id: "PDF dengan 20 pertanyaan pemantik dan tips komunikasi untuk orang tua yang ingin berdiskusi tanpa membuat anak merasa dipaksa.",
-      en: "A PDF with 20 conversation starters and communication tips so discussions feel supportive, not forced.",
+      id: "Matriks evaluasi 15 menit untuk menentukan pekerjaan tim mana yang paling menghemat jam kerja jika dibantu AI lebih dulu.",
+      en: "A 15-minute scoring matrix to rank which recurring team tasks save the most hours when automated first.",
     },
-    format: { id: "PDF · 12 halaman", en: "PDF · 12 pages" },
-    highlight: { id: "Worth it untuk orang tua", en: "Especially for parents" },
+    format: { id: "PDF + Sheet Interaktif", en: "PDF + Interactive Sheet" },
   },
   {
     title: {
-      id: "Daftar Platform Belajar Terkurasi",
-      en: "Curated Learning Platform List",
+      id: "Slide Ringkasan & Rekaman HD Seumur Hidup",
+      en: "Executive Slide Deck & Lifetime HD Replay",
     },
     description: {
-      id: "Rekomendasi 25+ platform dan resource belajar gratis atau terjangkau untuk skill digital pemula di Indonesia, dikurasi oleh tim.",
-      en: "25+ free or affordable platforms for beginner digital skills in Indonesia, curated by our team.",
+      id: "Peserta Gratis mendapat ringkasan slide PDF; peserta VIP & Corporate mendapat video rekaman HD + transkrip lengkap untuk dipelajari ulang tim.",
+      en: "Free passes include the PDF summary deck; VIP & Corporate passes unlock lifetime HD video replay and full transcripts.",
     },
-    format: { id: "Spreadsheet / Notion", en: "Spreadsheet / Notion" },
+    format: { id: "PDF / Video HD", en: "PDF / HD Video" },
   },
 ];

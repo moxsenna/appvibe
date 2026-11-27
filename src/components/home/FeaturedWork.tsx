@@ -18,7 +18,7 @@ export function FeaturedWork() {
   const { lang, dict } = useLang();
   const featured = bySlug("company-profile");
   const rows = [bySlug("klinik"), bySlug("properti")].filter(Boolean);
-  const secondary = [bySlug("webinar-landing"), bySlug("lead-dashboard")].filter(
+  const secondary = [bySlug("webinar-landing"), bySlug("digicubes-sr12")].filter(
     Boolean,
   );
 

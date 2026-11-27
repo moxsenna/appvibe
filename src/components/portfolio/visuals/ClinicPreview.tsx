@@ -122,7 +122,7 @@ function ClinicHeroMockup() {
         </div>
       </div>
       <p className="mt-1 border-t border-dashed border-[#E2E8F0] pt-1 text-[4px] text-[#64748B]">
-        {pick(NATURACARE_CLINIC.demoDisclaimer, lang).slice(0, 48) + "…"}
+        {pick(NATURACARE_CLINIC.disclaimer, lang).slice(0, 48) + "…"}
       </p>
     </div>
   );
@@ -406,7 +406,7 @@ function ClinicContactCTA() {
           <p className="text-[3px] text-emerald-100">Booking & tanya dulu</p>
         </div>
         <p className="text-[3px] text-[#64748B]">
-          {pick(NATURACARE_CLINIC.demoDisclaimer, lang).slice(0, 60) + "…"}
+          {pick(NATURACARE_CLINIC.disclaimer, lang).slice(0, 60) + "…"}
         </p>
       </div>
     </div>

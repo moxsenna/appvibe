@@ -1,19 +1,29 @@
 import { same } from "@/i18n/localized";
 
 export const brand = {
-  name: same("Arunika Konsultan"),
+  name: same("Pratama Karya Konsultan"),
   tagline: {
-    id: "Membantu bisnis tumbuh lebih rapi, terukur, dan siap berkembang.",
-    en: "Helping businesses grow in a clearer, measurable, and scalable way.",
+    id: "Konsultan Operasional, SOP & Transformasi Sistem Bisnis",
+    en: "Operations, SOP & Business Systems Consulting",
   },
   oneLiner: {
-    id: "Konsultan operasional dan pengembangan bisnis untuk UMKM naik kelas dan perusahaan lokal yang ingin tampil lebih profesional.",
-    en: "Operations and business development consulting for growing SMBs and local companies that want a more professional presence.",
+    id: "Konsultan operasional dan pengembangan sistem bisnis untuk perusahaan tumbuh dan UMKM B2B di Indonesia.",
+    en: "Operations and business systems consulting for growing Indonesian enterprises and B2B service firms.",
   },
   description: {
-    id: "Arunika Konsultan membantu pemilik bisnis jasa menyusun operasional, SOP, alur sales, dan sistem kerja yang lebih terstruktur — agar tim tidak selalu menjelaskan hal yang sama dari nol, dan calon klien lebih mudah memahami layanan sebelum konsultasi.",
-    en: "Arunika Konsultan helps service business owners structure operations, SOPs, sales flows, and ways of working — so teams stop repeating the same explanations and prospects understand your services before the first consultation.",
+    id: "Pratama Karya Konsultan mendampingi direksi dan tim operasional menyusun SOP, merapikan alur sales, serta membangun dashboard KPI yang benar-benar dipakai harian — agar pertumbuhan omzet tidak diikuti kekacauan tim.",
+    en: "Pratama Karya Konsultan partners with leadership and operations teams to build usable SOPs, structured sales pipelines, and daily KPI dashboards — ensuring revenue growth never breaks team execution.",
   },
+  officeAddress: {
+    id: "Menara Palma Lt. 12, Jl. HR Rasuna Said Blok X2, Jakarta Selatan",
+    en: "Menara Palma 12F, Jl. HR Rasuna Said Blok X2, South Jakarta",
+  },
+  officeHours: {
+    id: "Senin–Jumat, 08.30–17.30 WIB",
+    en: "Monday–Friday, 08:30–17:30 WIB",
+  },
+  phone: same("(021) 5795-4120"),
+  email: same("hello@pratamakarya.id"),
   targetCustomer: {
     id: [
       "Pemilik UMKM jasa yang mulai scale",
@@ -177,22 +187,22 @@ export const brand = {
     },
   ],
   whatsappPrefill: {
-    id: `Halo Arunika Konsultan, saya tertarik untuk konsultasi awal.
+    id: `Halo Pratama Karya Konsultan, saya ingin menjadwalkan konsultasi awal.
 
 Nama: [nama]
 Bisnis: [nama bisnis]
 Jenis kebutuhan: [need]
 Estimasi budget: [budget]
 
-Bisa dijadwalkan konsultasi awal tanpa komitmen proyek?`,
-    en: `Hello Arunika Konsultan, I would like an initial consultation.
+Apakah tersedia jadwal diskusi minggu ini?`,
+    en: `Hello Pratama Karya Konsultan, I would like to schedule an initial consultation.
 
 Name: [nama]
 Business: [nama bisnis]
 Primary need: [need]
 Estimated budget: [budget]
 
-Can we schedule an initial consultation with no project commitment?`,
+Are there available slots this week?`,
   },
   inquiryNeedOptions: {
     id: [
@@ -225,8 +235,8 @@ Can we schedule an initial consultation with no project commitment?`,
     ],
   },
   heroWhatsappIntro: {
-    id: "Halo Arunika Konsultan, saya tertarik untuk konsultasi awal. Bisa dijadwalkan?",
-    en: "Hello Arunika Konsultan, I am interested in an initial consultation. Can we schedule one?",
+    id: "Halo Pratama Karya Konsultan, kami ingin berdiskusi tentang audit operasional dan penyusunan sistem kerja tim.",
+    en: "Hello Pratama Karya Konsultan, we would like to discuss an operations audit and team workflow setup.",
   },
   trustChips: {
     id: ["Fokus UMKM & B2B", "Pendekatan terukur", "Bahasa tanpa jargon"],

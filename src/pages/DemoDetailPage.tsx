@@ -77,7 +77,7 @@ export function DemoDetailPage() {
   };
 
   return (
-    <DemoShell brand={brand} whatsappUrl={whatsappUrl}>
+    <DemoShell brand={brand} whatsappUrl={whatsappUrl} slug={item.slug}>
       <section
         id="top"
         className="text-white"
@@ -140,7 +140,7 @@ export function DemoDetailPage() {
         </Container>
       </section>
 
-      <AppVibeDemoBanner variant="section" />
+      <AppVibeDemoBanner variant="section" slug={item.relatedCaseStudySlug} />
 
       <section className="border-t border-av-border">
         <Container className="py-14 lg:py-20">

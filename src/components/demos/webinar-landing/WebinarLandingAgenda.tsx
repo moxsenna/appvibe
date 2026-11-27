@@ -10,73 +10,63 @@ export function WebinarLandingAgenda() {
   const copy = webinarLandingCopy.agenda;
 
   return (
-    <section className="section-padding bg-white">
+    <section className="sp-stage-enter border-b border-[#27272A] bg-[#09090B] py-16 sm:py-20">
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-violet">
-            {copy.eyebrow[lang]}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">
+        <div className="max-w-3xl">
+          <h2 className="sp-display text-2xl font-bold leading-tight text-[#FAFAFA] sm:text-3xl lg:text-4xl text-balance">
             {copy.title[lang]}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+          <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
             {copy.subtitle[lang]}
           </p>
         </div>
 
-        <div className="relative mx-auto mt-12 max-w-3xl">
-          <div
-            className="absolute bottom-0 left-6 top-0 w-px bg-violet-200 sm:left-8"
-            aria-hidden
-          />
-          <ol className="space-y-5">
-            {agenda.map((item) => {
-              const isQna = item.type === "qna";
-              return (
-                <li key={item.number} className="relative flex gap-4 sm:gap-6">
-                  <div
+        <ol className="mt-10 divide-y divide-[#27272A] border border-[#27272A] bg-[#121216]">
+          {agenda.map((item) => {
+            const isQna = item.type === "qna";
+            return (
+              <li
+                key={item.number}
+                className="grid gap-4 p-5 transition-colors hover:bg-[#18181E] sm:grid-cols-12 sm:items-start sm:p-6"
+              >
+                <div className="flex items-center gap-3 sm:col-span-3">
+                  <span
                     className={cn(
-                      "relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-[4px] text-sm font-bold text-white sm:h-16 sm:w-16 sm:text-base",
+                      "sp-mono flex h-9 w-9 shrink-0 items-center justify-center text-xs font-bold",
                       isQna
-                        ? "bg-amber-600"
-                        : "bg-[#4C1D95]",
+                        ? "bg-[#BEF264] text-[#09090B]"
+                        : "border border-[#27272A] bg-[#09090B] text-[#FAFAFA]",
                     )}
                   >
                     {isQna ? (
-                      <MessageCircleQuestion
-                        className="h-5 w-5 sm:h-6 sm:w-6"
-                        aria-hidden
-                      />
+                      <MessageCircleQuestion className="h-4 w-4" aria-hidden />
                     ) : (
                       item.number
                     )}
-                  </div>
-                  <div className="flex-1 rounded-2xl border border-brand-border bg-white p-5 shadow-sm sm:p-6">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-base font-semibold text-brand-navy sm:text-lg">
-                        {item.title[lang]}
-                      </h3>
-                      <span
-                        className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold",
-                          isQna
-                            ? "bg-amber-50 text-amber-700"
-                            : "bg-blue-50 text-brand-blue",
-                        )}
-                      >
-                        <Clock className="h-3 w-3" aria-hidden />{" "}
-                        {item.duration[lang]}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-brand-muted sm:text-base">
-                      {item.description[lang]}
+                  </span>
+                  <div>
+                    <p className="sp-mono text-xs font-medium text-[#BEF264]">
+                      {item.timestamp}
+                    </p>
+                    <p className="sp-mono inline-flex items-center gap-1 text-[11px] text-[#A1A1AA]">
+                      <Clock className="h-3 w-3" aria-hidden />
+                      {item.duration[lang]}
                     </p>
                   </div>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
+                </div>
+
+                <div className="sm:col-span-9">
+                  <h3 className="sp-display text-base font-bold text-[#FAFAFA] sm:text-lg">
+                    {item.title[lang]}
+                  </h3>
+                  <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#A1A1AA]">
+                    {item.description[lang]}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </Container>
     </section>
   );

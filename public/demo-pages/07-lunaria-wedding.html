@@ -3,74 +3,1346 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Landing page demo wedding organizer." />
-  <title>Lunaria Wedding — Demo AppVibe Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Lunaria Wedding Atelier — Perencanaan, arahan kreatif, dan kurasi vendor pernikahan intim maupun destinasi di Jakarta dan Bali." />
+  <title>Lunaria Wedding Atelier — Jakarta &amp; Bali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FCF9F4;
+      --linen: #F4EDE0;
+      --card: #FFFFFF;
+      --olive: #2F4233;
+      --olive-deep: #223125;
+      --body: #253028;
+      --muted: #4A564C;
+      --gold: #8E6B35;
+      --gold-ink: #705223;
+      --line: #E4DAC9;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --radius: 12px;
+      --shadow: 0 20px 44px rgba(47, 66, 51, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--gold) var(--bg);
+      scrollbar-width: thin;
+    }
+
+    ::selection {
+      background: var(--olive);
+      color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--olive);
+      outline-offset: 3px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Centered Masthead */
+    .lw-header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(252, 249, 244, 0.95);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .lw-masthead {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px 10px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lw-cities {
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .lw-wordmark {
+      text-align: center;
+      text-decoration: none;
+      color: var(--olive);
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    .lw-wordmark small {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-ink);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .lw-mast-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lw-nav-bar {
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 24px;
+    }
+
+    .lw-nav-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lw-nav-btn:hover { color: var(--olive); }
+
+    .lw-nav-btn.active {
+      color: var(--olive);
+      border-bottom-color: var(--gold);
+    }
+
+    .lw-btn-olive {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--olive);
+      color: #FFFFFF;
+      border: 1px solid var(--olive);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.18s ease;
+    }
+
+    .lw-btn-olive:hover { background: var(--olive-deep); }
+
+    .lw-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--olive);
+      border: 1px solid var(--olive);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.18s ease;
+    }
+
+    .lw-btn-outline:hover { background: var(--linen); }
+
+    .lw-burger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--olive);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Drawer */
+    .lw-drawer-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(34, 49, 37, 0.45);
+      display: none;
+    }
+    .lw-drawer-bg.open { display: block; }
+
+    .lw-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      width: min(320px, 86vw);
+      background: var(--bg);
+      border-left: 1px solid var(--line);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lw-drawer.open { transform: translateX(0); }
+
+    .lw-drawer-item {
+      text-align: left;
+      padding: 12px 14px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15.5px;
+      color: var(--olive);
+      cursor: pointer;
+    }
+    .lw-drawer-item.active {
+      background: var(--linen);
+      border-color: var(--line);
+    }
+
+    /* Main Container */
+    .lw-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 88px;
+    }
+
+    .lw-view { display: none; animation: lwReveal 0.28s ease-out; }
+    .lw-view.active { display: block; }
+
+    @keyframes lwReveal {
+      from { opacity: 0.96; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Atelier Hero */
+    .lw-hero {
+      padding: 52px 0 64px;
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lw-hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 4.6vw, 4.1rem);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--olive);
+      margin: 0 0 22px;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+
+    .lw-hero-title em {
+      font-style: normal;
+      color: var(--gold-ink);
+      font-weight: 600;
+    }
+
+    .lw-hero-copy {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 52ch;
+      margin: 0 0 30px;
+    }
+
+    .lw-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .lw-atelier-notes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .lw-atelier-notes strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--olive);
+    }
+
+    .lw-atelier-notes span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .lw-arch-frame {
+      position: relative;
+      background: var(--linen);
+      padding: 18px 18px 22px;
+      border-radius: 220px 220px 14px 14px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .lw-arch-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 204px 204px 8px 8px;
+    }
+
+    .lw-arch-caption {
+      text-align: center;
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--olive);
+    }
+
+    /* Sections */
+    .lw-section {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .lw-section:last-child { border-bottom: none; }
+
+    .lw-sec-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+
+    .lw-sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      color: var(--olive);
+      line-height: 1.12;
+      margin: 0 0 12px;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+
+    .lw-sec-sub {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* 3-pillar editorial band */
+    .lw-ethos-band {
+      background: var(--olive);
+      color: var(--bg);
+      border-radius: 16px;
+      padding: 44px 36px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: center;
+      margin: 56px 0;
+    }
+
+    .lw-ethos-band h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+      line-height: 1.14;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .lw-ethos-items {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .lw-ethos-item {
+      border-top: 1px solid rgba(252, 249, 244, 0.25);
+      padding-top: 14px;
+    }
+
+    .lw-ethos-item h3 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      margin: 0 0 6px;
+      color: #FFFFFF;
+    }
+
+    .lw-ethos-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #E4DAC9;
+    }
+
+    /* Real Weddings Cards */
+    .lw-story-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .lw-story-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      box-shadow: 0 10px 26px rgba(47, 66, 51, 0.04);
+    }
+
+    .lw-story-img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      object-fit: cover;
+    }
+
+    .lw-story-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lw-story-meta {
+      font-size: 12.5px;
+      color: var(--gold-ink);
+      font-weight: 600;
+    }
+
+    .lw-story-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--olive);
+      margin: 0;
+    }
+
+    .lw-palette-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 4px 0;
+    }
+
+    .lw-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(47, 66, 51, 0.25);
+    }
+
+    /* Packages */
+    .lw-pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .lw-pkg-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lw-pkg-card.signature {
+      background: var(--linen);
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .lw-pkg-name {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--olive);
+      margin: 0;
+    }
+
+    .lw-pkg-price {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--gold-ink);
+    }
+
+    .lw-pkg-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 14.5px;
+    }
+
+    .lw-pkg-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .lw-pkg-list svg {
+      flex-shrink: 0;
+      margin-top: 4px;
+      color: var(--olive);
+    }
+
+    /* Vendor Kurasi */
+    .lw-vendor-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .lw-chip {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lw-chip.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #FFFFFF;
+    }
+
+    .lw-vendor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .lw-vendor-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Date Checker & Planner Form */
+    .lw-planner-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .lw-card-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .lw-field {
+      margin-bottom: 18px;
+    }
+
+    .lw-field label, .lw-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--olive);
+      margin-bottom: 7px;
+    }
+
+    .lw-input, .lw-select, .lw-textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid #CBBFA9;
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 15px;
+      color: var(--body);
+    }
+
+    .lw-input::placeholder, .lw-textarea::placeholder {
+      color: var(--muted);
+    }
+
+    .lw-date-status {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      background: var(--linen);
+      color: var(--olive);
+    }
+
+    .lw-date-status.waitlist {
+      background: #FDF3E7;
+      border-color: var(--gold);
+      color: #6B4412;
+    }
+
+    .lw-addon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: var(--bg);
+    }
+
+    .lw-addon-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--olive);
+    }
+
+    .lw-dossier {
+      background: var(--olive);
+      color: var(--bg);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .lw-dossier-amt {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      color: #FFFFFF;
+      margin: 6px 0 4px;
+    }
+
+    .lw-dossier-lines {
+      list-style: none;
+      margin: 18px 0;
+      padding: 0;
+      border-top: 1px solid rgba(252, 249, 244, 0.22);
+    }
+
+    .lw-dossier-lines li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(252, 249, 244, 0.16);
+      font-size: 14px;
+    }
+
+    .lw-dossier-receipt {
+      margin-top: 18px;
+      padding: 18px;
+      background: var(--bg);
+      color: var(--body);
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      display: none;
+    }
+
+    .lw-dossier-receipt.show { display: block; }
+
+    /* Footer */
+    .lw-footer {
+      border-top: 1px solid var(--line);
+      background: var(--linen);
+      padding: 38px 24px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1024px) {
+      .lw-hero,
+      .lw-ethos-band,
+      .lw-planner-grid,
+      .lw-story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lw-pkg-grid,
+      .lw-vendor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .lw-masthead {
+        grid-template-columns: 1fr auto;
+      }
+      .lw-cities,
+      .lw-nav-bar,
+      .lw-mast-right .lw-btn-olive {
+        display: none;
+      }
+      .lw-wordmark {
+        text-align: left;
+      }
+      .lw-burger {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .lw-main,
+      .lw-masthead {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .lw-story-card,
+      .lw-pkg-grid,
+      .lw-vendor-grid,
+      .lw-ethos-items,
+      .lw-atelier-notes,
+      .lw-trio-grid,
+      .lw-quote-grid,
+      [style*="grid-template-columns:1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+
+      .lw-ethos-band {
+        padding: 28px 20px;
+      }
+    }
+  </style>
 </head>
-<body class="theme-wedding">
+<body>
+  <header class="lw-header">
+    <div class="lw-masthead">
+      <div class="lw-cities">Jakarta · Ubud &amp; Uluwatu, Bali</div>
+      <a href="#atelier" class="lw-wordmark" data-nav="atelier">
+        Lunaria
+        <small>Wedding Atelier</small>
+      </a>
+      <div class="lw-mast-right">
+        <button type="button" class="lw-btn-olive" data-view="cek-tanggal">Cek Tanggal 2026–2027</button>
+        <button type="button" class="lw-burger" id="lw-burger-open" aria-label="Buka navigasi Lunaria" aria-expanded="false" aria-controls="lw-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="lw-nav-bar" aria-label="Navigasi utama Lunaria">
+      <button type="button" class="lw-nav-btn active" data-view="atelier">Atelier</button>
+      <button type="button" class="lw-nav-btn" data-view="real-weddings">Real Weddings</button>
+      <button type="button" class="lw-nav-btn" data-view="paket">Paket &amp; Pricelist</button>
+      <button type="button" class="lw-nav-btn" data-view="vendor">Vendor Kurasi</button>
+      <button type="button" class="lw-nav-btn" data-view="cek-tanggal">Cek Tanggal &amp; Konsep</button>
+    </nav>
+  </header>
 
-<header class="site-nav container">
-  <a class="brand" href="index.html">Lunaria<span>WEDDING & CELEBRATION</span></a>
-  <nav class="nav-links"><a href="#paket">Paket</a><a href="#services">Real Weddings</a><a href="#galeri">Galeri</a><a href="#faq">FAQ</a><a href="#contact">Inquiry</a></nav>
-  <button class="nav-cta demo-action" data-message="Form inquiry Lunaria dibuka">Tell us your date</button>
-</header>
-<main><section class="container hero hero-romance"><div class="hero-copy"><span class="eyebrow">WEDDING PLANNING WITH CALM INTENTION</span><h1>Untuk hari yang terasa seperti kalian.</h1><p>Kami merancang perayaan yang indah tanpa membuat Anda kehilangan momen pentingnya—dengan proses yang hangat, terarah, dan personal.</p><div class="hero-actions"><button class="button demo-action" data-message="Form inquiry Lunaria dibuka">Cek ketersediaan tanggal</button><a class="text-button" href="#services">Lihat real weddings ↓</a></div></div><div class="wedding-art"><div class="wedding-hero-frame"><img src="/images/portfolio/lunaria-wedding.webp" alt="Lunaria Wedding Celebration" class="wedding-hero-img" loading="eager" /><div class="love-note"><b>Made with intention</b>Every detail starts with your story.</div></div></div></section><section class="romance-band"><div class="container romance-grid"><h2>Planning that lets you stay present.</h2><div><p>Dari percakapan pertama hingga hari terakhir acara, kami menjaga setiap keputusan tetap terasa ringan.</p><div class="three-points"><article><b>01</b><span>Creative direction</span><small>Berangkat dari cerita Anda.</small></article><article><b>02</b><span>Vendor coordination</span><small>Timeline dan komunikasi yang rapi.</small></article><article><b>03</b><span>On-the-day team</span><small>Anda tetap hadir di momen sendiri.</small></article></div></div></div></section><section id="services" class="container section"><div class="section-heading"><div><span class="eyebrow">REAL CELEBRATIONS</span><h2>Celebrations with a point of view.</h2></div><p>Cerita pernikahan yang dirancang untuk terasa khas, bukan sekadar mengikuti tren.</p></div><div class="romance-gallery"><div class="romance-card"><img src="/images/demo/lunaria-wedding-ceremony.webp" alt="Intimate Ceremony" loading="lazy" /><b>Intimate Ceremony</b><span>Bandung · 45 Guests</span></div><div class="romance-card"><img src="/images/demo/lunaria-wedding-reception.webp" alt="Warm Reception" loading="lazy" /><b>Warm Reception</b><span>Jakarta · 150 Guests</span></div><div class="romance-card"><img src="/images/demo/lunaria-wedding-detail.webp" alt="Floral & Styling" loading="lazy" /><b>Floral & Styling</b><span>Signature Floral Arc</span></div></div></section><section id="contact" class="container closing-card romance-close"><div><span class="eyebrow">YOUR DATE, YOUR STORY</span><h2>Ceritakan tanggal dan impian kecil kalian.</h2><p>Kami akan mengirimkan availability dan gambaran langkah pertama dalam 1–2 hari kerja.</p></div><button class="button demo-action" data-message="Form inquiry Lunaria dibuka">Mulai inquiry →</button></section></main>
-<section id="paket" class="x-section">
-<div class="x-wrap">
-<div class="x-head center x-reveal"><span class="eyebrow">CARA MERAYAKAN BERSAMA KAMI</span><h2>Tiga cara untuk memulai.</h2><p>Setiap paket tetap disesuaikan cerita kalian — ini kerangkanya saja.</p></div>
-<div class="x-grid c3">
-<article class="x-price x-reveal"><h3>Intimate</h3><b class="amount">45jt<small>+</small></b><p class="per">Untuk 30–50 tamu terdekat</p><ul><li>Full planning 2 bulan</li><li>Venue & vendor kurasi</li><li>Dekorasi floral signature</li><li>Koordinator hari-H</li></ul><button class="button demo-action" data-message="Inquiry paket Intimate dibuka">Tanya paket ini</button></article>
-<article class="x-price hot x-reveal x-d1"><span class="x-tag">Paling dipilih</span><h3>Signature</h3><b class="amount">95jt<small>+</small></b><p class="per">Untuk 100–200 tamu</p><ul><li>Full planning 4–6 bulan</li><li>Design & styling lengkap</li><li>Vendor coordination penuh</li><li>On-the-day team 8 orang</li><li>Timeline & rehearsal terstruktur</li></ul><button class="button demo-action" data-message="Inquiry paket Signature dibuka">Tanya paket ini</button></article>
-<article class="x-price x-reveal x-d2"><h3>Bespoke</h3><b class="amount">Custom</b><p class="per">Multiday & destination wedding</p><ul><li>Semua fitur Signature</li><li>Konsep multiday / luar kota</li><li>Hospitality untuk tamu</li><li>Produksi dokumentasi khusus</li></ul><button class="button demo-action" data-message="Inquiry paket Bespoke dibuka">Ceritakan konsep kalian</button></article>
-</div>
-</div>
-</section>
-<section id="testimoni" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">LOVE NOTES</span><h2>Pasangan yang sudah menikah tenang.</h2><p>Catatan setelah hari besarnya berlalu.</p></div>
-<div class="x-grid c3">
-<article class="x-tcard x-reveal"><span class="x-stars">★★★★★</span><blockquote>“Kami benar-benar bisa menikmati hari sendiri. Waktu hujan datang mendadak, tim Lunaria sudah pindahkan resepsi tanpa kami sadari prosesnya.”</blockquote><div class="x-who"><span class="x-avatar">DR</span><div><b>Desta & Rara</b><span>Signature · Bandung</span></div></div></article>
-<article class="x-tcard x-reveal x-d1"><span class="x-stars">★★★★★</span><blockquote>“Planning-nya rapi banget — semua keputusan dibantu dengan 2–3 opsi, jadi nggak bikin capek mikir. Budget nggak meleset dari kesepakatan.”</blockquote><div class="x-who"><span class="x-avatar">IK</span><div><b>Ivan & Kirana</b><span>Signature · Jakarta</span></div></div></article>
-<article class="x-tcard x-reveal x-d2"><span class="x-stars">★★★★☆</span><blockquote>“Nikah di luar kota itu menakutkan sampai kami ketemu Lunaria. Tamu dari luar negeri sampai bilang ini pernikahan paling hangat yang mereka hadiri.”</blockquote><div class="x-who"><span class="x-avatar">SM</span><div><b>Sam & Maya</b><span>Bespoke destination · Bali</span></div></div></article>
-</div>
-</div>
-</section>
-<section id="galeri" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">GALERI PERAYAAN</span><h2>Cuplikan hari yang pernah kami rancang.</h2><p>Akad, resepsi, dan detail kecil yang membuat hari itu terasa khas.</p></div>
-<div class="x-gallery">
-<figure class="x-reveal"><img src="/images/demo/lunaria-wedding-ceremony.webp" alt="Momen akad" loading="lazy"><figcaption>Akad intim — 40 tamu terdekat, banyak air mata bahagia.</figcaption></figure>
-<figure class="x-reveal x-d1"><img src="/images/demo/lunaria-wedding-reception.webp" alt="Resepsi" loading="lazy"><figcaption>Resepsi Signature — lighting hangat, alur lancar.</figcaption></figure>
-<figure class="x-reveal x-d2"><img src="/images/demo/lunaria-wedding-detail.webp" alt="Detail dekorasi" loading="lazy"><figcaption>Detail floral &amp; stationery yang dirancang khusus.</figcaption></figure>
-</div>
-</div>
-</section>
-<section id="faq" class="x-section">
-<div class="x-wrap">
-<div class="x-head center x-reveal"><span class="eyebrow">PERTANYAAN UMUM</span><h2>Sebelum mengirim inquiry.</h2></div>
-<div class="x-faq" data-single>
-<div class="x-item"><button class="x-faq-q" type="button">Tanggal kami sudah dekat, masih bisa?<i>+</i></button><div class="x-faq-a"><div><p>Bisa. Paket Intimate bisa jalan dalam 6 minggu; untuk Signature dan Bespoke kami terima lead time 10 minggu dengan prioritas vendor rekanan. Cek ketersediaan tanggal dulu lewat form — balasan dalam 1–2 hari kerja.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Kami sudah punya vendor sendiri, boleh?<i>+</i></button><div class="x-faq-a"><div><p>Tentu. Kami nyaman berkolaborasi dengan vendor pilihan kalian dan tetap memegang koordinasi agar timeline tidak bertabrakan.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Apakah budget bisa disesuaikan?<i>+</i></button><div class="x-faq-a"><div><p>Selalu. Di konsultasi pertama kami bantu prioritaskan: apa yang paling terasa bagi tamu dan kalian, apa yang bisa dipangkas tanpa merusak pengalaman.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Bisa handle ritual adat atau pernikahan beda agama?<i>+</i></button><div class="x-faq-a"><div><p>Ya — tim kami berpengalaman menggarap rangkaian adat (Jawa, Sunda, Batak, Minang) serta perayaan lintas budaya dengan protokol yang dihormati.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Berapa lama proses planning biasanya?<i>+</i></button><div class="x-faq-a"><div><p>Rata-rata 4–6 bulan untuk paket Signature. Terlalu lama justru bikin lelah — kami punya struktur milestone supaya setiap bulan hanya ada beberapa keputusan kecil.</p></div></div></div>
-</div>
-</div>
-</section>
-<footer class="x-footer">
-<div class="x-wrap">
-<div><a class="brand" href="#">Lunaria<span>WEDDING & CELEBRATION</span></a><p class="x-desc">Wedding planning dengan proses yang hangat, terarah, dan personal — untuk hari yang terasa seperti kalian.</p></div>
-<div><h4>Navigasi</h4><ul><li><a href="#paket">Paket</a></li><li><a href="#services">Real weddings</a></li><li><a href="#testimoni">Love notes</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-<div><h4>Jam Studio</h4><ul><li>Senin–Sabtu · 10.00–18.00</li><li>Konsultasi by appointment</li><li>Minggu · Tutup</li></ul></div>
-<div><h4>Kontak</h4><ul><li><b>Alamat</b>Jl. Kemang Timur No. 7A, Jakarta</li><li><b>WhatsApp</b>0815-6200-8814</li><li><b>Email</b>hello@lunaria.wedding</li></ul></div>
-</div>
-<div class="x-bottom"><div class="x-wrap"><p>© 2026 Lunaria Wedding. All rights reserved.</p><p class="byline">Website by AppVibe Studio</p></div></div>
-</footer>
-<button class="x-fab demo-action" data-message="Demo chat WhatsApp Lunaria dibuka" aria-label="Chat via WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M16 .8C7.6.8.8 7.6.8 16c0 2.7.7 5.3 2 7.6L.8 31.2l7.8-2c2.2 1.2 4.7 1.9 7.4 1.9 8.4 0 15.2-6.8 15.2-15.2S24.4.8 16 .8zm0 27.6c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.3 12.3 0 0 1 3.7 16C3.7 9.2 9.2 3.7 16 3.7S28.3 9.2 28.3 16 22.8 28.4 16 28.4zm6.2-9.2c-.3-.2-2-1-2.3-1.1-.3-.1-.6-.2-.8.1-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1a11.5 11.5 0 0 1-5.7-5c-.4-.8.4-.7 1.1-2.2.1-.2.1-.4 0-.6l-1.2-2.9c-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.9 1.6 4.1c.2.3 2.8 4.4 6.9 6.1 2.6 1.1 3.6 1.2 4.9 1 .8-.1 2.5-1 2.8-2 .4-1 .4-1.8.3-2z"/></svg></button>
+  <div class="lw-drawer-bg" id="lw-drawer-bg"></div>
+  <aside class="lw-drawer" id="lw-drawer" aria-label="Menu seluler Lunaria" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);">
+      <span style="font-family:var(--font-serif);font-size:24px;color:var(--olive);font-weight:600;">Lunaria</span>
+      <button type="button" class="lw-burger" style="display:inline-flex;" id="lw-burger-close" aria-label="Tutup menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <button type="button" class="lw-drawer-item active" data-view="atelier">Atelier</button>
+    <button type="button" class="lw-drawer-item" data-view="real-weddings">Real Weddings</button>
+    <button type="button" class="lw-drawer-item" data-view="paket">Paket &amp; Pricelist</button>
+    <button type="button" class="lw-drawer-item" data-view="vendor">Vendor Kurasi</button>
+    <button type="button" class="lw-drawer-item" data-view="cek-tanggal">Cek Tanggal &amp; Konsep</button>
+    <div style="margin-top:auto;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;">
+      Atelier Menteng · Jl. Teuku Umar No. 19, Jakarta Pusat<br />
+      Bali Studio · Jl. Pantai Berawa No. 88, Canggu
+    </div>
+  </aside>
 
-<script src="script.js"></script>
+  <main class="lw-main">
+    <!-- VIEW 1: ATELIER -->
+    <section class="lw-view active" id="view-atelier" aria-label="Beranda Lunaria Atelier">
+      <div class="lw-hero">
+        <div>
+          <h1 class="lw-hero-title">Perayaan yang tenang, hangat, dan <em>utuh milik kalian</em>.</h1>
+          <p class="lw-hero-copy">Lunaria mendampingi pasangan merancang pernikahan intim di kebun kota Jakarta hingga selebrasi tepi tebing Bali—tanpa kepanikan tenggat maupun daftar vendor yang membingungkan.</p>
+          <div class="lw-hero-actions">
+            <button type="button" class="lw-btn-olive" data-view="cek-tanggal">Cek Ketersediaan Tanggal</button>
+            <button type="button" class="lw-btn-outline" data-view="real-weddings">Baca Cerita Pasangan</button>
+          </div>
+          <div class="lw-atelier-notes">
+            <div><strong class="tabular">140+</strong><span>Perayaan dikurasi sejak 2018</span></div>
+            <div><strong class="tabular">18 Pasangan</strong><span>Batas kuota tahunan agar fokus</span></div>
+            <div><strong class="tabular">Jakarta &amp; Bali</strong><span>Dua tim tetap di lokasi</span></div>
+          </div>
+        </div>
+
+        <figure class="lw-arch-frame" style="margin:0;">
+          <img src="/images/demo/lunaria-wedding-hero.webp" alt="Meja perjamuan pernikahan bergaya editorial dengan rangkaian bunga ivory dan lilin tinggi" loading="eager" />
+          <figcaption class="lw-arch-caption">Nadia &amp; Bagas · Plataran Kinandari, Cilandak — 120 Tamu</figcaption>
+        </figure>
+      </div>
+
+      <div class="lw-ethos-band">
+        <h2>Anda hadir sepenuhnya di hari paling berarti—kami menjaga seluruh ritmenya.</h2>
+        <div class="lw-ethos-items">
+          <article class="lw-ethos-item">
+            <h3>Arahan Visual Utuh</h3>
+            <p>Mulai dari palet kain linen, tipografi undangan, hingga pencahayaan malam yang harmonis dengan arsitektur venue.</p>
+          </article>
+          <article class="lw-ethos-item">
+            <h3>Kurasi Anggaran Jujur</h3>
+            <p>Perbandingan penawaran katering, floris, dan dokumentasi tanpa biaya tersembunyi di tengah persiapan.</p>
+          </article>
+          <article class="lw-ethos-item">
+            <h3>Komando Hari-H Presisi</h3>
+            <p>Tim koordinator 6–10 orang menangani keluarga inti, protokol akad/pemberkatan, dan transisi resepsi.</p>
+          </article>
+        </div>
+      </div>
+
+      <section class="lw-section">
+        <div class="lw-sec-head">
+          <h2 class="lw-sec-title">Cuplikan Selebrasi Pilihan</h2>
+          <p class="lw-sec-sub">Tiga suasana perayaan yang paling sering menjadi pijakan konsep pasangan kami tahun ini.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;" class="lw-trio-grid">
+          <article style="background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;">
+            <img src="/images/demo/lunaria-wedding-ceremony.webp" alt="Upacara pernikahan intim di kebun" style="width:100%;aspect-ratio:4/3;object-fit:cover;" loading="eager" />
+            <div style="padding:20px;">
+              <h3 style="font-family:var(--font-serif);margin:0 0 6px;color:var(--olive);">Garden Vows &amp; Akad</h3>
+              <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">Pemberkatan atau akad pagi untuk 40–70 orang terdekat di bawah kanopi pohon rindang.</p>
+              <button type="button" class="lw-btn-outline" style="padding:8px 16px;font-size:13px;" data-use-story="intimate">Gunakan Konsep Ini</button>
+            </div>
+          </article>
+          <article style="background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;">
+            <img src="/images/demo/lunaria-wedding-reception.webp" alt="Resepsi makan malam panjang dengan lilin" style="width:100%;aspect-ratio:4/3;object-fit:cover;" loading="eager" />
+            <div style="padding:20px;">
+              <h3 style="font-family:var(--font-serif);margin:0 0 6px;color:var(--olive);">Long-Table Candlelit Dinner</h3>
+              <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">Jamuan duduk 4 hidangan yang akrab dengan orkestra akustik kuartet.</p>
+              <button type="button" class="lw-btn-outline" style="padding:8px 16px;font-size:13px;" data-use-story="signature">Gunakan Konsep Ini</button>
+            </div>
+          </article>
+          <article style="background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;">
+            <img src="/images/demo/lunaria-wedding-detail.webp" alt="Detail buket bunga mawar kebun dan kartu menu kaligrafi" style="width:100%;aspect-ratio:4/3;object-fit:cover;" loading="eager" />
+            <div style="padding:20px;">
+              <h3 style="font-family:var(--font-serif);margin:0 0 6px;color:var(--olive);">Botanical Paper &amp; Florals</h3>
+              <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">Rangkaian bunga lokal musiman, kertas katun cetak letterpress, dan pewangi meja khusus.</p>
+              <button type="button" class="lw-btn-outline" style="padding:8px 16px;font-size:13px;" data-use-story="bespoke">Gunakan Konsep Ini</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lw-section">
+        <div class="lw-sec-head">
+          <h2 class="lw-sec-title">Suara Pasangan Kami</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;" class="lw-quote-grid">
+          <blockquote style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;">
+            <p style="margin:0 0 14px;font-family:var(--font-serif);font-size:19px;color:var(--olive);">“Di hari-H saya dan Bagas benar-benar sempat sarapan tenang bersama orang tua. Tidak ada telepon vendor yang masuk ke kami—semuanya ditangani tim Lunaria tanpa terasa kaku.”</p>
+            <footer style="font-size:13.5px;color:var(--muted);"><strong>Nadia &amp; Bagas Kusuma</strong> · Plataran Kinandari, Jakarta Selatan</footer>
+          </blockquote>
+          <blockquote style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;">
+            <p style="margin:0 0 14px;font-family:var(--font-serif);font-size:19px;color:var(--olive);">“Kami tinggal di Singapura dan merencanakan pernikahan Uluwatu selama 7 bulan. Laporan anggaran dan simulasi cuaca cadangan membuat keluarga besar tenang.”</p>
+            <footer style="font-size:13.5px;color:var(--muted);"><strong>Claire &amp; Dimas Pratama</strong> · Alila Villas Uluwatu, Bali</footer>
+          </blockquote>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: REAL WEDDINGS -->
+    <section class="lw-view" id="view-real-weddings" aria-label="Real Weddings">
+      <div class="lw-section" style="padding-top:36px;">
+        <div class="lw-sec-head">
+          <h1 class="lw-sec-title">Cerita &amp; Jurnal Pernikahan Nyata</h1>
+          <p class="lw-sec-sub">Bagaimana tiap pasangan menerjemahkan karakter hubungan mereka ke dalam alur acara, palet warna, dan tata jamuan.</p>
+        </div>
+
+        <div class="lw-story-grid" id="lw-story-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PAKET & PRICELIST -->
+    <section class="lw-view" id="view-paket" aria-label="Paket dan Pricelist">
+      <div class="lw-section" style="padding-top:36px;">
+        <div class="lw-sec-head">
+          <h1 class="lw-sec-title">Struktur Layanan &amp; Investasi Perencanaan</h1>
+          <p class="lw-sec-sub">Biaya jasa perencana &amp; pengarah kreatif Lunaria bersifat transparan sejak awal; biaya vendor eksternal dibayarkan langsung sesuai invoice resmi.</p>
+        </div>
+
+        <div class="lw-pkg-grid">
+          <article class="lw-pkg-card">
+            <h2 class="lw-pkg-name">Intimate</h2>
+            <div class="lw-pkg-price tabular">Rp 48.000.000</div>
+            <p style="margin:0;color:var(--muted);font-size:14px;">Dirancang untuk perayaan akrab 30–60 tamu di villa privat, restoran, atau taman kota.</p>
+            <ul class="lw-pkg-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Pendampingan perencanaan 3 bulan</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Moodboard konsep &amp; palet floral</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Kurasi 5 vendor kunci &amp; technical meeting</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>4 koordinator lapangan di hari-H</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Manajemen RSVP &amp; denah meja tamu</span></li>
+            </ul>
+            <button type="button" class="lw-btn-outline" style="margin-top:auto;" data-pick-pkg="intimate">Konfigurasi Paket Intimate</button>
+          </article>
+
+          <article class="lw-pkg-card signature">
+            <h2 class="lw-pkg-name">Signature</h2>
+            <div class="lw-pkg-price tabular">Rp 98.000.000</div>
+            <p style="margin:0;color:var(--muted);font-size:14px;">Pilihan utama untuk 80–200 tamu di Jakarta maupun Bali dengan pengarahan estetika menyeluruh.</p>
+            <ul class="lw-pkg-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Full-service planning 6–8 bulan</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Creative direction, alat tulis &amp; tata meja</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Negosiasi kontrak &amp; jadwal seluruh vendor</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Gladi bersih (rehearsal) &amp; briefing keluarga</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>8 koordinator profesional di hari-H</span></li>
+            </ul>
+            <button type="button" class="lw-btn-olive" style="margin-top:auto;" data-pick-pkg="signature">Konfigurasi Paket Signature</button>
+          </article>
+
+          <article class="lw-pkg-card">
+            <h2 class="lw-pkg-name">Bespoke Destination</h2>
+            <div class="lw-pkg-price tabular">Rp 165.000.000</div>
+            <p style="margin:0;color:var(--muted);font-size:14px;">Perayaan multi-hari (Welcome Dinner, Upacara, After-Party) untuk 120–300 tamu di Bali &amp; Jawa.</p>
+            <ul class="lw-pkg-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Perencanaan 9–12 bulan dengan dedicated lead</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Koordinasi 2–3 rangkaian acara beruntun</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Concierge hotel, transportasi &amp; hospitality tamu luar kota</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Rencana cadangan cuaca (tenda kaca &amp; genset)</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>12 kru koordinator &amp; stage manager</span></li>
+            </ul>
+            <button type="button" class="lw-btn-outline" style="margin-top:auto;" data-pick-pkg="bespoke">Konfigurasi Paket Bespoke</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: VENDOR KURASI -->
+    <section class="lw-view" id="view-vendor" aria-label="Vendor Kurasi">
+      <div class="lw-section" style="padding-top:36px;">
+        <div class="lw-sec-head">
+          <h1 class="lw-sec-title">Direktori Vendor Terkurasi</h1>
+          <p class="lw-sec-sub">Rekanan venue, penata bunga, juru foto film/digital, dan katering yang telah teruji etos kerjanya bersama tim Lunaria.</p>
+        </div>
+
+        <div class="lw-vendor-filters" role="group" aria-label="Filter kategori vendor">
+          <button type="button" class="lw-chip active" data-vcat="all">Semua Kategori</button>
+          <button type="button" class="lw-chip" data-vcat="Venue">Venue</button>
+          <button type="button" class="lw-chip" data-vcat="Floral &amp; Decor">Floral &amp; Decor</button>
+          <button type="button" class="lw-chip" data-vcat="Dokumentasi">Dokumentasi</button>
+          <button type="button" class="lw-chip" data-vcat="Katering &amp; Cake">Katering &amp; Cake</button>
+        </div>
+
+        <div class="lw-vendor-grid" id="lw-vendor-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: CEK TANGGAL & KONSEP -->
+    <section class="lw-view" id="view-cek-tanggal" aria-label="Cek Tanggal dan Konsep">
+      <div class="lw-section" style="padding-top:36px;">
+        <div class="lw-sec-head">
+          <h1 class="lw-sec-title">Cek Ketersediaan Tanggal &amp; Estimasi Konsep</h1>
+          <p class="lw-sec-sub">Periksa jadwal tim atelier kami untuk tanggal pilihan Anda, sesuaikan jumlah tamu dan layanan pendamping, lalu kirimkan ringkasan konsep.</p>
+        </div>
+
+        <div class="lw-planner-grid">
+          <form class="lw-card-box" id="lw-planner-form">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div class="lw-field">
+                <label for="lw-date">Tanggal Rencana Acara</label>
+                <input class="lw-input" id="lw-date" type="date" required />
+              </div>
+              <div class="lw-field">
+                <label for="lw-city">Kota / Destinasi</label>
+                <select class="lw-select" id="lw-city">
+                  <option value="Jakarta">Jakarta &amp; Sekitarnya</option>
+                  <option value="Bali">Bali (Uluwatu / Ubud / Canggu)</option>
+                  <option value="Bandung">Bandung &amp; Lembang</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lw-date-status" id="lw-date-status" aria-live="polite"></div>
+
+            <div class="lw-field" style="margin-top:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <label for="lw-guests" style="margin:0;">Perkiraan Jumlah Tamu</label>
+                <strong class="tabular" id="lw-guests-val" style="color:var(--olive);">120 Tamu</strong>
+              </div>
+              <input type="range" id="lw-guests" min="30" max="300" step="10" value="120" style="width:100%;accent-color:var(--olive);cursor:pointer;" />
+            </div>
+
+            <div class="lw-field">
+              <label for="lw-pkg-select">Paket Perencanaan</label>
+              <select class="lw-select" id="lw-pkg-select">
+                <option value="intimate">Intimate Atelier (30–60 tamu) — Rp 48.000.000</option>
+                <option value="signature" selected>Signature Atelier (80–200 tamu) — Rp 98.000.000</option>
+                <option value="bespoke">Bespoke Destination (Multi-hari, s/d 300 tamu) — Rp 165.000.000</option>
+              </select>
+            </div>
+
+            <div class="lw-field">
+              <span class="lw-label">Tambahan Kurasi Atelier (Opsional)</span>
+              <label class="lw-addon-row" for="lw-add-stationery">
+                <span style="display:flex;align-items:center;gap:10px;"><input type="checkbox" id="lw-add-stationery" checked /><span>Suite Undangan &amp; Menu Cetak Katun</span></span>
+                <span class="tabular" style="font-size:13px;color:var(--muted);">+Rp 12,5 jt</span>
+              </label>
+              <label class="lw-addon-row" for="lw-add-music">
+                <span style="display:flex;align-items:center;gap:10px;"><input type="checkbox" id="lw-add-music" /><span>Kurasi String Quartet &amp; Sound System Akustik</span></span>
+                <span class="tabular" style="font-size:13px;color:var(--muted);">+Rp 18 jt</span>
+              </label>
+              <label class="lw-addon-row" for="lw-add-mc">
+                <span style="display:flex;align-items:center;gap:10px;"><input type="checkbox" id="lw-add-mc" /><span>Bilingual Master of Ceremony &amp; Briefing</span></span>
+                <span class="tabular" style="font-size:13px;color:var(--muted);">+Rp 9,5 jt</span>
+              </label>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div class="lw-field">
+                <label for="lw-couple">Nama Pasangan</label>
+                <input class="lw-input" id="lw-couple" type="text" required placeholder="Contoh: Laras &amp; Bima" />
+              </div>
+              <div class="lw-field">
+                <label for="lw-wa">Nomor WhatsApp</label>
+                <input class="lw-input" id="lw-wa" type="tel" required placeholder="0811-xxxx-xxxx" />
+              </div>
+            </div>
+
+            <div class="lw-field">
+              <label for="lw-notes">Gambaran Konsep atau Venue Impian</label>
+              <textarea class="lw-textarea" id="lw-notes" rows="3" placeholder="Misal: Akad pagi di kebun lalu makan malam panjang di bawah lampu gantung hangat."></textarea>
+            </div>
+
+            <button type="submit" class="lw-btn-olive" style="width:100%;">Kirim Permintaan Sesi Atelier</button>
+          </form>
+
+          <div>
+            <div class="lw-dossier" aria-live="polite">
+              <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#E4DAC9;">Ringkasan Estimasi Atelier</div>
+              <div class="lw-dossier-amt tabular" id="lw-total-amt">Rp 0</div>
+              <div style="font-size:14px;color:#E4DAC9;" id="lw-total-meta">Signature · 120 Tamu · Jakarta</div>
+
+              <ul class="lw-dossier-lines" id="lw-dossier-lines"></ul>
+
+              <p style="margin:0;font-size:13.5px;color:#E4DAC9;">
+                Angka di atas adalah estimasi jasa perencanaan Lunaria &amp; kurasi atelier (di luar sewa venue, katering, dan dekorasi pihak ketiga). Kami akan menyiapkan proyeksi total budget keseluruhan saat sesi konsultasi.
+              </p>
+
+              <div class="lw-dossier-receipt" id="lw-receipt" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lw-footer">
+    <div style="font-family:var(--font-serif);font-size:24px;color:var(--olive);font-weight:600;margin-bottom:6px;">Lunaria Wedding Atelier</div>
+    <div>Jl. Teuku Umar No. 19, Menteng, Jakarta Pusat · Jl. Pantai Berawa No. 88, Bali · concierge@lunariaatelier.id</div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORIES = [
+        {
+          id: 'nadia-bagas',
+          pkg: 'signature',
+          couple: 'Nadia & Bagas',
+          venue: 'Plataran Kinandari, Jakarta Selatan',
+          guests: 150,
+          season: 'Oktober 2025',
+          image: '/images/demo/lunaria-wedding-reception.webp',
+          palette: ['#FCF9F4', '#2F4233', '#C9A97E', '#8E6B35'],
+          note: 'Akad nikah bernuansa Jawa kontemporer di pendopo terbuka pada pukul 09.00, dilanjutkan makan malam meja panjang dengan mawar putih dan daun zaitun.'
+        },
+        {
+          id: 'claire-dimas',
+          pkg: 'bespoke',
+          couple: 'Claire & Dimas',
+          venue: 'Alila Villas Uluwatu, Bali',
+          guests: 110,
+          season: 'Juli 2025',
+          image: '/images/demo/lunaria-wedding-ceremony.webp',
+          palette: ['#FAF7F0', '#5E6E58', '#D8C7AE', '#705223'],
+          note: 'Selebrasi 2 hari bertajuk "Tide & Limestone": welcome cocktail di tepi tebing saat senja dan upacara pemberkatan dengan struktur bunga tanpa busa plastik.'
+        },
+        {
+          id: 'tania-reza',
+          pkg: 'intimate',
+          couple: 'Tania & Reza',
+          venue: 'Gedung Putih Ciumbuleuit, Bandung',
+          guests: 50,
+          season: 'Mei 2025',
+          image: '/images/demo/lunaria-wedding-detail.webp',
+          palette: ['#F9F5EE', '#3B4D3E', '#B58463', '#E6D9C7'],
+          note: 'Pernikahan pagi yang hanya dihadiri keluarga inti dan sahabat masa kuliah. Surat tulisan tangan disiapkan di setiap piring tamu sebagai pengiring makan siang.'
+        },
+        {
+          id: 'klara-hendra',
+          pkg: 'signature',
+          couple: 'Klara & Hendra',
+          venue: 'Glass House Kemang, Jakarta',
+          guests: 180,
+          season: 'November 2025',
+          image: '/images/demo/lunaria-wedding-hero.webp',
+          palette: ['#FCF9F4', '#223125', '#9C7E4E', '#EFE6D5'],
+          note: 'Pesta malam berkonsep conservatory botanical dengan ratusan lilin pilar dan instalasi anggrek putih menggantung di rangka kaca.'
+        }
+      ];
+
+      const VENDORS = [
+        { name: 'Plataran Kinandari', cat: 'Venue', city: 'Jakarta Selatan', rate: 'Mulai Rp 145 jt', desc: 'Taman luas dengan pendopo jati klasik untuk akad sekaligus resepsi outdoor.' },
+        { name: 'Alila Villas Uluwatu', cat: 'Venue', city: 'Bali', rate: 'Mulai Rp 320 jt', desc: 'Cabana tebing ikonik dengan pemandangan Samudra Hindia untuk 60–200 tamu.' },
+        { name: 'Rangkai Flora Studio', cat: 'Floral & Decor', city: 'Jakarta & Bandung', rate: 'Mulai Rp 55 jt', desc: 'Penataan bunga organik bebas floral foam dengan fokus mawar kebun dan dedaunan lokal.' },
+        { name: 'Halaman Dua Film', cat: 'Dokumentasi', city: 'Jakarta & Bali', rate: 'Mulai Rp 38 jt', desc: 'Pendekatan dokumenter candid menggunakan kamera digital dan rol film 35mm.' },
+        { name: 'Dapur Kayu Manis', cat: 'Katering & Cake', city: 'Jakarta', rate: 'Mulai Rp 460 rb / pax', desc: 'Menu Nusantara modern dan set dinner 4-course dengan penyajian porselen hangat.' },
+        { name: 'Atelier Kertas Bumi', cat: 'Floral & Decor', city: 'Bali', rate: 'Mulai Rp 14 jt', desc: 'Undangan letterpress kertas katun daur ulang dan kaligrafi nama tamu.' }
+      ];
+
+      const views = document.querySelectorAll('.lw-view');
+      const navBtns = document.querySelectorAll('.lw-nav-btn');
+      const drawerItems = document.querySelectorAll('.lw-drawer-item');
+      const drawer = document.getElementById('lw-drawer');
+      const drawerBg = document.getElementById('lw-drawer-bg');
+      const burgerOpen = document.getElementById('lw-burger-open');
+      const burgerClose = document.getElementById('lw-burger-close');
+
+      function switchView(id) {
+        views.forEach((v) => v.classList.toggle('active', v.id === 'view-' + id));
+        navBtns.forEach((b) => b.classList.toggle('active', b.dataset.view === id));
+        drawerItems.forEach((b) => b.classList.toggle('active', b.dataset.view === id));
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        drawerBg.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        burgerOpen.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        drawerBg.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        burgerOpen.setAttribute('aria-expanded', 'false');
+      }
+
+      document.querySelectorAll('[data-view]').forEach((el) => {
+        el.addEventListener('click', () => switchView(el.dataset.view));
+      });
+      document.querySelector('[data-nav="atelier"]').addEventListener('click', (e) => {
+        e.preventDefault();
+        switchView('atelier');
+      });
+      burgerOpen.addEventListener('click', openDrawer);
+      burgerClose.addEventListener('click', closeDrawer);
+      drawerBg.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+      // Render Real Weddings
+      const storyGrid = document.getElementById('lw-story-grid');
+      storyGrid.innerHTML = STORIES.map((s) => `
+        <article class="lw-story-card">
+          <img class="lw-story-img" src="${s.image}" alt="${s.couple} di ${s.venue}" loading="eager" />
+          <div class="lw-story-body">
+            <div class="lw-story-meta tabular">${s.season} · ${s.guests} Tamu</div>
+            <h2 class="lw-story-title">${s.couple}</h2>
+            <div style="font-size:13.5px;color:var(--olive);font-weight:600;">${s.venue}</div>
+            <div class="lw-palette-dots" aria-label="Palet warna acara">
+              ${s.palette.map((c) => `<span class="lw-dot" style="background:${c};" title="${c}"></span>`).join('')}
+            </div>
+            <p style="margin:0;font-size:14.5px;color:var(--muted);">${s.note}</p>
+            <div style="margin-top:auto;padding-top:10px;">
+              <button type="button" class="lw-btn-outline" style="padding:8px 16px;font-size:13px;" data-use-story="${s.pkg}" data-guests="${s.guests}" data-story-name="${s.couple}">Jadikan Inspirasi Konsep</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.addEventListener('click', (e) => {
+        const storyBtn = e.target.closest('[data-use-story]');
+        if (storyBtn) {
+          const pkg = storyBtn.dataset.useStory;
+          const guests = Number(storyBtn.dataset.guests) || 120;
+          const name = storyBtn.dataset.storyName || 'Konsep Pilihan';
+          document.getElementById('lw-pkg-select').value = pkg;
+          document.getElementById('lw-guests').value = guests;
+          document.getElementById('lw-notes').value = `Terinspirasi dari konsep ${name} (Paket ${pkg}).`;
+          updatePlanner();
+          switchView('cek-tanggal');
+        }
+        const pkgBtn = e.target.closest('[data-pick-pkg]');
+        if (pkgBtn) {
+          document.getElementById('lw-pkg-select').value = pkgBtn.dataset.pickPkg;
+          updatePlanner();
+          switchView('cek-tanggal');
+        }
+      });
+
+      // Render Vendors
+      const vendorGrid = document.getElementById('lw-vendor-grid');
+      let vCat = 'all';
+      function renderVendors() {
+        const list = vCat === 'all' ? VENDORS : VENDORS.filter((v) => v.cat === vCat);
+        vendorGrid.innerHTML = list.map((v) => `
+          <article class="lw-vendor-card">
+            <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--gold-ink);font-weight:600;">
+              <span>${v.cat}</span>
+              <span>${v.city}</span>
+            </div>
+            <h2 style="font-family:var(--font-serif);margin:0;font-size:22px;color:var(--olive);">${v.name}</h2>
+            <p style="margin:0;font-size:14.5px;color:var(--muted);">${v.desc}</p>
+            <div class="tabular" style="margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--olive);">${v.rate}</div>
+          </article>
+        `).join('');
+      }
+      document.querySelectorAll('.lw-vendor-filters .lw-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          vCat = btn.dataset.vcat;
+          document.querySelectorAll('.lw-vendor-filters .lw-chip').forEach((b) => b.classList.toggle('active', b === btn));
+          renderVendors();
+        });
+      });
+
+      // Date Availability & Estimator
+      const dateInput = document.getElementById('lw-date');
+      const citySelect = document.getElementById('lw-city');
+      const dateStatusEl = document.getElementById('lw-date-status');
+      const guestsInput = document.getElementById('lw-guests');
+      const guestsValEl = document.getElementById('lw-guests-val');
+      const pkgSelect = document.getElementById('lw-pkg-select');
+      const addStat = document.getElementById('lw-add-stationery');
+      const addMusic = document.getElementById('lw-add-music');
+      const addMc = document.getElementById('lw-add-mc');
+      const totalAmtEl = document.getElementById('lw-total-amt');
+      const totalMetaEl = document.getElementById('lw-total-meta');
+      const linesEl = document.getElementById('lw-dossier-lines');
+
+      const defDate = new Date();
+      defDate.setMonth(defDate.getMonth() + 6);
+      dateInput.value = defDate.toISOString().split('T')[0];
+
+      const PKG_PRICES = { intimate: 48000000, signature: 98000000, bespoke: 165000000 };
+      const PKG_NAMES = { intimate: 'Paket Intimate', signature: 'Paket Signature', bespoke: 'Paket Bespoke Destination' };
+
+      function formatIDR(v) {
+        return 'Rp ' + Math.round(v).toLocaleString('id-ID');
+      }
+
+      function updatePlanner() {
+        const dt = new Date(dateInput.value + 'T00:00:00');
+        const city = citySelect.value;
+        const day = isNaN(dt.getTime()) ? 15 : dt.getDate();
+        const month = isNaN(dt.getTime()) ? 6 : dt.getMonth() + 1;
+        const isPeakRain = (month >= 11 || month <= 2);
+        const isBookedSlot = (day === 12 || day === 24) && city === 'Jakarta';
+
+        if (isBookedSlot) {
+          dateStatusEl.className = 'lw-date-status waitlist';
+          dateStatusEl.innerHTML = `<strong>Slot Terbatas / Antrean Prioritas:</strong> Tim Jakarta pada tanggal tersebut sudah terisi penuh. Anda tetap dapat mendaftar waitlist atau menggeser +1 minggu.`;
+        } else {
+          dateStatusEl.className = 'lw-date-status';
+          const weatherNote = isPeakRain
+            ? 'Musim hujan: tim kami otomatis menyiapkan skema tenda transparan/indoor cadangan.'
+            : 'Musim cerah: sangat ideal untuk upacara kebun atau tepi tebing.';
+          dateStatusEl.innerHTML = `<strong>Tanggal Tersedia (${city}):</strong> Masih ada kuota Lead Planner untuk tanggal pilihan Anda. ${weatherNote}`;
+        }
+
+        const guests = Number(guestsInput.value);
+        guestsValEl.textContent = `${guests} Tamu`;
+        const pkg = pkgSelect.value;
+        const base = PKG_PRICES[pkg];
+        const extraCrew = guests > 200 ? Math.ceil((guests - 200) / 50) * 8500000 : 0;
+        const statFee = addStat.checked ? 12500000 : 0;
+        const musicFee = addMusic.checked ? 18000000 : 0;
+        const mcFee = addMc.checked ? 9500000 : 0;
+        const total = base + extraCrew + statFee + musicFee + mcFee;
+
+        totalAmtEl.textContent = formatIDR(total);
+        totalMetaEl.textContent = `${PKG_NAMES[pkg]} · ${guests} Tamu · ${city}`;
+
+        const rows = [[PKG_NAMES[pkg], formatIDR(base)]];
+        if (extraCrew > 0) rows.push([`Penambahan Koordinator Tamu (${guests} pax)`, formatIDR(extraCrew)]);
+        if (statFee > 0) rows.push(['Suite Undangan & Menu Cetak Katun', formatIDR(statFee)]);
+        if (musicFee > 0) rows.push(['String Quartet & Sound Akustik', formatIDR(musicFee)]);
+        if (mcFee > 0) rows.push(['Bilingual Master of Ceremony', formatIDR(mcFee)]);
+
+        linesEl.innerHTML = rows.map(([k, v]) => `<li><span>${k}</span><strong class="tabular">${v}</strong></li>`).join('');
+      }
+
+      [dateInput, citySelect, guestsInput, pkgSelect, addStat, addMusic, addMc].forEach((el) => {
+        el.addEventListener('input', updatePlanner);
+        el.addEventListener('change', updatePlanner);
+      });
+
+      document.getElementById('lw-planner-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const couple = document.getElementById('lw-couple').value.trim();
+        const wa = document.getElementById('lw-wa').value.trim();
+        const receipt = document.getElementById('lw-receipt');
+        const code = 'LW-' + Math.floor(1000 + Math.random() * 9000);
+        receipt.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:var(--gold-ink);margin-bottom:4px;">DOSSIER KONSULTASI LUNARIA · ${code}</div>
+          <strong style="display:block;font-family:var(--font-serif);font-size:19px;color:var(--olive);margin-bottom:6px;">Terima kasih, ${couple}.</strong>
+          <div style="font-size:14px;color:var(--muted);">
+            Tanggal incaran: <strong class="tabular" style="color:var(--olive);">${dateInput.value}</strong> di <strong>${citySelect.value}</strong> (${guestsInput.value} tamu).<br />
+            Estimasi Jasa Atelier: <strong class="tabular" style="color:var(--olive);">${totalAmtEl.textContent}</strong>.<br />
+            Senior Planner kami akan menghubungi <strong class="tabular" style="color:var(--olive);">${wa}</strong> dalam 1×24 jam.
+          </div>
+        `;
+        receipt.classList.add('show');
+      });
+
+      renderVendors();
+      updatePlanner();
+    })();
+  </script>
 </body>
 </html>

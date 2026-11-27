@@ -174,7 +174,7 @@ export const projects: Project[] = [
       en: "Bootcamp lead follow-up system",
     },
     category: "consultant",
-    image: "/images/portfolio/kelaspintar-ai.webp",
+    image: "/images/demo/kelaspintar-ai-hero.webp",
     location: { id: "Depok", en: "Depok" },
     year: "2025",
     summary: {
@@ -206,7 +206,7 @@ export const projects: Project[] = [
       en: "Food SMB order process audit",
     },
     category: "b2b-vendor",
-    image: "/images/portfolio/kopi-pagi.webp",
+    image: "/images/demo/kopi-pagi-hero.webp",
     location: { id: "Bekasi", en: "Bekasi" },
     year: "2024",
     summary: {

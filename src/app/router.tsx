@@ -45,11 +45,6 @@ const PropertiDemoPage = lazy(() =>
     default: m.PropertiDemoPage,
   })),
 );
-const LeadDashboardDemoPage = lazy(() =>
-  import("@/pages/demos/LeadDashboardDemoPage").then((m) => ({
-    default: m.LeadDashboardDemoPage,
-  })),
-);
 
 const withSuspense = (
   LazyComp: React.LazyExoticComponent<React.ComponentType>,
@@ -69,7 +64,6 @@ const idChildren: RouteObject[] = [
   { path: "demo/webinar-landing", element: withSuspense(WebinarLandingDemoPage) },
   { path: "demo/klinik", element: withSuspense(KlinikDemoPage) },
   { path: "demo/properti", element: withSuspense(PropertiDemoPage) },
-  { path: "demo/lead-dashboard", element: withSuspense(LeadDashboardDemoPage) },
   { path: "demo/:slug", element: withSuspense(StaticDemoPage) },
   { path: "industri", element: <IndustriesPage /> },
   { path: "tentang", element: <AboutPage /> },
@@ -91,7 +85,6 @@ const enChildren: RouteObject[] = [
   { path: "demos/webinar-landing", element: withSuspense(WebinarLandingDemoPage) },
   { path: "demos/klinik", element: withSuspense(KlinikDemoPage) },
   { path: "demos/properti", element: withSuspense(PropertiDemoPage) },
-  { path: "demos/lead-dashboard", element: withSuspense(LeadDashboardDemoPage) },
   { path: "demos/:slug", element: withSuspense(StaticDemoPage) },
   { path: "industries", element: <IndustriesPage /> },
   { path: "about", element: <AboutPage /> },

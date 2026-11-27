@@ -61,26 +61,41 @@ export function Button({
     const { viewTransition, ...rest } = props as AnchorHTMLAttributes<HTMLAnchorElement> & {
       viewTransition?: boolean;
     };
-    const isExternal = href.startsWith("http");
+    const isHash = href.startsWith("#");
+    const isNativeProtocol =
+      href.startsWith("http://") ||
+      href.startsWith("https://") ||
+      href.startsWith("//") ||
+      href.startsWith("mailto:") ||
+      href.startsWith("tel:");
 
-    if (!isExternal) {
+    if (isHash) {
       return (
-        <Link to={href} viewTransition={viewTransition} className={baseStyles} {...rest}>
+        <a href={href} className={baseStyles} {...rest}>
           {children}
-        </Link>
+        </a>
+      );
+    }
+
+    if (isNativeProtocol) {
+      const isHttp = href.startsWith("http") || href.startsWith("//");
+      return (
+        <a
+          href={href}
+          className={baseStyles}
+          rel={isHttp ? (rest.rel ?? "noopener noreferrer") : rest.rel}
+          target={isHttp ? (rest.target ?? "_blank") : rest.target}
+          {...rest}
+        >
+          {children}
+        </a>
       );
     }
 
     return (
-      <a
-        href={href}
-        className={baseStyles}
-        rel="noopener noreferrer"
-        target="_blank"
-        {...rest}
-      >
+      <Link to={href} viewTransition={viewTransition} className={baseStyles} {...rest}>
         {children}
-      </a>
+      </Link>
     );
   }
 

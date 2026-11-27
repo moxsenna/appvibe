@@ -45,16 +45,28 @@ const portfolioSlugs = [
   "webinar-landing",
   "klinik",
   "properti",
-  "lead-dashboard",
+  "natura-skin-clinic",
+  "nusa-grove-residences",
+  "kelaspintar-ai",
+  "leadloop-crm",
+  "banyu-villa",
+  "ruangtumbuh-interior",
+  "lunaria-wedding",
+  "satria-print",
+  "kopi-pagi",
+  "mitra-legal",
+  "littlestar",
+  "lakoku",
+  "promotor-class",
+  "zorro-rental",
+  "fwk-leather",
+  "digicubes-sr12",
 ];
 
-const demoAppPaths = [
-  ["demo/company-profile", "demos/company-profile"],
-  ["demo/webinar-landing", "demos/webinar-landing"],
-  ["demo/klinik", "demos/klinik"],
-  ["demo/properti", "demos/properti"],
-  ["demo/lead-dashboard", "demos/lead-dashboard"],
-];
+const demoAppPaths = portfolioSlugs.map((slug) => [
+  `demo/${slug}`,
+  `demos/${slug}`,
+]);
 
 
 function loadBlogTags() {

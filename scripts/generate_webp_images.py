@@ -18,7 +18,6 @@ IMAGES = [
     ("webinar-landing", "1531403009284-440f080d1e12", (1600, 1000), PORTFOLIO_DIR),
     ("klinik", "1629909613654-28e377c37b09", (1600, 1000), PORTFOLIO_DIR),
     ("properti", "1600585154340-be6161a56a0c", (1600, 1000), PORTFOLIO_DIR),
-    ("lead-dashboard", "1551288049-bebda4e38f71", (1600, 1000), PORTFOLIO_DIR),
     ("natura-skin-clinic", "1570172619644-dfd03ed5d881", (1600, 1000), PORTFOLIO_DIR),
     ("nusa-grove-residences", "1600585154526-990dced4db0d", (1600, 1000), PORTFOLIO_DIR),
     ("kelaspintar-ai", "1516321318423-f06f85e504b3", (1600, 1000), PORTFOLIO_DIR),

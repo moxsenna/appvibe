@@ -1,72 +1,70 @@
-import { Quote, AlertTriangle } from "lucide-react";
 import { testimonials } from "@/data/demos/company-profile/testimonials";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
 import { useLang } from "@/i18n/use-lang";
 
 const copy = {
   id: {
-    eyebrow: "Testimoni Skenario",
-    title: "Apa yang biasanya terbantu setelah ada website company profile",
-    disclaimerBold: "Contoh testimoni skenario",
+    title: "Perubahan operasional yang dirasakan setelah sistem kerja tertata",
+    disclaimerBold: "Catatan ilustratif:",
     disclaimer:
-      "— bukan klien nyata. Nama, jabatan, dan industri adalah personas untuk ilustrasi.",
-    outcomeLabel: "Hasil",
+      "Testimoni berikut adalah skenario contoh (bukan klien nyata). Nama, peran, dan industri digunakan untuk menggambarkan pola hasil yang lazim dicapai.",
+    outcomeLabel: "Dampak Utama",
   },
   en: {
-    eyebrow: "Scenario testimonials",
-    title: "What typically improves after a company profile site",
-    disclaimerBold: "Sample scenario testimonials",
+    title: "Operational shifts clients see once core workflows are structured",
+    disclaimerBold: "Illustrative note:",
     disclaimer:
-      "— not real clients. Names, roles, and industries are illustrative personas.",
-    outcomeLabel: "Outcome",
+      "These scenario testimonials represent illustrative personas rather than named client endorsements.",
+    outcomeLabel: "Key Outcome",
   },
 } as const;
 
+/**
+ * Editorial scenario testimonials with sharp hairline frames on warm stone.
+ */
 export function CompanyProfileTestimonials() {
   const { lang } = useLang();
   const t = copy[lang];
 
   return (
-    <section className="section-padding bg-slate-50">
+    <section className="section-padding border-b border-[#E2E0D8] bg-[#F5F4F0]">
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue">
-            {t.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">
+        <div className="max-w-3xl">
+          <h2 className="font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-[#111315] sm:text-3xl lg:text-[2.125rem] [text-wrap:balance]">
             {t.title}
           </h2>
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/60 p-3 text-xs text-amber-900 sm:text-sm">
-            <AlertTriangle
-              className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
-              aria-hidden
-            />
-            <p>
-              <span className="font-semibold">{t.disclaimerBold}</span>{" "}
-              {t.disclaimer}
-            </p>
-          </div>
+          <p className="mt-4 border-l-2 border-[#065F46] bg-white px-4 py-3 text-xs leading-relaxed text-[#2F343A] sm:text-sm">
+            <span className="font-semibold text-[#111315]">
+              {t.disclaimerBold}
+            </span>{" "}
+            {t.disclaimer}
+          </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
           {testimonials.map((item) => (
-            <Card key={item.id} hover className="flex flex-col">
-              <Quote className="h-6 w-6 text-brand-blue/40" aria-hidden />
-              <blockquote className="mt-3 text-sm leading-relaxed text-brand-dark sm:text-base">
-                &ldquo;{item.quote[lang]}&rdquo;
-              </blockquote>
-              <div className="mt-4 rounded-lg border border-emerald-100 bg-emerald-50/60 p-3">
-                <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-                  {t.outcomeLabel}
-                </p>
-                <p className="mt-1 text-sm font-medium text-emerald-900">
-                  {item.outcome[lang]}
-                </p>
+            <article
+              key={item.id}
+              className="flex flex-col justify-between border border-[#D6D3C9] bg-white p-6 sm:p-7"
+            >
+              <div>
+                <blockquote className="font-display text-lg font-normal italic leading-relaxed text-[#111315] sm:text-xl">
+                  &ldquo;{item.quote[lang]}&rdquo;
+                </blockquote>
+
+                <div className="mt-5 border-t border-[#E2E0D8] pt-4">
+                  <p className="text-xs font-semibold text-[#065F46]">
+                    {t.outcomeLabel}
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-[#111315]">
+                    {item.outcome[lang]}
+                  </p>
+                </div>
               </div>
-              <footer className="mt-4 flex items-center gap-3 border-t border-brand-border pt-4">
+
+              <footer className="mt-6 flex items-center gap-3.5 border-t border-[#E2E0D8] pt-4">
                 <span
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-cta-gradient text-sm font-bold text-white"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] bg-[#0F172A] font-mono text-xs font-medium text-white"
                   aria-hidden
                 >
                   {item.name[lang]
@@ -76,15 +74,15 @@ export function CompanyProfileTestimonials() {
                     .slice(0, 2)}
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-brand-navy">
+                  <p className="text-sm font-semibold text-[#111315]">
                     {item.name[lang]}
                   </p>
-                  <p className="text-xs text-brand-muted">
+                  <p className="text-xs text-[#575D66]">
                     {item.role[lang]} · {item.industry[lang]}
                   </p>
                 </div>
               </footer>
-            </Card>
+            </article>
           ))}
         </div>
       </Container>

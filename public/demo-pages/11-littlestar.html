@@ -1,0 +1,1853 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Little Star Child Development Center — Pusat tumbuh kembang anak berbasis bukti klinis dengan 6 cabang aktif di Bandung, Cimahi, Buahbatu, BSD, Bintaro, dan Bekasi." />
+  <title>Little Star Child Development Center — Pusat Tumbuh Kembang Anak (6 Cabang)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --surface: #FFFFFF;
+      --surface-warm: #FEF7E6;
+      --surface-blue: #EFF6FF;
+      --surface-sage: #ECFDF5;
+      --ink: #0F172A;
+      --ink-soft: #334155;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --line-warm: #FDE68A;
+      --cobalt: #1E40AF;
+      --cobalt-hover: #1E3A8A;
+      --marigold: #9A4206;
+      --marigold-bg: #FEF3C7;
+      --sage: #15803D;
+      --sage-bg: #DCFCE7;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 4px 16px -4px rgba(30, 64, 175, 0.07);
+      --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::selection { background: #DBEAFE; color: #1E3A8A; }
+    input, select, textarea { caret-color: var(--cobalt); font-family: inherit; }
+    :focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #F8FAFC; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; border: 2px solid #F8FAFC; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: min(1200px, calc(100% - 32px)); margin-inline: auto; }
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--ink);
+    }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; text-underline-offset: 3px; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Top utility bar */
+    .top-strip {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-size: 13px;
+      padding: 8px 0;
+    }
+    .top-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+    .branch-quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #17338D;
+      border: 1px solid #3B82F6;
+      color: #FFFFFF;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .branch-quick-pill select {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .branch-quick-pill select option { color: var(--ink); background: #FFFFFF; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 247, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface-blue);
+      border: 1px solid #BFDBFE;
+      display: grid;
+      place-items: center;
+      flex: none;
+      color: var(--cobalt);
+    }
+    .brand-text strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { background: var(--surface-blue); color: var(--cobalt); }
+    .nav-tab.active {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(30, 64, 175, 0.4);
+    }
+    .btn-primary:hover { background: var(--cobalt-hover); }
+    .btn-sage {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+    .btn-sage:hover { background: #166534; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: #CBD5E1;
+    }
+    .btn-outline:hover { background: var(--surface-blue); border-color: var(--cobalt); color: var(--cobalt); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 10px; }
+
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      place-items: center;
+    }
+
+    /* Mobile drawer */
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+    }
+    .nav-drawer.open { display: flex; justify-content: flex-end; }
+    .nav-drawer-panel {
+      width: min(330px, 88vw);
+      height: 100%;
+      background: var(--bg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      box-shadow: -12px 0 32px rgba(15, 23, 42, 0.16);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 6px;
+    }
+    .drawer-link {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .drawer-link.active {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+    }
+
+    /* View panels */
+    .view-panel { display: none; padding-bottom: 64px; }
+    .view-panel.active { display: block; animation: viewIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 40px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      font-weight: 800;
+      max-width: 16ch;
+      text-wrap: balance;
+    }
+    .hero-lead {
+      margin-top: 16px;
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 58ch;
+    }
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .hero-branch-selector {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .hero-branch-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cobalt);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .branch-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .branch-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      transition: all 0.15s ease;
+    }
+    .branch-pill:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .branch-pill.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .hero-branch-detail {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      gap: 14px;
+    }
+    .hero-photo-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      background: var(--surface-warm);
+      aspect-ratio: 16 / 10;
+    }
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-trust-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .trust-note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .trust-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .trust-icon.sage { background: var(--sage-bg); color: var(--sage); }
+    .trust-icon.amber { background: var(--marigold-bg); color: var(--marigold); }
+    .trust-note b { display: block; font-size: 14px; color: var(--ink); }
+    .trust-note span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+
+    /* Sections */
+    .section { padding: 48px 0 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      max-width: 24ch;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 52ch;
+      font-size: 15px;
+    }
+
+    /* Evidence-led approach split */
+    .approach-panel {
+      background: var(--surface-warm);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .approach-steps {
+      display: grid;
+      gap: 12px;
+    }
+    .step-row {
+      background: var(--surface);
+      border: 1px solid #FDE68A;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .step-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--marigold-bg);
+      color: var(--marigold);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .step-row strong { display: block; font-size: 15px; color: var(--ink); }
+    .step-row p { font-size: 13.5px; color: var(--ink-soft); margin-top: 2px; }
+
+    /* Program list */
+    .program-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .program-nav {
+      display: grid;
+      gap: 10px;
+    }
+    .program-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+    .program-btn:hover { border-color: var(--cobalt); background: var(--surface-blue); }
+    .program-btn.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .program-btn strong { display: block; font-size: 15px; font-weight: 700; }
+    .program-btn span { display: block; font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+    .program-detail-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+    .program-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface-blue);
+      color: var(--cobalt);
+      border: 1px solid #BFDBFE;
+    }
+    .meta-tag.sage { background: var(--sage-bg); color: var(--sage); border-color: #BBF7D0; }
+    .meta-tag.amber { background: var(--marigold-bg); color: var(--marigold); border-color: #FDE68A; }
+
+    .program-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .checklist svg { flex: none; margin-top: 3px; color: var(--sage); }
+
+    /* Branches & Therapists */
+    .branch-tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .branch-tab-card {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      transition: all 0.16s ease;
+    }
+    .branch-tab-card:hover { border-color: var(--cobalt); }
+    .branch-tab-card.active {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+    }
+    .branch-tab-card strong { display: block; font-size: 15px; }
+    .branch-tab-card span { display: block; font-size: 12px; opacity: 0.85; margin-top: 2px; }
+
+    .branch-workspace {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .branch-info-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+    }
+    .info-rows {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .info-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .therapist-list {
+      display: grid;
+      gap: 12px;
+    }
+    .therapist-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .therapist-card img {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: top;
+      flex: none;
+      border: 1px solid var(--line);
+    }
+    .therapist-card h4 { font-size: 16px; font-weight: 700; }
+    .therapist-role { font-size: 13px; color: var(--cobalt); font-weight: 600; margin-top: 2px; }
+    .therapist-str { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Interactive 3-step screening */
+    .screening-shell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .step-indicator {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .step-indicator.current {
+      background: var(--surface-blue);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+    .step-indicator.done {
+      background: var(--sage-bg);
+      border-color: #86EFAC;
+      color: var(--sage);
+    }
+    .age-band-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .age-card {
+      text-align: left;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      transition: all 0.16s ease;
+    }
+    .age-card:hover { border-color: var(--cobalt); }
+    .age-card.selected {
+      background: var(--surface-blue);
+      border-color: var(--cobalt);
+      box-shadow: 0 8px 20px -6px rgba(30, 64, 175, 0.18);
+    }
+    .age-card strong { display: block; font-size: 18px; color: var(--ink); font-family: var(--font-display); }
+    .age-card span { display: block; font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+
+    .obs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .obs-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .obs-item input { width: 18px; height: 18px; accent-color: var(--cobalt); margin-top: 2px; flex: none; }
+    .obs-item span { font-size: 14px; color: var(--ink); }
+
+    .screening-result-box {
+      background: var(--surface-sage);
+      border: 1px solid #86EFAC;
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    /* Booking & FAQ */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 16px;
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 14.5px;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #64748B; }
+    .receipt-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .faq-list { display: grid; gap: 10px; margin-top: 16px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 15px 18px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-body {
+      padding: 0 18px 16px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      border-top: 1px solid #F1F5F9;
+      padding-top: 12px;
+    }
+
+    footer {
+      background: var(--ink);
+      color: #E2E8F0;
+      padding: 40px 0 28px;
+      margin-top: 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 24px;
+    }
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #334155;
+      font-size: 13px;
+      color: #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .approach-panel, .program-layout, .branch-workspace, .booking-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .branch-tabs-grid { grid-template-columns: repeat(3, 1fr); }
+      .nav-tabs, .header-cta-desktop { display: none; }
+      .nav-toggle { display: grid; }
+    }
+    @media (max-width: 640px) {
+      .branch-tabs-grid { grid-template-columns: repeat(2, 1fr); }
+      .age-band-grid, .obs-grid, .program-two-col, .field-row, .stepper, .hero-trust-strip {
+        grid-template-columns: 1fr;
+      }
+      .top-strip { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">
+        <span>Pusat Tumbuh Kembang Anak Terintegrasi · Senin–Sabtu 08.00–17.30 WIB</span>
+      </div>
+      <div class="branch-quick-pill">
+        <span>Cabang Aktif:</span>
+        <select id="global-branch-select" aria-label="Pilih cabang aktif Little Star">
+          <option value="bandung">Bandung (Dago)</option>
+          <option value="cimahi">Cimahi</option>
+          <option value="buahbatu">Buahbatu</option>
+          <option value="bsd">BSD City</option>
+          <option value="bintaro">Bintaro Jaya</option>
+          <option value="bekasi">Bekasi</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand" data-nav-view="beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Little Star</strong>
+          <span>Child Development Center · 6 Cabang</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Navigasi utama">
+        <button type="button" class="nav-tab active" data-nav-view="beranda">Beranda</button>
+        <button type="button" class="nav-tab" data-nav-view="program">Program Terapi</button>
+        <button type="button" class="nav-tab" data-nav-view="cabang">6 Cabang &amp; Terapis</button>
+        <button type="button" class="nav-tab" data-nav-view="skrining">Skrining Milestone Anak</button>
+        <button type="button" class="nav-tab" data-nav-view="booking">Booking Asesmen</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm header-cta-desktop" data-nav-view="booking">Jadwalkan Asesmen</button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+    <div class="nav-drawer-panel" role="dialog" aria-label="Menu navigasi">
+      <div class="drawer-head">
+        <strong>Little Star Center</strong>
+        <button type="button" class="btn btn-outline btn-sm" id="nav-drawer-close" aria-label="Tutup menu">Tutup</button>
+      </div>
+      <button type="button" class="drawer-link active" data-nav-view="beranda">Beranda</button>
+      <button type="button" class="drawer-link" data-nav-view="program">Program Terapi</button>
+      <button type="button" class="drawer-link" data-nav-view="cabang">6 Cabang &amp; Terapis</button>
+      <button type="button" class="drawer-link" data-nav-view="skrining">Skrining Milestone Anak</button>
+      <button type="button" class="drawer-link" data-nav-view="booking">Booking Asesmen</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- VIEW 1: BERANDA -->
+    <section id="view-beranda" class="view-panel active">
+      <div class="container hero">
+        <div class="hero-grid">
+          <div>
+            <h1>Pendampingan tumbuh kembang anak yang tenang, terukur, dan berbasis bukti.</h1>
+            <p class="hero-lead">
+              Setiap anak berkembang dengan ritmenya sendiri. Tim terapis wicara, okupasi, sensori integrasi, fisioterapi pediatrik, dan psikolog anak di 6 cabang Little Star membantu orang tua memetakan kebutuhan anak melalui asesmen awal yang objektif.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-nav-view="skrining">Mulai Skrining Milestone (3 Menit)</button>
+              <button type="button" class="btn btn-outline" data-nav-view="program">Lihat 5 Program Terapi</button>
+            </div>
+
+            <div class="hero-branch-selector">
+              <div class="hero-branch-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Pilih cabang terdekat untuk cek alamat &amp; admin WhatsApp langsung:</span>
+              </div>
+              <div class="branch-pills" id="hero-branch-pills"></div>
+              <div class="hero-branch-detail" id="hero-branch-detail"></div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-photo-frame">
+              <img src="/images/demo/littlestar-hero.webp" alt="Ruang terapi tumbuh kembang anak Little Star Child Development Center" loading="eager" />
+            </div>
+            <div class="hero-trust-strip">
+              <div class="trust-note">
+                <span class="trust-icon sage" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </span>
+                <div>
+                  <b>Evaluasi 1-on-1 Terstruktur</b>
+                  <span>Laporan perkembangan tertulis tiap 12 sesi, bukan sekadar catatan lisan.</span>
+                </div>
+              </div>
+              <div class="trust-note">
+                <span class="trust-icon amber" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <div>
+                  <b>Kolaborasi Orang Tua</b>
+                  <span>Panduan home-program praktis agar latihan berlanjut di rumah.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="approach-panel">
+          <div>
+            <h2>Alur klinis kami transparan sejak hari pertama.</h2>
+            <p style="margin-top:12px; color:var(--ink-soft);">
+              Kami tidak pernah menyarankan paket terapi sebelum memahami profil anak secara menyeluruh. Orang tua berhak mengetahui tujuan sesi, indikator capaian, dan rencana transisi kemandirian anak.
+            </p>
+            <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" data-nav-view="booking">Daftar Observasi Awal</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nav-view="cabang">Kenali Tim Terapis</button>
+            </div>
+          </div>
+          <div class="approach-steps">
+            <div class="step-row">
+              <span class="step-badge">Tahap 1</span>
+              <div>
+                <strong>Skrining &amp; Routing Cabang</strong>
+                <p>Orang tua mengisi keluhan singkat dan memilih cabang terdekat; admin cabang menyiapkan slot observasi tanpa antre panjang.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">Tahap 2</span>
+              <div>
+                <strong>Asesmen Multi-Aspek (60 Menit)</strong>
+                <p>Observasi langsung komunikasi, regulasi sensori, motorik halus/kasar, serta wawancara riwayat tumbuh kembang bersama orang tua.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">Tahap 3</span>
+              <div>
+                <strong>Individualized Program Plan (IPP)</strong>
+                <p>Rekomendasi frekuensi terapi yang proporsional (1–3x/pekan) dengan target terukur yang dievaluasi berkala setiap kuartal.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Ruang terapi ramah sensori &amp; tim klinis berizin praktik</h2>
+          </div>
+          <p>Setiap cabang dilengkapi ruang sensori integrasi berstandar keselamatan anak dan ruang konseling orang tua yang nyaman.</p>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+          <article style="background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden;">
+            <img src="/images/demo/klinik-service-wellness.webp" alt="Ruang konsultasi keluarga Little Star" style="width:100%; height:180px; object-fit:cover; display:block;" loading="eager" />
+            <div style="padding:16px;">
+              <h3 style="font-size:17px;">Ruang Observasi &amp; Konseling</h3>
+              <p style="font-size:13.5px; color:var(--ink-soft); margin-top:6px;">Pencahayaan hangat, peredam suara lembut, dan area tunggu ramah stroller di seluruh 6 cabang.</p>
+            </div>
+          </article>
+          <article style="background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden;">
+            <img src="/images/demo/doctor-amanda.webp" alt="Dr. Amanda Wijaya, M.Psi., Psikolog Anak" style="width:100%; height:180px; object-fit:cover; object-position:top; display:block;" loading="eager" />
+            <div style="padding:16px;">
+              <h3 style="font-size:17px;">Tim Psikolog &amp; Terapis Aktif</h3>
+              <p style="font-size:13.5px; color:var(--ink-soft); margin-top:6px;">24+ praktisi berlisensi STR &amp; SIPP aktif yang rutin melakukan case conference lintas disiplin.</p>
+            </div>
+          </article>
+          <article style="background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; background-color:var(--surface-blue); border-color:#BFDBFE;">
+            <div>
+              <h3 style="font-size:18px; color:var(--cobalt);">Masih ragu layanan mana yang paling dibutuhkan?</h3>
+              <p style="font-size:14px; color:var(--ink-soft); margin-top:8px;">Gunakan panduan skrining milestone 3 langkah untuk melihat fokus observasi sesuai usia anak (1–3 thn, 4–6 thn, atau 7+ thn).</p>
+            </div>
+            <button type="button" class="btn btn-primary" style="margin-top:16px;" data-nav-view="skrining">Buka Skrining Milestone →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PROGRAM TERAPI -->
+    <section id="view-program" class="view-panel">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Program Terapi Klinis Little Star</h2>
+          </div>
+          <p>Pilih salah satu dari 5 layanan inti untuk melihat format sesi, target usia, indikator observasi, dan alur asesmennya.</p>
+        </div>
+
+        <div class="program-layout">
+          <div class="program-nav" id="program-nav" role="tablist" aria-label="Daftar program terapi"></div>
+          <div class="program-detail-card" id="program-detail-card" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 6 CABANG & TERAPIS -->
+    <section id="view-cabang" class="view-panel">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Direktori 6 Cabang &amp; Tim Terapis</h2>
+          </div>
+          <p>Pilih cabang untuk melihat alamat lengkap, jam operasional, tim praktisi yang bertugas, dan tombol WhatsApp khusus admin cabang.</p>
+        </div>
+
+        <div class="branch-tabs-grid" id="branch-tabs-grid" role="tablist" aria-label="Pilih cabang Little Star"></div>
+        <div class="branch-workspace" id="branch-workspace" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SKRINING MILESTONE ANAK -->
+    <section id="view-skrining" class="view-panel">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Skrining Awal Milestone Anak</h2>
+          </div>
+          <p>Panduan terstruktur 3 langkah untuk membantu orang tua memetakan fokus observasi sebelum sesi asesmen di klinik.</p>
+        </div>
+
+        <div class="screening-shell">
+          <div class="stepper" id="scr-stepper">
+            <div class="step-indicator current" data-step-ind="1">1. Pilih Rentang Usia</div>
+            <div class="step-indicator" data-step-ind="2">2. Centang Hal yang Diamati</div>
+            <div class="step-indicator" data-step-ind="3">3. Rekomendasi Asesmen</div>
+          </div>
+
+          <!-- Step 1 -->
+          <div id="scr-step-1">
+            <h3 style="font-size:20px;">Berapa usia anak saat ini?</h3>
+            <p style="font-size:14px; color:var(--muted); margin-top:4px;">Pemilihan rentang usia menyesuaikan indikator milestone yang paling relevan.</p>
+            <div class="age-band-grid" id="age-band-grid">
+              <button type="button" class="age-card selected" data-age="1-3">
+                <strong>1–3 Tahun</strong>
+                <span>Fase fondasi bicara awal, kontak mata, regulasi sensori, dan motorik dasar.</span>
+              </button>
+              <button type="button" class="age-card" data-age="4-6">
+                <strong>4–6 Tahun</strong>
+                <span>Fase pra-sekolah: kelancaran kalimat, fokus tugas, kemandirian diri, dan interaksi sebaya.</span>
+              </button>
+              <button type="button" class="age-card" data-age="7+">
+                <strong>7+ Tahun</strong>
+                <span>Fase sekolah dasar: kesiapan akademik, artikulasi kompleks, manajemen emosi, dan atensi.</span>
+              </button>
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" id="scr-to-2">Lanjut ke Langkah 2 →</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div id="scr-step-2" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h3 style="font-size:20px;">Hal apa yang paling sering Bapak/Ibu amati dalam 3 bulan terakhir?</h3>
+                <p style="font-size:14px; color:var(--muted); margin-top:4px;">Pilih satu atau beberapa kondisi yang sesuai (alat ini bersifat panduan awal, bukan diagnosis medis).</p>
+              </div>
+              <span class="meta-tag" id="scr-age-badge">Usia 1–3 Tahun</span>
+            </div>
+            <div class="obs-grid" id="scr-obs-grid"></div>
+            <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" id="scr-back-1">← Ubah Usia</button>
+              <button type="button" class="btn btn-primary" id="scr-to-3">Lihat Rekomendasi Langkah →</button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div id="scr-step-3" style="display:none;">
+            <div class="screening-result-box" id="scr-result-box"></div>
+            <div style="margin-top:16px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" id="scr-back-2">← Ubah Pilihan Observasi</button>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="scr-send-to-booking">Teruskan ke Form Booking Asesmen →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: BOOKING ASESMEN -->
+    <section id="view-booking" class="view-panel">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Booking Asesmen &amp; Konsultasi Cabang</h2>
+          </div>
+          <p>Formulir ini meneruskan konteks keluhan dan cabang pilihan langsung ke admin WhatsApp cabang terkait.</p>
+        </div>
+
+        <div class="booking-grid">
+          <form class="form-card" id="booking-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="bk-parent">Nama Orang Tua / Wali</label>
+                <input id="bk-parent" type="text" placeholder="Contoh: Ibu Nadia Kusuma" required />
+              </div>
+              <div class="field">
+                <label for="bk-wa">Nomor WhatsApp Aktif</label>
+                <input id="bk-wa" type="tel" placeholder="0812-xxxx-xxxx" required />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="bk-child">Nama Panggilan &amp; Usia Anak</label>
+                <input id="bk-child" type="text" placeholder="Contoh: Rafa, 3 tahun 4 bulan" required />
+              </div>
+              <div class="field">
+                <label for="bk-branch">Cabang Tujuan</label>
+                <select id="bk-branch">
+                  <option value="bandung">Bandung — Jl. Ir. H. Juanda (Dago)</option>
+                  <option value="cimahi">Cimahi — Jl. Gandawijaya</option>
+                  <option value="buahbatu">Buahbatu — Jl. Terusan Buahbatu</option>
+                  <option value="bsd">BSD City — Ruko Golden Boulevard</option>
+                  <option value="bintaro">Bintaro Jaya — Sektor 7</option>
+                  <option value="bekasi">Bekasi — Galaxy / Grand Kamala</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="bk-service">Layanan / Fokus Utama</label>
+                <select id="bk-service">
+                  <option value="Asesmen Tumbuh Kembang Komprehensif">Asesmen Tumbuh Kembang Komprehensif</option>
+                  <option value="Terapi Wicara">Terapi Wicara</option>
+                  <option value="Terapi Okupasi">Terapi Okupasi</option>
+                  <option value="Sensori Integrasi">Sensori Integrasi</option>
+                  <option value="Fisioterapi Pediatrik">Fisioterapi Pediatrik</option>
+                  <option value="Psikologi Anak">Psikologi Anak</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bk-slot">Preferensi Hari &amp; Jam</label>
+                <select id="bk-slot">
+                  <option value="Senin–Jumat Pagi (09.00–12.00)">Senin–Jumat Pagi (09.00–12.00)</option>
+                  <option value="Senin–Jumat Sore (13.30–17.00)">Senin–Jumat Sore (13.30–17.00)</option>
+                  <option value="Sabtu Pagi (08.30–12.00)">Sabtu Pagi (08.30–12.00)</option>
+                  <option value="Sabtu Siang (13.00–16.30)">Sabtu Siang (13.00–16.30)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bk-notes">Catatan Singkat Orang Tua</label>
+              <textarea id="bk-notes" rows="3" placeholder="Ceritakan singkat kondisi yang diamati di rumah atau sekolah..."></textarea>
+            </div>
+            <div id="bk-error" style="display:none; padding:10px 14px; border-radius:10px; background:#FEE2E2; color:#991B1B; font-size:13.5px; font-weight:600;"></div>
+            <button type="submit" class="btn btn-primary">Buat Ringkasan &amp; Routing ke Admin Cabang</button>
+          </form>
+
+          <div>
+            <div class="receipt-box" id="bk-receipt" aria-live="polite">
+              <strong style="font-family:var(--font-display); font-size:19px;">Ringkasan Routing Cabang</strong>
+              <p style="font-size:14px; color:var(--ink-soft);">Pilih cabang atau kirim formulir di samping untuk menyiapkan pesan reservasi asesmen terstruktur ke admin cabang yang tepat.</p>
+              <div id="bk-routing-preview" style="background:var(--surface); border:1px solid var(--line-warm); border-radius:12px; padding:14px; font-size:13.5px;"></div>
+            </div>
+
+            <div class="faq-list" aria-label="Pertanyaan seputar asesmen">
+              <details class="faq-item" open>
+                <summary>Berapa lama durasi sesi asesmen awal? <span>+</span></summary>
+                <div class="faq-body">Sesi observasi dan wawancara orang tua berlangsung 60 menit, diikuti penyampaian hasil awal serta rencana program terukur.</div>
+              </details>
+              <details class="faq-item">
+                <summary>Apakah perlu surat rujukan dokter anak? <span>+</span></summary>
+                <div class="faq-body">Boleh membawa rujukan dokter anak atau hasil evaluasi sekolah bila ada, namun orang tua tetap dapat mendaftar langsung tanpa rujukan terlebih dahulu.</div>
+              </details>
+              <details class="faq-item">
+                <summary>Apakah orang tua boleh mendampingi selama sesi? <span>+</span></summary>
+                <div class="faq-body">Pada sesi observasi awal dan sesi tertentu, orang tua diajak mendampingi lalu berdiskusi mengenai latihan lanjutan di rumah.</div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--font-display); font-size:20px; color:#FFFFFF;">Little Star Child Development Center</strong>
+          <p style="margin-top:8px; font-size:14px; color:#CBD5E1; max-width:44ch;">
+            Klinik tumbuh kembang anak multidisiplin dengan pendekatan klinis terukur dan komunikasi hangat bersama keluarga.
+          </p>
+        </div>
+        <div>
+          <strong style="color:#FFFFFF; font-size:14px;">Navigasi Layanan</strong>
+          <div style="margin-top:10px; display:grid; gap:6px; font-size:13.5px; color:#CBD5E1;">
+            <a href="#program" data-nav-view="program">Program Terapi</a>
+            <a href="#cabang" data-nav-view="cabang">Direktori 6 Cabang</a>
+            <a href="#skrining" data-nav-view="skrining">Skrining Milestone</a>
+            <a href="#booking" data-nav-view="booking">Booking Asesmen</a>
+          </div>
+        </div>
+        <div>
+          <strong style="color:#FFFFFF; font-size:14px;">Wilayah Layanan Aktif</strong>
+          <p style="margin-top:10px; font-size:13.5px; color:#CBD5E1;">
+            Bandung (Dago) · Cimahi · Buahbatu · BSD City · Bintaro Jaya · Bekasi
+          </p>
+          <p style="margin-top:6px; font-size:13px; color:#94A3B8;">Senin–Sabtu · 08.00–17.30 WIB</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Little Star Child Development Center. Seluruh hak cipta dilindungi.</span>
+        <span>Layanan Terapi Wicara · Okupasi · Sensori Integrasi · Fisioterapi Pediatrik · Psikologi Anak</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const BRANCHES = {
+        bandung: {
+          id: "bandung",
+          name: "Bandung (Dago)",
+          short: "Bandung",
+          address: "Jl. Ir. H. Juanda No. 184, Dago, Kec. Coblong, Kota Bandung 40135",
+          hours: "Senin–Sabtu · 08.00–17.30 WIB",
+          rooms: "6 Ruang Terapi Individu + 1 Gym Sensori Integrasi",
+          waNumber: "6281122001101",
+          waDisplay: "+62 811-2200-1101",
+          adminName: "Admin Sinta (Dago)",
+          therapists: [
+            { name: "Amanda Wijaya, M.Psi., Psikolog", role: "Psikolog Klinis Anak & Koordinator Asesmen", str: "SIPP 20190812 · 9 thn pengalaman", photo: "/images/demo/doctor-amanda.webp" },
+            { name: "Dian Kartika, S.Tr.Kes", role: "Terapis Wicara Senior", str: "STR 14095212 · Fokus Speech Delay & Oral Motor", photo: "/images/demo/doctor-dian.webp" }
+          ]
+        },
+        cimahi: {
+          id: "cimahi",
+          name: "Cimahi",
+          short: "Cimahi",
+          address: "Jl. Gandawijaya No. 72B, Setiamanah, Kec. Cimahi Tengah, Kota Cimahi 40524",
+          hours: "Senin–Sabtu · 08.00–17.00 WIB",
+          rooms: "4 Ruang Terapi + Area Bermain Motorik Kasar",
+          waNumber: "6281122001102",
+          waDisplay: "+62 811-2200-1102",
+          adminName: "Admin Rara (Cimahi)",
+          therapists: [
+            { name: "Rahma Putri, S.Ft., Ftr", role: "Fisioterapis Pediatrik", str: "STR 12084119 · Postur & Gross Motor", photo: "/images/demo/doctor-rahma.webp" },
+            { name: "Budi Santoso, A.Md.OT", role: "Okupasi Terapis", str: "STR 11076214 · Kemandirian & Grafomotor", photo: "/images/demo/doctor-budi.webp" }
+          ]
+        },
+        buahbatu: {
+          id: "buahbatu",
+          name: "Buahbatu",
+          short: "Buahbatu",
+          address: "Jl. Terusan Buahbatu No. 219, Cipagalo, Kec. Bojongsoang, Bandung 40287",
+          hours: "Senin–Sabtu · 08.00–17.30 WIB",
+          rooms: "5 Ruang Terapi + Ruang Sensori Taktil & Vestibular",
+          waNumber: "6281122001103",
+          waDisplay: "+62 811-2200-1103",
+          adminName: "Admin Melisa (Buahbatu)",
+          therapists: [
+            { name: "Dian Kartika, S.Tr.Kes", role: "Terapis Wicara (Jadwal Sel–Kam)", str: "STR 14095212 · Komunikasi Sosial", photo: "/images/demo/doctor-dian.webp" },
+            { name: "Rahma Putri, S.Ft., Ftr", role: "Terapis Sensori Integrasi & Fisio", str: "STR 12084119 · Regulasi Sensori", photo: "/images/demo/doctor-rahma.webp" }
+          ]
+        },
+        bsd: {
+          id: "bsd",
+          name: "BSD City",
+          short: "BSD",
+          address: "Ruko Golden Boulevard Blok F2 No. 18, Serpong, Tangerang Selatan 15322",
+          hours: "Senin–Sabtu · 08.30–17.30 WIB",
+          rooms: "7 Ruang Terapi Kedap Suara + 2 Gym Sensori",
+          waNumber: "6281122001104",
+          waDisplay: "+62 811-2200-1104",
+          adminName: "Admin Tari (BSD)",
+          therapists: [
+            { name: "Amanda Wijaya, M.Psi., Psikolog", role: "Lead Asesmen Kesiapan Sekolah", str: "SIPP 20190812 · Kognitif & Emosi", photo: "/images/demo/doctor-amanda.webp" },
+            { name: "Budi Santoso, A.Md.OT", role: "Okupasi & Sensori Integrasi", str: "STR 11076214 · Fokus & Atensi Belajar", photo: "/images/demo/doctor-budi.webp" }
+          ]
+        },
+        bintaro: {
+          id: "bintaro",
+          name: "Bintaro Jaya",
+          short: "Bintaro",
+          address: "Ruko Emerald Avenue 2 Blok EB No. 11, Sektor 7, Bintaro Jaya 15224",
+          hours: "Senin–Sabtu · 08.30–17.30 WIB",
+          rooms: "5 Ruang Terapi + Ruang Konseling Orang Tua",
+          waNumber: "6281122001105",
+          waDisplay: "+62 811-2200-1105",
+          adminName: "Admin Lutfi (Bintaro)",
+          therapists: [
+            { name: "Rahma Putri, S.Ft., Ftr", role: "Koordinator Fisioterapi & Motorik", str: "STR 12084119 · Keseimbangan & Koordinasi", photo: "/images/demo/doctor-rahma.webp" },
+            { name: "Dian Kartika, S.Tr.Kes", role: "Terapis Wicara & Feeding", str: "STR 14095212 · Oral Sensory & Artikulasi", photo: "/images/demo/doctor-dian.webp" }
+          ]
+        },
+        bekasi: {
+          id: "bekasi",
+          name: "Bekasi",
+          short: "Bekasi",
+          address: "Jl. Boulevard Barat Grand Galaxy City Blok RGC 3 No. 25, Bekasi Selatan 17147",
+          hours: "Senin–Sabtu · 08.00–17.30 WIB",
+          rooms: "6 Ruang Terapi + Gym Sensori Integrasi",
+          waNumber: "6281122001106",
+          waDisplay: "+62 811-2200-1106",
+          adminName: "Admin Putri (Bekasi)",
+          therapists: [
+            { name: "Budi Santoso, A.Md.OT", role: "Koordinator Terapi Okupasi", str: "STR 11076214 · Motorik Halus & ADL", photo: "/images/demo/doctor-budi.webp" },
+            { name: "Amanda Wijaya, M.Psi., Psikolog", role: "Psikolog Perkembangan Anak", str: "SIPP 20190812 · Perilaku & Regulasi", photo: "/images/demo/doctor-amanda.webp" }
+          ]
+        }
+      };
+
+      const PROGRAMS = [
+        {
+          id: "wicara",
+          title: "Terapi Wicara",
+          subtitle: "Komunikasi reseptif, ekspresif, & oral motor",
+          ageTarget: "18 bulan – 12 tahun",
+          format: "45 menit individu + 10 menit briefing orang tua",
+          fee: "Mulai Rp 210.000 / sesi",
+          summary: "Membantu anak membangun kemampuan memahami instruksi, menambah kosa kata fungsional, artikulasi bicara yang jelas, serta koordinasi otot oral untuk berbicara maupun makan.",
+          targets: [
+            "Anak belum muncul kata bermakna di usia 18–24 bulan",
+            "Kesulitan menyusun kalimat 2–3 kata sesuai usia",
+            "Pengucapan huruf tertentu belum jelas atau gagap situasional",
+            "Kesulitan komunikasi dua arah dan bergiliran bicara"
+          ],
+          flow: [
+            "Observasi bahasa reseptif-ekspresif dan pemeriksaan mekanisme oral",
+            "Penentuan target 3 bulan berbasis fungsi komunikasi harian di rumah",
+            "Latihan terstruktur berbasis bermain dan visual cue"
+          ]
+        },
+        {
+          id: "okupasi",
+          title: "Terapi Okupasi",
+          subtitle: "Motorik halus, fokus tugas, & kemandirian",
+          ageTarget: "2 – 12 tahun",
+          format: "45 menit individu · alat bantu ADL & grafomotor",
+          fee: "Mulai Rp 210.000 / sesi",
+          summary: "Melatih koordinasi jari-tangan, kemampuan memegang alat tulis, ketahanan duduk menyelesaikan tugas, serta kemandirian aktivitas harian (makan, berpakaian, merapikan barang).",
+          targets: [
+            "Cepat lelah atau canggung saat memegang pensil, gunting, atau sendok",
+            "Mudah terdistraksi dan sulit menyelesaikan tugas hingga tuntas",
+            "Belum mandiri memakai kancing, ritsleting, atau mengikat tali sepatu",
+            "Koordinasi mata-tangan belum selaras saat menyalin bentuk"
+          ],
+          flow: [
+            "Penilaian tonus jari, koordinasi bilateral, dan rentang atensi",
+            "Latihan bertahap dari aktivitas fungsional hingga kesiapan menulis",
+            "Rekomendasi penyesuaian posisi duduk dan aktivitas rumah"
+          ]
+        },
+        {
+          id: "sensori",
+          title: "Sensori Integrasi",
+          subtitle: "Regulasi sistem taktil, vestibular, & proprioseptif",
+          ageTarget: "2 – 10 tahun",
+          format: "45 menit di ruang gym sensori berstandar keselamatan",
+          fee: "Mulai Rp 235.000 / sesi",
+          summary: "Menyelaraskan cara otak anak menerima dan merespons rangsangan sentuhan, suara, keseimbangan, dan gerak tubuh agar anak merasa aman, tenang, dan siap belajar.",
+          targets: [
+            "Sangat sensitif terhadap tekstur makanan, label baju, atau suara bising",
+            "Terlalu aktif mencari gerak/tabrakan atau justru takut ketinggian & ayunan",
+            "Mudah tantrum ketika berada di lingkungan ramai atau perubahan rutinitas",
+            "Kesadaran posisi tubuh belum stabil (sering tersandung atau menjatuhkan barang)"
+          ],
+          flow: [
+            "Profil sensori orang tua & observasi respons sistem sensori di gym",
+            "Penyusunan diet sensori terukur sesuai kebutuhan regulasi anak",
+            "Evaluasi penurunan sensitivitas dan peningkatan kestabilan emosi"
+          ]
+        },
+        {
+          id: "fisio",
+          title: "Fisioterapi Pediatrik",
+          subtitle: "Motorik kasar, postur, & keseimbangan tubuh",
+          ageTarget: "6 bulan – 12 tahun",
+          format: "45 menit individu · penguatan inti & koordinasi gerak",
+          fee: "Mulai Rp 220.000 / sesi",
+          summary: "Mendampingi pencapaian tonggak gerak dasar mulai dari berguling, duduk, merangkak, berjalan stabil, hingga kelincahan melompat dan postur tubuh yang sehat.",
+          targets: [
+            "Keterlambatan pencapaian milestone duduk, berdiri, atau berjalan",
+            "Pola jalan berjinjit menetap atau telapak kaki tampak datar",
+            "Kekuatan otot inti (core) lemah sehingga mudah membungkuk",
+            "Koordinasi keseimbangan saat berlari, naik tangga, atau melempar bola"
+          ],
+          flow: [
+            "Pemeriksaan rentang gerak sendi, kekuatan otot, dan pola jalan",
+            "Program latihan bermain terarah tanpa memicu kelelahan berlebih",
+            "Panduan peregangan dan stimulasi aman untuk orang tua di rumah"
+          ]
+        },
+        {
+          id: "psikologi",
+          title: "Psikologi Anak",
+          subtitle: "Asesmen kognitif, emosi, & konsultasi parenting",
+          ageTarget: "3 – 15 tahun",
+          format: "60 menit asesmen / konseling keluarga",
+          fee: "Mulai Rp 350.000 / sesi",
+          summary: "Membantu orang tua memahami profil kognitif, gaya belajar, regulasi emosi, kesiapan masuk SD, serta dinamika perilaku anak dengan pendekatan yang empatik.",
+          targets: [
+            "Kesulitan mengelola frustrasi, cemas berpisah, atau ledakan emosi",
+            "Kebutuhan evaluasi kesiapan sekolah atau tes potensi belajar",
+            "Hambatan penyesuaian sosial di lingkungan TK/SD",
+            "Orang tua membutuhkan strategi pengasuhan yang konsisten di rumah"
+          ],
+          flow: [
+            "Wawancara mendalam riwayat perkembangan & observasi interaksi anak",
+            "Pemberian instrumen psikologi terstandar bila diperlukan",
+            "Sesi umpan balik tertulis dan penyelarasan pola asuh keluarga"
+          ]
+        }
+      ];
+
+      const SCREENING_DATA = {
+        "1-3": {
+          label: "Usia 1–3 Tahun",
+          options: [
+            { id: "s1", text: "Belum menoleh konsisten saat dipanggil nama dari jarak dekat", track: "wicara" },
+            { id: "s2", text: "Kosa kata bermakna masih sangat terbatas (<15 kata di usia 2 tahun)", track: "wicara" },
+            { id: "s3", text: "Sangat menolak tekstur makanan tertentu, rumput, atau suara pengering rambut", track: "sensori" },
+            { id: "s4", text: "Keseimbangan berjalan belum stabil atau sering berjalan berjinjit", track: "fisio" },
+            { id: "s5", text: "Belum tertarik meniru gestur menunjuk, melambai, atau bermain bersama", track: "psikologi" },
+            { id: "s6", text: "Kesulitan memegang benda kecil (seperti biskuit/balok) dengan ujung jari", track: "okupasi" }
+          ]
+        },
+        "4-6": {
+          label: "Usia 4–6 Tahun",
+          options: [
+            { id: "s7", text: "Kalimat masih terputus atau sulit dimengerti orang di luar keluarga", track: "wicara" },
+            { id: "s8", text: "Sulit duduk tenang mengikuti instruksi kegiatan kelompok 10–15 menit", track: "sensori" },
+            { id: "s9", text: "Pegangan pensil masih menggenggam penuh dan cepat lelah saat mewarnai", track: "okupasi" },
+            { id: "s10", text: "Sering tantrum intens ketika keinginannya tertunda atau rutinitas berubah", track: "psikologi" },
+            { id: "s11", text: "Belum lancar melompat dua kaki atau naik turun tangga bergantian", track: "fisio" },
+            { id: "s12", text: "Belum mandiri memakai baju, melepas sepatu, atau merapikan mainan", track: "okupasi" }
+          ]
+        },
+        "7+": {
+          label: "Usia 7+ Tahun",
+          options: [
+            { id: "s13", text: "Kesulitan menceritakan ulang alur bacaan atau memahami instruksi bertahap", track: "wicara" },
+            { id: "s14", text: "Tulisan tangan tidak proporsional, menekan terlalu kuat/lemah, atau lambat menyalin", track: "okupasi" },
+            { id: "s15", text: "Mudah kewalahan di kelas ramai dan gelisah terus-menerus di kursi", track: "sensori" },
+            { id: "s16", text: "Cemas berlebih menghadapi tugas sekolah atau sulit berteman sebaya", track: "psikologi" },
+            { id: "s17", text: "Postur tubuh tampak mudah membungkuk atau cepat lelah saat olahraga", track: "fisio" },
+            { id: "s18", text: "Perlu evaluasi gaya belajar dan fokus atensi untuk penyesuaian kelas", track: "psikologi" }
+          ]
+        }
+      };
+
+      const SERVICE_MAP = {
+        wicara: "Terapi Wicara",
+        okupasi: "Terapi Okupasi",
+        sensori: "Sensori Integrasi",
+        fisio: "Fisioterapi Pediatrik",
+        psikologi: "Psikologi Anak"
+      };
+
+      let state = {
+        view: "beranda",
+        branch: "bandung",
+        program: "wicara",
+        ageBand: "1-3",
+        selectedObs: new Set(),
+        scrStep: 1
+      };
+
+      const viewPanels = document.querySelectorAll(".view-panel");
+      const navButtons = document.querySelectorAll("[data-nav-view]");
+      const globalSelect = document.getElementById("global-branch-select");
+      const bkBranch = document.getElementById("bk-branch");
+      const bkService = document.getElementById("bk-service");
+
+      function switchView(viewName) {
+        state.view = viewName;
+        viewPanels.forEach((p) => p.classList.toggle("active", p.id === "view-" + viewName));
+        navButtons.forEach((b) => {
+          if (b.classList.contains("nav-tab") || b.classList.contains("drawer-link")) {
+            b.classList.toggle("active", b.dataset.navView === viewName);
+          }
+        });
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function setActiveBranch(branchId) {
+        if (!BRANCHES[branchId]) return;
+        state.branch = branchId;
+        globalSelect.value = branchId;
+        bkBranch.value = branchId;
+        renderHeroBranch();
+        renderBranchDirectory();
+        renderRoutingPreview();
+      }
+
+      function buildWaLink(branchId, customText) {
+        const b = BRANCHES[branchId];
+        return "https://wa.me/" + b.waNumber + "?text=" + encodeURIComponent(customText);
+      }
+
+      function renderHeroBranch() {
+        const pillsEl = document.getElementById("hero-branch-pills");
+        const detailEl = document.getElementById("hero-branch-detail");
+        pillsEl.innerHTML = Object.values(BRANCHES).map((b) =>
+          `<button type="button" class="branch-pill ${b.id === state.branch ? "active" : ""}" data-hero-branch="${b.id}">${b.short}</button>`
+        ).join("");
+
+        const active = BRANCHES[state.branch];
+        const waMsg = `Halo ${active.adminName}, saya orang tua ingin menanyakan jadwal asesmen tumbuh kembang anak di cabang Little Star ${active.name}.`;
+        detailEl.innerHTML = `
+          <div>
+            <strong style="color:var(--ink); display:block;">Little Star ${active.name}</strong>
+            <span>${active.address}</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-sage btn-sm" href="${buildWaLink(active.id, waMsg)}" target="_blank" rel="noopener">WA ${active.short}</a>
+            <button type="button" class="btn btn-outline btn-sm" id="hero-go-branch-dir">Profil Cabang</button>
+          </div>
+        `;
+        pillsEl.querySelectorAll("[data-hero-branch]").forEach((btn) => {
+          btn.addEventListener("click", () => setActiveBranch(btn.dataset.heroBranch));
+        });
+        document.getElementById("hero-go-branch-dir").addEventListener("click", () => switchView("cabang"));
+      }
+
+      function renderPrograms() {
+        const nav = document.getElementById("program-nav");
+        const card = document.getElementById("program-detail-card");
+        nav.innerHTML = PROGRAMS.map((p) => `
+          <button type="button" class="program-btn ${p.id === state.program ? "active" : ""}" role="tab" aria-selected="${p.id === state.program}" data-prog="${p.id}">
+            <span>
+              <strong>${p.title}</strong>
+              <span>${p.subtitle}</span>
+            </span>
+            <span aria-hidden="true">→</span>
+          </button>
+        `).join("");
+
+        const p = PROGRAMS.find((x) => x.id === state.program) || PROGRAMS[0];
+        const b = BRANCHES[state.branch];
+        const waMsg = `Halo ${b.adminName}, saya ingin konsultasi jadwal untuk program ${p.title} di cabang ${b.name}.`;
+
+        card.innerHTML = `
+          <h3 style="font-size:26px;">${p.title}</h3>
+          <p style="margin-top:8px; color:var(--ink-soft); font-size:15.5px;">${p.summary}</p>
+          <div class="program-meta-row">
+            <span class="meta-tag">Usia: ${p.ageTarget}</span>
+            <span class="meta-tag sage">${p.format}</span>
+            <span class="meta-tag amber tabular">${p.fee}</span>
+          </div>
+          <div class="program-two-col">
+            <div>
+              <h4 style="font-size:16px;">Kapan Anak Disarankan Asesmen?</h4>
+              <ul class="checklist">
+                ${p.targets.map((t) => `<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>${t}</span></li>`).join("")}
+              </ul>
+            </div>
+            <div>
+              <h4 style="font-size:16px;">Alur Penanganan Klinis</h4>
+              <ul class="checklist">
+                ${p.flow.map((f, idx) => `<li><strong style="color:var(--cobalt); font-size:13px; margin-top:1px;">0${idx + 1}.</strong><span>${f}</span></li>`).join("")}
+              </ul>
+            </div>
+          </div>
+          <div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--line); display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+            <span style="font-size:13.5px; color:var(--muted);">Cabang terpilih: <strong style="color:var(--ink);">${b.name}</strong></span>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn-sage btn-sm" href="${buildWaLink(b.id, waMsg)}" target="_blank" rel="noopener">Tanya Jadwal via WA ${b.short}</a>
+              <button type="button" class="btn btn-primary btn-sm" id="prog-book-btn">Booking Asesmen Program Ini</button>
+            </div>
+          </div>
+        `;
+        nav.querySelectorAll("[data-prog]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.program = btn.dataset.prog;
+            renderPrograms();
+          });
+        });
+        document.getElementById("prog-book-btn").addEventListener("click", () => {
+          bkService.value = p.title;
+          switchView("booking");
+        });
+      }
+
+      function renderBranchDirectory() {
+        const tabs = document.getElementById("branch-tabs-grid");
+        const ws = document.getElementById("branch-workspace");
+        tabs.innerHTML = Object.values(BRANCHES).map((b) => `
+          <button type="button" class="branch-tab-card ${b.id === state.branch ? "active" : ""}" role="tab" aria-selected="${b.id === state.branch}" data-dir-branch="${b.id}">
+            <strong>${b.short}</strong>
+            <span>${b.therapists.length} Praktisi Inti</span>
+          </button>
+        `).join("");
+
+        const b = BRANCHES[state.branch];
+        const waMsg = `Halo ${b.adminName}, saya ingin menanyakan ketersediaan jadwal asesmen tumbuh kembang anak di cabang Little Star ${b.name}.`;
+        ws.innerHTML = `
+          <div class="branch-info-box">
+            <h3 style="font-size:24px;">Little Star Cabang ${b.name}</h3>
+            <p style="color:var(--ink-soft); margin-top:6px; font-size:14.5px;">Routing inquiry langsung ditangani oleh <strong>${b.adminName}</strong> tanpa melalui antrean pusat.</p>
+            <div class="info-rows">
+              <div class="info-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cobalt)" stroke-width="2" style="flex:none;margin-top:2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div><strong>Alamat Klinik</strong><br>${b.address}</div>
+              </div>
+              <div class="info-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cobalt)" stroke-width="2" style="flex:none;margin-top:2px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div><strong>Jam Operasional</strong><br>${b.hours}</div>
+              </div>
+              <div class="info-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cobalt)" stroke-width="2" style="flex:none;margin-top:2px;"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+                <div><strong>Fasilitas Cabang</strong><br>${b.rooms}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn-sage" href="${buildWaLink(b.id, waMsg)}" target="_blank" rel="noopener">Chat ${b.adminName} (${b.waDisplay})</a>
+              <button type="button" class="btn btn-outline" id="dir-book-btn">Isi Form Asesmen Cabang Ini</button>
+            </div>
+          </div>
+
+          <div class="therapist-list">
+            <h3 style="font-size:19px;">Tim Terapis &amp; Psikolog Cabang ${b.short}</h3>
+            ${b.therapists.map((t) => `
+              <article class="therapist-card">
+                <img src="${t.photo}" alt="${t.name}" loading="eager" />
+                <div>
+                  <h4>${t.name}</h4>
+                  <div class="therapist-role">${t.role}</div>
+                  <div class="therapist-str tabular">${t.str}</div>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        `;
+        tabs.querySelectorAll("[data-dir-branch]").forEach((btn) => {
+          btn.addEventListener("click", () => setActiveBranch(btn.dataset.dirBranch));
+        });
+        document.getElementById("dir-book-btn").addEventListener("click", () => switchView("booking"));
+      }
+
+      /* Screening 3-step */
+      function setScrStep(step) {
+        state.scrStep = step;
+        document.getElementById("scr-step-1").style.display = step === 1 ? "block" : "none";
+        document.getElementById("scr-step-2").style.display = step === 2 ? "block" : "none";
+        document.getElementById("scr-step-3").style.display = step === 3 ? "block" : "none";
+        document.querySelectorAll("[data-step-ind]").forEach((el) => {
+          const n = Number(el.dataset.stepInd);
+          el.classList.remove("current", "done");
+          if (n === step) el.classList.add("current");
+          if (n < step) el.classList.add("done");
+        });
+      }
+
+      function renderObsOptions() {
+        const data = SCREENING_DATA[state.ageBand];
+        document.getElementById("scr-age-badge").textContent = data.label;
+        const grid = document.getElementById("scr-obs-grid");
+        grid.innerHTML = data.options.map((opt) => `
+          <label class="obs-item">
+            <input type="checkbox" value="${opt.id}" data-track="${opt.track}" ${state.selectedObs.has(opt.id) ? "checked" : ""} />
+            <span>${opt.text}</span>
+          </label>
+        `).join("");
+        grid.querySelectorAll("input").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            if (inp.checked) state.selectedObs.add(inp.value);
+            else state.selectedObs.delete(inp.value);
+          });
+        });
+      }
+
+      function renderScreeningResult() {
+        const data = SCREENING_DATA[state.ageBand];
+        const chosen = data.options.filter((o) => state.selectedObs.has(o.id));
+        const tracks = [...new Set(chosen.map((c) => SERVICE_MAP[c.track]))];
+        const primaryService = tracks[0] || "Asesmen Tumbuh Kembang Komprehensif";
+        const b = BRANCHES[state.branch];
+        const box = document.getElementById("scr-result-box");
+
+        const summaryList = tracks.length
+          ? tracks.map((t) => `<span class="meta-tag sage">${t}</span>`).join(" ")
+          : `<span class="meta-tag">Observasi Preventif Umum</span>`;
+
+        const desc = chosen.length
+          ? `Berdasarkan ${chosen.length} catatan observasi pada rentang <strong>${data.label}</strong>, fokus asesmen awal yang paling relevan untuk didiskusikan adalah:`
+          : `Anda belum mencentang indikator khusus pada rentang <strong>${data.label}</strong>. Jika orang tua ingin memastikan perkembangan anak tetap selaras usia, Anda dapat mengambil sesi konsultasi preventif.`;
+
+        box.innerHTML = `
+          <h3 style="font-size:21px; color:var(--sage);">Rekomendasi Rencana Observasi Awal</h3>
+          <p style="margin-top:8px; color:var(--ink-soft); font-size:14.5px;">${desc}</p>
+          <div style="margin:14px 0; display:flex; flex-wrap:wrap; gap:8px;">${summaryList}</div>
+          <div style="background:var(--surface); border:1px solid #BBF7D0; border-radius:12px; padding:14px; font-size:14px; color:var(--ink-soft);">
+            <strong>Langkah Berikutnya di Cabang ${b.name}:</strong>
+            <ol style="margin:8px 0 0 18px; padding:0; display:grid; gap:4px;">
+              <li>Jadwalkan Asesmen Awal 60 menit bersama ${b.therapists[0].name}.</li>
+              <li>Siapkan video singkat aktivitas anak di rumah (1–2 menit) jika diperlukan.</li>
+              <li>Terima ringkasan rekomendasi tertulis setelah sesi observasi selesai.</li>
+            </ol>
+          </div>
+        `;
+        box.dataset.recommendedService = primaryService;
+        box.dataset.notesSummary = chosen.map((c) => c.text).join("; ");
+      }
+
+      document.querySelectorAll("#age-band-grid .age-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll("#age-band-grid .age-card").forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          state.ageBand = card.dataset.age;
+          state.selectedObs.clear();
+        });
+      });
+
+      document.getElementById("scr-to-2").addEventListener("click", () => {
+        renderObsOptions();
+        setScrStep(2);
+      });
+      document.getElementById("scr-back-1").addEventListener("click", () => setScrStep(1));
+      document.getElementById("scr-to-3").addEventListener("click", () => {
+        renderScreeningResult();
+        setScrStep(3);
+      });
+      document.getElementById("scr-back-2").addEventListener("click", () => setScrStep(2));
+      document.getElementById("scr-send-to-booking").addEventListener("click", () => {
+        const box = document.getElementById("scr-result-box");
+        const rec = box.dataset.recommendedService;
+        if (rec) {
+          Array.from(bkService.options).forEach((o) => {
+            if (o.value === rec) bkService.value = rec;
+          });
+        }
+        if (box.dataset.notesSummary) {
+          document.getElementById("bk-notes").value = "Hasil Skrining (" + SCREENING_DATA[state.ageBand].label + "): " + box.dataset.notesSummary;
+        }
+        switchView("booking");
+      });
+
+      /* Booking & routing preview */
+      function renderRoutingPreview() {
+        const b = BRANCHES[bkBranch.value || state.branch];
+        const preview = document.getElementById("bk-routing-preview");
+        preview.innerHTML = `
+          <div><strong>Tujuan Routing:</strong> Cabang ${b.name}</div>
+          <div style="margin-top:4px;"><strong>PIC Admin:</strong> ${b.adminName} (${b.waDisplay})</div>
+          <div style="margin-top:4px;"><strong>Alamat:</strong> ${b.address}</div>
+        `;
+      }
+
+      bkBranch.addEventListener("change", () => setActiveBranch(bkBranch.value));
+
+      document.getElementById("booking-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const parent = document.getElementById("bk-parent").value.trim();
+        const wa = document.getElementById("bk-wa").value.trim();
+        const child = document.getElementById("bk-child").value.trim();
+        const branchId = bkBranch.value;
+        const service = bkService.value;
+        const slot = document.getElementById("bk-slot").value;
+        const notes = document.getElementById("bk-notes").value.trim();
+        const errBox = document.getElementById("bk-error");
+
+        if (!parent || !wa || !child) {
+          errBox.textContent = "Mohon lengkapi nama orang tua, nomor WhatsApp, serta nama dan usia anak sebelum mengirim ringkasan.";
+          errBox.style.display = "block";
+          return;
+        }
+        errBox.style.display = "none";
+
+        const b = BRANCHES[branchId];
+        const msg = [
+          `Halo ${b.adminName}, saya ingin mendaftarkan asesmen di Little Star ${b.name}:`,
+          `- Orang Tua: ${parent} (${wa})`,
+          `- Anak: ${child}`,
+          `- Layanan: ${service}`,
+          `- Preferensi Jadwal: ${slot}`,
+          notes ? `- Catatan: ${notes}` : ""
+        ].filter(Boolean).join("\n");
+
+        const receipt = document.getElementById("bk-receipt");
+        receipt.innerHTML = `
+          <span class="meta-tag sage" style="width:fit-content;">Siap Dikirim ke Cabang ${b.short}</span>
+          <strong style="font-family:var(--font-display); font-size:20px;">Tiket Routing #LS-${branchId.toUpperCase().slice(0, 3)}-${String(Date.now()).slice(-4)}</strong>
+          <div style="background:var(--surface); border:1px solid var(--line-warm); border-radius:12px; padding:14px; font-size:13.5px; display:grid; gap:6px;">
+            <div><strong>Orang Tua:</strong> ${parent}</div>
+            <div><strong>Anak:</strong> ${child}</div>
+            <div><strong>Cabang:</strong> Little Star ${b.name} (${b.adminName})</div>
+            <div><strong>Layanan:</strong> ${service}</div>
+            <div><strong>Preferensi:</strong> ${slot}</div>
+          </div>
+          <a class="btn btn-sage" href="${buildWaLink(branchId, msg)}" target="_blank" rel="noopener">Kirim Pesan Terstruktur ke WhatsApp ${b.short} →</a>
+        `;
+      });
+
+      /* Navigation & mobile drawer */
+      const drawer = document.getElementById("nav-drawer");
+      const toggleBtn = document.getElementById("nav-toggle");
+      function openDrawer() {
+        drawer.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+        toggleBtn.setAttribute("aria-expanded", "true");
+      }
+      function closeDrawer() {
+        drawer.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        toggleBtn.setAttribute("aria-expanded", "false");
+      }
+
+      toggleBtn.addEventListener("click", openDrawer);
+      document.getElementById("nav-drawer-close").addEventListener("click", closeDrawer);
+      drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          if (btn.tagName === "A") e.preventDefault();
+          switchView(btn.dataset.navView);
+        });
+      });
+
+      globalSelect.addEventListener("change", () => setActiveBranch(globalSelect.value));
+
+      renderHeroBranch();
+      renderPrograms();
+      renderBranchDirectory();
+      renderRoutingPreview();
+    })();
+  </script>
+</body>
+</html>

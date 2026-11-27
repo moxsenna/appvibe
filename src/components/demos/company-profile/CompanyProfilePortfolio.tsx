@@ -8,35 +8,34 @@ import {
   type ProjectCategoryKey,
 } from "@/data/demos/company-profile/projects";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/cn";
 import { CompanyProfilePortfolioModal } from "@/components/demos/company-profile/CompanyProfilePortfolioModal";
 import { useLang } from "@/i18n/use-lang";
 
 const copy = {
   id: {
-    eyebrow: "Portfolio Proyek",
-    title: "Proyek dari berbagai jenis bisnis jasa",
+    title: "Rekam proyek lintas sektor bisnis jasa & distribusi",
     subtitle:
-      "Filter berdasarkan kategori, atau klik salah satu proyek untuk melihat tantangan, pendekatan, dan hasil yang dicapai.",
-    all: "Semua",
-    detail: "Detail",
-    emptyTitle: "Tidak ada proyek di kategori ini",
-    emptyBody: "Coba pilih kategori lain di atas.",
+      "Saring berdasarkan kategori industri atau buka arsip proyek untuk menelaah tantangan awal, pendekatan kerja, dan dampak terukurnya.",
+    all: "Semua Kategori",
+    detail: "Baca Dossier",
+    emptyTitle: "Belum ada proyek di kategori ini",
+    emptyBody: "Pilih kategori lain di atas untuk melihat studi proyek.",
   },
   en: {
-    eyebrow: "Project portfolio",
-    title: "Work across many types of service businesses",
+    title: "Selected engagements across service & distribution sectors",
     subtitle:
-      "Filter by category, or open a project to see the challenge, approach, and outcomes.",
-    all: "All",
-    detail: "Details",
+      "Filter by industry category or open any engagement dossier to review the initial challenge, approach, and measurable outcomes.",
+    all: "All Categories",
+    detail: "Read Dossier",
     emptyTitle: "No projects in this category",
-    emptyBody: "Try another category above.",
+    emptyBody: "Select another category above to inspect engagements.",
   },
 } as const;
 
+/**
+ * Filterable architectural portfolio grid with `/images/demo/company-project-*.webp` imagery.
+ */
 export function CompanyProfilePortfolio() {
   const { lang } = useLang();
   const t = copy[lang];
@@ -58,41 +57,39 @@ export function CompanyProfilePortfolio() {
   return (
     <section
       id="portfolio"
-      className="section-padding"
-      style={{
-        backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
-      }}
+      className="section-padding border-b border-[#E2E0D8] bg-[#F5F4F0]"
     >
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue">
-            {t.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">
+        <div className="max-w-3xl">
+          <h2 className="font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-[#111315] sm:text-3xl lg:text-[2.125rem] [text-wrap:balance]">
             {t.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+          <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-[#2F343A] sm:text-base">
             {t.subtitle}
           </p>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-2">
+        <div
+          className="mt-8 flex flex-wrap gap-2 border-b border-[#D6D3C9] pb-4"
+          role="tablist"
+          aria-label={t.title}
+        >
           {filters.map((f) => {
             const isActive = activeFilter === f.id;
             const label =
-              f.id === "all"
-                ? t.all
-                : projectCategoryLabels[f.id][lang];
+              f.id === "all" ? t.all : projectCategoryLabels[f.id][lang];
             return (
               <button
                 key={f.id}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => setActiveFilter(f.id)}
                 className={cn(
-                  "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                  "rounded-[2px] border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm",
                   isActive
-                    ? "bg-brand-blue text-white shadow-sm"
-                    : "border border-brand-border bg-white text-brand-muted hover:border-brand-blue hover:text-brand-blue",
+                    ? "border-[#111315] bg-[#111315] text-white"
+                    : "border-[#D6D3C9] bg-white text-[#2F343A] hover:border-[#111315] hover:text-[#111315]",
                 )}
               >
                 {label}
@@ -101,65 +98,64 @@ export function CompanyProfilePortfolio() {
           })}
         </div>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((project) => (
             <button
               key={project.id}
               type="button"
               onClick={() => setOpenProject(project)}
-              className="group flex flex-col rounded-2xl border border-brand-border bg-white p-6 text-left shadow-card transition-shadow duration-200 hover:shadow-card-hover"
+              className="group flex flex-col border border-[#D6D3C9] bg-white text-left transition-colors hover:border-[#111315]"
             >
-              <div className="relative mb-4 h-36 overflow-hidden rounded-xl bg-slate-900">
-                {project.image ? (
-                  <img
-                    src={project.image}
-                    alt={project.title[lang]}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                ) : (
-                  <div
-                    className="h-full w-full"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(135deg, #1E3A8A 0%, #4C1D95 100%)",
-                    }}
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-                <div className="absolute bottom-3 left-3">
-                  <Badge className="border border-white/20 bg-black/40 text-white backdrop-blur-md">
-                    {projectCategoryLabels[project.category][lang]}
-                  </Badge>
-                </div>
+              <div className="relative h-48 w-full overflow-hidden bg-[#111315]">
+                <img
+                  src={project.image}
+                  alt={project.title[lang]}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
               </div>
-              <h3 className="text-base font-semibold text-brand-navy group-hover:text-brand-blue">
-                {project.title[lang]}
-              </h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-muted">
-                {project.summary[lang]}
-              </p>
-              <div className="mt-3 flex items-center justify-between text-xs text-brand-muted">
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5" aria-hidden />{" "}
-                  {project.location[lang]}
+
+              <div className="flex items-center justify-between border-y border-[#E2E0D8] bg-[#FAF9F6] px-5 py-2.5 text-xs">
+                <span className="font-semibold text-[#065F46]">
+                  {projectCategoryLabels[project.category][lang]}
                 </span>
-                <span className="inline-flex items-center gap-1 font-medium text-brand-blue transition-transform group-hover:translate-x-0.5">
-                  {t.detail}{" "}
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                <span className="font-mono tabular-nums text-[#575D66]">
+                  {project.year}
                 </span>
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                <div>
+                  <h3 className="font-display text-xl font-normal leading-snug text-[#111315] group-hover:text-[#065F46]">
+                    {project.title[lang]}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#2F343A]">
+                    {project.summary[lang]}
+                  </p>
+                </div>
+
+                <div className="mt-5 flex items-center justify-between border-t border-[#E2E0D8] pt-3.5 text-xs">
+                  <span className="inline-flex items-center gap-1.5 text-[#575D66]">
+                    <MapPin className="h-3.5 w-3.5" aria-hidden />
+                    {project.location[lang]}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#065F46]">
+                    {t.detail}
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                  </span>
+                </div>
               </div>
             </button>
           ))}
         </div>
 
         {filtered.length === 0 && (
-          <Card className="mt-8 text-center">
-            <p className="text-base font-semibold text-brand-navy">
+          <div className="mt-8 border border-[#D6D3C9] bg-white p-8 text-center">
+            <p className="font-display text-lg text-[#111315]">
               {t.emptyTitle}
             </p>
-            <p className="mt-2 text-sm text-brand-muted">{t.emptyBody}</p>
-          </Card>
+            <p className="mt-2 text-sm text-[#575D66]">{t.emptyBody}</p>
+          </div>
         )}
       </Container>
 

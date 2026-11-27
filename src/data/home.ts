@@ -95,10 +95,13 @@ export const homeWorkHeader = {
 };
 
 export const homeDeepDiveNote = {
-  eyebrow: { id: "Bedah proyek · Sistem internal", en: "Project deep-dive · Internal system" },
+  eyebrow: {
+    id: "Bedah proyek · Platform klien produksi",
+    en: "Project deep-dive · Production client platform",
+  },
   note: {
-    id: "Catatan: LeadFlow CRM di sini adalah demo portofolio dengan data contoh — untuk menunjukkan cara AppVibe menyusun alur sales internal. Versi produksi selalu disesuaikan dengan workflow bisnis Anda.",
-    en: "Note: LeadFlow CRM here is a portfolio demo with sample data — showing how AppVibe structures an internal sales flow. A production version always follows your business workflow.",
+    id: "Kampus Digital — Digicubes Indonesia × Mitra SR12 KHALIFA adalah platform produksi nyata di sr12inkubatorbisnis.com — lengkap dengan simulasi demo interaktif untuk melihat alur calon mitra, katalog grosir 5 jenjang, SR12 University LMS, dan panel admin.",
+    en: "Kampus Digital — Digicubes Indonesia × Mitra SR12 KHALIFA is a live production platform at sr12inkubatorbisnis.com — paired with an interactive simulation demo covering prospect onboarding, 5-tier wholesale pricing, SR12 University LMS, and the admin ops panel.",
   },
 };
 
@@ -251,10 +254,10 @@ export const projectStatusLabel: Record<string, Localized<string>> = {
   "webinar-landing": { id: "Studio Project", en: "Studio Project" },
   klinik: { id: "Studio Project", en: "Studio Project" },
   properti: { id: "Studio Project", en: "Studio Project" },
-  "lead-dashboard": { id: "Studio Project", en: "Studio Project" },
   littlestar: { id: "Studio Project", en: "Studio Project" },
   lakoku: { id: "Studio Project", en: "Studio Project" },
   "promotor-class": { id: "Studio Project", en: "Studio Project" },
   "zorro-rental": { id: "Studio Project", en: "Studio Project" },
   "fwk-leather": { id: "Studio Project", en: "Studio Project" },
+  "digicubes-sr12": { id: "Client Project", en: "Client Project" },
 };

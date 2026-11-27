@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import {
   ArrowRight,
@@ -10,13 +10,12 @@ import {
 import { formFields, formMessages } from "@/data/demos/properti/form";
 import { whatsappPrefill } from "@/data/demos/properti/whatsapp";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { useLang } from "@/i18n/use-lang";
 import type { Lang } from "@/i18n/types";
+import { serifHeadingStyle } from "@/components/demos/properti/theme";
 
 type FormData = Record<string, string>;
 type FormErrors = Partial<Record<string, string>>;
@@ -57,7 +56,6 @@ const VISIT_PLACEHOLDER =
 const sectionCopy: Record<
   Lang,
   {
-    eyebrow: string;
     title: string;
     subtitle: string;
     bullet1Title: string;
@@ -76,7 +74,6 @@ const sectionCopy: Record<
   }
 > = {
   id: {
-    eyebrow: "Survei Lokasi",
     title: "Jadwalkan kunjungan dan konsultasi awal",
     subtitle:
       "Isi form singkat 7 field — tim GrahaNusa akan menghubungi Anda dalam 1×24 jam kerja dengan konfirmasi slot dan arah menuju lokasi.",
@@ -98,7 +95,6 @@ const sectionCopy: Record<
     another: "Kirim permintaan lain",
   },
   en: {
-    eyebrow: "Site visit",
     title: "Schedule a visit and initial consultation",
     subtitle:
       "Complete a short seven-field form — the GrahaNusa team will contact you within one business day with a confirmed slot and directions.",
@@ -121,12 +117,28 @@ const sectionCopy: Record<
   },
 };
 
-export function PropertiInquiryForm() {
+export function PropertiInquiryForm({
+  preselectedUnit,
+}: {
+  preselectedUnit?: string;
+}) {
   const { lang } = useLang();
   const copy = sectionCopy[lang];
-  const [data, setData] = useState<FormData>(initialData);
+  const [data, setData] = useState<FormData>(() => ({
+    ...initialData,
+    ...(preselectedUnit ? { unit: preselectedUnit } : {}),
+  }));
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (!preselectedUnit) return;
+    const mapped =
+      preselectedUnit === "renovasi-rumah-cendana"
+        ? "renovasi-cendana"
+        : preselectedUnit;
+    setData((prev) => ({ ...prev, unit: mapped }));
+  }, [preselectedUnit]);
 
   const update = (key: string, value: string) => {
     setData((prev) => ({ ...prev, [key]: value }));
@@ -159,28 +171,27 @@ export function PropertiInquiryForm() {
       .replace("[pilih listing]", optionLabelByValue("unit", data.unit, lang) || "-")
       .replace(NEED_PLACEHOLDER, optionLabelByValue("need", data.need, lang) || "-")
       .replace(VISIT_PLACEHOLDER, optionLabelByValue("visit", data.visit, lang) || "-")
-      .replace("[opsional]", data.notes || ""),
+      .replace("[opsional]", data.notes?.trim() || "-"),
   );
 
   return (
     <section
       id="survei"
-      className="section-padding"
-      style={{
-        backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, #ECFDF5 100%)",
-      }}
+      className="border-t border-[#E5E0D5] bg-[#F5F2EC] py-16 sm:py-24"
     >
       <Container>
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-              {copy.eyebrow}
-            </p>
-            <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">{copy.title}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+            <h2
+              style={serifHeadingStyle}
+              className="text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-[#1C1917] sm:text-4xl"
+            >
+              {copy.title}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#57534E] sm:text-base">
               {copy.subtitle}
             </p>
-            <div className="mt-6 space-y-3">
+            <div className="mt-7 divide-y divide-[#E5E0D5] border-y border-[#E5E0D5]">
               <Bullet title={copy.bullet1Title} body={copy.bullet1Body} />
               <Bullet title={copy.bullet2Title} body={copy.bullet2Body} />
               <Bullet title={copy.bullet3Title} body={copy.bullet3Body} />
@@ -200,24 +211,30 @@ export function PropertiInquiryForm() {
                 whatsappUrl={whatsappSummaryUrl}
               />
             ) : (
-              <Card padding="lg" className="shadow-card-hover">
+              <div className="border border-[#E5E0D5] bg-white p-6 sm:p-8">
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   {formFields.map((field) => {
+                    const fieldId = `properti-inquiry-${field.name}`;
                     if (field.type === "select") {
                       return (
                         <div key={field.name}>
-                          <label className="mb-1.5 block text-sm font-medium text-brand-navy">
+                          <label
+                            htmlFor={fieldId}
+                            className="mb-1.5 block text-xs font-semibold text-[#1C1917]"
+                          >
                             {field.label[lang]}{" "}
-                            {field.required && <span className="text-red-500">*</span>}
+                            {field.required && <span className="text-[#7C2D12]">*</span>}
                           </label>
                           <select
+                            id={fieldId}
                             value={data[field.name] ?? ""}
                             onChange={(e) => update(field.name, e.target.value)}
+                            aria-invalid={!!errors[field.name]}
                             className={cn(
-                              "w-full appearance-none rounded-xl border bg-white py-2.5 px-3.5 text-sm text-brand-dark focus:outline-none focus:ring-2",
+                              "w-full border bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1C1917] focus:bg-white focus:outline-none",
                               errors[field.name]
-                                ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-                                : "border-brand-border focus:border-emerald-500 focus:ring-emerald-500/20",
+                                ? "border-[#B91C1C] focus:border-[#B91C1C]"
+                                : "border-[#E5E0D5] focus:border-[#7C2D12]",
                             )}
                           >
                             <option value="">{field.placeholder[lang]}</option>
@@ -228,7 +245,7 @@ export function PropertiInquiryForm() {
                             ))}
                           </select>
                           {errors[field.name] && (
-                            <p className="mt-1 text-xs font-medium text-red-600">
+                            <p className="mt-1 text-xs font-medium text-[#B91C1C]">
                               {errors[field.name]}
                             </p>
                           )}
@@ -238,61 +255,79 @@ export function PropertiInquiryForm() {
                     if (field.type === "textarea") {
                       return (
                         <div key={field.name}>
-                          <label className="mb-1.5 block text-sm font-medium text-brand-navy">
+                          <label
+                            htmlFor={fieldId}
+                            className="mb-1.5 block text-xs font-semibold text-[#1C1917]"
+                          >
                             {field.label[lang]}
                           </label>
                           <textarea
+                            id={fieldId}
                             value={data[field.name] ?? ""}
                             onChange={(e) => update(field.name, e.target.value)}
                             placeholder={field.placeholder[lang]}
                             rows={4}
-                            className="w-full rounded-xl border border-brand-border bg-white py-2.5 px-3.5 text-sm text-brand-dark placeholder:text-brand-muted focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                            className="w-full border border-[#E5E0D5] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#57534E] focus:border-[#7C2D12] focus:bg-white focus:outline-none"
                           />
                           {field.helper && (
-                            <p className="mt-1 text-xs text-brand-muted">{field.helper[lang]}</p>
+                            <p className="mt-1 text-xs text-[#57534E]">
+                              {field.helper[lang]}
+                            </p>
                           )}
                         </div>
                       );
                     }
                     return (
                       <div key={field.name}>
-                        <label className="mb-1.5 block text-sm font-medium text-brand-navy">
+                        <label
+                          htmlFor={fieldId}
+                          className="mb-1.5 block text-xs font-semibold text-[#1C1917]"
+                        >
                           {field.label[lang]}{" "}
-                          {field.required && <span className="text-red-500">*</span>}
+                          {field.required && <span className="text-[#7C2D12]">*</span>}
                         </label>
                         <input
+                          id={fieldId}
                           type={field.type}
                           value={data[field.name] ?? ""}
                           onChange={(e) => update(field.name, e.target.value)}
                           placeholder={field.placeholder[lang]}
+                          aria-invalid={!!errors[field.name]}
                           className={cn(
-                            "w-full rounded-xl border bg-white py-2.5 px-3.5 text-sm text-brand-dark placeholder:text-brand-muted focus:outline-none focus:ring-2",
+                            "w-full border bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#57534E] focus:bg-white focus:outline-none",
                             errors[field.name]
-                              ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-                              : "border-brand-border focus:border-emerald-500 focus:ring-emerald-500/20",
+                              ? "border-[#B91C1C] focus:border-[#B91C1C]"
+                              : "border-[#E5E0D5] focus:border-[#7C2D12]",
                           )}
                         />
                         {field.helper && !errors[field.name] && (
-                          <p className="mt-1 text-xs text-brand-muted">{field.helper[lang]}</p>
+                          <p className="mt-1 text-xs text-[#57534E]">
+                            {field.helper[lang]}
+                          </p>
                         )}
                         {errors[field.name] && (
-                          <p className="mt-1 text-xs font-medium text-red-600">
+                          <p className="mt-1 text-xs font-medium text-[#B91C1C]">
                             {errors[field.name]}
                           </p>
                         )}
                       </div>
                     );
                   })}
-                  <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="inline-flex items-center gap-1.5 text-xs text-brand-muted">
-                      <Shield className="h-3.5 w-3.5" aria-hidden /> {copy.privacy}
+                  <div className="flex flex-col gap-3 border-t border-[#E5E0D5] pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="inline-flex items-center gap-1.5 text-xs text-[#57534E]">
+                      <Shield className="h-3.5 w-3.5 text-[#854D0E]" aria-hidden />
+                      {copy.privacy}
                     </p>
-                    <Button type="submit" size="lg">
-                      <Send className="h-4 w-4" aria-hidden /> {copy.submit}
-                    </Button>
+                    <button
+                      type="submit"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#7C2D12] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1C1917]"
+                    >
+                      <Send className="h-4 w-4" aria-hidden />
+                      {copy.submit}
+                    </button>
                   </div>
                 </form>
-              </Card>
+              </div>
             )}
           </div>
         </div>
@@ -303,13 +338,11 @@ export function PropertiInquiryForm() {
 
 function Bullet({ title, body }: { title: string; body: string }) {
   return (
-    <div className="flex items-start gap-3">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
-        <CheckCircle2 className="h-4 w-4" aria-hidden />
-      </span>
+    <div className="flex items-start gap-3 py-4">
+      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#854D0E]" aria-hidden />
       <div>
-        <p className="text-sm font-semibold text-brand-navy">{title}</p>
-        <p className="mt-0.5 text-xs text-brand-muted">{body}</p>
+        <p className="text-sm font-semibold text-[#1C1917]">{title}</p>
+        <p className="mt-1 text-xs leading-relaxed text-[#57534E]">{body}</p>
       </div>
     </div>
   );
@@ -332,32 +365,35 @@ function SuccessState({
     formFields.map((f) => [f.name, f.label[lang]]),
   );
   return (
-    <Card padding="lg" className="border-emerald-100 bg-emerald-50/40">
-      <div className="flex flex-col items-center text-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg">
-          <CheckCircle2 className="h-8 w-8" aria-hidden />
+    <div className="border border-[#E5E0D5] bg-white p-6 sm:p-8">
+      <div className="flex flex-col items-start">
+        <span className="flex h-12 w-12 items-center justify-center bg-[#1C1917] text-[#F5F2EC]">
+          <CheckCircle2 className="h-6 w-6" aria-hidden />
         </span>
-        <h3 className="mt-5 text-xl font-bold text-brand-navy sm:text-2xl">{copy.successTitle}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-brand-muted sm:text-base">
+        <h3
+          style={serifHeadingStyle}
+          className="mt-4 text-3xl font-normal text-[#1C1917]"
+        >
+          {copy.successTitle}
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-[#57534E] sm:text-base">
           {copy.successBody}
         </p>
       </div>
-      <div className="mt-6 rounded-xl border border-brand-border bg-white p-4">
-        <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-          {copy.summary}
-        </p>
-        <dl className="mt-3 space-y-2 text-sm">
+      <div className="mt-6 border border-[#E5E0D5] bg-[#FAF8F4] p-5">
+        <p className="text-xs font-semibold text-[#1C1917]">{copy.summary}</p>
+        <dl className="mt-3 divide-y divide-[#E5E0D5] text-sm">
           {Object.entries(data)
             .filter(([, v]) => v?.trim())
             .map(([k, v]) => (
               <div
                 key={k}
-                className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3"
+                className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-baseline sm:gap-3"
               >
-                <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted sm:w-36 sm:shrink-0">
+                <dt className="text-xs font-medium text-[#57534E] sm:w-40 sm:shrink-0">
                   {labelByName[k] ?? k}
                 </dt>
-                <dd className="text-sm text-brand-dark">
+                <dd className="text-sm font-medium text-[#1C1917]">
                   {k === "unit" || k === "need" || k === "visit"
                     ? optionLabelByValue(k, v, lang)
                     : v}
@@ -366,15 +402,25 @@ function SuccessState({
             ))}
         </dl>
       </div>
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-        <Button href={whatsappUrl} size="lg">
-          <MessageCircle className="h-5 w-5" aria-hidden /> {copy.continueWa}
-        </Button>
-        <Button variant="secondary" size="lg" onClick={onReset}>
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#7C2D12] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1C1917]"
+        >
+          <MessageCircle className="h-4 w-4" aria-hidden />
+          {copy.continueWa}
+        </a>
+        <button
+          type="button"
+          onClick={onReset}
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 border border-[#1C1917] bg-white px-6 py-3 text-sm font-semibold text-[#1C1917] transition-colors hover:bg-[#F5F2EC]"
+        >
           {copy.another}
           <ArrowRight className="h-4 w-4" aria-hidden />
-        </Button>
+        </button>
       </div>
-    </Card>
+    </div>
   );
 }

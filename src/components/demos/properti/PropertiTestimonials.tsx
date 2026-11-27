@@ -1,26 +1,22 @@
-import { Quote, AlertTriangle } from "lucide-react";
+import { Quote } from "lucide-react";
 import { testimonials } from "@/data/demos/properti/testimonials";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
 import { useLang } from "@/i18n/use-lang";
 import type { Lang } from "@/i18n/types";
+import { serifHeadingStyle } from "@/components/demos/properti/theme";
 
 const sectionCopy: Record<
   Lang,
-  { eyebrow: string; title: string; disclaimerLead: string; disclaimerBody: string; outcome: string }
+  { title: string; disclaimer: string; outcome: string }
 > = {
   id: {
-    eyebrow: "Testimoni Skenario",
-    title: "Situasi yang biasanya terbantu dengan listing online",
-    disclaimerLead: "Cerita klien",
-    disclaimerBody: "— nama dan detail disesuaikan untuk menjaga privasi.",
+    title: "Situasi yang terbantu dengan dokumentasi listing terstruktur",
+    disclaimer: "Cerita klien — nama dan detail disesuaikan untuk menjaga privasi.",
     outcome: "Hasil",
   },
   en: {
-    eyebrow: "Scenario testimonials",
-    title: "Situations online listings typically help with",
-    disclaimerLead: "Client stories",
-    disclaimerBody: "— names and details adapted to protect privacy.",
+    title: "Buyer decisions simplified by structured listing monographs",
+    disclaimer: "Client stories — names and details adapted to protect privacy.",
     outcome: "Outcome",
   },
 };
@@ -30,39 +26,40 @@ export function PropertiTestimonials() {
   const copy = sectionCopy[lang];
 
   return (
-    <section className="section-padding bg-slate-50">
+    <section className="border-t border-[#E5E0D5] bg-white py-16 sm:py-24">
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-            {copy.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">{copy.title}</h2>
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/60 p-3 text-xs text-amber-900 sm:text-sm">
-            <AlertTriangle
-              className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
-              aria-hidden
-            />
-            <p>
-              <span className="font-semibold">{copy.disclaimerLead}</span> {copy.disclaimerBody}
-            </p>
-          </div>
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5E0D5] pb-6">
+          <h2
+            style={serifHeadingStyle}
+            className="max-w-2xl text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-[#1C1917] sm:text-4xl"
+          >
+            {copy.title}
+          </h2>
+          <p className="text-xs text-[#57534E]">{copy.disclaimer}</p>
         </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
           {testimonials.map((t) => (
-            <Card key={t.id} hover className="flex flex-col">
-              <Quote className="h-6 w-6 text-emerald-600/40" aria-hidden />
-              <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-brand-dark sm:text-base">
+            <article
+              key={t.id}
+              className="flex flex-col border border-[#E5E0D5] bg-[#FAF8F4] p-6 sm:p-7"
+            >
+              <Quote className="h-5 w-5 text-[#854D0E]" aria-hidden />
+              <blockquote
+                style={serifHeadingStyle}
+                className="mt-4 flex-1 text-xl font-normal leading-relaxed text-[#1C1917] sm:text-2xl"
+              >
                 &ldquo;{t.quote[lang]}&rdquo;
               </blockquote>
-              <div className="mt-4 rounded-lg border border-emerald-100 bg-emerald-50/60 p-3">
-                <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-                  {copy.outcome}
-                </p>
-                <p className="mt-1 text-sm font-medium text-emerald-900">{t.outcome[lang]}</p>
-              </div>
-              <footer className="mt-4 flex items-center gap-3 border-t border-brand-border pt-4">
+
+              <p className="mt-5 border-t border-[#E5E0D5] pt-3.5 text-xs font-medium text-[#7C2D12]">
+                <span className="font-semibold text-[#1C1917]">{copy.outcome}: </span>
+                {t.outcome[lang]}
+              </p>
+
+              <footer className="mt-4 flex items-center gap-3 pt-1">
                 <span
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0F4C5C] font-mono text-xs text-white"
+                  className="flex h-9 w-9 items-center justify-center bg-[#1C1917] text-xs font-semibold text-[#F5F2EC]"
                   aria-hidden
                 >
                   {t.name
@@ -72,11 +69,11 @@ export function PropertiTestimonials() {
                     .slice(0, 2)}
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-brand-navy">{t.name}</p>
-                  <p className="text-xs text-brand-muted">{t.role[lang]}</p>
+                  <p className="text-sm font-semibold text-[#1C1917]">{t.name}</p>
+                  <p className="text-xs text-[#57534E]">{t.role[lang]}</p>
                 </div>
               </footer>
-            </Card>
+            </article>
           ))}
         </div>
       </Container>

@@ -3,80 +3,1095 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Landing page demo hotel dan villa." />
-  <title>Banyu Boutique Villa — Demo AppVibe Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Banyu Boutique Villa Ubud — Suaka vila privat bernuansa kayu jati dan taman tropis di Pengosekan, Ubud, Bali." />
+  <title>Banyu Boutique Villa Ubud — Sanctuary Privat di Pengosekan, Bali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teak: #18221C;
+      --teak-elev: #223027;
+      --sand: #F4EFE6;
+      --sand-soft: #EAE2D3;
+      --paper: #FDFBF7;
+      --bronze-decor: #8C6239;
+      --bronze-ink: #6D4927;
+      --bronze-light: #E2C9A6;
+      --ink: #18221C;
+      --ink-muted: #47524B;
+      --border: #D9CFC0;
+      --border-strong: #BFB29F;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --shadow: 0 16px 38px rgba(24, 34, 28, 0.1);
+      --radius: 14px;
+      --container: 1220px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scrollbar-color: var(--bronze-ink) var(--sand-soft); scrollbar-width: thin; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    ::selection { background: var(--teak); color: var(--sand); }
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: var(--sand-soft); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--bronze-ink); }
+    :focus-visible { outline: 2px solid var(--bronze-ink); outline-offset: 3px; }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 24px; }
+
+    /* Dark Teak Sanctuary Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--teak);
+      color: var(--sand);
+      border-bottom: 1px solid rgba(244, 239, 230, 0.14);
+    }
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      min-height: 78px;
+    }
+    .nav-side { display: flex; align-items: center; gap: 6px; }
+    .nav-side.right { justify-content: flex-end; }
+    .nav-item {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #D9D2C5;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-item:hover { color: var(--sand); background: rgba(244, 239, 230, 0.08); }
+    .nav-item[aria-current="page"] {
+      color: var(--sand);
+      border-color: rgba(226, 201, 166, 0.5);
+      background: rgba(244, 239, 230, 0.08);
+    }
+    .reserve-pill {
+      background: var(--bronze-ink);
+      color: var(--paper);
+      border: 1px solid var(--bronze-decor);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+    .reserve-pill:hover { background: #5B3B1E; }
+
+    .crest-btn {
+      background: transparent;
+      border: 0;
+      color: var(--sand);
+      text-align: center;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+    .crest-title {
+      font-family: var(--font-display);
+      font-size: 31px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      display: block;
+    }
+    .crest-loc {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze-light);
+      display: block;
+      margin-top: 3px;
+    }
+
+    .mobile-btn {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      background: var(--teak-elev);
+      border: 1px solid rgba(244, 239, 230, 0.24);
+      color: var(--sand);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(24, 34, 28, 0.6); z-index: 60; display: none; }
+    .drawer-backdrop.open { display: block; }
+    .mobile-drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(330px, 88vw);
+      background: var(--teak);
+      color: var(--sand);
+      z-index: 70;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-left: 1px solid rgba(244, 239, 230, 0.15);
+      transform: translateX(100%);
+      transition: transform 0.24s ease;
+      visibility: hidden;
+    }
+    .mobile-drawer.open { transform: translateX(0); visibility: visible; }
+    .drawer-link {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #E0D8CB;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .drawer-link[aria-current="page"] {
+      background: rgba(244, 239, 230, 0.1);
+      color: var(--sand);
+      border-color: rgba(226, 201, 166, 0.4);
+    }
+
+    /* Views */
+    .view { display: none; padding-bottom: 68px; }
+    .view.active { display: block; }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .hero-h1 { font-size: clamp(2.55rem, 5vw, 4.4rem); line-height: 1.03; text-wrap: balance; color: var(--sand); }
+    .hero-h1 em { font-style: italic; color: var(--bronze-light); font-weight: 500; }
+    .section-h2 { font-size: clamp(2rem, 3.2vw, 2.95rem); line-height: 1.1; text-wrap: balance; }
+    .lead { color: var(--ink-muted); font-size: 16.5px; max-width: 60ch; margin: 12px 0 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease;
+    }
+    .btn-bronze { background: var(--bronze-ink); color: var(--paper); border-color: var(--bronze-decor); }
+    .btn-bronze:hover { background: #5B3B1E; }
+    .btn-teak { background: var(--teak); color: var(--sand); border-color: var(--teak); }
+    .btn-teak:hover { background: var(--teak-elev); }
+    .btn-outline { background: var(--paper); color: var(--ink); border-color: var(--border-strong); }
+    .btn-outline:hover { border-color: var(--teak); }
+
+    /* Sanctuary Dark Hero */
+    .sanctuary-hero {
+      background: var(--teak);
+      color: var(--sand);
+      padding: 46px 0 60px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-photo {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 239, 230, 0.18);
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .quick-stay-bar {
+      margin-top: 28px;
+      background: var(--teak-elev);
+      border: 1px solid rgba(244, 239, 230, 0.18);
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+    .quick-stay-bar label { display: block; font-size: 12px; color: var(--bronze-light); margin-bottom: 4px; font-weight: 600; }
+    .quick-input {
+      width: 100%;
+      background: var(--teak);
+      border: 1px solid rgba(244, 239, 230, 0.25);
+      color: var(--sand);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13.5px;
+    }
+
+    /* Triptych Sanctuary Moments */
+    .triptych-band { padding: 58px 0; }
+    .triptych-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .trip-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .trip-img { aspect-ratio: 4 / 3; overflow: hidden; }
+    .trip-img img { width: 100%; height: 100%; object-fit: cover; }
+    .trip-body { padding: 18px; }
+    .trip-body h3 { font-size: 24px; }
+
+    /* Page Banner */
+    .page-banner {
+      background: var(--teak);
+      color: var(--sand);
+      padding: 40px 0 34px;
+    }
+    .page-banner h1 { color: var(--sand); }
+    .page-banner p { color: #D9D2C5; margin: 10px 0 0; max-width: 62ch; }
+
+    /* Koleksi Villa */
+    .season-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 26px 0;
+      padding: 16px 20px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .pill-switch { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-opt {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--sand);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-opt[aria-pressed="true"] { background: var(--teak); border-color: var(--teak); color: var(--sand); }
+
+    .villa-stack { display: flex; flex-direction: column; gap: 22px; }
+    .villa-row-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+    }
+    .villa-row-img { background: var(--sand-soft); min-height: 260px; }
+    .villa-row-img img { width: 100%; height: 100%; object-fit: cover; }
+    .villa-row-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .amenity-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .amenity-list li {
+      font-size: 12.5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--sand-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    /* Dining & Spa */
+    .dining-spa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+      margin-top: 28px;
+    }
+    .menu-ledger {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .menu-item:last-child { border-bottom: 0; }
+
+    /* Panduan Ubud */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .guide-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    /* Reservasi Langsung */
+    .res-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 26px;
+      margin-top: 28px;
+      align-items: start;
+    }
+    .res-panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+    .input, .select, .textarea {
+      background: var(--sand);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 14.5px;
+      min-width: 0;
+    }
+    .addon-check {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .res-receipt {
+      background: var(--teak);
+      color: var(--sand);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .res-receipt h2 { color: var(--sand); font-size: 28px; }
+    .res-ledger { margin: 16px 0; border-top: 1px solid rgba(244, 239, 230, 0.2); }
+    .res-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(244, 239, 230, 0.14);
+      font-size: 14px;
+    }
+    .res-row span { color: #D9D2C5; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--teak);
+      color: var(--sand);
+      padding: 48px 0 28px;
+      border-top: 1px solid rgba(244, 239, 230, 0.14);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 26px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(244, 239, 230, 0.14);
+    }
+    .footer-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #D9D2C5; }
+    .footer-list button { background: transparent; border: 0; padding: 0; color: #D9D2C5; cursor: pointer; text-align: left; }
+    .footer-list button:hover { color: var(--sand); text-decoration: underline; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--teak);
+      color: var(--sand);
+      border: 1px solid var(--bronze-decor);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      z-index: 80;
+      display: none;
+      box-shadow: var(--shadow);
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1040px) {
+      .hero-grid, .res-grid, .dining-spa-grid, .villa-row-card { grid-template-columns: 1fr; }
+      .triptych-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 880px) {
+      .header-grid { grid-template-columns: 1fr auto; }
+      .nav-side { display: none; }
+      .crest-btn { text-align: left; padding-left: 0; }
+      .mobile-btn { display: inline-flex; }
+    }
+    @media (max-width: 640px) {
+      .container { padding-inline: 16px; }
+      .quick-stay-bar, .triptych-grid, .guide-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
-<body class="theme-villa">
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-grid">
+      <nav class="nav-side" aria-label="Navigasi kiri">
+        <button type="button" class="nav-item" data-view="sanctuary" aria-current="page">Sanctuary</button>
+        <button type="button" class="nav-item" data-view="villa">Koleksi Villa</button>
+        <button type="button" class="nav-item" data-view="dining">Dining &amp; Spa</button>
+      </nav>
 
-<section class="resort-hero">
-<header class="site-nav container">
-  <a class="brand" href="index.html">BANYU<span>BOUTIQUE VILLA · UBUD</span></a>
-  <nav class="nav-links"><a href="#services">Villas</a><a href="#amenities">Amenities</a><a href="#reviews">Reviews</a><a href="#galeri">Gallery</a><a href="#contact">Contact</a></nav>
-  <button class="nav-cta demo-action" data-message="Booking direct Banyu Villa dipilih">Book your stay</button>
-</header>
-<div class="container resort-copy"><span class="eyebrow">MADE FOR SLOW, SUNLIT DAYS</span><h1>Stay close to what matters.</h1><p>A small hideaway in Ubud—designed around water, shade, and the luxury of having nowhere else to be.</p><div class="booking-bar"><div><small>Check-in</small><b>Fri, 18 Jul</b></div><div><small>Check-out</small><b>Mon, 21 Jul</b></div><button class="demo-action" data-message="Booking direct Banyu Villa dipilih">Check availability →</button></div></div><div class="resort-shape"></div>
-</section>
-<main><section class="container intro-section"><span class="eyebrow">A SLOWER RHYTHM IN UBUD</span><h2>Not just a room. A little more room to breathe.</h2><p>Mulai pagi di teras, berjalan ke sawah, lalu kembali saat cahaya sore berubah lembut.</p></section><section id="services" class="resort-cards"><div class="container"><div class="experience-head"><h2>Choose your quiet corner.</h2><p>Setiap ruang punya karakter sendiri, tetapi semuanya dibuat untuk membuat Anda ingin tinggal sedikit lebih lama.</p></div><div class="stay-grid"><article class="stay-card"><img src="/images/demo/banyu-villa-pool.webp" alt="Garden Pool Villa" class="stay-bg" loading="lazy" /><div><b>Garden Pool Villa</b><span>Private pool · 1 king bed · 2 guests</span></div></article><article class="stay-card"><img src="/images/demo/banyu-villa-bedroom.webp" alt="River Hideaway" class="stay-bg" loading="lazy" /><div><b>River Hideaway</b><span>River view · outdoor bath · 2 guests</span></div></article><article class="stay-card"><img src="/images/demo/banyu-villa-bathroom.webp" alt="Family Courtyard" class="stay-bg" loading="lazy" /><div><b>Family Courtyard</b><span>2 bedrooms · garden deck · 4 guests</span></div></article></div></div></section><section id="contact" class="container closing-card resort-close"><div><span class="eyebrow">DIRECT BOOKING</span><h2>Pilih tanggal. Biarkan kami menyiapkan sisanya.</h2><p>Tersedia airport pickup, breakfast, dan itinerary ringan sesuai ritme Anda.</p></div><button class="button demo-action" data-message="Booking direct Banyu Villa dipilih">Mulai booking →</button></section></main>
-<section id="amenities" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">INCLUDED IN YOUR STAY</span><h2>Small comforts, done properly.</h2><p>Everything below comes standard — no hidden resort fees, ever.</p></div>
-<div class="x-grid c3">
-<article class="x-card x-reveal"><h3>Infinity pool</h3><p>Spring-water pool facing the valley, cleaned daily at dawn.</p></article>
-<article class="x-card x-reveal x-d1"><h3>Breakfast chef</h3><p>Indonesian and western breakfast cooked to order, 07.00–11.00.</p></article>
-<article class="x-card x-reveal x-d2"><h3>In-villa spa</h3><p>Traditional massage and flower bath arranged in your room.</p></article>
-<article class="x-card x-reveal"><h3>Scooter rental</h3><p>Explore Ubud's back roads — helmets and raincoats included.</p></article>
-<article class="x-card x-reveal x-d1"><h3>Fibre WiFi</h3><p>Stable 200 Mbps in every corner, work-friendly desks in each villa.</p></article>
-<article class="x-card x-reveal x-d2"><h3>Airport transfer</h3><p>Private car from Ngurah Rai with a driver who knows the quiet routes.</p></article>
-</div>
-</div>
-</section>
-<section id="reviews" class="x-section">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">GUEST REVIEWS</span><h4 style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink)"><span class="x-stars">★★★★★</span> 4.9 from 380+ stays</h4><h2>What guests remember most.</h2></div>
-<div class="x-grid c3">
-<article class="x-tcard x-reveal"><span class="x-stars">★★★★★</span><blockquote>“We stayed five nights and barely left. The River Hideaway's outdoor bath at dusk is worth the trip alone. Staff remembered our coffee order by day two.”</blockquote><div class="x-who"><span class="x-avatar">EC</span><div><b>Elena & Chris</b><span>River Hideaway · Melbourne</span></div></div></article>
-<article class="x-tcard x-reveal x-d1"><span class="x-stars">★★★★★</span><blockquote>“Booked direct instead of an OTA and got a free upgrade plus late checkout. The breakfast chef's banana pancakes are dangerous.”</blockquote><div class="x-who"><span class="x-avatar">YT</span><div><b>Yuki Tanaka</b><span>Garden Pool Villa · Osaka</span></div></div></article>
-<article class="x-tcard x-reveal x-d2"><span class="x-stars">★★★★☆</span><blockquote>“Traveling with two kids is usually stressful — here it wasn't. The Family Courtyard gave them space to run while we finally finished a coffee.”</blockquote><div class="x-who"><span class="x-avatar">SA</span><div><b>The Andersen Family</b><span>Family Courtyard · Copenhagen</span></div></div></article>
-</div>
-</div>
-</section>
-<section id="galeri" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">GALLERY</span><h2>A look inside Banyu.</h2><p>The pool, the rooms, and the quiet corners in between.</p></div>
-<div class="x-gallery">
-<figure class="x-reveal"><img src="/images/demo/banyu-villa-pool.webp" alt="Infinity pool at Banyu Villa" loading="lazy"><figcaption>Spring-water infinity pool, facing the valley.</figcaption></figure>
-<figure class="x-reveal x-d1"><img src="/images/demo/banyu-villa-bedroom.webp" alt="Villa bedroom" loading="lazy"><figcaption>Garden Pool Villa — king bed, garden deck.</figcaption></figure>
-<figure class="x-reveal x-d2"><img src="/images/demo/banyu-villa-bathroom.webp" alt="Outdoor bath" loading="lazy"><figcaption>River Hideaway — outdoor bath at dusk.</figcaption></figure>
-</div>
-</div>
-</section>
-<section id="faq" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head center x-reveal"><span class="eyebrow">GOOD TO KNOW</span><h2>Questions before you book.</h2></div>
-<div class="x-faq" data-single>
-<div class="x-item"><button class="x-faq-q" type="button">What are check-in and check-out times?<i>+</i></button><div class="x-faq-a"><div><p>Check-in from 14.00, check-out by 12.00. Early check-in and late checkout are free whenever the villa allows — just ask a day ahead.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Is breakfast included?<i>+</i></button><div class="x-faq-a"><div><p>Yes, cooked-to-order breakfast for all guests is included in every rate, served in your villa between 07.00 and 11.00.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">What is the cancellation policy?<i>+</i></button><div class="x-faq-a"><div><p>Free cancellation up to 7 days before arrival for a full refund. Within 7 days, we hold one night and refund the rest — no questions asked.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Are children welcome?<i>+</i></button><div class="x-faq-a"><div><p>Very much so. The Family Courtyard is designed for it, with a fenced garden deck, kids' pool floats, and child-friendly menu options.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Can you arrange airport pickup?<i>+</i></button><div class="x-faq-a"><div><p>Yes — a private car with driver is Rp450K each way from Ngurah Rai Airport. Share your flight number when booking and we track delays for you.</p></div></div></div>
-</div>
-</div>
-</section>
-<footer class="x-footer">
-<div class="x-wrap">
-<div><a class="brand" href="#">BANYU<span>BOUTIQUE VILLA · UBUD</span></a><p class="x-desc">A small hideaway in Ubud designed around water, shade, and slow mornings.</p></div>
-<div><h4>Explore</h4><ul><li><a href="#services">The villas</a></li><li><a href="#amenities">Amenities</a></li><li><a href="#reviews">Guest reviews</a></li><li><a href="#faq">Good to know</a></li></ul></div>
-<div><h4>Front Desk</h4><ul><li>Open 24 hours · daily</li><li>Concierge via WhatsApp</li><li>Pengosekan Road, Ubud</li></ul></div>
-<div><h4>Contact</h4><ul><li><b>Address</b>Jl. Pengosekan No. 12, Ubud, Bali</li><li><b>WhatsApp</b>+62 813-4455-0190</li><li><b>Email</b>stay@banyuvilla.com</li></ul></div>
-</div>
-<div class="x-bottom"><div class="x-wrap"><p>© 2026 Banyu Boutique Villa. All rights reserved.</p><p class="byline">Website by AppVibe Studio</p></div></div>
-</footer>
-<button class="x-fab demo-action" data-message="Demo chat WhatsApp reservation dibuka" aria-label="Chat via WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M16 .8C7.6.8.8 7.6.8 16c0 2.7.7 5.3 2 7.6L.8 31.2l7.8-2c2.2 1.2 4.7 1.9 7.4 1.9 8.4 0 15.2-6.8 15.2-15.2S24.4.8 16 .8zm0 27.6c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.3 12.3 0 0 1 3.7 16C3.7 9.2 9.2 3.7 16 3.7S28.3 9.2 28.3 16 22.8 28.4 16 28.4zm6.2-9.2c-.3-.2-2-1-2.3-1.1-.3-.1-.6-.2-.8.1-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1a11.5 11.5 0 0 1-5.7-5c-.4-.8.4-.7 1.1-2.2.1-.2.1-.4 0-.6l-1.2-2.9c-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.9 1.6 4.1c.2.3 2.8 4.4 6.9 6.1 2.6 1.1 3.6 1.2 4.9 1 .8-.1 2.5-1 2.8-2 .4-1 .4-1.8.3-2z"/></svg></button>
+      <button type="button" class="crest-btn" data-view="sanctuary" aria-label="Banyu Boutique Villa Ubud">
+        <span class="crest-title">BANYU</span>
+        <span class="crest-loc">Pengosekan · Ubud · Bali</span>
+      </button>
 
-<script src="script.js"></script>
+      <div class="nav-side right">
+        <button type="button" class="nav-item" data-view="panduan">Panduan Ubud</button>
+        <button type="button" class="reserve-pill" data-view="reservasi">Reservasi Langsung</button>
+      </div>
+
+      <button type="button" class="mobile-btn" id="drawer-open" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Navigasi seluler" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(244,239,230,0.16);">
+      <strong style="font-family:var(--font-display);font-size:24px;letter-spacing:0.1em;">BANYU</strong>
+      <button type="button" id="drawer-close" aria-label="Tutup menu" style="background:var(--teak-elev);border:1px solid rgba(244,239,230,0.2);color:var(--sand);border-radius:999px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;">✕</button>
+    </div>
+    <button type="button" class="drawer-link" data-view="sanctuary" aria-current="page">Sanctuary</button>
+    <button type="button" class="drawer-link" data-view="villa">Koleksi Villa</button>
+    <button type="button" class="drawer-link" data-view="dining">Dining &amp; Spa</button>
+    <button type="button" class="drawer-link" data-view="panduan">Panduan Ubud</button>
+    <button type="button" class="drawer-link" data-view="reservasi">Reservasi Langsung</button>
+  </aside>
+
+  <main>
+    <!-- VIEW 1: SANCTUARY -->
+    <section class="view active" id="view-sanctuary" aria-labelledby="sanc-h1">
+      <div class="sanctuary-hero">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-h1" id="sanc-h1">Suaka sunyi berbingkai <em>kayu jati dan aliran subak</em> di Pengosekan.</h1>
+            <p style="color:#D9D2C5;margin:16px 0 0;max-width:52ch;">
+              Hanya 9 unit vila privat yang tersembunyi di balik dinding batu padas Jalan Bisma Selatan – Pengosekan. Setiap pagi diawali suara air irigasi tradisional, sarapan hangat di teras pribadi, dan jarak jalan kaki ke jantung seni Ubud.
+            </p>
+
+            <div class="quick-stay-bar">
+              <div>
+                <label for="quick-checkin">Tanggal Check-in</label>
+                <input id="quick-checkin" class="quick-input tabular" type="date" />
+              </div>
+              <div>
+                <label for="quick-checkout">Tanggal Check-out</label>
+                <input id="quick-checkout" class="quick-input tabular" type="date" />
+              </div>
+              <button type="button" class="btn btn-bronze" id="quick-check-btn">Cek Tarif Menginap</button>
+            </div>
+          </div>
+
+          <div class="hero-photo">
+            <img src="/images/demo/banyu-villa-pool.webp" alt="Kolam renang privat Banyu Boutique Villa dikelilingi taman tropis Pengosekan Ubud" />
+          </div>
+        </div>
+      </div>
+
+      <div class="triptych-band">
+        <div class="container">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
+            <div>
+              <h2 class="section-h2">Pengalaman Menginap yang Terkurasi</h2>
+              <p class="lead">Keuntungan memesan langsung melalui situs resmi Banyu: sarapan harian untuk 2–4 tamu, jamu sore, dan fleksibilitas check-out pukul 14.00 WITA bila tersedia.</p>
+            </div>
+            <button type="button" class="btn btn-teak" data-view="villa">Jelajahi Koleksi Villa</button>
+          </div>
+
+          <div class="triptych-grid">
+            <article class="trip-card">
+              <div class="trip-img"><img src="/images/demo/banyu-villa-hero.webp" alt="Arsitektur paviliun kayu jati Banyu Villa Ubud" /></div>
+              <div class="trip-body">
+                <h3>Paviliun Kayu Jati Reklamasi</h3>
+                <p style="margin:6px 0 0;font-size:14px;color:var(--ink-muted);">Atap sirap ulin peredam hujan tropis dan teras bale untuk menikmati sore tanpa gangguan.</p>
+              </div>
+            </article>
+            <article class="trip-card">
+              <div class="trip-img"><img src="/images/demo/banyu-villa-bedroom.webp" alt="Kamar tidur utama Banyu Villa dengan linen katun organik" /></div>
+              <div class="trip-body">
+                <h3>Linen Katun &amp; Kelambu Halus</h3>
+                <p style="margin:6px 0 0;font-size:14px;color:var(--ink-muted);">Kasur ortopedi king-size, bantal pilihan, dan pengharum ruangan sereh wangi alami.</p>
+              </div>
+            </article>
+            <article class="trip-card">
+              <div class="trip-img"><img src="/images/demo/banyu-villa-bathroom.webp" alt="Kamar mandi batu teraso terbuka dan bak rendam di Banyu Villa" /></div>
+              <div class="trip-body">
+                <h3>Kamar Mandi Batu Teraso</h3>
+                <p style="margin:6px 0 0;font-size:14px;color:var(--ink-muted);">Bak rendam batu pahat dengan garam mandi bunga kamboja dan pancuran taman terbuka.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: KOLEKSI VILLA -->
+    <section class="view" id="view-villa" aria-labelledby="villa-h1">
+      <div class="page-banner">
+        <div class="container">
+          <h1 class="section-h2" id="villa-h1">Koleksi Villa &amp; Tarif Musiman</h1>
+          <p>Seluruh tarif per malam sudah termasuk pajak layanan 21%, sarapan harian, dan teh sore Bali.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="season-bar">
+          <div>
+            <strong style="display:block;">Periode Musim Menginap</strong>
+            <span style="font-size:13px;color:var(--ink-muted);">Bandingkan tarif Musim Tenang (Feb–Mei, Okt–Nov) dan Musim Liburan (Jun–Sep, Des–Jan).</span>
+          </div>
+          <div class="pill-switch" role="group" aria-label="Pilih musim menginap">
+            <button type="button" class="pill-opt" data-season="regular" aria-pressed="true">Musim Tenang</button>
+            <button type="button" class="pill-opt" data-season="peak" aria-pressed="false">Musim Liburan</button>
+          </div>
+        </div>
+
+        <div class="villa-stack" id="villa-stack"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DINING & SPA -->
+    <section class="view" id="view-dining" aria-labelledby="dining-h1">
+      <div class="page-banner">
+        <div class="container">
+          <h1 class="section-h2" id="dining-h1">Dapur Banyu &amp; Taman Air Spa</h1>
+          <p>Sajian lokal dari kebun organik Gianyar dan ritual pijat tradisional Bali yang dapat dinikmati di paviliun pribadi Anda.</p>
+        </div>
+      </div>
+
+      <div class="container dining-spa-grid">
+        <div class="menu-ledger">
+          <h2 style="font-size:30px;margin-bottom:6px;">Menu Dapur Banyu</h2>
+          <p style="margin:0 0 16px;font-size:14px;color:var(--ink-muted);">Tersedia layanan antar ke vila pukul 07.00 – 22.00 WITA tanpa biaya tambahan.</p>
+          <div id="dining-menu"></div>
+        </div>
+
+        <div class="menu-ledger">
+          <h2 style="font-size:30px;margin-bottom:6px;">Ritual Taman Air Spa</h2>
+          <p style="margin:0 0 16px;font-size:14px;color:var(--ink-muted);">Menggunakan minyak kelapa dingin Ubud, boreh rempah hangat, dan bunga segar.</p>
+          <div id="spa-menu"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: PANDUAN UBUD -->
+    <section class="view" id="view-panduan" aria-labelledby="panduan-h1">
+      <div class="page-banner">
+        <div class="container">
+          <h1 class="section-h2" id="panduan-h1">Panduan Sekitar Pengosekan &amp; Eksplorasi Ubud</h1>
+          <p>Jarak tempuh aktual dari gerbang Banyu serta aktivitas budaya pilihan bersama pemandu lokal kami.</p>
+        </div>
+      </div>
+
+      <div class="container guide-grid">
+        <article class="guide-card">
+          <h2 style="font-size:26px;">Jarak Berjalan Kaki &amp; Pusat Ubud</h2>
+          <ul class="tabular" style="padding-left:18px;margin:12px 0 0;display:flex;flex-direction:column;gap:8px;color:var(--ink-muted);">
+            <li><strong style="color:var(--ink);">6 menit jalan kaki</strong> — Mandala Suci Wenara Wana (Monkey Forest)</li>
+            <li><strong style="color:var(--ink);">5 menit berkendara</strong> — Museum Seni Agung Rai (ARMA)</li>
+            <li><strong style="color:var(--ink);">9 menit berkendara</strong> — Puri Saren Agung &amp; Pasar Seni Ubud</li>
+            <li><strong style="color:var(--ink);">14 menit berkendara</strong> — Campuhan Ridge Walk (ideal pukul 06.30 WITA)</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <h2 style="font-size:26px;">Pengalaman Budaya Privat</h2>
+          <ul style="padding-left:18px;margin:12px 0 0;display:flex;flex-direction:column;gap:8px;color:var(--ink-muted);">
+            <li><strong style="color:var(--ink);">Pagi di Sawah Tegalalang (06.30–09.30):</strong> Jalan kaki menyusuri subak sebelum ramai wisatawan, ditutup kopi tubruk Bali.</li>
+            <li><strong style="color:var(--ink);">Melukat di Tirta Empul:</strong> Pendampingan tata cara dan kain kamen lengkap bersama pemandu lokal.</li>
+            <li><strong style="color:var(--ink);">Kelas Memasak Pasar Pagi:</strong> Belanja bumbu basa genep pukul 07.00 dan memasak 4 hidangan di dapur kebun.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 5: RESERVASI LANGSUNG -->
+    <section class="view" id="view-reservasi" aria-labelledby="res-h1">
+      <div class="page-banner">
+        <div class="container">
+          <h1 class="section-h2" id="res-h1">Reservasi Langsung Vila</h1>
+          <p>Hitung total menginap otomatis berdasarkan tanggal check-in, pilih layanan tambahan, dan dapatkan kode konfirmasi instan.</p>
+        </div>
+      </div>
+
+      <div class="container res-grid">
+        <form class="res-panel" id="res-form">
+          <h2 style="font-size:28px;">Detail Menginap</h2>
+
+          <div class="field">
+            <label for="res-villa">Pilihan Villa</label>
+            <select id="res-villa" class="select"></select>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+            <div class="field">
+              <label for="res-checkin">Tanggal Check-in</label>
+              <input id="res-checkin" class="input tabular" type="date" required />
+            </div>
+            <div class="field">
+              <label for="res-checkout">Tanggal Check-out</label>
+              <input id="res-checkout" class="input tabular" type="date" required />
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+            <div class="field">
+              <label for="res-guests">Jumlah Tamu</label>
+              <select id="res-guests" class="select">
+                <option value="2 Dewasa">2 Dewasa</option>
+                <option value="2 Dewasa + 1 Anak">2 Dewasa + 1 Anak</option>
+                <option value="4 Dewasa (Pavilion)">4 Dewasa (Khusus Garden Pavilion)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="res-season">Musim Tarif</label>
+              <select id="res-season" class="select">
+                <option value="regular">Musim Tenang</option>
+                <option value="peak">Musim Liburan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <span style="font-size:13px;font-weight:600;color:var(--ink-muted);">Tambahan Kenyamanan (Opsional)</span>
+            <label class="addon-check" for="addon-airport">
+              <span><input id="addon-airport" type="checkbox" data-addon-price="450000" /> Antar-Jemput Bandara Ngurah Rai (Mobil Privat)</span>
+              <strong class="tabular">Rp 450.000</strong>
+            </label>
+            <label class="addon-check" for="addon-floating">
+              <span><input id="addon-floating" type="checkbox" data-addon-price="320000" /> Floating Breakfast di Kolam Pribadi</span>
+              <strong class="tabular">Rp 320.000</strong>
+            </label>
+            <label class="addon-check" for="addon-spa">
+              <span><input id="addon-spa" type="checkbox" data-addon-price="1450000" /> Ritual Spa Pasangan 90 Menit (In-Villa)</span>
+              <strong class="tabular">Rp 1.450.000</strong>
+            </label>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+            <div class="field">
+              <label for="res-name">Nama Tamu Utama</label>
+              <input id="res-name" class="input" type="text" placeholder="Contoh: Raditya Mahendra" required />
+            </div>
+            <div class="field">
+              <label for="res-phone">Nomor WhatsApp</label>
+              <input id="res-phone" class="input tabular" type="tel" placeholder="0812-xxxx-xxxx" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-bronze" style="width:100%;">Terbitkan Kode Konfirmasi Menginap</button>
+        </form>
+
+        <aside class="res-receipt" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2>Ringkasan Menginap</h2>
+            <span id="res-code" class="tabular" style="background:var(--bronze-light);color:var(--teak);padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:700;">Draf Reservasi</span>
+          </div>
+
+          <div class="res-ledger tabular" id="res-summary"></div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a id="res-wa-link" class="btn btn-bronze" href="#" target="_blank" rel="noopener noreferrer">Konfirmasi ke Butler via WhatsApp</a>
+            <button type="button" id="res-copy-btn" class="btn btn-outline" style="background:transparent;color:var(--sand);border-color:rgba(244,239,230,0.35);">Salin Rincian Reservasi</button>
+          </div>
+
+          <p style="margin:14px 0 0;font-size:13px;color:#D9D2C5;">
+            Check-in pukul 15.00 WITA · Check-out pukul 12.00 WITA. Pembatalan gratis hingga 7 hari sebelum kedatangan.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--font-display);font-size:28px;letter-spacing:0.1em;">BANYU</strong>
+          <p style="margin:8px 0 0;font-size:14px;color:#D9D2C5;max-width:34ch;">
+            Suaka vila butik berarsitektur kayu jati dan batu alam Bali di jantung Pengosekan, Ubud.
+          </p>
+        </div>
+        <div>
+          <strong style="display:block;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">Navigasi</strong>
+          <ul class="footer-list">
+            <li><button type="button" data-view="sanctuary">Sanctuary</button></li>
+            <li><button type="button" data-view="villa">Koleksi Villa</button></li>
+            <li><button type="button" data-view="dining">Dining &amp; Spa</button></li>
+            <li><button type="button" data-view="panduan">Panduan Ubud</button></li>
+            <li><button type="button" data-view="reservasi">Reservasi Langsung</button></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">Alamat &amp; Concierge</strong>
+          <ul class="footer-list tabular">
+            <li>Jl. Raya Pengosekan No. 88, Ubud, Gianyar, Bali 80571</li>
+            <li>WhatsApp Concierge: +62 811-3990-7120</li>
+            <li>Email: stay@banyuvillaubud.com</li>
+          </ul>
+        </div>
+      </div>
+      <div style="padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#C2B9AA;">
+        <span>&copy; 2026 Banyu Boutique Villa Ubud.</span>
+        <span>Pengosekan · Ubud · Bali</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const VILLAS = [
+        {
+          id: 'banyu-pool',
+          name: 'Banyu Pool Villa (1 Bedroom)',
+          area: '145 m²',
+          cap: '2 Dewasa (+1 Anak)',
+          regular: 3450000,
+          peak: 4150000,
+          img: '/images/demo/banyu-villa-pool.webp',
+          desc: 'Vila satu kamar utama dengan kolam renang plunge privat sepanjang 7 meter menghadap taman pakis dan saluran air subak.',
+          amenities: ['Kolam Renang Privat', 'Bak Rendam Batu Teraso', 'Bale Santai Jati', 'Mesin Espresso & Teh Bali']
+        },
+        {
+          id: 'lumbung-suite',
+          name: 'Lumbung Suite (2-Storey Timber)',
+          area: '110 m²',
+          cap: '2 Dewasa',
+          regular: 2450000,
+          peak: 2950000,
+          img: '/images/demo/banyu-villa-bedroom.webp',
+          desc: 'Terinspirasi lumbung padi Bali dua lantai dengan ruang duduk semi-terbuka di bawah dan kamar tidur berplafon kayu tinggi di atas.',
+          amenities: ['Balkon Puncak Kanopi', 'Pancuran Taman Terbuka', 'Meja Tulis Jati', 'Speaker Akustik Kamar']
+        },
+        {
+          id: 'garden-pavilion',
+          name: 'Garden Pavilion Residence (2 Bedroom)',
+          area: '240 m²',
+          cap: '4 Dewasa (+2 Anak)',
+          regular: 5800000,
+          peak: 6900000,
+          img: '/images/demo/banyu-villa-hero.webp',
+          desc: 'Dua paviliun kamar tidur terpisah yang dihubungkan dek kolam renang 10 meter dan paviliun makan keluarga beratap sirap.',
+          amenities: ['Kolam Renang 10 Meter', '2 Kamar Mandi Terbuka', 'Paviliun Makan Pribadi', 'Layanan Butler Khusus']
+        }
+      ];
+
+      const DINING = [
+        { name: 'Bebek Betutu Pengosekan (Setengah Ekor)', desc: 'Dimasak lambat 8 jam dengan bumbu basa genep, sambal matah, dan urap pakis.', price: 245000 },
+        { name: 'Ikan Bakar Jimbaran & Plecing Kangkung', desc: 'Fillet kakap merah panggang batok kelapa dengan sambal tomat segar.', price: 210000 },
+        { name: 'Nasi Campur Organik Kebun Banyu', desc: 'Tahu tempe bacem, sate lilit ikan laut, lawar nangka muda, dan nasi merah.', price: 165000 },
+        { name: 'Kolak Pisang Gula Aren & Kopi Kintamani', desc: 'Sajian sore hangat dengan santan peras segar dan jahe merah.', price: 95000 }
+      ];
+
+      const SPA = [
+        { name: 'Banyu Boreh Balinese Massage (90 Menit)', desc: 'Pijat relaksasi tekanan sedang dipadu lulur rempah hangat khas Bali.', price: 680000 },
+        { name: 'Warm River Stone Therapy (90 Menit)', desc: 'Batu sungai hangat untuk mengurai ketegangan bahu dan punggung pasca penerbangan.', price: 790000 },
+        { name: 'Ritual Spa Pasangan di Vila (90 Menit)', desc: 'Sesi berdua lengkap dengan mandi bunga kamboja dan teh jahe sereh.', price: 1450000 },
+        { name: 'Herbal Recovery Facial (60 Menit)', desc: 'Perawatan wajah lembut menggunakan ekstrak lidah buaya, madu hutan, dan timun.', price: 540000 }
+      ];
+
+      let currentSeason = 'regular';
+      let confirmedCode = null;
+      const formatIDR = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000);
+      }
+
+      // Navigation & Drawer
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const openBtn = document.getElementById('drawer-open');
+      const closeBtn = document.getElementById('drawer-close');
+      function setDrawer(open) {
+        drawer.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        openBtn.setAttribute('aria-expanded', String(open));
+        if (open) closeBtn.focus();
+      }
+      openBtn.addEventListener('click', () => setDrawer(true));
+      closeBtn.addEventListener('click', () => setDrawer(false));
+      backdrop.addEventListener('click', () => setDrawer(false));
+
+      function switchView(v) {
+        if (!['sanctuary', 'villa', 'dining', 'panduan', 'reservasi'].includes(v)) return;
+        document.querySelectorAll('.view').forEach((el) => el.classList.toggle('active', el.id === 'view-' + v));
+        document.querySelectorAll('[data-view]').forEach((b) => {
+          if (b.classList.contains('nav-item') || b.classList.contains('drawer-link')) {
+            b.setAttribute('aria-current', b.dataset.view === v ? 'page' : 'false');
+          }
+        });
+        setDrawer(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('[data-view]').forEach((el) => el.addEventListener('click', () => switchView(el.dataset.view)));
+
+      // Quick Stay Bar dates
+      const today = new Date();
+      const d1 = new Date(today.getTime() + 86400000 * 3).toISOString().split('T')[0];
+      const d2 = new Date(today.getTime() + 86400000 * 5).toISOString().split('T')[0];
+      const qIn = document.getElementById('quick-checkin');
+      const qOut = document.getElementById('quick-checkout');
+      qIn.min = today.toISOString().split('T')[0];
+      qIn.value = d1;
+      qOut.min = d1;
+      qOut.value = d2;
+
+      document.getElementById('quick-check-btn').addEventListener('click', () => {
+        document.getElementById('res-checkin').value = qIn.value;
+        document.getElementById('res-checkout').value = qOut.value > qIn.value ? qOut.value : qIn.value;
+        renderReservation();
+        switchView('reservasi');
+      });
+
+      // Villas Render
+      function renderVillas() {
+        document.getElementById('villa-stack').innerHTML = VILLAS.map((v) => {
+          const rate = currentSeason === 'peak' ? v.peak : v.regular;
+          return `
+            <article class="villa-row-card">
+              <div class="villa-row-img"><img src="${v.img}" alt="${v.name}" /></div>
+              <div class="villa-row-body">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+                    <h2 style="font-size:32px;">${v.name}</h2>
+                    <span class="tabular" style="font-size:13.5px;color:var(--ink-muted);font-weight:600;">${v.area} · ${v.cap}</span>
+                  </div>
+                  <p style="margin:8px 0 14px;color:var(--ink-muted);">${v.desc}</p>
+                  <ul class="amenity-list">${v.amenities.map((a) => `<li>${a}</li>`).join('')}</ul>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--border);">
+                  <div class="tabular">
+                    <strong style="font-size:22px;color:var(--bronze-ink);">${formatIDR(rate)}</strong>
+                    <span style="font-size:13px;color:var(--ink-muted);"> / malam (net termasuk sarapan)</span>
+                  </div>
+                  <button type="button" class="btn btn-teak" data-pick-villa="${v.id}">Reservasi Villa Ini</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('[data-pick-villa]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.getElementById('res-villa').value = btn.dataset.pickVilla;
+            document.getElementById('res-season').value = currentSeason;
+            renderReservation();
+            switchView('reservasi');
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-season]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentSeason = btn.dataset.season;
+          document.querySelectorAll('[data-season]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderVillas();
+        });
+      });
+
+      // Dining & Spa Render
+      document.getElementById('dining-menu').innerHTML = DINING.map((m) => `
+        <div class="menu-item">
+          <div>
+            <strong style="display:block;font-size:15.5px;">${m.name}</strong>
+            <span style="font-size:13.5px;color:var(--ink-muted);">${m.desc}</span>
+          </div>
+          <strong class="tabular" style="white-space:nowrap;color:var(--bronze-ink);">${formatIDR(m.price)}</strong>
+        </div>
+      `).join('');
+
+      document.getElementById('spa-menu').innerHTML = SPA.map((s) => `
+        <div class="menu-item">
+          <div>
+            <strong style="display:block;font-size:15.5px;">${s.name}</strong>
+            <span style="font-size:13.5px;color:var(--ink-muted);">${s.desc}</span>
+          </div>
+          <strong class="tabular" style="white-space:nowrap;color:var(--bronze-ink);">${formatIDR(s.price)}</strong>
+        </div>
+      `).join('');
+
+      // Reservation Calculator
+      const resVilla = document.getElementById('res-villa');
+      resVilla.innerHTML = VILLAS.map((v) => `<option value="${v.id}">${v.name}</option>`).join('');
+      const resIn = document.getElementById('res-checkin');
+      const resOut = document.getElementById('res-checkout');
+      resIn.min = today.toISOString().split('T')[0];
+      resIn.value = d1;
+      resOut.min = d1;
+      resOut.value = d2;
+
+      function getReservationData() {
+        const villa = VILLAS.find((v) => v.id === resVilla.value) || VILLAS[0];
+        const season = document.getElementById('res-season').value;
+        const rate = season === 'peak' ? villa.peak : villa.regular;
+
+        const t1 = new Date(resIn.value || d1);
+        const t2 = new Date(resOut.value || d2);
+        let nights = Math.round((t2 - t1) / 86400000);
+        if (!Number.isFinite(nights) || nights < 1) nights = 1;
+
+        let addonsTotal = 0;
+        const addonLabels = [];
+        document.querySelectorAll('[data-addon-price]').forEach((cb) => {
+          if (cb.checked) {
+            addonsTotal += Number(cb.dataset.addonPrice);
+            addonLabels.push(cb.parentElement.textContent.trim());
+          }
+        });
+
+        const roomTotal = rate * nights;
+        const grandTotal = roomTotal + addonsTotal;
+
+        return {
+          villa,
+          seasonLabel: season === 'peak' ? 'Musim Liburan' : 'Musim Tenang',
+          rate,
+          nights,
+          checkin: resIn.value || d1,
+          checkout: resOut.value || d2,
+          guests: document.getElementById('res-guests').value,
+          addonsTotal,
+          addonLabels,
+          roomTotal,
+          grandTotal,
+          name: document.getElementById('res-name').value.trim() || 'Belum diisi',
+          phone: document.getElementById('res-phone').value.trim() || 'Belum diisi'
+        };
+      }
+
+      function renderReservation() {
+        const r = getReservationData();
+        const code = confirmedCode || 'Draf Reservasi';
+        document.getElementById('res-code').textContent = code;
+        document.getElementById('res-summary').innerHTML = `
+          <div class="res-row"><span>Villa</span><strong>${r.villa.name}</strong></div>
+          <div class="res-row"><span>Tanggal</span><strong>${r.checkin} s/d ${r.checkout} (${r.nights} Malam)</strong></div>
+          <div class="res-row"><span>Tamu</span><strong>${r.guests} · ${r.name}</strong></div>
+          <div class="res-row"><span>Tarif Kamar (${r.seasonLabel})</span><strong>${formatIDR(r.roomTotal)}</strong></div>
+          <div class="res-row"><span>Layanan Tambahan</span><strong>${formatIDR(r.addonsTotal)}</strong></div>
+          <div class="res-row" style="border-bottom:0;font-size:17px;"><span>Total Menginap</span><strong style="color:var(--bronze-light);">${formatIDR(r.grandTotal)}</strong></div>
+        `;
+
+        const waMsg = [
+          `Om Swastiastu Concierge Banyu Villa Ubud, saya ingin konfirmasi reservasi:`,
+          `Kode: ${code}`,
+          `Villa: ${r.villa.name}`,
+          `Check-in/out: ${r.checkin} – ${r.checkout} (${r.nights} malam)`,
+          `Tamu: ${r.name} (${r.phone}) · ${r.guests}`,
+          r.addonLabels.length ? `Tambahan: ${r.addonLabels.join(', ')}` : '',
+          `Total Estimasi: ${formatIDR(r.grandTotal)}`
+        ].filter(Boolean).join('\n');
+        document.getElementById('res-wa-link').href = 'https://wa.me/6281139907120?text=' + encodeURIComponent(waMsg);
+      }
+
+      ['res-villa', 'res-checkin', 'res-checkout', 'res-guests', 'res-season', 'res-name', 'res-phone', 'addon-airport', 'addon-floating', 'addon-spa'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderReservation);
+        document.getElementById(id).addEventListener('change', renderReservation);
+      });
+
+      document.getElementById('res-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        confirmedCode = 'BNY-UBD-' + Math.floor(1000 + Math.random() * 9000);
+        renderReservation();
+        showToast('Kode konfirmasi ' + confirmedCode + ' siap dikirim ke concierge.');
+      });
+
+      document.getElementById('res-copy-btn').addEventListener('click', async () => {
+        const r = getReservationData();
+        const txt = `Banyu Villa Ubud | ${confirmedCode || 'Draf'} | ${r.villa.name} | ${r.checkin} - ${r.checkout} (${r.nights} malam) | Total ${formatIDR(r.grandTotal)}`;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('Rincian reservasi disalin.');
+        } catch {
+          showToast('Silakan kirim rincian langsung melalui tombol WhatsApp.');
+        }
+      });
+
+      // Init
+      renderVillas();
+      renderReservation();
+    })();
+  </script>
 </body>
 </html>

@@ -1,14 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, MessageCircle } from "lucide-react";
+import { ArrowLeft, BookOpen, Compass, X } from "lucide-react";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { getPortfolioBySlug } from "@/lib/portfolio";
 import { applyPageMeta } from "@/lib/seo";
 import { routes } from "@/lib/routes";
-import {
-  buildWhatsAppUrl,
-  getDemoMessage,
-} from "@/lib/whatsapp";
 import { useLang } from "@/i18n/use-lang";
 
 const FILENAMES: Record<string, string> = {
@@ -22,16 +18,21 @@ const FILENAMES: Record<string, string> = {
   "satria-print": "08-satria-print.html",
   "kopi-pagi": "09-kopi-pagi.html",
   "mitra-legal": "10-mitra-legal.html",
+  littlestar: "11-littlestar.html",
+  lakoku: "12-lakoku.html",
+  "promotor-class": "13-promotor-class.html",
+  "zorro-rental": "14-zorro-rental.html",
+  "fwk-leather": "15-fwk-leather.html",
+  "digicubes-sr12": "digicubes-sr12.html",
 };
 
 export function StaticDemoPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { lang, dict } = useLang();
+  const { lang } = useLang();
+  const [pillCollapsed, setPillCollapsed] = useState(false);
 
   const item = slug ? getPortfolioBySlug(slug) : undefined;
   const htmlFile = slug ? FILENAMES[slug] : undefined;
-  const title = item?.title[lang] ?? slug ?? "Demo";
-  const whatsappUrl = buildWhatsAppUrl(getDemoMessage(lang, title));
 
   useEffect(() => {
     if (item) {
@@ -53,55 +54,77 @@ export function StaticDemoPage() {
     return <NotFoundPage />;
   }
 
-  const banner =
+  const labels =
     lang === "id"
       ? {
-          body: "Desain & pengembangan oleh AppVibe Studio",
-          back: "Semua demo",
-          consult: "Diskusi proyek serupa",
+          back: "Portfolio",
+          caseStudy: "Studi Kasus",
+          collapse: "Tutup panel navigasi",
+          expand: "Tampilkan navigasi AppVibe",
         }
       : {
-          body: "Design & development by AppVibe Studio",
-          back: "All demos",
-          consult: "Discuss a similar project",
+          back: "Portfolio",
+          caseStudy: "Case Study",
+          collapse: "Hide navigation pill",
+          expand: "Show AppVibe navigation",
         };
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-white">
-      <div className="shrink-0 border-b border-av-dark-border bg-av-ink px-3 py-2.5 text-av-dark-body sm:px-4">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
-          <p className="min-w-0 flex-1 truncate text-xs sm:text-sm">
-            <span className="font-semibold text-white">AppVibe Studio</span>
-            {" — "}
-            {banner.body}
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              to={routes.demo(lang)}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded border border-av-dark-border px-2.5 py-1.5 text-xs font-medium text-av-dark-body hover:text-white"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
-              {banner.back}
-            </Link>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1 rounded bg-av-canvas px-2.5 py-1.5 text-xs font-semibold text-av-ink"
-            >
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden />
-              {banner.consult}
-            </a>
-          </div>
-        </div>
-      </div>
+    <div className="fixed inset-0 z-[60] bg-white">
       <iframe
         src={`/demo-pages/${htmlFile}`}
-        className="min-h-0 w-full flex-1 border-0"
+        className="h-full w-full border-0"
         title={item?.title[lang] ?? slug}
       />
-      {/* keep dict reference for future i18n of banner */}
-      <span className="sr-only">{dict.common.demo.bannerTitle}</span>
+
+      <div data-appvibe-pill="" className="appvibe-return-pill fixed bottom-4 left-4 z-50">
+        {pillCollapsed ? (
+          <button
+            type="button"
+            onClick={() => setPillCollapsed(false)}
+            aria-label={labels.expand}
+            title={labels.expand}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-av-dark-border bg-av-ink/90 text-white shadow-lg backdrop-blur-md transition-transform hover:scale-105"
+          >
+            <Compass className="h-4 w-4" aria-hidden />
+          </button>
+        ) : (
+          <div
+            role="navigation"
+            aria-label={labels.expand}
+            className="inline-flex items-center gap-1 rounded-full border border-av-dark-border bg-av-ink/90 p-1 text-xs font-medium text-white shadow-lg backdrop-blur-md"
+          >
+            <Link
+              to={routes.portfolio(lang)}
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 py-1 text-av-dark-body transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+              {labels.back}
+            </Link>
+            {item && (
+              <>
+                <span className="h-3.5 w-px bg-av-dark-border" aria-hidden />
+                <Link
+                  to={routes.portfolioDetail(lang, item.slug)}
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 py-1 text-av-dark-body transition-colors hover:bg-white/10 hover:text-white"
+                >
+                  <BookOpen className="h-3.5 w-3.5" aria-hidden />
+                  {labels.caseStudy}
+                </Link>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={() => setPillCollapsed(true)}
+              aria-label={labels.collapse}
+              title={labels.collapse}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-av-dark-muted transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden />
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

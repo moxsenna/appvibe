@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
-import { routes } from "@/lib/routes";
+import { routes, resolveRoute } from "@/lib/routes";
+import { getPortfolioBySlug } from "@/lib/portfolio";
 import { cn } from "@/lib/cn";
 import { useLang } from "@/i18n/use-lang";
 
 type AppVibeDemoBannerProps = {
   variant?: "inline" | "section";
+  slug?: string;
   title?: string;
   description?: string;
   className?: string;
@@ -19,9 +21,22 @@ type AppVibeDemoBannerProps = {
  */
 export function AppVibeDemoBanner({
   variant = "inline",
+  slug,
   className,
 }: AppVibeDemoBannerProps) {
   const { lang } = useLang();
+  const location = useLocation();
+  const resolved = resolveRoute(location.pathname);
+  const candidateSlug =
+    slug ??
+    (resolved && "slug" in resolved && resolved.key === "demoDetail"
+      ? resolved.slug
+      : undefined);
+  const hasCaseStudy = Boolean(candidateSlug && getPortfolioBySlug(candidateSlug));
+  const caseStudyPath =
+    hasCaseStudy && candidateSlug
+      ? routes.portfolioDetail(lang, candidateSlug)
+      : routes.portfolio(lang);
 
   const credit =
     lang === "id"
@@ -46,7 +61,7 @@ export function AppVibeDemoBanner({
   const links = (
     <div className="flex items-center gap-5 text-sm font-medium">
       <Link
-        to={routes.portfolio(lang)}
+        to={caseStudyPath}
         className="inline-flex min-h-[44px] items-center text-av-ink transition-colors hover:text-av-signal"
       >
         {credit.caseStudy}

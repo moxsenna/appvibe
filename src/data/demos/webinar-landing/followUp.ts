@@ -9,87 +9,87 @@ export type FollowUpStep = {
 
 export const followUpSteps: FollowUpStep[] = [
   {
-    number: "1",
+    number: "01",
     title: {
-      id: "Submit form pendaftaran",
-      en: "Submit the registration form",
+      id: "Pilih tier tiket & terbitkan E-Ticket instan",
+      en: "Select ticket tier & issue instant E-Ticket",
     },
-    timing: { id: "Sekarang", en: "Now" },
+    timing: { id: "Real-time", en: "Real-time" },
     description: {
-      id: "Isi 6 field form (nama, WhatsApp, email, domisili, status, pertanyaan). Setelah submit, halaman sukses akan muncul dengan ringkasan data dan CTA WhatsApp untuk konfirmasi.",
-      en: "Complete six fields (name, WhatsApp, email, city, status, question). After submit, a success view shows your summary and a WhatsApp confirmation CTA.",
+      id: "Pilih Gratis Live, VIP, atau Corporate Team, lengkapi data peserta termasuk domisili, dan kode E-Ticket SKP-AI langsung muncul di layar.",
+      en: "Pick Free Live, VIP, or Corporate Team, complete attendee details including city, and receive your instant SKP-AI E-Ticket code.",
     },
   },
   {
-    number: "2",
+    number: "02",
     title: {
-      id: "Konfirmasi via WhatsApp",
-      en: "Confirm via WhatsApp",
+      id: "Konfirmasi slot & invoice via WhatsApp",
+      en: "Confirm seat & invoice via WhatsApp",
     },
-    timing: { id: "1–2 jam setelah submit", en: "1–2 hours after submit" },
+    timing: { id: "< 15 menit", en: "< 15 min" },
     description: {
-      id: "Anda akan menerima pesan WhatsApp dari tim SkillPath Studio untuk konfirmasi slot. Balas 'OKE' untuk finalisasi, atau tanya apa pun via chat.",
-      en: "SkillPath Studio will message you on WhatsApp to confirm your seat. Reply OK to finalize or ask anything in chat.",
+      id: "Klik tombol konfirmasi WhatsApp dengan pesan terisi otomatis. Untuk VIP & Corporate, panitia mengirimkan detail pembayaran dan invoice resmi.",
+      en: "Click the pre-filled WhatsApp confirmation button. For VIP & Corporate tiers, our team shares payment instructions and an official invoice.",
     },
   },
   {
-    number: "3",
+    number: "03",
     title: {
-      id: "Reminder H-1",
-      en: "Day-before reminder",
+      id: "Pengiriman link Zoom & Kanvas Audit",
+      en: "Zoom link & Audit Canvas delivery",
     },
     timing: {
-      id: "Jumat, 20 Juni 2026 · 12.00 WIB",
-      en: "Friday, 20 June 2026 · 12:00 PM WIB",
+      id: "H-1 · Jumat 12.00 WIB",
+      en: "D-1 · Fri 12:00 PM WIB",
     },
     description: {
-      id: "Pesan berisi link Zoom, rundown acara, dan tips teknis (install Zoom, cek audio/video). Plus bonus Checklist Minat Skill Digital langsung dikirim.",
-      en: "Message with Zoom link, rundown, and tech tips (install Zoom, check audio/video). Digital Skills Interest Checklist bonus sent.",
+      id: "Link ruang Zoom, rundown 6 sesi, dan Kanvas Audit Otomasi dikirim agar Anda bisa menyiapkan 1–2 studi kasus tim sebelum kelas dimulai.",
+      en: "Your Zoom link, 6-module rundown, and Automation Audit Canvas arrive so you can prepare 1–2 team workflows ahead of class.",
     },
   },
   {
-    number: "4",
+    number: "04",
     title: {
-      id: "Reminder H-1 jam",
-      en: "One-hour reminder",
+      id: "Pengingat 60 menit sebelum panggung dibuka",
+      en: "60-minute pre-stage reminder",
     },
     timing: {
-      id: "Sabtu, 21 Juni 2026 · 18.00 WIB",
-      en: "Saturday, 21 June 2026 · 6:00 PM WIB",
+      id: "Sabtu · 18.00 WIB",
+      en: "Saturday · 6:00 PM WIB",
     },
     description: {
-      id: "Reminder 1 jam sebelum acara. Bonus Template Roadmap 30 Hari dikirim via WhatsApp agar Anda bisa langsung pakai saat webinar.",
-      en: "Reminder one hour before start. 30-Day Roadmap template sent on WhatsApp for use during the webinar.",
+      id: "Notifikasi singkat via WhatsApp lengkap dengan link ruang Zoom langsung dan panduan teknis singkat.",
+      en: "A concise WhatsApp reminder with your direct Zoom room link and quick audio/workspace setup notes.",
     },
   },
   {
-    number: "5",
+    number: "05",
     title: {
-      id: "Acara webinar berlangsung",
-      en: "Live webinar",
+      id: "Sesi Live Masterclass & Bedah Kasus",
+      en: "Live Masterclass & Case Clinic",
     },
     timing: {
-      id: "Sabtu, 21 Juni 2026 · 19.00 WIB",
-      en: "Saturday, 21 June 2026 · 7:00 PM WIB",
+      id: "Sabtu · 19.00–21.30 WIB",
+      en: "Saturday · 7:00–9:30 PM WIB",
     },
     description: {
-      id: "Webinar 2 jam via Zoom. Sesi Q&A di 30 menit terakhir. Sisa slot, bonus Panduan Diskusi Orang Tua, dan daftar Platform Belajar Terkurasi dikirim setelah acara.",
-      en: "Two hours on Zoom with 30 minutes of Q&A. Remaining bonuses (parent guide, platform list) sent after the session.",
+      id: "2,5 jam praktik langsung bersama Alif Pratama dan Dina Kartika membedah SOP, konten brand voice, pipeline WhatsApp, dan Q&A terbuka.",
+      en: "2.5 hours of live walkthroughs with Alif Pratama and Dina Kartika covering SOPs, brand voice, WhatsApp pipelines, and open Q&A.",
     },
   },
   {
-    number: "6",
+    number: "06",
     title: {
-      id: "Follow-up setelah webinar",
-      en: "Post-webinar follow-up",
+      id: "Distribusi Rekaman HD & Pustaka 25 Prompt",
+      en: "HD Replay & 25-Prompt Library unlock",
     },
     timing: {
-      id: "Minggu, 22 Juni 2026",
-      en: "Sunday, 22 June 2026",
+      id: "H+1 · Minggu 10.00 WIB",
+      en: "D+1 · Sun 10:00 AM WIB",
     },
     description: {
-      id: "Link rekaman webinar dikirim ke semua peserta (hadir maupun tidak). Plus ringkasan Q&A dan info program mentoring lanjutan (opsional, tidak memaksa).",
-      en: "Recording link for all registrants. Q&A summary and optional mentoring program info—no obligation.",
+      id: "Ringkasan slide PDF dikirim ke seluruh peserta; rekaman HD, transkrip, Notion prompt kit, dan jadwal klinik tim dibuka untuk VIP & Corporate.",
+      en: "Summary slides go to all attendees; HD replay, full transcripts, Notion prompt kit, and team clinic scheduling unlock for VIP & Corporate.",
     },
   },
 ];

@@ -92,6 +92,15 @@ export function DemoIndexPage() {
     [filteredItems],
   );
 
+  const interactiveTotal = useMemo(
+    () => demos.filter((d) => d.kind === "interactive").length,
+    [],
+  );
+  const templateTotal = useMemo(
+    () => demos.filter((d) => d.kind === "template").length,
+    [],
+  );
+
   const whatsappUrl = buildWhatsAppUrl(getDefaultConsultationMessage(lang));
   const faqItems = lang === "id" ? FAQ_ID : FAQ_EN;
 
@@ -128,16 +137,16 @@ export function DemoIndexPage() {
       <section id="demo-list" className="border-t border-av-border scroll-mt-20">
         <Container className="py-14 lg:py-20">
           <SectionHeader
-            eyebrow={lang === "id" ? "Etalase Demo" : "Demo Catalogue"}
+            eyebrow={lang === "id" ? "Etalase Website" : "Website Catalogue"}
             title={
               lang === "id"
-                ? "Pilih demo yang paling mirip dengan bisnis Anda"
-                : "Pick the demo closest to your business"
+                ? "Pilih website yang paling mirip dengan bisnis Anda"
+                : "Pick the website closest to your business"
             }
             description={
               lang === "id"
-                ? "5 demo React interaktif (form, filter, interaksi) di atas; 10 landing template HTML sebagai referensi visual niche. Filter atau cari sesuai industri Anda."
-                : "Five full React interactive demos (forms, filters, interactions) first; ten HTML landing templates as niche visual references. Filter or search by industry."
+                ? `${interactiveTotal} website React multi-view interaktif di atas dan ${templateTotal} website HTML produksi lengkap per industri. Filter atau cari sesuai kebutuhan Anda.`
+                : `${interactiveTotal} multi-view interactive React websites first, followed by ${templateTotal} production-style HTML business websites by industry.`
             }
           />
           <div className="mt-8">
@@ -153,8 +162,8 @@ export function DemoIndexPage() {
             <div className="mt-10">
               <h3 className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.14em] text-av-signal">
                 {lang === "id"
-                  ? `Demo interaktif · ${interactiveItems.length}`
-                  : `Interactive demos · ${interactiveItems.length}`}
+                  ? `Website React Interaktif · ${interactiveItems.length}`
+                  : `Interactive React Websites · ${interactiveItems.length}`}
               </h3>
               <DemoGrid items={interactiveItems} />
             </div>
@@ -163,13 +172,13 @@ export function DemoIndexPage() {
             <div className="mt-12">
               <h3 className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-av-muted">
                 {lang === "id"
-                  ? `Landing template · ${templateItems.length}`
-                  : `Landing templates · ${templateItems.length}`}
+                  ? `Website Industri & Simulasi · ${templateItems.length}`
+                  : `Industry & Simulation Websites · ${templateItems.length}`}
               </h3>
               <p className="mb-4 max-w-2xl text-sm text-av-secondary">
                 {lang === "id"
-                  ? "Referensi visual HTML — bukan shell React penuh. Cocok untuk membayangkan tone niche; interaksi terbatas."
-                  : "HTML visual references — not full React shells. Useful for niche tone; limited interaction."}
+                  ? "Website HTML produksi lengkap dengan alur interaktif per industri (kalkulator, katalog, booking, reader, dan simulasi portal)."
+                  : "Production-style HTML business websites with domain-specific interactive flows (calculators, catalogs, booking, readers, and portal simulations)."}
               </p>
               <DemoGrid items={templateItems} />
             </div>

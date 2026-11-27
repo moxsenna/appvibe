@@ -14,7 +14,7 @@ const PORTFOLIO_SLUGS = [
   "webinar-landing",
   "klinik",
   "properti",
-  "lead-dashboard",
+  "digicubes-sr12",
 ] as const;
 
 const SLUG_LABEL: Record<(typeof PORTFOLIO_SLUGS)[number], string> = {
@@ -22,7 +22,7 @@ const SLUG_LABEL: Record<(typeof PORTFOLIO_SLUGS)[number], string> = {
   "webinar-landing": "Webinar Landing",
   klinik: "Klinik",
   properti: "Properti",
-  "lead-dashboard": "LeadFlow CRM",
+  "digicubes-sr12": "Digicubes × SR12",
 };
 
 export function Footer() {

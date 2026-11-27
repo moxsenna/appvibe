@@ -5,14 +5,13 @@ import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
 import { useLang } from "@/i18n/use-lang";
 import type { Lang } from "@/i18n/types";
+import { serifHeadingStyle } from "@/components/demos/properti/theme";
 
-const sectionCopy: Record<Lang, { eyebrow: string; title: string }> = {
+const sectionCopy: Record<Lang, { title: string }> = {
   id: {
-    eyebrow: "Pertanyaan yang sering diajukan",
     title: "Hal yang biasanya ditanyakan calon pembeli",
   },
   en: {
-    eyebrow: "Frequently asked questions",
     title: "What prospective buyers usually ask",
   },
 };
@@ -23,15 +22,18 @@ export function PropertiFAQ() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section className="section-padding bg-white">
+    <section className="border-t border-[#E5E0D5] bg-white py-16 sm:py-20">
       <Container>
         <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-            {copy.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">{copy.title}</h2>
+          <h2
+            style={serifHeadingStyle}
+            className="text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-[#1C1917] sm:text-4xl"
+          >
+            {copy.title}
+          </h2>
         </div>
-        <div className="mx-auto mt-10 max-w-3xl divide-y divide-brand-border overflow-hidden rounded-2xl border border-brand-border bg-white shadow-sm">
+
+        <div className="mx-auto mt-8 max-w-3xl divide-y divide-[#E5E0D5] border-y border-[#E5E0D5]">
           {faqs.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
@@ -39,15 +41,15 @@ export function PropertiFAQ() {
                 <button
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-brand-light sm:px-6 sm:py-5"
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-[#7C2D12]"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-sm font-semibold text-brand-navy sm:text-base">
+                  <span className="text-sm font-semibold text-[#1C1917] sm:text-base">
                     {faq.question[lang]}
                   </span>
                   <Plus
                     className={cn(
-                      "h-5 w-5 shrink-0 text-emerald-700 transition-transform duration-200",
+                      "h-5 w-5 shrink-0 text-[#7C2D12] transition-transform duration-200",
                       isOpen && "rotate-45",
                     )}
                     aria-hidden
@@ -62,7 +64,7 @@ export function PropertiFAQ() {
                   )}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-sm leading-relaxed text-brand-muted sm:px-6 sm:pb-6 sm:text-base">
+                    <p className="pb-5 text-sm leading-relaxed text-[#57534E] sm:text-[15px]">
                       {faq.answer[lang]}
                     </p>
                   </div>

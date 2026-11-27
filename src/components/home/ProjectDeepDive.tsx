@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function ProjectDeepDive() {
   const { lang, dict } = useLang();
-  const item = portfolioItems.find((p) => p.slug === "lead-dashboard");
+  const item = portfolioItems.find((p) => p.slug === "digicubes-sr12");
   if (!item) return null;
 
   const built = pick(item.features, lang).slice(0, 4);

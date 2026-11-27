@@ -3,47 +3,52 @@ import type { Localized } from "@/i18n/localized";
 export type Persona = {
   title: Localized<string>;
   description: Localized<string>;
+  focus: Localized<string>;
 };
 
 export const whoIsThisFor: Persona[] = [
   {
     title: {
-      id: "Orang tua yang anaknya lulus SMA/SMK tahun ini",
-      en: "Parents whose child graduates high school or vocational school this year",
+      id: "Pemilik Bisnis & Founder UMKM Jasa",
+      en: "Business Owners & Service SME Founders",
     },
     description: {
-      id: "Ingin memahami pilihan skill digital yang relevan dan cara mendampingi anak mengambil keputusan tanpa memaksa.",
-      en: "You want relevant digital skill options and ways to support decisions without pressure.",
+      id: "Ingin melepas ketergantungan operasional harian pada diri sendiri dengan menyusun SOP, asisten admin, dan kontrol kualitas berbasis AI.",
+      en: "Ready to reduce daily operational bottlenecks by systemizing SOPs, admin checklists, and quality control with AI.",
     },
+    focus: { id: "Otomasi SOP & Delegasi", en: "SOP & Delegation Systems" },
   },
   {
     title: {
-      id: "Siswa SMA/SMK yang bingung setelah lulus",
-      en: "High-school or vocational students unsure after graduation",
+      id: "Manajer Operasional, HR & Admin",
+      en: "Operations, HR & Admin Managers",
     },
     description: {
-      id: "Ingin tahu skill apa yang cocok untuk dipelajari, bagaimana memulainya, dan seperti apa jalur karier digital di Indonesia.",
-      en: "You want to know which skills to learn, how to start, and what digital careers look like in Indonesia.",
+      id: "Butuh alur praktis mengubah rekaman briefing menjadi dokumentasi kerja, checklist onboarding, dan notulen rapat dalam hitungan menit.",
+      en: "Need a reliable workflow to turn voice briefings into work docs, onboarding checklists, and minutes in minutes.",
     },
+    focus: { id: "Dokumentasi 5× Lebih Cepat", en: "5× Faster Documentation" },
   },
   {
     title: {
-      id: "Mahasiswa atau fresh graduate",
-      en: "University students or fresh graduates",
+      id: "Marketing, Content & Sales Lead",
+      en: "Marketing, Content & Sales Leads",
     },
     description: {
-      id: "Sudah lulus tapi masih mencari arah, atau ingin meninjau ulang skill yang dipelajari agar lebih relevan dengan dunia kerja digital.",
-      en: "You graduated but still need direction—or want to realign skills with digital work.",
+      id: "Ingin memproduksi konten multi-channel yang tetap menjaga karakter brand sekaligus membangun pipeline follow-up WhatsApp yang konsisten.",
+      en: "Want multi-channel content that keeps your brand voice intact alongside a disciplined WhatsApp follow-up pipeline.",
     },
+    focus: { id: "Konten & Konversi WA", en: "Content & WA Conversion" },
   },
   {
     title: {
-      id: "Anak muda yang ingin switch karier",
-      en: "Young professionals planning a career switch",
+      id: "Konsultan, Agensi & Profesional Independen",
+      en: "Consultants, Agencies & Independent Pros",
     },
     description: {
-      id: "Sudah bekerja di bidang non-digital, tapi ingin transisi ke skill digital. Butuh gambaran realistis dan roadmap yang jelas.",
-      en: "You work outside digital today but want a realistic path and clear roadmap into digital roles.",
+      id: "Mencari sistem riset prospek 10 menit dan kerangka proposal eksekutif agar kapasitas melayani klien meningkat tanpa tambah jam lembur.",
+      en: "Looking for 10-minute prospect research and executive proposal templates to serve more clients without late nights.",
     },
+    focus: { id: "Riset & Proposal B2B", en: "B2B Research & Proposals" },
   },
 ];

@@ -186,28 +186,28 @@ export const pagesEn: PagesDict = {
   portfolio: {
     hero: {
       eyebrow: "Portfolio",
-      title: "Reference websites and business apps we build",
+      title: "20 business websites and digital systems we build",
       description:
-        "Five conceptual case studies from popular niches. Each project explains the thinking behind the design and features — never generic templates, always a fit for where the business stands today.",
+        "Explore 20 interactive business websites and case studies across Indonesian industries — from multi-branch clinics, real estate, and car rentals to live client portals.",
     },
     meta: {
-      title: "Portfolio — Reference Websites and Business Apps | AppVibe Studio",
+      title: "Portfolio — 20 Business Websites & Apps | AppVibe Studio",
       description:
-        "Five conceptual case studies across popular niches: Company Profile, Webinar Landing, Clinic, Property, and Lead Dashboard.",
+        "20 live websites & case studies: Consulting, Clinic, Property, AI Masterclass, Little Star, Lakoku, PromotorClass, Zorro's Rental, FWK Leather, and Digicubes × SR12.",
     },
   },
 
   demoIndex: {
     hero: {
-      eyebrow: "Demos & templates",
-      title: "Try it first — feel how the finished result works",
+      eyebrow: "Live Showcase",
+      title: "Experience 20 production-style business websites firsthand",
       description:
-        "Five full React interactive demos (clicks, forms, filters) plus ten HTML landing templates by niche. All simulations — not live client sites. Fit your vision? Let's talk.",
+        "4 multi-view interactive React websites plus 16 industry-specific HTML websites — from consulting and clinics to property, rentals, and partner portals.",
     },
     meta: {
-      title: "Interactive Website & App Demos | AppVibe Studio",
+      title: "20 Interactive Business Websites & Apps | AppVibe Studio",
       description:
-        "Five React interactive demos + ten landing templates: Company Profile, Webinar, Clinic, Property, CRM, and more. AppVibe portfolio simulations.",
+        "4 React multi-view websites + 16 HTML industry sites: Consulting, AI Masterclass, Clinic, Property, Little Star, Lakoku, PromotorClass, Zorro's Rental, FWK Leather, and Digicubes × SR12.",
     },
     filter: {
       searchPlaceholder: "Search demos by title, niche, or tag...",

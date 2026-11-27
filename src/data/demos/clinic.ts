@@ -52,13 +52,13 @@ export const NATURACARE_CLINIC: ClinicBrand = {
     id: "Jl. Anggrek Sehat No. 18, Bandung, Jawa Barat",
     en: "Jl. Anggrek Sehat No. 18, Bandung, West Java",
   },
-  phone: same("0812-0000-1828"),
+  phone: same("(022) 420-1828"),
   email: same("hello@naturacare.example"),
   adminHours: {
     id: "Senin–Sabtu, 08.30–17.00",
     en: "Monday–Saturday, 08:30–17:00",
   },
-  primaryColor: "#0F9F8F",
+  primaryColor: "#9B2C3B",
   mainCta: {
     id: "Booking via WhatsApp",
     en: "Book via WhatsApp",
@@ -107,7 +107,7 @@ export const CLINIC_SERVICES: ClinicService[] = [
       id: "Konsultasi tetap disarankan agar rekomendasi disesuaikan dengan kondisi kulit.",
       en: "Consultation is still recommended so suggestions match your skin condition.",
     },
-    color: "bg-teal-100 text-teal-700",
+    color: "bg-[#E6EFE9] text-[#1F2421]",
   },
   {
     id: "facial",
@@ -129,7 +129,7 @@ export const CLINIC_SERVICES: ClinicService[] = [
       id: "Jenis facial dapat disesuaikan setelah konsultasi awal.",
       en: "Facial type can be adjusted after an initial consultation.",
     },
-    color: "bg-cyan-100 text-cyan-700",
+    color: "bg-[#E6EFE9] text-[#1F2421]",
   },
   {
     id: "dental-checkup",
@@ -157,7 +157,7 @@ export const CLINIC_SERVICES: ClinicService[] = [
       id: "Tindakan lanjutan bergantung pada hasil pemeriksaan tenaga ahli.",
       en: "Further treatment depends on the practitioner’s examination findings.",
     },
-    color: "bg-blue-100 text-blue-700",
+    color: "bg-[#F3ECE4] text-[#1F2421]",
   },
   {
     id: "scaling",
@@ -179,7 +179,7 @@ export const CLINIC_SERVICES: ClinicService[] = [
       id: "Pemeriksaan awal tetap diperlukan sebelum tindakan.",
       en: "An initial examination is still required before the procedure.",
     },
-    color: "bg-sky-100 text-sky-700",
+    color: "bg-[#F3ECE4] text-[#1F2421]",
   },
   {
     id: "bidan",
@@ -201,7 +201,7 @@ export const CLINIC_SERVICES: ClinicService[] = [
       id: "Untuk kondisi darurat, pasien perlu segera menghubungi fasilitas kesehatan terdekat.",
       en: "For emergencies, contact the nearest healthcare facility immediately.",
     },
-    color: "bg-rose-100 text-rose-700",
+    color: "bg-[#F7EBED] text-[#7F212E]",
   },
   {
     id: "konseling",
@@ -229,7 +229,7 @@ export const CLINIC_SERVICES: ClinicService[] = [
       id: "Pendekatan sesi dapat berbeda sesuai kebutuhan klien.",
       en: "Session approach may vary based on client needs.",
     },
-    color: "bg-violet-100 text-violet-700",
+    color: "bg-[#E6EFE9] text-[#1F2421]",
   },
   {
     id: "fisioterapi",
@@ -251,7 +251,7 @@ export const CLINIC_SERVICES: ClinicService[] = [
       id: "Tenaga ahli akan menyesuaikan pendekatan berdasarkan asesmen awal.",
       en: "Practitioners adjust the approach based on the initial assessment.",
     },
-    color: "bg-emerald-100 text-emerald-700",
+    color: "bg-[#E6EFE9] text-[#1F2421]",
   },
   {
     id: "wellness",
@@ -276,7 +276,7 @@ export const CLINIC_SERVICES: ClinicService[] = [
       id: "Informasi bersifat edukatif dan tidak menggantikan pemeriksaan medis.",
       en: "Information is educational and does not replace a medical examination.",
     },
-    color: "bg-amber-100 text-amber-700",
+    color: "bg-[#F3ECE4] text-[#1F2421]",
   },
 ];
 
@@ -321,7 +321,7 @@ export const CLINIC_EXPERTS: ClinicExpert[] = [
       id: "Booking dengan dr. Anindita",
       en: "Book with Dr. Anindita",
     },
-    color: "#0F766E",
+    color: "#2C4236",
   },
   {
     id: "raka",
@@ -349,7 +349,7 @@ export const CLINIC_EXPERTS: ClinicExpert[] = [
       id: "Booking dengan drg. Raka",
       en: "Book with Dr. Raka",
     },
-    color: "#1D4ED8",
+    color: "#434E47",
   },
   {
     id: "meisya",
@@ -374,7 +374,7 @@ export const CLINIC_EXPERTS: ClinicExpert[] = [
       en: "Monday, Thursday, Saturday",
     },
     cta: { id: "Tanya Jadwal Bidan", en: "Ask Midwife Schedule" },
-    color: "#BE123C",
+    color: "#9B2C3B",
   },
   {
     id: "nadia",
@@ -402,7 +402,7 @@ export const CLINIC_EXPERTS: ClinicExpert[] = [
       id: "Konsultasi dengan Nadia",
       en: "Consult with Nadia",
     },
-    color: "#6D28D9",
+    color: "#57483F",
   },
 ];
 

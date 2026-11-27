@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lakoku — Platform interactive fiction dan novel pilihan Indonesia dengan engine cabang cerita, inventory pembaca, dan peta alur interaktif." />
+  <title>Lakoku — Platform Cerita Interaktif &amp; Novel Pilihan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0F1219;
+      --surface: #171D2B;
+      --surface-elevated: #1E293B;
+      --ink: #F8FAFC;
+      --ink-soft: #CBD5E1;
+      --muted: #94A3B8;
+      --line: #293548;
+      --amber: #F59E0B;
+      --amber-solid: #D97706;
+      --amber-ink: #0F1219;
+      --emerald: #34D399;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    body.reader-paper {
+      --reader-bg: #FAF5EB;
+      --reader-surface: #FFFFFF;
+      --reader-ink: #1C1917;
+      --reader-soft: #44403C;
+      --reader-line: #E7DEC8;
+      --reader-accent: #7C2D12;
+      --reader-tag-bg: #FEF3C7;
+    }
+    body:not(.reader-paper) {
+      --reader-bg: #131824;
+      --reader-surface: #1A2130;
+      --reader-ink: #F1F5F9;
+      --reader-soft: #CBD5E1;
+      --reader-line: #2B3648;
+      --reader-accent: #FCD34D;
+      --reader-tag-bg: #292218;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: #D97706; color: #0F1219; }
+    input, textarea, select { caret-color: var(--amber); font-family: inherit; }
+    :focus-visible { outline: 2.5px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #0B0E14; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; border: 2px solid #0B0E14; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: min(1200px, calc(100% - 32px)); margin-inline: auto; }
+    h1, h2, h3 { font-family: var(--font-serif); letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+    p { margin: 0; }
+    button { font-family: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; text-underline-offset: 3px; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 18, 25, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(217, 119, 6, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      display: grid;
+      place-items: center;
+      color: var(--amber);
+      flex: none;
+    }
+    .brand-title strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .brand-title span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .nav-tabs { display: flex; align-items: center; gap: 4px; }
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { background: var(--surface-elevated); color: #FFFFFF; }
+    .nav-tab.active {
+      background: var(--amber-solid);
+      color: var(--amber-ink);
+      font-weight: 700;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 17px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-amber { background: var(--amber-solid); color: #0F1219; }
+    .btn-amber:hover { background: #F59E0B; }
+    .btn-ghost {
+      background: var(--surface-elevated);
+      color: var(--ink);
+      border-color: #334155;
+    }
+    .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+    .btn-sm { padding: 7px 12px; font-size: 13px; }
+
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      place-items: center;
+    }
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 8, 15, 0.72);
+    }
+    .nav-drawer.open { display: flex; justify-content: flex-end; }
+    .nav-drawer-panel {
+      width: min(320px, 86vw);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer-link {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .drawer-link.active {
+      background: var(--amber-solid);
+      color: var(--amber-ink);
+      border-color: var(--amber-solid);
+    }
+
+    .view-panel { display: none; padding-bottom: 64px; }
+    .view-panel.active { display: block; animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero */
+    .hero { padding: 44px 0 28px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      font-weight: 600;
+      max-width: 15ch;
+      text-wrap: balance;
+    }
+    .hero p {
+      margin-top: 14px;
+      font-size: 16.5px;
+      color: var(--ink-soft);
+      max-width: 55ch;
+    }
+    .hero-visual-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
+    }
+    .hero-visual-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-visual-meta {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Filter bar & Novel Grid */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 26px 0 20px;
+    }
+    .genre-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .genre-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .genre-chip.active {
+      background: var(--amber-solid);
+      border-color: var(--amber-solid);
+      color: #0F1219;
+      font-weight: 700;
+    }
+
+    .novels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .novel-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .novel-card:hover { transform: translateY(-3px); border-color: rgba(245, 158, 11, 0.55); }
+    .novel-cover {
+      height: 196px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .novel-cover svg { width: 100%; height: 100%; display: block; }
+    .novel-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .novel-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .novel-body h3 { font-size: 21px; color: #FFFFFF; }
+    .novel-body p { font-size: 13.5px; color: var(--ink-soft); }
+    .novel-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Interactive Reader */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      padding-top: 28px;
+      align-items: start;
+    }
+    .reader-stage {
+      background: var(--reader-bg);
+      color: var(--reader-ink);
+      border: 1px solid var(--reader-line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .reader-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--reader-line);
+    }
+    .reader-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .reader-ctrl-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--reader-line);
+      background: var(--reader-surface);
+      color: var(--reader-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .reader-prose {
+      max-width: 65ch;
+      margin-inline: auto;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      line-height: 1.78;
+      color: var(--reader-ink);
+    }
+    .reader-prose h2 {
+      font-size: 30px;
+      color: var(--reader-ink);
+      margin-bottom: 14px;
+    }
+    .reader-prose p + p { margin-top: 16px; }
+    .reader-choices {
+      max-width: 65ch;
+      margin: 28px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--reader-line);
+      display: grid;
+      gap: 10px;
+    }
+    .choice-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--reader-line);
+      background: var(--reader-surface);
+      color: var(--reader-ink);
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.16s ease, transform 0.15s ease;
+    }
+    .choice-btn:hover { border-color: var(--reader-accent); transform: translateX(3px); }
+    .choice-tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--reader-tag-bg);
+      color: var(--reader-accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .reader-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: grid;
+      gap: 18px;
+    }
+    .stat-meter {
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #0F1219;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--amber);
+      transition: width 0.25s ease;
+    }
+    .inv-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .inv-badge {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      border: 1px solid #334155;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    /* Branch Map */
+    .map-shell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .node-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .node-box {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .node-box.unlocked {
+      border-color: var(--amber);
+      background: rgba(217, 119, 6, 0.08);
+    }
+    .node-box.ending { border-color: var(--emerald); }
+
+    /* Creator view */
+    .creator-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .creator-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: var(--bg);
+      color: #FFFFFF;
+      font-size: 14px;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #94A3B8; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .reader-layout, .creator-grid { grid-template-columns: 1fr; }
+      .novels-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-tabs, .header-cta-desktop { display: none; }
+      .nav-toggle { display: grid; }
+    }
+    @media (max-width: 640px) {
+      .novels-grid, .node-grid { grid-template-columns: 1fr; }
+      .reader-stage { padding: 18px; }
+      .reader-prose { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#jelajah" class="brand" data-nav-view="jelajah">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </span>
+        <span class="brand-title">
+          <strong>Lakoku</strong>
+          <span>Interactive Fiction Indonesia</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Navigasi utama">
+        <button type="button" class="nav-tab active" data-nav-view="jelajah">Jelajah Cerita</button>
+        <button type="button" class="nav-tab" data-nav-view="reader">Reader Interaktif</button>
+        <button type="button" class="nav-tab" data-nav-view="peta">Peta Cabang</button>
+        <button type="button" class="nav-tab" data-nav-view="penulis">Untuk Penulis</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-amber btn-sm header-cta-desktop" data-nav-view="reader">Lanjut Baca Bab 1</button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+    <div class="nav-drawer-panel" role="dialog" aria-label="Menu navigasi">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--line);">
+        <strong style="font-family:var(--font-serif); font-size:19px;">Lakoku</strong>
+        <button type="button" class="btn btn-ghost btn-sm" id="nav-drawer-close">Tutup</button>
+      </div>
+      <button type="button" class="drawer-link active" data-nav-view="jelajah">Jelajah Cerita</button>
+      <button type="button" class="drawer-link" data-nav-view="reader">Reader Interaktif</button>
+      <button type="button" class="drawer-link" data-nav-view="peta">Peta Cabang</button>
+      <button type="button" class="drawer-link" data-nav-view="penulis">Untuk Penulis</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- VIEW 1: JELAJAH CERITA -->
+    <section id="view-jelajah" class="view-panel active">
+      <div class="container hero">
+        <div class="hero-grid">
+          <div>
+            <h1>Setiap bab menunggu keputusanmu sendiri.</h1>
+            <p>
+              Lakoku menghadirkan novel pilihan berlatar Indonesia dengan engine naratif bercabang. Relasi tokoh, barang di tas pembaca, hingga kepercayaan saksi berubah seiring keputusan yang kamu pilih.
+            </p>
+            <div style="margin-top:22px; display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-amber" id="hero-start-featured">Mainkan "Kereta Malam Gambir"</button>
+              <button type="button" class="btn btn-ghost" data-nav-view="peta">Lihat Peta Cabang</button>
+            </div>
+          </div>
+
+          <div class="hero-visual-card">
+            <img src="/images/demo/lakoku-hero.webp" alt="Ilustrasi suasana membaca cerita interaktif Lakoku" loading="eager" />
+            <div class="hero-visual-meta">
+              <div>
+                <strong style="display:block; font-size:15px; color:#FFFFFF;">Cerita Unggulan Pekan Ini: Kereta Malam Gambir</strong>
+                <span style="font-size:13px; color:var(--muted);">Mystery · 18 menit baca · 4 Ending Unik</span>
+              </div>
+              <button type="button" class="btn btn-amber btn-sm" id="hero-quick-play">Buka Reader →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <h2 style="font-size:26px;">Pustaka Novel Pilihan</h2>
+          <div class="genre-chips" id="genre-chips" role="group" aria-label="Filter genre cerita">
+            <button type="button" class="genre-chip active" data-genre="Semua">Semua</button>
+            <button type="button" class="genre-chip" data-genre="Mystery">Mystery</button>
+            <button type="button" class="genre-chip" data-genre="Romansa">Romansa</button>
+            <button type="button" class="genre-chip" data-genre="Thriller">Thriller</button>
+            <button type="button" class="genre-chip" data-genre="Sejarah">Sejarah</button>
+          </div>
+        </div>
+
+        <div class="novels-grid" id="novels-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: READER INTERAKTIF -->
+    <section id="view-reader" class="view-panel">
+      <div class="container reader-layout">
+        <article class="reader-stage" id="reader-stage">
+          <div class="reader-toolbar">
+            <div>
+              <strong id="reader-book-title" style="font-family:var(--font-serif); font-size:18px; display:block;">Kereta Malam Gambir</strong>
+              <span id="reader-scene-label" style="font-size:12.5px; color:var(--reader-soft);">Adegan 1 · Gerbong Eksekutif 4</span>
+            </div>
+            <div class="reader-controls">
+              <button type="button" class="reader-ctrl-btn" id="toggle-paper-mode">Mode: Night Ink</button>
+              <button type="button" class="reader-ctrl-btn" id="font-dec" aria-label="Perkecil ukuran huruf">A-</button>
+              <button type="button" class="reader-ctrl-btn" id="font-inc" aria-label="Perbesar ukuran huruf">A+</button>
+              <button type="button" class="reader-ctrl-btn" id="btn-reset-story">Ulangi Bab</button>
+            </div>
+          </div>
+
+          <div class="reader-prose" id="reader-prose"></div>
+          <div class="reader-choices" id="reader-choices"></div>
+        </article>
+
+        <aside class="reader-sidebar" aria-label="Status pembaca dan inventory">
+          <div>
+            <h3 style="font-size:19px; color:#FFFFFF;">Status Narasi</h3>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Progres tersimpan otomatis di peramban.</p>
+          </div>
+
+          <div class="stat-meter">
+            <div style="display:flex; justify-content:space-between;">
+              <span>Kepercayaan Inspektur Raka</span>
+              <strong class="tabular" id="stat-affinity" style="color:var(--amber);">50 / 100</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="bar-affinity" style="width:50%;"></div></div>
+          </div>
+
+          <div class="stat-meter">
+            <div style="display:flex; justify-content:space-between;">
+              <span>Ketenangan &amp; Ketelitian</span>
+              <strong class="tabular" id="stat-focus" style="color:var(--emerald);">60 / 100</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="bar-focus" style="width:60%; background:var(--emerald);"></div></div>
+          </div>
+
+          <div>
+            <strong style="display:block; font-size:13.5px; margin-bottom:8px;">Inventory Pembaca</strong>
+            <div class="inv-list" id="inv-list"></div>
+          </div>
+
+          <div>
+            <strong style="display:block; font-size:13.5px; margin-bottom:8px;">Checkpoint Terakhir</strong>
+            <div id="checkpoint-list" style="display:grid; gap:6px;"></div>
+          </div>
+
+          <button type="button" class="btn btn-ghost btn-sm" data-nav-view="peta">Lihat Peta Cabang Terbuka →</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PETA CABANG -->
+    <section id="view-peta" class="view-panel">
+      <div class="container" style="padding-top:32px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px;">
+          <div>
+            <h2 style="font-size:30px;">Peta Cabang &amp; Ending Terbuka</h2>
+            <p style="color:var(--ink-soft); margin-top:6px;">Setiap adegan yang sudah kamu lalui terbuka otomatis di peta naratif di bawah ini.</p>
+          </div>
+          <button type="button" class="btn btn-amber btn-sm" data-nav-view="reader">Kembali ke Reader</button>
+        </div>
+
+        <div class="map-shell">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:center;">
+            <strong id="map-progress-text" class="tabular" style="color:var(--amber);">1 dari 7 simpul terbuka</strong>
+            <span style="font-size:13px; color:var(--muted);">Klik simpul yang sudah terbuka untuk melompat langsung ke adegan tersebut.</span>
+          </div>
+          <div style="margin-top:18px; overflow-x:auto;">
+            <svg viewBox="0 0 820 210" style="min-width:620px; width:100%; height:auto; display:block;" aria-label="Diagram alur cabang cerita">
+              <line x1="110" y1="105" x2="290" y2="55" stroke="#334155" stroke-width="2.5"/>
+              <line x1="110" y1="105" x2="290" y2="155" stroke="#334155" stroke-width="2.5"/>
+              <line x1="290" y1="55" x2="490" y2="55" stroke="#334155" stroke-width="2.5"/>
+              <line x1="290" y1="155" x2="490" y2="155" stroke="#334155" stroke-width="2.5"/>
+              <line x1="490" y1="55" x2="700" y2="35" stroke="#334155" stroke-width="2.5"/>
+              <line x1="490" y1="55" x2="700" y2="105" stroke="#334155" stroke-width="2.5"/>
+              <line x1="490" y1="155" x2="700" y2="175" stroke="#334155" stroke-width="2.5"/>
+              <g id="svg-map-nodes"></g>
+            </svg>
+          </div>
+          <div class="node-grid" id="node-cards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: UNTUK PENULIS -->
+    <section id="view-penulis" class="view-panel">
+      <div class="container" style="padding-top:32px;">
+        <h2 style="font-size:30px;">Studio Kreator Cerita Bercabang</h2>
+        <p style="color:var(--ink-soft); margin-top:6px; max-width:62ch;">Rancang naskah interaktif dengan variabel relasi karakter dan item tanpa menulis kode. Uji draf adegan pembukamu langsung di sebelah kanan.</p>
+
+        <div class="creator-grid">
+          <form class="creator-card" id="creator-form">
+            <div class="field">
+              <label for="cr-title">Judul Naskah Baru</label>
+              <input id="cr-title" type="text" value="Lonceng Tua di Pelabuhan Sunda" />
+            </div>
+            <div class="field">
+              <label for="cr-genre">Genre Utama</label>
+              <select id="cr-genre">
+                <option value="Mystery">Mystery</option>
+                <option value="Sejarah">Sejarah</option>
+                <option value="Thriller">Thriller</option>
+                <option value="Romansa">Romansa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cr-var">Variabel State Kunci</label>
+              <input id="cr-var" type="text" value="Kepercayaan Nakhoda + Peta Kuno" />
+            </div>
+            <div class="field">
+              <label for="cr-opening">Paragraf Pembuka Adegan</label>
+              <textarea id="cr-opening" rows="4">Kabut pagi menyelimuti dermaga kayu ketika sebuah peti kuningan terseret ombak tepat di depan sepatumu. Di sisi lain jembatan, peluit kapal ekspedisi berbunyi dua kali.</textarea>
+            </div>
+            <button type="submit" class="btn btn-amber">Simpan &amp; Pratinjau Struktur Simpul</button>
+          </form>
+
+          <div class="creator-card" id="creator-preview"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>© 2026 Lakoku Interactive Fiction. Platform Sastra &amp; Narasi Bercabang Indonesia.</span>
+      <span>Mode Baca Night Ink &amp; Warm Paper · Auto-Save Progres Pembaca</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const NOVELS = [
+        {
+          id: "gambir",
+          title: "Kereta Malam Gambir",
+          author: "Nadia Prasetya",
+          genre: "Mystery",
+          duration: "18 mnt",
+          endings: 4,
+          blurb: "Sebuah koper berkode tertinggal di gerbong Eksekutif 4 menuju Semarang. Pilih siapa yang bisa kamu percaya sebelum kereta berhenti di Cirebon.",
+          playable: true,
+          accent: "#F59E0B",
+          bg1: "#1E293B",
+          bg2: "#0F172A"
+        },
+        {
+          id: "kopi-senja",
+          title: "Surat dari Gang Braga",
+          author: "Bagas Prakoso",
+          genre: "Romansa",
+          duration: "15 mnt",
+          endings: 3,
+          blurb: "Dua arsitek muda menemukan buku sketsa tahun 1978 di gudang toko buku tua Bandung—dan setiap jawaban surat mengubah akhir pertemuan mereka.",
+          playable: false,
+          accent: "#FB7185",
+          bg1: "#3B1D2A",
+          bg2: "#1A121C"
+        },
+        {
+          id: "kabut-merapi",
+          title: "Pos Pengamatan Jam Tiga",
+          author: "Rendra Mahesa",
+          genre: "Thriller",
+          duration: "22 mnt",
+          endings: 5,
+          blurb: "Siaran radio amatir menangkap pesan terenkripsi dari stasiun pengamatan yang sudah lima tahun ditutup.",
+          playable: false,
+          accent: "#38BDF8",
+          bg1: "#162A3A",
+          bg2: "#0C1520"
+        },
+        {
+          id: "sunda-kelapa",
+          title: "Layar Rempah 1618",
+          author: "Citra Lestari",
+          genre: "Sejarah",
+          duration: "25 mnt",
+          endings: 4,
+          blurb: "Menjadi juru tulis dagang di pelabuhan Sunda Kelapa dengan dilema diplomasi, jalur logistik, dan catatan rahasia kongsi.",
+          playable: false,
+          accent: "#34D399",
+          bg1: "#16302B",
+          bg2: "#0B1917"
+        },
+        {
+          id: "villa-lembang",
+          title: "Tamu Terakhir di Cikole",
+          author: "Dimas Prawira",
+          genre: "Mystery",
+          duration: "16 mnt",
+          endings: 3,
+          blurb: "Badai memutus sinyal di vila pinus saat pembacaan wasiat keluarga berlangsung.",
+          playable: false,
+          accent: "#A78BFA",
+          bg1: "#251E3E",
+          bg2: "#131022"
+        },
+        {
+          id: "batavia-1929",
+          title: "Pustaka Jalan Pecenongan",
+          author: "Ratna Dewi",
+          genre: "Sejarah",
+          duration: "20 mnt",
+          endings: 4,
+          blurb: "Menyelamatkan naskah-naskah percetakan bawah tanah sebelum inspeksi pagi tiba.",
+          playable: false,
+          accent: "#FBBF24",
+          bg1: "#332618",
+          bg2: "#18120B"
+        }
+      ];
+
+      const STORY_NODES = {
+        start: {
+          id: "start",
+          label: "Adegan 1 · Gerbong Eksekutif 4",
+          title: "Koper di Rak Bagasi Nomor 7B",
+          x: 110, y: 105,
+          paragraphs: [
+            "Hujan deras memukul kaca jendela KA Argo Muria saat jam tanganmu menunjukkan pukul 22.40 WIB. Di kursi 7A tepat di depanmu, seorang pria berjas wol abu-abu baru saja bergegas keluar ke gerbong restorasi—meninggalkan koper kulit cokelat dengan kunci angka masih berputar.",
+            "Di ujung lorong, Inspektur Raka yang sedang bertugas menyapa kondektur sambil menatap ke arah gerbongmu. Waktu berhenti berikutnya di Stasiun Cirebon tinggal empat puluh menit lagi."
+          ],
+          choices: [
+            {
+              text: "Periksa saku kursi 7A terlebih dahulu sebelum menyentuh koper",
+              tag: "+15 Ketelitian · Dapat Tiket Sobek",
+              next: "clue_ticket",
+              effect: { focus: 15, affinity: 5, addItem: "Tiket Sobek 7A" }
+            },
+            {
+              text: "Langsung panggil Inspektur Raka dan laporkan koper mencurigakan",
+              tag: "+20 Kepercayaan Raka",
+              next: "report_raka",
+              effect: { affinity: 20, focus: -5, addItem: "Catatan Stempel Raka" }
+            }
+          ]
+        },
+        clue_ticket: {
+          id: "clue_ticket",
+          label: "Adegan 2A · Analisis Bukti",
+          title: "Angka Tertera di Balik Tiket",
+          x: 290, y: 55,
+          paragraphs: [
+            "Di balik sobekan tiket rute Gambir–Semarang tertulis tiga digit dengan tinta biru pudar: '4-1-9'. Tepat saat kamu menyelipkannya ke saku, suara pintu sambungan berdesis terbuka.",
+            "Pria berjas wol itu kembali, tetapi langkahnya terhenti dua meter darimu. Ia melirik rak bagasi, lalu menatap matamu dengan tenang."
+          ],
+          choices: [
+            {
+              text: "Buka kunci koper dengan kode 419 di depan Raka yang baru melintas",
+              tag: "Butuh Ketelitian · Rute Arsip",
+              next: "restorasi_reveal",
+              effect: { affinity: 15, focus: 10, addItem: "Rol Mikrofilm" }
+            },
+            {
+              text: "Pura-pura membaca novel dan ikuti pria itu ke gerbong restorasi",
+              tag: "Rute Senyap",
+              next: "restorasi_reveal",
+              effect: { focus: 15, affinity: -5 }
+            }
+          ]
+        },
+        report_raka: {
+          id: "report_raka",
+          label: "Adegan 2B · Koordinasi Resmi",
+          title: "Pemeriksaan Bersama di Lorong",
+          x: 290, y: 155,
+          paragraphs: [
+            "Inspektur Raka mengangguk singkat saat mendengar laporanmu. Bersama petugas keamanan kereta, ia menurunkan koper kulit tersebut dengan sarung tangan kain.",
+            "Namun sebelum koper dibawa ke ruang kondektur, seorang perempuan berkacamata dari kursi 9C berbisik: 'Jangan serahkan ke petugas stasiun sebelum melewati Jembatan Cisomang. Di dalamnya ada bukti transaksi lelang palsu.'"
+          ],
+          choices: [
+            {
+              text: "Percaya pada bisikan perempuan 9C dan minta Raka memeriksa daftar penumpang",
+              tag: "+10 Kepercayaan · Rute Saksi",
+              next: "cirebon_dock",
+              effect: { affinity: 10, addItem: "Kartu Nama Kurator" }
+            },
+            {
+              text: "Tetap ikut prosedur standar dan segel koper di ruang kondektur",
+              tag: "Rute Prosedur",
+              next: "cirebon_dock",
+              effect: { focus: 10, affinity: 5 }
+            }
+          ]
+        },
+        restorasi_reveal: {
+          id: "restorasi_reveal",
+          label: "Adegan 3A · Gerbong Restorasi",
+          title: "Meja Sudut Dekat Mesin Kopi",
+          x: 490, y: 55,
+          paragraphs: [
+            "Lampu kuning gerbong restorasi bergetar mengikuti rel. Di atas meja bundar tergeletak amplop manila yang identik dengan tekstur koper di 7B.",
+            "Inspektur Raka berdiri di ambang pintu, menunggu isyaratmu sebelum kereta memasuki terowongan menjelang Cirebon."
+          ],
+          choices: [
+            {
+              text: "Serahkan rol bukti & kode 419 kepada Raka untuk pengamanan resmi",
+              tag: "Menuju Ending: Arsip Terselamatkan",
+              next: "ending_arsip",
+              effect: { affinity: 20, focus: 10 }
+            },
+            {
+              text: "Negosiasikan pertukaran dokumen dengan kurator asli di peron",
+              tag: "Menuju Ending: Kesepakatan Peron",
+              next: "ending_peron",
+              effect: { focus: 15 }
+            }
+          ]
+        },
+        cirebon_dock: {
+          id: "cirebon_dock",
+          label: "Adegan 3B · Menjelang Peron Cirebon",
+          title: "Lampu Stasiun Kejaksan",
+          x: 490, y: 155,
+          paragraphs: [
+            "Kereta melambat memasuki jalur satu Stasiun Kejaksan Cirebon. Di balik kaca basah, dua petugas berseragam sudah menunggu di samping tiang jam stasiun.",
+            "Raka menoleh padamu: 'Keputusanmu di gerbong tadi menentukan siapa yang memegang hak buka koper ini malam ini.'"
+          ],
+          choices: [
+            {
+              text: "Buka koper di ruang kepala stasiun bersama saksi 9C dan Raka",
+              tag: "Menuju Ending: Saksi Kejaksan",
+              next: "ending_kejaksan",
+              effect: { affinity: 15, focus: 10 }
+            }
+          ]
+        },
+        ending_arsip: {
+          id: "ending_arsip",
+          label: "Ending 1 / 4 · Arsip Terselamatkan",
+          title: "Fajar Bersih di Semarang Tawang",
+          x: 700, y: 35,
+          isEnding: true,
+          paragraphs: [
+            "Berkat catatan awal yang kamu amankan dan kerja sama penuh dengan Inspektur Raka, seluruh rol mikrofilm dokumen lelang berhasil disita secara sah sebelum sindikat turun di peron.",
+            "Pagi itu di Semarang Tawang, kamu menutup buku catatanmu sambil menyeruput teh hangat—mengetahui satu keputusan kecil di kursi 7A telah menyelamatkan arsip museum nasional."
+          ],
+          choices: []
+        },
+        ending_peron: {
+          id: "ending_peron",
+          label: "Ending 2 / 4 · Kesepakatan Peron",
+          title: "Jejak di Balik Kabut Peron",
+          x: 700, y: 105,
+          isEnding: true,
+          paragraphs: [
+            "Pertukaran di ujung peron berlangsung tanpa kegaduhan. Kurator asli mendapatkan kembali berkas keluarganya, sementara Raka hanya menemukan koper kosong yang terkunci rapi.",
+            "Kereta kembali melaju meninggalkan lampu stasiun, menyisakan rahasia yang hanya diketahui oleh dua penumpang gerbong empat."
+          ],
+          choices: []
+        },
+        ending_kejaksan: {
+          id: "ending_kejaksan",
+          label: "Ending 3 / 4 · Saksi Kejaksan",
+          title: "Sidang Dini Hari di Ruang Kepala Stasiun",
+          x: 700, y: 175,
+          isEnding: true,
+          paragraphs: [
+            "Di bawah lampu neon ruang kepala stasiun Kejaksan, segel koper dibuka di hadapan tiga saksi resmi. Kesaksian penumpang 9C mengunci identitas pelaku pemalsuan.",
+            "Nama baik petugas kereta tetap terjaga, dan kamu mendapat undangan khusus dari Raka untuk kasus arsip berikutnya."
+          ],
+          choices: []
+        }
+      };
+
+      const STORAGE_KEY = "lakoku_reader_state_v1";
+      let state = {
+        view: "jelajah",
+        genre: "Semua",
+        paperMode: false,
+        fontSize: 19,
+        currentNode: "start",
+        affinity: 50,
+        focus: 60,
+        inventory: ["Kartu Pers"] ,
+        visited: ["start"],
+        checkpoints: [{ node: "start", label: "Awal: Gerbong 4", affinity: 50, focus: 60 }]
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && STORY_NODES[saved.currentNode]) {
+          state = Object.assign(state, saved);
+        }
+      } catch (e) {}
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            currentNode: state.currentNode,
+            affinity: state.affinity,
+            focus: state.focus,
+            inventory: state.inventory,
+            visited: state.visited,
+            checkpoints: state.checkpoints,
+            paperMode: state.paperMode,
+            fontSize: state.fontSize
+          }));
+        } catch (e) {}
+      }
+
+      function coverSvg(n) {
+        return `
+          <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g-${n.id}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${n.bg1}"/>
+                <stop offset="100%" stop-color="${n.bg2}"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#g-${n.id})"/>
+            <circle cx="320" cy="56" r="68" fill="${n.accent}" fill-opacity="0.14"/>
+            <circle cx="320" cy="56" r="36" fill="${n.accent}" fill-opacity="0.22"/>
+            <path d="M0 175 Q110 135 220 168 T400 150 L400 220 L0 220 Z" fill="#0B0E14" fill-opacity="0.55"/>
+            <rect x="26" y="24" width="64" height="4" rx="2" fill="${n.accent}"/>
+            <text x="26" y="198" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">${n.genre.toUpperCase()} · ${n.endings} ENDING</text>
+          </svg>
+        `;
+      }
+
+      function renderNovels() {
+        const grid = document.getElementById("novels-grid");
+        const list = state.genre === "Semua" ? NOVELS : NOVELS.filter((n) => n.genre === state.genre);
+        grid.innerHTML = list.map((n) => `
+          <article class="novel-card">
+            <div class="novel-cover">${coverSvg(n)}</div>
+            <div class="novel-body">
+              <div class="novel-meta">
+                <span>${n.genre}</span>
+                <span class="tabular" style="color:var(--muted);">${n.duration} · ${n.endings} ending</span>
+              </div>
+              <h3>${n.title}</h3>
+              <p>${n.blurb}</p>
+              <div class="novel-foot">
+                <span style="font-size:12.5px; color:var(--muted);">Oleh ${n.author}</span>
+                <button type="button" class="btn btn-amber btn-sm" data-play-novel="${n.id}">${n.playable ? "Baca Interaktif" : "Baca Pratinjau"}</button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll("[data-play-novel]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (btn.dataset.playNovel !== "gambir") {
+              const nov = NOVELS.find((x) => x.id === btn.dataset.playNovel);
+              document.getElementById("reader-book-title").textContent = nov.title + " (Memuat Bab 1 dari Kereta Malam Gambir)";
+            } else {
+              document.getElementById("reader-book-title").textContent = "Kereta Malam Gambir";
+            }
+            switchView("reader");
+          });
+        });
+      }
+
+      function renderReader() {
+        document.body.classList.toggle("reader-paper", state.paperMode);
+        document.getElementById("toggle-paper-mode").textContent = state.paperMode ? "Mode: Warm Paper" : "Mode: Night Ink";
+
+        const node = STORY_NODES[state.currentNode] || STORY_NODES.start;
+        document.getElementById("reader-scene-label").textContent = node.label;
+        const prose = document.getElementById("reader-prose");
+        prose.style.fontSize = state.fontSize + "px";
+        prose.innerHTML = `
+          <h2>${node.title}</h2>
+          ${node.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+        `;
+
+        const choicesEl = document.getElementById("reader-choices");
+        if (node.isEnding) {
+          choicesEl.innerHTML = `
+            <div style="padding:16px; border-radius:12px; background:rgba(52,211,153,0.14); border:1px solid rgba(52,211,153,0.4);">
+              <strong style="display:block; font-size:16px;">Kamu mencapai salah satu akhir cerita!</strong>
+              <p style="font-size:14px; margin-top:4px; color:var(--reader-soft);">Gunakan checkpoint di panel kanan atau ulangi bab untuk membuka 3 ending lainnya.</p>
+              <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-amber btn-sm" id="ending-replay">Mainkan Rute Lain</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="ending-map">Lihat Peta Cabang</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("ending-replay").addEventListener("click", resetStory);
+          document.getElementById("ending-map").addEventListener("click", () => switchView("peta"));
+        } else {
+          choicesEl.innerHTML = node.choices.map((c, idx) => `
+            <button type="button" class="choice-btn" data-choice-idx="${idx}">
+              <span>${c.text}</span>
+              <span class="choice-tag">${c.tag}</span>
+            </button>
+          `).join("");
+          choicesEl.querySelectorAll("[data-choice-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const c = node.choices[Number(btn.dataset.choiceIdx)];
+              if (c.effect) {
+                state.affinity = Math.max(0, Math.min(100, state.affinity + (c.effect.affinity || 0)));
+                state.focus = Math.max(0, Math.min(100, state.focus + (c.effect.focus || 0)));
+                if (c.effect.addItem && !state.inventory.includes(c.effect.addItem)) {
+                  state.inventory.push(c.effect.addItem);
+                }
+              }
+              state.currentNode = c.next;
+              if (!state.visited.includes(c.next)) state.visited.push(c.next);
+              const nextNode = STORY_NODES[c.next];
+              if (!state.checkpoints.some((cp) => cp.node === c.next)) {
+                state.checkpoints.push({ node: c.next, label: nextNode.label, affinity: state.affinity, focus: state.focus });
+              }
+              saveState();
+              renderReader();
+              renderMap();
+            });
+          });
+        }
+
+        document.getElementById("stat-affinity").textContent = state.affinity + " / 100";
+        document.getElementById("bar-affinity").style.width = state.affinity + "%";
+        document.getElementById("stat-focus").textContent = state.focus + " / 100";
+        document.getElementById("bar-focus").style.width = state.focus + "%";
+        document.getElementById("inv-list").innerHTML = state.inventory.map((i) => `<span class="inv-badge">${i}</span>`).join("");
+
+        const cpEl = document.getElementById("checkpoint-list");
+        cpEl.innerHTML = state.checkpoints.map((cp) => `
+          <button type="button" class="btn btn-ghost btn-sm" style="justify-content:flex-start; text-align:left;" data-cp-node="${cp.node}">
+            ${cp.label}
+          </button>
+        `).join("");
+        cpEl.querySelectorAll("[data-cp-node]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.currentNode = btn.dataset.cpNode;
+            saveState();
+            renderReader();
+          });
+        });
+      }
+
+      function resetStory() {
+        state.currentNode = "start";
+        state.affinity = 50;
+        state.focus = 60;
+        state.inventory = ["Kartu Pers"];
+        saveState();
+        renderReader();
+        renderMap();
+      }
+
+      function renderMap() {
+        const nodes = Object.values(STORY_NODES);
+        const unlockedCount = nodes.filter((n) => state.visited.includes(n.id)).length;
+        document.getElementById("map-progress-text").textContent = `${unlockedCount} dari ${nodes.length} simpul cerita terbuka`;
+
+        const svgG = document.getElementById("svg-map-nodes");
+        svgG.innerHTML = nodes.map((n) => {
+          const isUnlocked = state.visited.includes(n.id);
+          const isCurrent = state.currentNode === n.id;
+          const fill = isCurrent ? "#F59E0B" : (isUnlocked ? "#1E293B" : "#0F1219");
+          const stroke = n.isEnding ? "#34D399" : (isUnlocked ? "#F59E0B" : "#475569");
+          const textFill = isCurrent ? "#0F1219" : "#F8FAFC";
+          return `
+            <g style="cursor:${isUnlocked ? "pointer" : "default"};" data-svg-node="${n.id}">
+              <rect x="${n.x - 62}" y="${n.y - 22}" width="124" height="44" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+              <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${textFill}" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">${n.id.replace("_", " ").toUpperCase()}</text>
+            </g>
+          `;
+        }).join("");
+
+        const cards = document.getElementById("node-cards-grid");
+        cards.innerHTML = nodes.map((n) => {
+          const isUnlocked = state.visited.includes(n.id);
+          return `
+            <div class="node-box ${isUnlocked ? "unlocked" : ""} ${n.isEnding ? "ending" : ""}">
+              <strong style="display:block; font-size:14px; color:#FFFFFF;">${n.label}</strong>
+              <span style="display:block; font-size:13px; color:var(--muted); margin-top:4px;">${isUnlocked ? n.title : "Belum dijelajahi — pilih rute berbeda di Reader"}</span>
+              ${isUnlocked ? `<button type="button" class="btn btn-ghost btn-sm" style="margin-top:10px;" data-jump-node="${n.id}">Lompat ke Adegan</button>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        cards.querySelectorAll("[data-jump-node]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.currentNode = btn.dataset.jumpNode;
+            saveState();
+            renderReader();
+            switchView("reader");
+          });
+        });
+      }
+
+      function renderCreatorPreview() {
+        const title = document.getElementById("cr-title").value.trim() || "Judul Naskah";
+        const genre = document.getElementById("cr-genre").value;
+        const variable = document.getElementById("cr-var").value.trim();
+        const opening = document.getElementById("cr-opening").value.trim();
+        document.getElementById("creator-preview").innerHTML = `
+          <strong style="color:var(--amber); font-size:12.5px;">PRATINJAU KARTU &amp; VARIABEL STUDIO</strong>
+          <h3 style="font-size:24px; margin-top:6px;">${title}</h3>
+          <div style="font-size:13px; color:var(--muted); margin-top:4px;">Genre: ${genre} · Variabel aktif: ${variable}</div>
+          <div style="margin-top:16px; padding:16px; border-radius:12px; background:var(--bg); border:1px solid var(--line); font-family:var(--font-serif); font-size:17px; line-height:1.7;">
+            ${opening}
+          </div>
+          <div style="margin-top:14px; display:grid; gap:8px;">
+            <div style="padding:10px 12px; border-radius:10px; border:1px solid var(--line); font-size:13.5px;">Cabang A → Periksa peti kuningan (+15 Petunjuk)</div>
+            <div style="padding:10px 12px; border-radius:10px; border:1px solid var(--line); font-size:13.5px;">Cabang B → Naik ke kapal ekspedisi (+15 Kepercayaan Nakhoda)</div>
+          </div>
+        `;
+      }
+
+      document.getElementById("creator-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        renderCreatorPreview();
+      });
+
+      document.getElementById("toggle-paper-mode").addEventListener("click", () => {
+        state.paperMode = !state.paperMode;
+        saveState();
+        renderReader();
+      });
+      document.getElementById("font-dec").addEventListener("click", () => {
+        state.fontSize = Math.max(16, state.fontSize - 1);
+        saveState();
+        renderReader();
+      });
+      document.getElementById("font-inc").addEventListener("click", () => {
+        state.fontSize = Math.min(23, state.fontSize + 1);
+        saveState();
+        renderReader();
+      });
+      document.getElementById("btn-reset-story").addEventListener("click", resetStory);
+      document.getElementById("hero-start-featured").addEventListener("click", () => switchView("reader"));
+      document.getElementById("hero-quick-play").addEventListener("click", () => switchView("reader"));
+
+      document.querySelectorAll("#genre-chips .genre-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll("#genre-chips .genre-chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          state.genre = chip.dataset.genre;
+          renderNovels();
+        });
+      });
+
+      const drawer = document.getElementById("nav-drawer");
+      const toggleBtn = document.getElementById("nav-toggle");
+      function openDrawer() { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); toggleBtn.setAttribute("aria-expanded", "true"); }
+      function closeDrawer() { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); toggleBtn.setAttribute("aria-expanded", "false"); }
+      toggleBtn.addEventListener("click", openDrawer);
+      document.getElementById("nav-drawer-close").addEventListener("click", closeDrawer);
+      drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+      function switchView(viewName) {
+        state.view = viewName;
+        document.querySelectorAll(".view-panel").forEach((p) => p.classList.toggle("active", p.id === "view-" + viewName));
+        document.querySelectorAll("[data-nav-view]").forEach((b) => {
+          if (b.classList.contains("nav-tab") || b.classList.contains("drawer-link")) {
+            b.classList.toggle("active", b.dataset.navView === viewName);
+          }
+        });
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.querySelectorAll("[data-nav-view]").forEach((b) => {
+        b.addEventListener("click", (e) => {
+          if (b.tagName === "A") e.preventDefault();
+          switchView(b.dataset.navView);
+        });
+      });
+
+      renderNovels();
+      renderReader();
+      renderMap();
+      renderCreatorPreview();
+    })();
+  </script>
+</body>
+</html>

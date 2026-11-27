@@ -1,77 +1,130 @@
 import type { Localized } from "@/i18n/localized";
 import { same } from "@/i18n/localized";
 
+/**
+ * Compute the next upcoming Saturday at 19:00 WIB (UTC+7), advancing one week
+ * if the upcoming Saturday is less than 24 hours away so the countdown stays live.
+ */
+export function getUpcomingSaturdayTarget(nowMs = Date.now()): Date {
+  const wibOffsetMs = 7 * 60 * 60 * 1000;
+  const wibNow = new Date(nowMs + wibOffsetMs);
+  const currentDay = wibNow.getUTCDay(); // 0=Sun .. 6=Sat
+  let daysUntilSat = (6 - currentDay + 7) % 7;
+
+  const candidateUtcMs = Date.UTC(
+    wibNow.getUTCFullYear(),
+    wibNow.getUTCMonth(),
+    wibNow.getUTCDate() + daysUntilSat,
+    19 - 7, // 19:00 WIB -> 12:00 UTC
+    0,
+    0,
+    0,
+  );
+
+  if (candidateUtcMs - nowMs < 24 * 60 * 60 * 1000) {
+    daysUntilSat += 7;
+    return new Date(
+      Date.UTC(
+        wibNow.getUTCFullYear(),
+        wibNow.getUTCMonth(),
+        wibNow.getUTCDate() + daysUntilSat,
+        12,
+        0,
+        0,
+        0,
+      ),
+    );
+  }
+
+  return new Date(candidateUtcMs);
+}
+
+export function getUpcomingWebinarDateLabel(
+  lang: "id" | "en",
+  target: Date = getUpcomingSaturdayTarget(),
+): string {
+  return new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-US", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Jakarta",
+  }).format(target);
+}
+
 const eventName: Localized<string> = {
-  id: "Dari Bingung Arah Menjadi Lebih Siap Memilih Skill Digital",
-  en: "From Unclear Direction to a Clearer Digital Skills Path",
+  id: "Masterclass AI & Otomasi Bisnis: SOP, Konten & Pipeline Penjualan",
+  en: "Business AI & Automation Masterclass: SOPs, Content & Sales Pipeline",
 };
 
 export const campaign = {
   organizer: same("SkillPath Studio"),
   eventTagline: {
-    id: "Webinar Gratis",
-    en: "Free Webinar",
+    id: "Live Masterclass · Batch 14",
+    en: "Live Masterclass · Cohort 14",
   },
   eventName,
   eventShortName: {
-    id: "Webinar Orientasi Skill Digital",
-    en: "Digital Skills Orientation Webinar",
+    id: "Masterclass AI & Otomasi Bisnis",
+    en: "Business AI & Automation Masterclass",
   },
   heroHeadline: {
-    id: "Bantu Anak Menemukan Arah Skill Digital yang Lebih Siap untuk Dunia Kerja",
-    en: "Help Your Child Find a Digital Skills Direction That Is Ready for Work",
+    id: "Kuasai AI & Otomasi Bisnis dalam 1 Malam",
+    en: "Master Business AI & Automation in 1 Night",
   },
   audience: {
-    id: "Orang tua yang ingin anaknya punya arah skill digital setelah lulus sekolah, siswa SMA/SMK yang bingung memilih skill, dan anak muda yang ingin mengenal jalur karier digital.",
-    en: "Parents who want their children to have a digital skills direction after school, high-school students unsure which skill to choose, and young adults exploring digital career paths.",
+    id: "Pemilik bisnis, manajer operasional, tim marketing, dan konsultan yang ingin menerapkan AI secara nyata untuk SOP, konten, dan follow-up pelanggan—tanpa perlu latar belakang coding.",
+    en: "Business owners, operations managers, marketing leads, and consultants ready to apply AI practically across SOPs, content, and customer follow-up — zero coding required.",
   },
   audienceShort: {
-    id: "Orang tua · Siswa SMA/SMK · Fresh grad · Career switcher",
-    en: "Parents · High school · Fresh grad · Career switcher",
+    id: "Owner Bisnis · Operasional · Marketing · Konsultan",
+    en: "Founders · Operations · Marketing · Consultants",
   },
   date: {
-    id: "Sabtu, 21 Juni 2026",
-    en: "Saturday, 21 June 2026",
+    id: getUpcomingWebinarDateLabel("id"),
+    en: getUpcomingWebinarDateLabel("en"),
   },
   time: {
-    id: "19.00–21.00 WIB",
-    en: "7:00–9:00 PM WIB",
+    id: "19.00–21.30 WIB",
+    en: "7:00–9:30 PM WIB",
   },
   platform: {
-    id: "Zoom (link dikirim via WhatsApp)",
-    en: "Zoom (link sent via WhatsApp)",
+    id: "Zoom Live Stage + Rekaman HD",
+    en: "Zoom Live Stage + HD Replay",
   },
   quota: 150,
-  quotaSimulatedRemaining: 63,
+  quotaSimulatedRemaining: 38,
   ctaPrimary: {
-    id: "Daftar Gratis",
-    en: "Register Free",
+    id: "Amankan Kursi",
+    en: "Reserve Seat",
   },
   ctaSecondary: {
-    id: "Tanya via WhatsApp",
-    en: "Ask on WhatsApp",
+    id: "Tanya Panitia via WhatsApp",
+    en: "Ask Team on WhatsApp",
   },
   valueProposition: {
-    id: "Webinar gratis 2 jam yang membantu orang tua dan siswa memahami peta skill digital pemula, pentingnya portofolio, dan cara orang tua mendampingi tanpa memaksa.",
-    en: "A free two-hour webinar helping parents and students map beginner digital skills, understand portfolios, and support learning without pressure.",
+    id: "Sesi intensif 2,5 jam membedah implementasi AI di UMKM & perusahaan jasa Indonesia — mulai dari prompt SOP, asisten CS, hingga alur riset penawaran.",
+    en: "A 2.5-hour live intensive unpacking real AI workflows for service businesses — from SOP drafting and support assistants to sales proposal research.",
   },
   whatsappPrefill: {
-    id: `Halo SkillPath Studio, saya tertarik untuk daftar webinar "Dari Bingung Arah Menjadi Lebih Siap Memilih Skill Digital".
+    id: `Halo SkillPath Studio, saya sudah mendaftar "Masterclass AI & Otomasi Bisnis".
 
 Nama: {{name}}
 Nomor WhatsApp: {{phone}}
-Status: {{status}}
-Nama anak (jika orang tua): {{childOptional}}
+Domisili: {{domicile}}
+Peran: {{status}}
+Topik / Kebutuhan Tim: {{childOptional}}
 
-Bisa konfirmasi slot dan cara akses Zoom-nya?`,
-    en: `Hello SkillPath Studio, I would like to register for the webinar "From Unclear Direction to a Clearer Digital Skills Path".
+Mohon konfirmasi detail akses Zoom dan materi kelasnya.`,
+    en: `Hello SkillPath Studio, I registered for the "Business AI & Automation Masterclass".
 
 Name: {{name}}
 WhatsApp number: {{phone}}
-Status: {{status}}
-Child's name (if parent): {{childOptional}}
+City: {{domicile}}
+Role: {{status}}
+Team topic / goal: {{childOptional}}
 
-Could you confirm my seat and how to access Zoom?`,
+Could you confirm my Zoom access and class materials?`,
   },
 };
 

@@ -3,73 +3,1100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Landing page demo firma hukum dan konsultasi bisnis." />
-  <title>Mitra Legal — Demo AppVibe Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Mitra Legal Partners — Firma hukum bisnis, korporasi, kontrak komersial, HAKI, dan kepatuhan OSS RBA di Treasury Tower SCBD, Jakarta." />
+  <title>Mitra Legal Partners — Corporate Law &amp; Advisory | SCBD Jakarta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F9F7F2;
+      --paper: #FFFFFF;
+      --navy: #132238;
+      --navy-deep: #0B1626;
+      --ink: #1E293B;
+      --muted: #475569;
+      --bronze: #8A6427;
+      --bronze-ink: #6D4D1A;
+      --line: #DFD8C8;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+      --radius: 4px;
+      --shadow: 0 18px 42px rgba(19, 34, 56, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--bronze) var(--bg);
+      scrollbar-width: thin;
+    }
+
+    ::selection {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--bronze-ink);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Masthead */
+    .ml-top-bar {
+      background: var(--navy);
+      color: #E2E8F0;
+      font-size: 12.5px;
+      padding: 8px 24px;
+    }
+
+    .ml-top-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ml-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(249, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ml-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ml-brand {
+      text-decoration: none;
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .ml-brand strong {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .ml-brand span {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze-ink);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .ml-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ml-nav-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 9px 13px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ml-nav-btn:hover { color: var(--navy); }
+
+    .ml-nav-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--bronze);
+    }
+
+    .ml-btn-navy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ml-btn-navy:hover { background: var(--navy-deep); }
+
+    .ml-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--paper);
+      color: var(--navy);
+      border: 1px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ml-btn-outline:hover { background: #EFECE3; }
+
+    .ml-burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Drawer */
+    .ml-drawer-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(19, 34, 56, 0.5);
+      display: none;
+    }
+    .ml-drawer-bg.open { display: block; }
+
+    .ml-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      width: min(320px, 86vw);
+      background: var(--bg);
+      border-left: 1px solid var(--line);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(100%);
+      transition: transform 0.22s ease-out;
+    }
+    .ml-drawer.open { transform: translateX(0); }
+
+    .ml-drawer-link {
+      text-align: left;
+      padding: 12px 14px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .ml-drawer-link.active {
+      background: var(--paper);
+      border-color: var(--bronze);
+    }
+
+    /* Main */
+    .ml-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 88px;
+    }
+
+    .ml-view { display: none; }
+    .ml-view.active { display: block; }
+
+    /* Hero */
+    .ml-hero {
+      padding: 48px 0 56px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ml-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.3rem, 4.3vw, 3.85rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin: 0 0 18px;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+
+    .ml-hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 54ch;
+      margin: 0 0 26px;
+    }
+
+    .ml-hero-frame {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .ml-hero-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .ml-stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .ml-stat-strip strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--navy);
+    }
+
+    .ml-stat-strip span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .ml-section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ml-section:last-child { border-bottom: none; }
+
+    .ml-sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      color: var(--navy);
+      margin: 0 0 10px;
+      line-height: 1.12;
+      font-weight: 600;
+    }
+
+    .ml-sec-sub {
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 0 0 28px;
+    }
+
+    /* Packages Grid */
+    .ml-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .ml-filter-btn {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .ml-filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .ml-pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .ml-pkg-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ml-pkg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+
+    .ml-pkg-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      color: var(--navy);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .ml-pkg-fee {
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--bronze-ink);
+      white-space: nowrap;
+    }
+
+    /* Advocates */
+    .ml-team-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 36px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 24px;
+    }
+
+    .ml-team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .ml-lawyer-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ml-monogram {
+      width: 48px;
+      height: 48px;
+      background: var(--navy);
+      color: #F9F7F2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Journal */
+    .ml-journal-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .ml-article-tab {
+      width: 100%;
+      text-align: left;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 18px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .ml-article-tab.active {
+      border-color: var(--navy);
+      background: #F1EDE2;
+    }
+
+    .ml-article-reader {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 30px;
+    }
+
+    /* Triage & Consultation */
+    .ml-triage-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .ml-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 26px;
+    }
+
+    .ml-field { margin-bottom: 16px; }
+
+    .ml-field label, .ml-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .ml-input, .ml-select, .ml-textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid #C6BEAC;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .ml-input::placeholder, .ml-textarea::placeholder { color: var(--muted); }
+
+    .ml-chk-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .ml-chk-list label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13.5px;
+      cursor: pointer;
+      color: #F9F7F2;
+    }
+
+    .ml-chk-list input {
+      margin-top: 3px;
+      accent-color: #D6A85A;
+    }
+
+    .ml-brief-box {
+      background: var(--navy);
+      color: #F9F7F2;
+      padding: 26px;
+    }
+
+    .ml-receipt {
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 2px solid var(--bronze);
+      display: none;
+    }
+    .ml-receipt.show { display: block; }
+
+    .ml-footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      padding: 36px 24px;
+      font-size: 13.5px;
+    }
+
+    .ml-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .ml-hero, .ml-team-hero, .ml-journal-layout, .ml-triage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .ml-nav, .ml-header-cta { display: none; }
+      .ml-burger { display: inline-flex; }
+    }
+
+    @media (max-width: 640px) {
+      .ml-main, .ml-header-inner, .ml-top-bar { padding-left: 16px; padding-right: 16px; }
+      .ml-pkg-grid, .ml-team-grid, .ml-stat-strip, .ml-trio, [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+    }
+  </style>
 </head>
-<body class="theme-legal">
+<body>
+  <div class="ml-top-bar">
+    <div class="ml-top-inner">
+      <span>Treasury Tower Lt. 28, District 8 SCBD, Jakarta Selatan</span>
+      <span class="tabular">PERADI Registered Corporate Practice · Konsultasi 45 Menit</span>
+    </div>
+  </div>
 
-<header class="site-nav container">
-  <a class="brand" href="index.html">Mitra Legal<span>BUSINESS LAW & ADVISORY</span></a>
-  <nav class="nav-links"><a href="#services">Layanan</a><a href="#klien">Klien Kami</a><a href="#galeri">Galeri</a><a href="#faq">FAQ</a><a href="#contact">Kontak</a></nav>
-  <button class="nav-cta demo-action" data-message="Konsultasi awal Mitra Legal dipilih">Bicara dengan kami</button>
-</header>
-<main><section class="legal-hero"><div class="container hero hero-legal"><div class="hero-copy"><span class="eyebrow">PRACTICAL COUNSEL FOR GROWING BUSINESSES</span><h1>Keputusan bisnis lebih tenang, karena fondasinya lebih jelas.</h1><p>Mitra Legal membantu founder dan tim bisnis mengurai persoalan hukum dengan bahasa yang bisa dipakai untuk mengambil keputusan.</p><div class="hero-actions"><button class="button demo-action" data-message="Konsultasi awal Mitra Legal dipilih">Jadwalkan konsultasi awal</button><a class="ghost-button" href="#services">Eksplorasi layanan</a></div></div><div class="legal-art"><div class="legal-frame"><img src="/images/demo/mitra-legal-office.webp" alt="Kantor Mitra Legal & Advisory Room" class="legal-hero-img" loading="eager" /><div class="case-note"><b>CASE NOTE / 014</b>Merapikan struktur perjanjian partner untuk bisnis yang sedang ekspansi.</div></div></div></div></section></main><section id="services" class="container section legal-services"><div class="section-heading"><div><span class="eyebrow">HOW WE HELP</span><h2>Advice that moves with the business.</h2></div><p>Kebutuhan legal yang paling sering menghambat bisnis bertumbuh: kontrak, struktur usaha, transaksi, dan dokumentasi.</p></div><div class="legal-list"><article><span>01</span><b>Commercial contracts</b><p>Kontrak yang lebih jelas, seimbang, dan sesuai konteks kerja sama.</p><i>↗</i></article><article><span>02</span><b>Corporate advisory</b><p>Struktur, kepatuhan, dan keputusan legal fase berikutnya.</p><i>↗</i></article><article><span>03</span><b>Business transactions</b><p>Pendampingan negosiasi dan dokumen saat risiko perlu dipetakan.</p><i>↗</i></article></div></section><section class="legal-team"><div class="container team-grid"><h2>Small team. Serious attention.</h2><div><p>Anda tidak akan berbicara dengan lapisan yang terlalu panjang. Tim kami terlibat langsung untuk memahami konteks sebelum memberi saran.</p><div class="people"><article><b>Nadia Putri</b><span>Managing Partner</span></article><article><b>Raka Mahendra</b><span>Corporate Counsel</span></article><article><b>Fina Kusuma</b><span>Commercial Associate</span></article></div></div></div></section><section id="contact" class="container closing-card legal-close"><div><span class="eyebrow">LET’S CLARIFY THE NEXT STEP</span><h2>Ada keputusan yang ingin Anda lihat lebih jernih?</h2><p>Mulai dengan percakapan awal untuk memetakan konteks dan opsi langkah selanjutnya.</p></div><button class="button demo-action" data-message="Konsultasi awal Mitra Legal dipilih">Atur konsultasi awal →</button></section>
-<section id="klien" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">KATA KLIEN</span><h2>Dipercaya founder yang sedang bertumbuh.</h2><p>Dari startup tahap awal sampai perusahaan keluarga generasi kedua.</p></div>
-<div class="x-grid c3">
-<article class="x-tcard x-reveal"><span class="x-stars">★★★★★</span><blockquote>“Saat negosiasi investasi seed, tim Mitra Legal membedah term sheet halaman per halaman dan menjelaskan risikonya dengan bahasa yang bisa kami ambil keputusan.”</blockquote><div class="x-who"><span class="x-avatar">RW</span><div><b>Ryan Wicaksono</b><span>CEO, startup logistik</span></div></div></article>
-<article class="x-tcard x-reveal x-d1"><span class="x-stars">★★★★★</span><blockquote>“Perjanjian kerja sama distributor kami ditulis ulang jadi lebih seimbang. Klaim sengketa turun drastis setelah kontrak barunya berjalan.”</blockquote><div class="x-who"><span class="x-avatar">HS</span><div><b>Hj. Siti Aminah</b><span>Pemilik, distribusi F&B</span></div></div></article>
-<article class="x-tcard x-reveal x-d2"><span class="x-stars">★★★★☆</span><blockquote>“Responsif tanpa bikin cemas — pertanyaan kecil dijawab, masalah besar dipetakan dengan opsi dan estimasi biaya di depan.”</blockquote><div class="x-who"><span class="x-avatar">JT</span><div><b>Jonathan Tjahja</b><span>Founder, agency kreatif</span></div></div></article>
-</div>
-</div>
-</section>
-<section id="cara" class="x-section">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">MODEL PENGERJAAN</span><h2>Jelas dari awal, terukur sampai akhir.</h2></div>
-<div class="x-grid c3">
-<article class="x-card x-reveal"><span style="font:500 11px 'DM Mono',monospace;color:var(--accent,#1f6eff)">01 · KONSULTASI AWAL</span><h3>Petakan persoalan Anda</h3><p>Sesi 45 menit untuk memahami konteks bisnis dan mengidentifikasi risiko yang benar-benar penting.</p></article>
-<article class="x-card x-reveal x-d1"><span style="font:500 11px 'DM Mono',monospace;color:var(--accent,#1f6eff)">02 · SCOPE & PENAWARAN</span><h3>Lingkup & biaya transparan</h3><p>Anda menerima ruang lingkup tertulis dengan model fee flat atau retainer — tidak ada jam tagihan misterius.</p></article>
-<article class="x-card x-reveal x-d2"><span style="font:500 11px 'DM Mono',monospace;color:var(--accent,#1f6eff)">03 · PENGERJAAN & LAPORAN</span><h3>Eksekusi dengan checkpoint</h3><p>Update progres berkala, dokumen dikirim siap-tanda-tangan, dan review bersama sebelum finalisasi.</p></article>
-</div>
-</div>
-</section>
-<section id="galeri" class="x-section">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">KANTOR &amp; TIM</span><h2>Kami di kantor, bukan hanya di email.</h2><p>Ruang kerja dan orang-orang yang akan menangani perkara Anda.</p></div>
-<div class="x-gallery g2">
-<figure class="x-reveal"><img src="/images/demo/mitra-legal-office.webp" alt="Kantor Mitra Legal" loading="lazy"><figcaption>Kantor Sudirman — ruang konsultasi privat.</figcaption></figure>
-<figure class="x-reveal x-d1"><img src="/images/demo/mitra-legal-team.webp" alt="Tim konsultan Mitra Legal" loading="lazy"><figcaption>Tim inti — partner terlibat langsung di setiap perkara.</figcaption></figure>
-</div>
-</div>
-</section>
-<section id="faq" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head center x-reveal"><span class="eyebrow">PERTANYAAN UMUM</span><h2>Sebelum jadwalkan konsultasi.</h2></div>
-<div class="x-faq" data-single>
-<div class="x-item"><button class="x-faq-q" type="button">Apakah konsultasi pertama berbayar?<i>+</i></button><div class="x-faq-a"><div><p>Konsultasi awal 45 menit gratis dan tanpa komitmen. Anda akan mendapat gambaran awal risiko dan opsi langkah — baru memutuskan apakah lanjut.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Bagaimana model biayanya?<i>+</i></button><div class="x-faq-a"><div><p>Dua model: fee flat per proyek (kontrak, pendirian badan, due diligence) atau retainer bulanan untuk kebutuhan advisory berkelanjutan. Semuanya disepakati tertulis di awal.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Apakah informasi bisnis saya aman?<i>+</i></button><div class="x-faq-a"><div><p>Ya. Kerahasiaan advokat-klien berlaku penuh, dan NDA bisa ditandatangani sebelum sesi pertama bila Anda menginginkannya.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Bisa dilakukan remote, tanpa datang ke kantor?<i>+</i></button><div class="x-faq-a"><div><p>Bisa. Konsultasi via video call dan tanda tangan elektronik tersedia untuk mayoritas dokumen. Pertemuan tatap muka dijadwalkan saat diperlukan.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Melayani klien di luar Jakarta?<i>+</i></button><div class="x-faq-a"><div><p>Ya. Mayoritas klien kami dari Bandung, Surabaya, dan Bali — semua proses administratif bisa dijalankan remote dengan kuasa khusus bila diperlukan.</p></div></div></div>
-</div>
-</div>
-</section>
-<footer class="x-footer">
-<div class="x-wrap">
-<div><a class="brand" href="#">Mitra Legal<span>BUSINESS LAW & ADVISORY</span></a><p class="x-desc">Firma hukum praktis untuk bisnis yang bertumbuh — nasihat legal yang bisa dipakai mengambil keputusan.</p></div>
-<div><h4>Navigasi</h4><ul><li><a href="#services">Layanan</a></li><li><a href="#klien">Klien kami</a></li><li><a href="#cara">Cara bekerja</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-<div><h4>Jam Kantor</h4><ul><li>Senin–Jumat · 09.00–18.00</li><li>Sabtu · by appointment</li><li>Minggu & libur nasional · Tutup</li></ul></div>
-<div><h4>Kontak</h4><ul><li><b>Kantor</b>Menara Astra Lt. 20, Jl. Jend. Sudirman Kav. 5–6, Jakarta</li><li><b>WhatsApp</b>0817-0099-2210</li><li><b>Email</b>counsel@mitralegal.co.id</li></ul></div>
-</div>
-<div class="x-bottom"><div class="x-wrap"><p>© 2026 Mitra Legal. All rights reserved.</p><p class="byline">Website by AppVibe Studio</p></div></div>
-</footer>
-<button class="x-fab demo-action" data-message="Demo chat WhatsApp Mitra Legal dibuka" aria-label="Chat via WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M16 .8C7.6.8.8 7.6.8 16c0 2.7.7 5.3 2 7.6L.8 31.2l7.8-2c2.2 1.2 4.7 1.9 7.4 1.9 8.4 0 15.2-6.8 15.2-15.2S24.4.8 16 .8zm0 27.6c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.3 12.3 0 0 1 3.7 16C3.7 9.2 9.2 3.7 16 3.7S28.3 9.2 28.3 16 22.8 28.4 16 28.4zm6.2-9.2c-.3-.2-2-1-2.3-1.1-.3-.1-.6-.2-.8.1-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1a11.5 11.5 0 0 1-5.7-5c-.4-.8.4-.7 1.1-2.2.1-.2.1-.4 0-.6l-1.2-2.9c-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.9 1.6 4.1c.2.3 2.8 4.4 6.9 6.1 2.6 1.1 3.6 1.2 4.9 1 .8-.1 2.5-1 2.8-2 .4-1 .4-1.8.3-2z"/></svg></button>
+  <header class="ml-header">
+    <div class="ml-header-inner">
+      <a href="#firma" class="ml-brand" data-nav="firma">
+        <strong>Mitra Legal Partners</strong>
+        <span>Corporate &amp; Commercial Counsel</span>
+      </a>
 
-<script src="script.js"></script>
+      <nav class="ml-nav" aria-label="Navigasi utama Mitra Legal">
+        <button type="button" class="ml-nav-btn active" data-view="firma">Firma</button>
+        <button type="button" class="ml-nav-btn" data-view="layanan">Layanan &amp; Tarif</button>
+        <button type="button" class="ml-nav-btn" data-view="tim">Tim Advokat</button>
+        <button type="button" class="ml-nav-btn" data-view="jurnal">Jurnal Hukum</button>
+        <button type="button" class="ml-nav-btn" data-view="triage">Triage &amp; Konsultasi</button>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="ml-btn-navy ml-header-cta" data-view="triage">Jadwalkan Sesi 45 Menit</button>
+        <button type="button" class="ml-burger" id="ml-burger-open" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="ml-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ml-drawer-bg" id="ml-drawer-bg"></div>
+  <aside class="ml-drawer" id="ml-drawer" aria-label="Menu seluler Mitra Legal" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);">
+      <strong style="font-family:var(--font-serif);font-size:20px;color:var(--navy);">Mitra Legal</strong>
+      <button type="button" class="ml-burger" style="display:inline-flex;" id="ml-burger-close" aria-label="Tutup menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <button type="button" class="ml-drawer-link active" data-view="firma">Firma</button>
+    <button type="button" class="ml-drawer-link" data-view="layanan">Layanan &amp; Tarif (8)</button>
+    <button type="button" class="ml-drawer-link" data-view="tim">Tim Advokat (4)</button>
+    <button type="button" class="ml-drawer-link" data-view="jurnal">Jurnal Hukum (3)</button>
+    <button type="button" class="ml-drawer-link" data-view="triage">Triage &amp; Konsultasi</button>
+  </aside>
+
+  <main class="ml-main">
+    <!-- VIEW 1: FIRMA -->
+    <section class="ml-view active" id="view-firma" aria-label="Beranda Firma Mitra Legal">
+      <div class="ml-hero">
+        <div>
+          <h1>Nasihat hukum korporasi yang jelas, terukur, dan langsung bisa dieksekusi tim bisnis.</h1>
+          <p>Mitra Legal Partners mendampingi pendiri perusahaan rintisan, direksi UMKM bertumbuh, hingga korporasi lintas sektor dalam menyusun perjanjian komersial, kepatuhan OSS RBA, perlindungan merek, dan transaksi investasi.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="ml-btn-navy" data-view="triage">Triage Masalah &amp; Booking</button>
+            <button type="button" class="ml-btn-outline" data-view="layanan">Lihat 8 Paket &amp; Tarif</button>
+          </div>
+          <div class="ml-stat-strip">
+            <div><strong class="tabular">320+</strong><span>Entitas bisnis didampingi sejak 2017</span></div>
+            <div><strong class="tabular">100% Transparan</strong><span>Struktur Flat Fee &amp; Retainer bulanan</span></div>
+            <div><strong class="tabular">24–72 Jam</strong><span>SLA draf pertama kontrak standar</span></div>
+          </div>
+        </div>
+
+        <figure class="ml-hero-frame" style="margin:0;">
+          <img src="/images/demo/mitra-legal-office.webp" alt="Ruang konsultasi dan perpustakaan hukum Mitra Legal Partners di Treasury Tower SCBD" loading="eager" />
+          <figcaption style="padding-top:10px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;">
+            <span>Ruang Rapat Dewan · Treasury Tower Lt. 28</span>
+            <span>SCBD Lot 28, Jakarta</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section class="ml-section">
+        <h2 class="ml-sec-title">Pilar Praktik Utama</h2>
+        <p class="ml-sec-sub">Kami memisahkan pekerjaan legal rutin yang dapat dipatok tarif tetap dari pendampingan transaksi strategis agar anggaran hukum perusahaan mudah diprediksi.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;" class="ml-trio">
+          <article class="ml-panel">
+            <h3 style="font-family:var(--font-serif);font-size:22px;color:var(--navy);margin:0 0 8px;">Korporasi &amp; Struktur Saham</h3>
+            <p style="margin:0;color:var(--muted);font-size:14.5px;">Pendirian PT Lokal/PMA, penyusunan Perjanjian Pemegang Saham (SHA), serta perubahan anggaran dasar melalui notaris rekanan.</p>
+          </article>
+          <article class="ml-panel">
+            <h3 style="font-family:var(--font-serif);font-size:22px;color:var(--navy);margin:0 0 8px;">Kontrak Komersial &amp; HAKI</h3>
+            <p style="margin:0;color:var(--muted);font-size:14.5px;">Perjanjian vendor, distribusi, lisensi perangkat lunak, NDA, serta pendaftaran merek dagang dan hak cipta di DJKI.</p>
+          </article>
+          <article class="ml-panel">
+            <h3 style="font-family:var(--font-serif);font-size:22px;color:var(--navy);margin:0 0 8px;">Retainer &amp; Audit Kepatuhan</h3>
+            <p style="margin:0;color:var(--muted);font-size:14.5px;">Penasihat hukum bulanan dengan SLA 24 jam, pembaruan KBLI/NIB OSS RBA, dan audit ketenagakerjaan UU Cipta Kerja.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="ml-section">
+        <div class="ml-team-hero">
+          <img src="/images/demo/mitra-legal-hero.webp" alt="Dokumentasi tinjauan kontrak di Mitra Legal Partners" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="eager" />
+          <div>
+            <h2 class="ml-sec-title" style="font-size:28px;">“Setiap klausul harus melindungi arus kas, bukan sekadar memindahkan pasal dari templat.”</h2>
+            <p style="color:var(--muted);margin:10px 0 18px;">Seluruh paket kami mencantumkan waktu pengerjaan (SLA) tertulis dan tidak mengenakan tarif per jam kejutan untuk email atau klarifikasi singkat.</p>
+            <button type="button" class="ml-btn-outline" data-view="tim">Kenali 4 Advokat Partner</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: LAYANAN & TARIF -->
+    <section class="ml-view" id="view-layanan" aria-label="Layanan dan Tarif Mitra Legal">
+      <div class="ml-section" style="padding-top:36px;">
+        <h1 class="ml-sec-title">Layanan &amp; Tarif Transparan (8 Paket)</h1>
+        <p class="ml-sec-sub">Seluruh tarif di bawah mencantumkan batas waktu pengerjaan (SLA) dan ruang lingkup resmi. Klik paket mana pun untuk memetakan dokumen di Triage Konsultasi.</p>
+
+        <div class="ml-filters" role="group" aria-label="Filter kategori layanan hukum">
+          <button type="button" class="ml-filter-btn active" data-lcat="all">Semua Paket (8)</button>
+          <button type="button" class="ml-filter-btn" data-lcat="Korporasi &amp; Izin">Korporasi &amp; Izin</button>
+          <button type="button" class="ml-filter-btn" data-lcat="Kontrak &amp; HAKI">Kontrak &amp; HAKI</button>
+          <button type="button" class="ml-filter-btn" data-lcat="Retainer">Retainer &amp; Transaksi</button>
+        </div>
+
+        <div class="ml-pkg-grid" id="ml-pkg-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: TIM ADVOKAT -->
+    <section class="ml-view" id="view-tim" aria-label="Tim Advokat Mitra Legal">
+      <div class="ml-section" style="padding-top:36px;">
+        <h1 class="ml-sec-title">Tim Advokat &amp; Konsultan HKI</h1>
+        <p class="ml-sec-sub">Penasihat berlisensi PERADI dan Konsultan Kekayaan Intelektual terdaftar yang menangani langsung setiap berkas klien tanpa dilempar ke staf magang.</p>
+
+        <div class="ml-team-hero">
+          <img src="/images/demo/mitra-legal-team.webp" alt="Tim Advokat Mitra Legal Partners berdiskusi di ruang rapat SCBD" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="eager" />
+          <div>
+            <h2 style="font-family:var(--font-serif);margin:0 0 10px;font-size:26px;color:var(--navy);">Pendampingan Senior di Setiap Berkas</h2>
+            <p style="margin:0;color:var(--muted);">Setiap mandat ditangani oleh minimal satu Partner dan satu Senior Associate sesuai spesialisasi perkara—baik korporasi, kontrak komersial, HKI, maupun ketenagakerjaan.</p>
+          </div>
+        </div>
+
+        <div class="ml-team-grid" id="ml-team-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: JURNAL HUKUM -->
+    <section class="ml-view" id="view-jurnal" aria-label="Jurnal Hukum Bisnis">
+      <div class="ml-section" style="padding-top:36px;">
+        <h1 class="ml-sec-title">Jurnal &amp; Panduan Hukum Praktis</h1>
+        <p class="ml-sec-sub">Ringkasan regulasi Indonesia terbaru yang ditulis dalam bahasa operasional untuk pendiri dan direktur perusahaan.</p>
+
+        <div class="ml-journal-layout">
+          <div id="ml-journal-tabs" role="tablist" aria-label="Daftar artikel jurnal hukum"></div>
+          <article class="ml-article-reader" id="ml-journal-reader" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: TRIAGE & KONSULTASI -->
+    <section class="ml-view" id="view-triage" aria-label="Triage Kebutuhan Legal dan Konsultasi">
+      <div class="ml-section" style="padding-top:36px;">
+        <h1 class="ml-sec-title">Triage Kebutuhan Legal &amp; Jadwal Konsultasi</h1>
+        <p class="ml-sec-sub">Tentukan topik, skala perusahaan, dan urgensi untuk menerima rekomendasi skema biaya (Flat Fee vs Retainer) beserta daftar dokumen awal sebelum sesi 45 menit.</p>
+
+        <div class="ml-triage-grid">
+          <form class="ml-panel" id="ml-triage-form">
+            <div class="ml-field">
+              <label for="ml-topic">1. Topik Kebutuhan Hukum</label>
+              <select class="ml-select" id="ml-topic">
+                <option value="corporate">Pendirian PT/PMA, SHA &amp; Izin OSS RBA</option>
+                <option value="kontrak">Drafting / Review Kontrak Komersial &amp; Vendor</option>
+                <option value="haki">Pendaftaran Merek Dagang &amp; Perlindungan HAKI</option>
+                <option value="retainer">Retainer Bulanan UMKM / Startup &amp; Ketenagakerjaan</option>
+                <option value="transaksi">Due Diligence &amp; Term Sheet Investasi</option>
+              </select>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="ml-field">
+                <label for="ml-stage">2. Tahap Perusahaan</label>
+                <select class="ml-select" id="ml-stage">
+                  <option value="umkm">UMKM / Startup Awal</option>
+                  <option value="growth">Growth / Ekspansi Cabang</option>
+                  <option value="corp">Korporasi / PMA</option>
+                </select>
+              </div>
+              <div class="ml-field">
+                <label for="ml-urgency">3. Tingkat Urgensi</label>
+                <select class="ml-select" id="ml-urgency">
+                  <option value="normal">Normal (5–7 hari kerja)</option>
+                  <option value="priority">Prioritas (48–72 jam)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="ml-field">
+                <label for="ml-format">4. Format Sesi 45 Menit</label>
+                <select class="ml-select" id="ml-format">
+                  <option value="Tatap Muka (Treasury Tower SCBD Lt. 28)">Tatap Muka (Treasury Tower SCBD)</option>
+                  <option value="Video Conference (Google Meet)">Video Conference (Google Meet)</option>
+                </select>
+              </div>
+              <div class="ml-field">
+                <label for="ml-slot">5. Pilihan Waktu Sesi</label>
+                <select class="ml-select" id="ml-slot">
+                  <option value="Besok · 10.00–10.45 WIB">Besok · 10.00–10.45 WIB</option>
+                  <option value="Besok · 14.00–14.45 WIB">Besok · 14.00–14.45 WIB</option>
+                  <option value="Lusa · 11.00–11.45 WIB">Lusa · 11.00–11.45 WIB</option>
+                  <option value="Lusa · 16.00–16.45 WIB">Lusa · 16.00–16.45 WIB</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="ml-field">
+                <label for="ml-client">Nama &amp; Jabatan</label>
+                <input class="ml-input" id="ml-client" type="text" required placeholder="Contoh: Dimas Pratama — Direktur" />
+              </div>
+              <div class="ml-field">
+                <label for="ml-contact">Email Perusahaan / WhatsApp</label>
+                <input class="ml-input" id="ml-contact" type="text" required placeholder="dimas@perusahaan.id / 0812..." />
+              </div>
+            </div>
+
+            <div class="ml-field">
+              <label for="ml-brief">Ringkasan Kasus / Mandat</label>
+              <textarea class="ml-textarea" id="ml-brief" rows="3" placeholder="Jelaskan konteks singkat kontrak, komposisi pendiri, atau target izin usaha."></textarea>
+            </div>
+
+            <button type="submit" class="ml-btn-navy" style="width:100%;">Konfirmasi Jadwal Sesi 45 Menit</button>
+          </form>
+
+          <div class="ml-brief-box" aria-live="polite">
+            <h2 id="ml-rec-scheme" style="font-family:var(--font-serif);margin:0 0 6px;font-size:26px;color:#FFFFFF;">Rekomendasi: Flat Fee Paket Terukur</h2>
+            <div class="tabular" id="ml-rec-fee" style="font-size:18px;font-weight:700;color:#E5C17B;margin-bottom:14px;">Rp 6.500.000 – Rp 12.000.000</div>
+            <p id="ml-rec-desc" style="margin:0 0 18px;font-size:14px;color:#E2E8F0;"></p>
+
+            <strong style="display:block;font-size:13.5px;margin-bottom:10px;color:#FFFFFF;">Checklist Dokumen Awal (Tandai yang sudah siap):</strong>
+            <ul class="ml-chk-list" id="ml-doc-checklist"></ul>
+
+            <div class="ml-receipt" id="ml-receipt"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ml-footer">
+    <div class="ml-footer-inner">
+      <div>
+        <strong style="font-family:var(--font-serif);font-size:18px;color:#FFFFFF;">Mitra Legal Partners</strong>
+        <div>Treasury Tower Lt. 28, District 8 SCBD Lot 28, Jakarta Selatan 12190</div>
+      </div>
+      <div class="tabular">
+        <div>Sekretariat Advokat: (021) 5082-1940 · counsel@mitralegal.id</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PACKAGES = [
+        { id: 'pt-lokal', cat: 'Korporasi & Izin', topic: 'corporate', title: 'Pendirian PT Lokal + Akta & SK Kemenkumham', fee: 'Rp 6.500.000', sla: '5–7 Hari Kerja', items: ['Pengecekan & pemesanan nama PT', 'Akta Pendirian Notaris & SK AHU', 'NPWP Badan & NIB OSS RBA Risiko Rendah/Menengah'] },
+        { id: 'pt-pma', cat: 'Korporasi & Izin', topic: 'corporate', title: 'Pendirian PT PMA & Kepatuhan Investasi', fee: 'Rp 16.500.000', sla: '10–14 Hari Kerja', items: ['Pemetaan KBLI & ketentuan modal minimum BKPM', 'Akta Dwibahasa + SK Kemenkumham', 'Aktivasi akun OSS RBA & LKPM perdana'] },
+        { id: 'oss-audit', cat: 'Korporasi & Izin', topic: 'corporate', title: 'Audit Kepatuhan OSS RBA & NIB Multisektor', fee: 'Rp 5.200.000', sla: '4 Hari Kerja', items: ['Review kesesuaian KBLI 2020 dengan lini operasional', 'Pembaruan data cabang & sertifikat standar', 'Memo risiko perizinan daerah'] },
+        { id: 'merek-haki', cat: 'Kontrak & HAKI', topic: 'haki', title: 'Pendaftaran Merek Dagang (DJKI)', fee: 'Rp 3.800.000 / kelas', sla: '3 Hari Pengajuan', items: ['Penelusuran kemiripan kelas merek di database DJKI', 'Pengajuan permohonan resmi & bukti BRM', 'Pendampingan jika muncul usulan/surat tanggapan awal'] },
+        { id: 'sha-founders', cat: 'Kontrak & HAKI', topic: 'corporate', title: 'Perjanjian Pemegang Saham (SHA / Founders)', fee: 'Rp 12.000.000', sla: '7 Hari Kerja', items: ['Klausul vesting, good/bad leaver, & anti-dilusi', 'Hak veto direksi, pembagian dividen, & dead-lock', '2 kali putaran revisi negosiasi antar pendiri'] },
+        { id: 'kontrak-vendor', cat: 'Kontrak & HAKI', topic: 'kontrak', title: 'Drafting & Review Kontrak Vendor / Distributor', fee: 'Rp 4.500.000', sla: '3–5 Hari Kerja', items: ['Penajaman SLA pengiriman, penalti, & termin bayar', 'Klausul kerahasiaan (NDA) & pembatasan tanggung jawab', 'Redline komparatif + ringkasan risiko 1 halaman'] },
+        { id: 'retainer-umkm', cat: 'Retainer', topic: 'retainer', title: 'Retainer UMKM & Startup Bulanan', fee: 'Rp 7.500.000 / bln', sla: 'SLA Respon 24 Jam', items: ['Review hingga 6 kontrak komersial per bulan', 'Konsultasi ketenagakerjaan (PKWT/PKWTT) & SOP', 'Akses langsung advokat partner via saluran khusus'] },
+        { id: 'ldd-invest', cat: 'Retainer', topic: 'transaksi', title: 'Legal Due Diligence & Term Sheet Pra-Investasi', fee: 'Rp 24.000.000', sla: '10–14 Hari Kerja', items: ['Audit korporasi, perizinan, HKI, & litigasi berjalan', 'Review Term Sheet / Convertible Note investor', 'Laporan temuan merah-kuning-hijau siap data room'] }
+      ];
+
+      const TEAM = [
+        { init: 'BP', name: 'Raden Bagus Prasetyo, S.H., LL.M.', role: 'Managing Partner · Korporasi & M&A', bar: 'PERADI #08.11420 · UI & Leiden University', bio: '15 tahun menangani restrukturisasi kepemilikan saham, pendirian PMA lintas yurisdiksi, dan transaksi akuisisi ritel serta teknologi.', topic: 'corporate' },
+        { init: 'NK', name: 'Nadia Kusumawardhani, S.H., M.Kn.', role: 'Partner · Kontrak Komersial & Perizinan', bar: 'PERADI #12.04891 · Universitas Gadjah Mada', bio: 'Memimpin penyusunan perjanjian rantai pasok, waralaba, serta audit perizinan OSS RBA untuk perusahaan distribusi nasional.', topic: 'kontrak' },
+        { init: 'BW', name: 'Bramantyo Wibowo, S.H.', role: 'Senior Associate · HAKI & Teknologi', bar: 'Konsultan HKI Terdaftar #0741-2019 · Unpad', bio: 'Fokus pada strategi portofolio merek dagang, lisensi perangkat lunak SaaS, dan kepatuhan UU Pelindungan Data Pribadi (UU PDP).', topic: 'haki' },
+        { init: 'SR', name: 'Siti Rahmawati, S.H., M.H.', role: 'Senior Associate · Ketenagakerjaan & Kepatuhan', bar: 'PERADI #16.09234 · Universitas Airlangga', bio: 'Menangani kontrak PKWT/PKWTT, peraturan perusahaan, dan pendampingan mediasi perselisihan hubungan industrial.', topic: 'retainer' }
+      ];
+
+      const ARTICLES = [
+        {
+          id: 'sha',
+          title: '5 Klausul Wajib dalam Perjanjian Pemegang Saham Sebelum Investor Masuk',
+          date: 'Jurnal Korporasi · 7 Menit Baca',
+          body: `
+            <h2 style="font-family:var(--font-serif);margin:0 0 12px;font-size:28px;color:var(--navy);">5 Klausul Wajib dalam Perjanjian Pemegang Saham Sebelum Investor Masuk</h2>
+            <p style="color:var(--muted);">Banyak perusahaan rintisan di Indonesia hanya mengandalkan Akta Pendirian standar notaris saat mulai beroperasi. Masalah baru muncul ketika salah satu pendiri mengundurkan diri di tahun kedua namun masih memegang 30% saham penuh.</p>
+            <h3 style="font-family:var(--font-serif);color:var(--navy);margin:20px 0 8px;">1. Reverse Vesting &amp; Cliff 12 Bulan</h3>
+            <p>Menjamin porsi saham pendiri dilepas secara bertahap (misalnya 4 tahun dengan cliff 1 tahun). Bila ada pendiri keluar sebelum masa vesting selesai, perusahaan berhak membeli kembali saham yang belum vested pada nilai nominal.</p>
+            <h3 style="font-family:var(--font-serif);color:var(--navy);margin:20px 0 8px;">2. Reserved Matters (Persetujuan Khusus)</h3>
+            <p>Memisahkan keputusan operasional harian direksi dari keputusan strategis seperti penerbitan saham baru, utang di atas batas tertentu, atau penjualan aset inti.</p>
+            <h3 style="font-family:var(--font-serif);color:var(--navy);margin:20px 0 8px;">3. Mekanisme Kebuntuan (Deadlock Resolution)</h3>
+            <p>Menetapkan jalur penyelesaian terstruktur apabila dua pemegang saham 50:50 tidak mencapai kuorum dalam RUPS.</p>
+          `
+        },
+        {
+          id: 'merek',
+          title: 'Mengapa Permohonan Merek di DJKI Sering Ditolak & Cara Menghindarinya',
+          date: 'Jurnal HAKI · 5 Menit Baca',
+          body: `
+            <h2 style="font-family:var(--font-serif);margin:0 0 12px;font-size:28px;color:var(--navy);">Mengapa Permohonan Merek di DJKI Sering Ditolak &amp; Cara Menghindarinya</h2>
+            <p style="color:var(--muted);">Sistem pendaftaran merek di Indonesia menganut prinsip <em>first-to-file</em>. Namun, mendaftar lebih awal saja tidak cukup apabila unsur merek melanggar ketentuan Pasal 20 dan 21 UU Merek.</p>
+            <h3 style="font-family:var(--font-serif);color:var(--navy);margin:20px 0 8px;">1. Kata Deskriptif Murni</h3>
+            <p>Nama merek yang sekadar menjelaskan jenis produk (misal: "Kopi Enak" untuk kelas 30 atau 43) hampir pasti mendapat usulan penolakan karena tidak memiliki daya pembeda.</p>
+            <h3 style="font-family:var(--font-serif);color:var(--navy);margin:20px 0 8px;">2. Persamaan pada Pokoknya Secara Fonetik</h3>
+            <p>Mengubah satu huruf dari merek terkenal di kelas yang sama tetap dinilai memiliki persamaan pada pokoknya secara pengucapan.</p>
+          `
+        },
+        {
+          id: 'oss',
+          title: 'Panduan Audit KBLI 2020 &amp; OSS RBA Saat Membuka Cabang Usaha Baru',
+          date: 'Jurnal Kepatuhan · 6 Menit Baca',
+          body: `
+            <h2 style="font-family:var(--font-serif);margin:0 0 12px;font-size:28px;color:var(--navy);">Panduan Audit KBLI 2020 &amp; OSS RBA Saat Membuka Cabang Usaha Baru</h2>
+            <p style="color:var(--muted);">Ketika perusahaan membuka gerai kedua atau menambah lini jasa baru, ketidaksinkronan antara maksud dan tujuan di Akta PT dengan data proyek di sistem OSS RBA sering menghambat penerbitan izin lokasi maupun pengajuan kredit bank.</p>
+            <h3 style="font-family:var(--font-serif);color:var(--navy);margin:20px 0 8px;">Langkah Pemeriksaan Sebelum Ekspansi</h3>
+            <p>Pastikan kode KBLI 5 digit pada NIB sudah selaras dengan skala risiko (Rendah, Menengah Rendah, Menengah Tinggi, atau Tinggi) dan status KKPR lokasi cabang sudah terverifikasi sebelum menandatangani sewa jangka panjang.</p>
+          `
+        }
+      ];
+
+      const TRIAGE_MAP = {
+        corporate: {
+          scheme: 'Flat Fee Korporasi / Paket Pendirian & SHA',
+          fee: 'Rp 6.500.000 – Rp 16.500.000',
+          desc: 'Cocok diselesaikan dengan tarif tetap berbasis deliverable (Akta, SK AHU, OSS RBA, atau draf final SHA) tanpa tagihan per jam.',
+          docs: ['KTP & NPWP seluruh pendiri / pemegang saham', 'Ringkasan komposisi persentase saham & struktur direksi', 'Kode KBLI rencana bidang usaha utama', 'Draft Term Sheet / kesepakatan awal (jika sudah ada)']
+        },
+        kontrak: {
+          scheme: 'Flat Fee Perjanjian atau Paket Review',
+          fee: 'Rp 4.500.000 / dokumen',
+          desc: 'Mencakup redline risiko, penyesuaian klausul komersial, dan 2 kali putaran negosiasi dengan mitra Anda.',
+          docs: ['Draf kontrak dari pihak lawan (format Word/PDF)', 'Poin komersial utama (nilai kontrak, termin, garansi)', 'Identitas badan hukum para pihak (NIB/Akta terbaru)', 'Batas tanggal target penandatanganan']
+        },
+        haki: {
+          scheme: 'Flat Fee Pendaftaran Merek DJKI',
+          fee: 'Rp 3.800.000 / kelas barang atau jasa',
+          desc: 'Termasuk penelusuran kemiripan merek pra-pengajuan dan pemantauan status hingga sertifikat terbit.',
+          docs: ['Etiket logo resolusi tinggi (PNG/JPG)', 'Daftar jenis barang/jasa yang dipasarkan', 'Akta & NIB perusahaan (jika atas nama PT) atau KTP', 'Surat Pernyataan Kepemilikan Merek bermeterai']
+        },
+        retainer: {
+          scheme: 'Monthly Corporate Retainer',
+          fee: 'Rp 7.500.000 / bulan (Kontrak min. 3 bulan)',
+          desc: 'Ideal untuk perusahaan aktif dengan kebutuhan review kontrak rutin, SOP HR, dan konsultasi direksi mingguan.',
+          docs: ['Salinan Akta Pendirian & perubahan terakhir', 'Contoh kontrak kerja karyawan (PKWT/PKWTT) berjalan', 'Daftar kontrak vendor/klien yang sedang aktif', 'Perkiraan volume dokumen bulanan']
+        },
+        transaksi: {
+          scheme: 'Mandat Due Diligence & Transaksi Terstruktur',
+          fee: 'Rp 24.000.000+',
+          desc: 'Pendampingan menyeluruh sebelum pendanaan, akuisisi, atau audit kepatuhan investor institusional.',
+          docs: ['Struktur tabel kepemilikan saham (Cap Table)', 'Seluruh perjanjian pinjaman, sewa, & lisensi material', 'Daftar aset HKI dan laporan kepatuhan ketenagakerjaan', 'Salinan Term Sheet dari calon investor']
+        }
+      };
+
+      const views = document.querySelectorAll('.ml-view');
+      const navBtns = document.querySelectorAll('.ml-nav-btn');
+      const drawerLinks = document.querySelectorAll('.ml-drawer-link');
+      const drawer = document.getElementById('ml-drawer');
+      const drawerBg = document.getElementById('ml-drawer-bg');
+      const burgerOpen = document.getElementById('ml-burger-open');
+      const burgerClose = document.getElementById('ml-burger-close');
+
+      function switchView(id) {
+        views.forEach((v) => v.classList.toggle('active', v.id === 'view-' + id));
+        navBtns.forEach((b) => b.classList.toggle('active', b.dataset.view === id));
+        drawerLinks.forEach((l) => l.classList.toggle('active', l.dataset.view === id));
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        drawerBg.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        burgerOpen.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        drawerBg.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        burgerOpen.setAttribute('aria-expanded', 'false');
+      }
+
+      document.querySelectorAll('[data-view]').forEach((el) => el.addEventListener('click', () => switchView(el.dataset.view)));
+      document.querySelector('[data-nav="firma"]').addEventListener('click', (e) => { e.preventDefault(); switchView('firma'); });
+      burgerOpen.addEventListener('click', openDrawer);
+      burgerClose.addEventListener('click', closeDrawer);
+      drawerBg.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+      // Packages
+      const pkgGrid = document.getElementById('ml-pkg-grid');
+      let activeCat = 'all';
+
+      function renderPackages() {
+        const list = activeCat === 'all' ? PACKAGES : PACKAGES.filter((p) => p.cat === activeCat);
+        pkgGrid.innerHTML = list.map((p) => `
+          <article class="ml-pkg-card">
+            <div class="ml-pkg-head">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">${p.cat.toUpperCase()} · SLA ${p.sla}</div>
+                <h2 class="ml-pkg-title">${p.title}</h2>
+              </div>
+              <div class="ml-pkg-fee tabular">${p.fee}</div>
+            </div>
+            <ul style="margin:6px 0 10px;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:6px;">
+              ${p.items.map((i) => `<li>${i}</li>`).join('')}
+            </ul>
+            <button type="button" class="ml-btn-outline" style="margin-top:auto;" data-pick-topic="${p.topic}" data-pick-note="${p.title}">Konsultasi Paket Ini</button>
+          </article>
+        `).join('');
+      }
+
+      document.querySelectorAll('.ml-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.lcat;
+          document.querySelectorAll('.ml-filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderPackages();
+        });
+      });
+
+      // Team
+      document.getElementById('ml-team-grid').innerHTML = TEAM.map((t) => `
+        <article class="ml-lawyer-card">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span class="ml-monogram">${t.init}</span>
+            <div>
+              <h2 style="font-family:var(--font-serif);margin:0;font-size:21px;color:var(--navy);">${t.name}</h2>
+              <div style="font-size:13.5px;font-weight:600;color:var(--bronze-ink);">${t.role}</div>
+            </div>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;">${t.bar}</div>
+          <p style="margin:0;font-size:14.5px;color:var(--ink);">${t.bio}</p>
+          <button type="button" class="ml-btn-outline" style="margin-top:auto;" data-pick-topic="${t.topic}" data-pick-note="Jadwalkan konsultasi dengan ${t.name}">Jadwalkan dengan ${t.name.split(',')[0]}</button>
+        </article>
+      `).join('');
+
+      document.addEventListener('click', (e) => {
+        const pick = e.target.closest('[data-pick-topic]');
+        if (pick) {
+          document.getElementById('ml-topic').value = pick.dataset.pickTopic;
+          document.getElementById('ml-brief').value = pick.dataset.pickNote || '';
+          updateTriage();
+          switchView('triage');
+        }
+      });
+
+      // Journal
+      const jTabs = document.getElementById('ml-journal-tabs');
+      const jReader = document.getElementById('ml-journal-reader');
+      let activeArt = ARTICLES[0].id;
+
+      function renderJournal() {
+        jTabs.innerHTML = ARTICLES.map((a) => `
+          <button type="button" class="ml-article-tab ${a.id === activeArt ? 'active' : ''}" role="tab" aria-selected="${a.id === activeArt}" data-art="${a.id}">
+            <div style="font-size:12px;font-weight:700;color:var(--bronze-ink);margin-bottom:4px;">${a.date}</div>
+            <strong style="font-family:var(--font-serif);font-size:18px;color:var(--navy);line-height:1.25;display:block;">${a.title}</strong>
+          </button>
+        `).join('');
+
+        const cur = ARTICLES.find((a) => a.id === activeArt);
+        jReader.innerHTML = cur.body;
+      }
+
+      jTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-art]');
+        if (!btn) return;
+        activeArt = btn.dataset.art;
+        renderJournal();
+      });
+
+      // Triage
+      const topicSel = document.getElementById('ml-topic');
+      const stageSel = document.getElementById('ml-stage');
+      const urgencySel = document.getElementById('ml-urgency');
+
+      function updateTriage() {
+        const cfg = TRIAGE_MAP[topicSel.value];
+        const isPriority = urgencySel.value === 'priority';
+        document.getElementById('ml-rec-scheme').textContent = 'Rekomendasi: ' + cfg.scheme + (isPriority ? ' (Jalur Prioritas)' : '');
+        document.getElementById('ml-rec-fee').textContent = cfg.fee + (isPriority ? ' · +25% Prioritas 48–72 Jam' : '');
+        document.getElementById('ml-rec-desc').textContent = cfg.desc;
+        document.getElementById('ml-doc-checklist').innerHTML = cfg.docs.map((d, idx) => `
+          <li>
+            <label for="ml-doc-${idx}">
+              <input type="checkbox" id="ml-doc-${idx}" />
+              <span>${d}</span>
+            </label>
+          </li>
+        `).join('');
+      }
+
+      [topicSel, stageSel, urgencySel].forEach((el) => el.addEventListener('change', updateTriage));
+
+      document.getElementById('ml-triage-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const client = document.getElementById('ml-client').value.trim();
+        const contact = document.getElementById('ml-contact').value.trim();
+        const format = document.getElementById('ml-format').value;
+        const slot = document.getElementById('ml-slot').value;
+        const readyCount = document.querySelectorAll('#ml-doc-checklist input:checked').length;
+        const totalDocs = document.querySelectorAll('#ml-doc-checklist input').length;
+        const dossierId = 'ML-' + Math.floor(1000 + Math.random() * 9000);
+        const receipt = document.getElementById('ml-receipt');
+
+        receipt.innerHTML = `
+          <div class="tabular" style="font-size:12px;font-weight:700;color:var(--bronze-ink);">MANDAT KONSULTASI TERJADWAL · ${dossierId}</div>
+          <strong style="display:block;font-family:var(--font-serif);font-size:18px;color:var(--navy);margin:4px 0;">Terima kasih, ${client}.</strong>
+          <div style="font-size:13.5px;color:var(--muted);">
+            Sesi 45 menit: <strong style="color:var(--navy);">${format}</strong> (${slot}).<br />
+            Kesiapan dokumen awal: <strong class="tabular" style="color:var(--navy);">${readyCount}/${totalDocs} berkas</strong> · Konfirmasi kalender dikirim ke <strong>${contact}</strong>.
+          </div>
+        `;
+        receipt.classList.add('show');
+      });
+
+      renderPackages();
+      renderJournal();
+      updateTriage();
+    })();
+  </script>
 </body>
 </html>

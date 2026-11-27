@@ -1,8 +1,6 @@
-import { Badge } from "@/components/ui/Badge";
 import { speakers } from "@/data/demos/webinar-landing/speakers";
 import { webinarLandingCopy } from "@/data/demos/webinar-landing/copy";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
 import { useLang } from "@/i18n/use-lang";
 
 export function WebinarLandingSpeakers() {
@@ -10,61 +8,71 @@ export function WebinarLandingSpeakers() {
   const copy = webinarLandingCopy.speakers;
 
   return (
-    <section className="section-padding bg-slate-50">
+    <section className="sp-stage-enter border-b border-[#27272A] bg-[#09090B] py-16 sm:py-20">
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-violet">
-            {copy.eyebrow[lang]}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">
-            {copy.title[lang]}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="sp-display text-2xl font-bold leading-tight text-[#FAFAFA] sm:text-3xl lg:text-4xl text-balance">
+              {copy.title[lang]}
+            </h2>
+          </div>
+          <p className="max-w-[46ch] text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
             {copy.subtitle[lang]}
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+        <div className="mt-10 grid gap-px border border-[#27272A] bg-[#27272A] lg:grid-cols-2">
           {speakers.map((speaker) => (
-            <Card key={speaker.name} hover className="overflow-hidden p-0">
-              <div
-                className="relative h-28 sm:h-32"
-                style={{ backgroundColor: speaker.color }}
-              >
-                <div className="flex h-full items-end p-5">
-                  {speaker.image ? (
-                    <img
-                      src={speaker.image}
-                      alt={speaker.name}
-                      loading="lazy"
-                      className="h-16 w-16 rounded-2xl border-2 border-white object-cover shadow-md sm:h-20 sm:w-20"
-                    />
-                  ) : (
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-white/40 bg-white/15 text-base font-bold text-white backdrop-blur-sm sm:h-14 sm:w-14">
-                      {speaker.initials}
-                    </span>
-                  )}
-                </div>
+            <article
+              key={speaker.name}
+              className="grid bg-[#121216] sm:grid-cols-12"
+            >
+              <div className="relative aspect-[4/5] border-b border-[#27272A] bg-[#09090B] sm:col-span-5 sm:aspect-auto sm:border-b-0 sm:border-r">
+                <img
+                  src={speaker.image}
+                  alt={speaker.name}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top"
+                />
               </div>
-              <div className="p-5 sm:p-6">
-                <h3 className="text-lg font-semibold text-brand-navy">
-                  {speaker.name}
-                </h3>
-                <p className="mt-0.5 text-sm font-medium text-brand-violet">
-                  {speaker.role[lang]}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-brand-muted">
-                  {speaker.bio[lang]}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
+              <div className="flex flex-col justify-between p-6 sm:col-span-7">
+                <div>
+                  <h3 className="sp-display text-xl font-bold text-[#FAFAFA]">
+                    {speaker.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-[#BEF264]">
+                    {speaker.role[lang]}
+                  </p>
+                  <p className="mt-1.5 text-xs text-[#A1A1AA]">
+                    {speaker.credential[lang]}
+                  </p>
+
+                  <div className="mt-5 border-t border-[#27272A] pt-4">
+                    <p className="sp-mono text-[11px] text-[#BEF264]">
+                      {speaker.sessionSlot[lang]}
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-[#FAFAFA]">
+                      {speaker.sessionTitle[lang]}
+                    </p>
+                  </div>
+
+                  <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+                    {speaker.bio[lang]}
+                  </p>
+                </div>
+
+                <div className="mt-5 flex flex-wrap gap-1.5 pt-2">
                   {speaker.expertise[lang].map((tag) => (
-                    <Badge key={tag} variant="violet">
+                    <span
+                      key={tag}
+                      className="border border-[#27272A] bg-[#09090B] px-2.5 py-1 text-xs font-medium text-[#FAFAFA]"
+                    >
                       {tag}
-                    </Badge>
+                    </span>
                   ))}
                 </div>
               </div>
-            </Card>
+            </article>
           ))}
         </div>
       </Container>

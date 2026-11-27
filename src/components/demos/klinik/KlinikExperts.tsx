@@ -1,103 +1,123 @@
-import { Calendar, MessageCircle } from "lucide-react";
+import { ArrowRight, Calendar, MessageCircle } from "lucide-react";
 import { CLINIC_EXPERTS } from "@/data/demos/clinic";
 import { klinikCopy } from "@/data/demos/klinik";
-import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { SERIF_STYLE } from "@/components/demos/klinik/klinikTheme";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
 import { useLang } from "@/i18n/use-lang";
 import { pick } from "@/i18n/localized";
 
-export function KlinikExperts() {
+type KlinikExpertsProps = {
+  onBookWithDoctor?: (doctorId: string) => void;
+};
+
+export function KlinikExperts({ onBookWithDoctor }: KlinikExpertsProps) {
   const { lang } = useLang();
   const section = klinikCopy.experts;
 
   return (
-    <section className="section-padding bg-white">
-      <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-teal-600">
-            {pick(section.eyebrow, lang)}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">
+    <section className="bg-[#FBF8F3] py-14 sm:py-20">
+      <div className="mx-auto max-w-[82rem] px-5 sm:px-8">
+        <div className="max-w-2xl">
+          <h2
+            style={SERIF_STYLE}
+            className="text-balance text-[clamp(2rem,3.4vw,3.1rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#1F2421]"
+          >
             {pick(section.title, lang)}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+          <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[#465049] sm:text-base">
             {pick(section.subtitle, lang)}
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           {CLINIC_EXPERTS.map((expert) => {
             const ctaText = pick(expert.cta, lang);
             const wa = buildWhatsAppUrl(
               pick(section.waTemplate, lang).replace("{cta}", ctaText),
             );
             return (
-              <Card key={expert.id} hover className="overflow-hidden p-0">
-                <div className="relative h-28" style={{ backgroundColor: expert.color }}>
-                  <div className="flex h-full items-end p-4">
-                    {expert.image ? (
-                      <img
-                        src={expert.image}
-                        alt={pick(expert.name, lang)}
-                        loading="lazy"
-                        className="h-16 w-16 rounded-2xl border-2 border-white object-cover shadow-md"
-                      />
-                    ) : (
-                      <span className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-white/40 bg-white/15 text-base font-bold text-white backdrop-blur-sm">
-                        {expert.initials}
-                      </span>
-                    )}
+              <article
+                key={expert.id}
+                className="flex flex-col justify-between rounded-2xl border border-[#E4DDD2] bg-white p-6 transition-shadow hover:shadow-[0_18px_40px_-20px_rgba(31,36,33,0.14)] sm:p-7"
+              >
+                <div>
+                  <div className="flex items-start gap-4">
+                    <img
+                      src={expert.image}
+                      alt={pick(expert.name, lang)}
+                      loading="lazy"
+                      className="h-20 w-20 shrink-0 rounded-2xl border border-[#E4DDD2] object-cover sm:h-24 sm:w-24"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <h3
+                        style={SERIF_STYLE}
+                        className="text-2xl font-semibold leading-snug text-[#1F2421]"
+                      >
+                        {pick(expert.name, lang)}
+                      </h3>
+                      <p className="mt-0.5 text-sm font-semibold text-[#9B2C3B]">
+                        {pick(expert.role, lang)}
+                      </p>
+                      <p className="mt-2 inline-flex rounded-full bg-[#E6EFE9] px-2.5 py-0.5 text-xs font-medium text-[#1F2421]">
+                        {pick(expert.experience, lang)}
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <div className="p-5 sm:p-6">
-                  <h3 className="text-lg font-semibold text-brand-navy">
-                    {pick(expert.name, lang)}
-                  </h3>
-                  <p className="mt-0.5 text-sm font-medium text-teal-700">
-                    {pick(expert.role, lang)}
+
+                  <p className="mt-4 text-xs font-medium text-[#5B645E]">
+                    {pick(expert.focus, lang)}
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    <Badge variant="cyan" className="text-[10px]">
-                      {pick(expert.focus, lang)}
-                    </Badge>
-                    <Badge variant="gray" className="text-[10px]">
-                      {pick(expert.experience, lang)}
-                    </Badge>
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-brand-muted">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#465049]">
                     {pick(expert.bio, lang)}
                   </p>
-                  <div className="mt-4 flex items-center gap-2 text-xs text-brand-muted">
-                    <Calendar className="h-3.5 w-3.5" aria-hidden />
-                    {pick(section.schedulePrefix, lang)}{" "}
-                    <span className="font-semibold text-brand-navy">
+                </div>
+
+                <div className="mt-6 border-t border-[#ECE6DC] pt-4">
+                  <div className="flex items-center gap-2 text-xs text-[#465049]">
+                    <Calendar
+                      className="h-3.5 w-3.5 shrink-0 text-[#9B2C3B]"
+                      aria-hidden
+                    />
+                    <span>{pick(section.schedulePrefix, lang)}</span>
+                    <span className="font-semibold text-[#1F2421]">
                       {pick(expert.schedule, lang)}
                     </span>
                   </div>
-                  <div className="mt-5">
-                    <Button
+
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                    {onBookWithDoctor && (
+                      <button
+                        type="button"
+                        onClick={() => onBookWithDoctor(expert.id)}
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#9B2C3B] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#822330]"
+                      >
+                        {lang === "id" ? "Pilih Jadwal Dokter" : "Book Slot"}
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                      </button>
+                    )}
+                    <a
                       href={wa}
-                      size="sm"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       onClick={() =>
                         trackEvent("cta_whatsapp_click", {
                           location: "klinik_expert_card",
                           expert: expert.id,
                         })
                       }
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#D5CCC0] bg-white px-4 py-2 text-xs font-semibold text-[#1F2421] transition-colors hover:border-[#9B2C3B] hover:text-[#9B2C3B]"
                     >
-                      <MessageCircle className="h-4 w-4" aria-hidden /> {ctaText}
-                    </Button>
+                      <MessageCircle className="h-3.5 w-3.5 text-[#9B2C3B]" aria-hidden />
+                      {ctaText}
+                    </a>
                   </div>
                 </div>
-              </Card>
+              </article>
             );
           })}
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getUpcomingSaturdayTarget } from "@/data/demos/webinar-landing/campaign";
 import { webinarLandingCopy } from "@/data/demos/webinar-landing/copy";
 import { useLang } from "@/i18n/use-lang";
 
@@ -9,6 +10,16 @@ type Countdown = {
   seconds: number;
   isPast: boolean;
 };
+
+function resolveTarget(targetIso?: string): Date {
+  if (targetIso) {
+    const parsed = new Date(targetIso);
+    if (!Number.isNaN(parsed.getTime()) && parsed.getTime() > Date.now()) {
+      return parsed;
+    }
+  }
+  return getUpcomingSaturdayTarget();
+}
 
 function getCountdown(target: Date): Countdown {
   const diff = target.getTime() - Date.now();
@@ -25,21 +36,25 @@ function getCountdown(target: Date): Countdown {
 }
 
 type WebinarLandingCountdownProps = {
-  targetIso: string;
+  targetIso?: string;
+  variant?: "strip" | "compact";
 };
 
-export function WebinarLandingCountdown({ targetIso }: WebinarLandingCountdownProps) {
+export function WebinarLandingCountdown({
+  targetIso,
+  variant = "strip",
+}: WebinarLandingCountdownProps) {
   const { lang } = useLang();
   const units = webinarLandingCopy.countdown.units;
-  const label = webinarLandingCopy.countdown.label[lang];
   const pastMessage = webinarLandingCopy.countdown.pastMessage[lang];
 
   const [count, setCount] = useState<Countdown>(() =>
-    getCountdown(new Date(targetIso)),
+    getCountdown(resolveTarget(targetIso)),
   );
 
   useEffect(() => {
-    const target = new Date(targetIso);
+    const target = resolveTarget(targetIso);
+    setCount(getCountdown(target));
     const id = window.setInterval(() => {
       setCount(getCountdown(target));
     }, 1000);
@@ -48,49 +63,71 @@ export function WebinarLandingCountdown({ targetIso }: WebinarLandingCountdownPr
 
   if (count.isPast) {
     return (
-      <p className="text-sm font-medium text-amber-200">{pastMessage}</p>
+      <span className="sp-mono text-xs font-medium text-[#BEF264]">
+        {pastMessage}
+      </span>
+    );
+  }
+
+  const d = String(count.days).padStart(2, "0");
+  const h = String(count.hours).padStart(2, "0");
+  const m = String(count.minutes).padStart(2, "0");
+  const s = String(count.seconds).padStart(2, "0");
+
+  if (variant === "compact") {
+    return (
+      <span
+        className="sp-mono inline-flex items-center gap-1.5 text-xs font-medium text-[#FAFAFA]"
+        aria-live="off"
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-[#BEF264]" aria-hidden />
+        <span className="text-[#A1A1AA]">
+          {lang === "id" ? "SABTU 19:00 WIB" : "SAT 19:00 WIB"}
+        </span>
+        <span className="text-[#3F3F46]" aria-hidden>
+          /
+        </span>
+        <span className="text-[#BEF264]">
+          {d}d:{h}h:{m}m:{s}s
+        </span>
+      </span>
     );
   }
 
   return (
-    <div>
-      <p className="text-[10px] font-semibold uppercase tracking-widest text-violet-100 sm:text-xs">
-        {label}
-      </p>
-      <div className="mt-2 flex gap-2 sm:gap-3" aria-live="polite">
-        <Unit value={count.days} label={units.days[lang]} />
-        <Separator />
-        <Unit value={count.hours} label={units.hours[lang]} />
-        <Separator />
-        <Unit value={count.minutes} label={units.minutes[lang]} />
-        <Separator />
-        <Unit value={count.seconds} label={units.seconds[lang]} />
-      </div>
-    </div>
-  );
-}
-
-function Unit({ value, label }: { value: number; label: string }) {
-  const padded = String(value).padStart(2, "0");
-  return (
-    <div className="flex flex-col items-center rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 backdrop-blur-sm sm:px-3 sm:py-2">
-      <span className="text-base font-bold tabular-nums text-white sm:text-xl">
-        {padded}
-      </span>
-      <span className="mt-0.5 text-[9px] uppercase tracking-wider text-violet-100 sm:text-[10px]">
-        {label}
-      </span>
-    </div>
-  );
-}
-
-function Separator() {
-  return (
-    <span
-      className="self-center text-base font-bold text-white/50 sm:text-xl"
-      aria-hidden
+    <div
+      className="grid grid-cols-4 border border-[#27272A] bg-[#121216] divide-x divide-[#27272A]"
+      aria-live="polite"
     >
-      :
-    </span>
+      <Unit value={d} label={units.days[lang]} />
+      <Unit value={h} label={units.hours[lang]} />
+      <Unit value={m} label={units.minutes[lang]} />
+      <Unit value={s} label={units.seconds[lang]} accent />
+    </div>
+  );
+}
+
+function Unit({
+  value,
+  label,
+  accent = false,
+}: {
+  value: string;
+  label: string;
+  accent?: boolean;
+}) {
+  return (
+    <div className="flex flex-col items-start px-3 py-2.5 sm:px-4 sm:py-3">
+      <span
+        className={`sp-mono text-lg font-medium leading-none sm:text-2xl ${
+          accent ? "text-[#BEF264]" : "text-[#FAFAFA]"
+        }`}
+      >
+        {value}
+      </span>
+      <span className="sp-mono mt-1.5 text-[10px] tracking-[0.12em] text-[#A1A1AA]">
+        {label}
+      </span>
+    </div>
   );
 }

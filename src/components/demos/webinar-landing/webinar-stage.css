@@ -1,0 +1,83 @@
+.skillpath-stage {
+  --sp-bg: #09090b;
+  --sp-surface: #121216;
+  --sp-surface-hover: #18181e;
+  --sp-border: #27272a;
+  --sp-border-strong: #3f3f46;
+  --sp-ink: #fafafa;
+  --sp-muted: #a1a1aa;
+  --sp-lime: #bef264;
+  --sp-lime-hover: #d9f99d;
+  --sp-lime-ink: #09090b;
+
+  background-color: var(--sp-bg);
+  color: var(--sp-ink);
+  font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+  caret-color: var(--sp-lime);
+  scrollbar-width: thin;
+  scrollbar-color: var(--sp-border-strong) var(--sp-bg);
+}
+
+.skillpath-stage ::selection {
+  background-color: var(--sp-lime);
+  color: var(--sp-lime-ink);
+}
+
+.skillpath-stage h1,
+.skillpath-stage h2,
+.skillpath-stage h3,
+.skillpath-stage h4,
+.skillpath-stage .sp-display {
+  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  color: var(--sp-ink);
+  letter-spacing: -0.03em;
+}
+
+.skillpath-stage .sp-mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.skillpath-stage *:focus-visible {
+  outline: 2px solid var(--sp-lime);
+  outline-offset: 2px;
+}
+
+.skillpath-stage::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.skillpath-stage::-webkit-scrollbar-track {
+  background: var(--sp-bg);
+}
+
+.skillpath-stage::-webkit-scrollbar-thumb {
+  background: var(--sp-border);
+  border-radius: 0;
+}
+
+.skillpath-stage::-webkit-scrollbar-thumb:hover {
+  background: var(--sp-lime);
+}
+
+@keyframes spStageEnter {
+  from {
+    opacity: 0.92;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skillpath-stage .sp-stage-enter {
+  animation: spStageEnter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skillpath-stage .sp-stage-enter {
+    animation: none;
+  }
+}

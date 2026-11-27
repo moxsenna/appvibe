@@ -1,138 +1,85 @@
-import { CheckCircle2 } from "lucide-react";
-import { process, type ProcessStep } from "@/data/demos/company-profile/process";
+import { Check } from "lucide-react";
+import { process } from "@/data/demos/company-profile/process";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
 import { useLang } from "@/i18n/use-lang";
-import type { Lang } from "@/i18n/types";
 
 const copy = {
   id: {
-    eyebrow: "Proses Kerja",
-    title: "Proses yang jelas dari konsultasi awal sampai serah terima",
+    title: "Empat tahap kerja yang terstruktur dari konsultasi awal hingga serah terima",
     subtitle:
-      "Anda tidak perlu menebak-nebak apa yang akan terjadi di setiap tahap. Berikut adalah alur kerja standar kami.",
+      "Setiap keterlibatan mengikuti urutan kerja yang transparan — tim Anda tahu agenda minggu berjalan, output yang disiapkan, dan titik evaluasi bersama.",
   },
   en: {
-    eyebrow: "How we work",
-    title: "A clear path from first consultation to handover",
+    title: "Four structured engagement stages from discovery to handover",
     subtitle:
-      "No guessing what happens at each stage. Here is our standard engagement flow.",
+      "Every engagement follows a transparent sequence — leadership and operational leads always know this week's agenda, deliverables, and review checkpoints.",
   },
 } as const;
 
+/**
+ * Sequential architectural ledger for the 4-stage advisory methodology.
+ */
 export function CompanyProfileProcessTimeline() {
   const { lang } = useLang();
   const t = copy[lang];
 
   return (
-    <section id="proses" className="section-padding bg-white">
+    <section
+      id="proses"
+      className="section-padding border-b border-[#E2E0D8] bg-white"
+    >
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue">
-            {t.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">
+        <div className="max-w-3xl">
+          <h2 className="font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-[#111315] sm:text-3xl lg:text-[2.125rem] [text-wrap:balance]">
             {t.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+          <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-[#2F343A] sm:text-base">
             {t.subtitle}
           </p>
         </div>
 
-        <div className="relative mt-12">
-          <div
-            className="absolute left-4 top-0 hidden h-full w-px bg-av-border lg:left-1/2 lg:block"
-            aria-hidden
-          />
-          <div className="space-y-6 lg:space-y-0">
-            {process.map((step, idx) => {
-              const isEven = idx % 2 === 1;
-              return (
-                <div
-                  key={step.number}
-                  className="relative lg:grid lg:grid-cols-2 lg:gap-12"
-                >
-                  <div
-                    className={`hidden lg:flex lg:items-start ${
-                      isEven ? "lg:order-2 lg:justify-start" : "lg:justify-end"
-                    }`}
-                  >
-                    <Card
-                      hover
-                      className={`w-full max-w-md ${
-                        isEven ? "lg:ml-8" : "lg:mr-8"
-                      }`}
-                    >
-                      <ProcessCardContent step={step} lang={lang} />
-                    </Card>
-                  </div>
+        <ol className="mt-10 divide-y divide-[#E2E0D8] border-y border-[#111315]">
+          {process.map((step) => (
+            <li
+              key={step.number}
+              className="grid gap-6 py-7 lg:grid-cols-12 lg:items-start"
+            >
+              <div className="flex items-baseline justify-between gap-4 lg:col-span-3 lg:block">
+                <span className="font-mono text-2xl font-medium tabular-nums text-[#065F46]">
+                  {step.number}
+                </span>
+                <p className="mt-1 font-mono text-xs text-[#575D66]">
+                  {step.duration[lang]}
+                </p>
+              </div>
 
-                  <div
-                    className={`hidden lg:flex lg:items-center ${
-                      isEven ? "lg:order-1 lg:justify-end" : "lg:justify-start"
-                    }`}
-                  >
-                    <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-cta-gradient text-base font-bold text-white shadow-lg ring-4 ring-white">
-                      {step.number}
-                    </div>
-                  </div>
+              <div className="lg:col-span-4">
+                <h3 className="font-display text-xl font-normal text-[#111315]">
+                  {step.title[lang]}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#2F343A]">
+                  {step.description[lang]}
+                </p>
+              </div>
 
-                  <div className="lg:hidden">
-                    <Card hover>
-                      <div className="flex items-start gap-4">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cta-gradient text-sm font-bold text-white">
-                          {step.number}
-                        </div>
-                        <div className="flex-1">
-                          <ProcessCardContent step={step} lang={lang} />
-                        </div>
-                      </div>
-                    </Card>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+              <ul className="space-y-2 border-t border-[#E2E0D8] pt-4 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+                {step.deliverables[lang].map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#2F343A]"
+                  >
+                    <Check
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#065F46]"
+                      aria-hidden
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
       </Container>
     </section>
-  );
-}
-
-function ProcessCardContent({
-  step,
-  lang,
-}: {
-  step: ProcessStep;
-  lang: Lang;
-}) {
-  return (
-    <>
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="text-lg font-semibold text-brand-navy">
-          {step.title[lang]}
-        </h3>
-        <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-brand-blue">
-          {step.duration[lang]}
-        </span>
-      </div>
-      <p className="mt-2 text-sm leading-relaxed text-brand-muted">
-        {step.description[lang]}
-      </p>
-      <ul className="mt-4 space-y-2">
-        {step.deliverables[lang].map((item) => (
-          <li
-            key={item}
-            className="flex items-start gap-2 text-sm text-brand-muted"
-          >
-            <CheckCircle2
-              className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
-              aria-hidden
-            />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </>
   );
 }

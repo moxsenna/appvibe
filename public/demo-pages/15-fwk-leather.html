@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FWK Leather Bandung (Est. 2014) — Authentic Leather Goods, Custom Monogram Retail, Corporate Gifting B2B, dan Maklon Private Label." />
+  <title>FWK Leather Bandung (Est. 2014) — Authentic Leather Goods &amp; B2B Maklon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F1E7;
+      --surface: #FFFDF8;
+      --surface-warm: #EDE4D3;
+      --espresso: #1C1917;
+      --saddle: #5C3A21;
+      --saddle-hover: #472C18;
+      --gold: #9A6B2F;
+      --gold-ink: #6D491B;
+      --ink-soft: #44403C;
+      --line: #DCCFBB;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--espresso);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: #E7D5BA; color: #1C1917; }
+    input, select, textarea { caret-color: var(--saddle); font-family: inherit; }
+    :focus-visible { outline: 3px solid var(--saddle); outline-offset: 2px; border-radius: 6px; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #EDE4D3; }
+    ::-webkit-scrollbar-thumb { background: #B8A387; border-radius: 999px; border: 2px solid #EDE4D3; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: min(1200px, calc(100% - 32px)); margin-inline: auto; }
+    h1, h2, h3 { font-family: var(--font-serif); letter-spacing: -0.015em; line-height: 1.12; margin: 0; font-weight: 700; }
+    p { margin: 0; }
+    button { font-family: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; text-underline-offset: 3px; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 241, 231, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-seal {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1.5px solid var(--saddle);
+      background: var(--espresso);
+      color: #F6F1E7;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+      flex: none;
+    }
+    .brand-title strong { display: block; font-family: var(--font-serif); font-size: 22px; color: var(--espresso); line-height: 1.05; }
+    .brand-title span { display: block; font-size: 11.5px; color: var(--gold-ink); font-weight: 600; }
+
+    .nav-tabs { display: flex; align-items: center; gap: 4px; }
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { background: var(--surface-warm); color: var(--espresso); }
+    .nav-tab.active { background: var(--saddle); color: #FFFFFF; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-saddle { background: var(--saddle); color: #FFFFFF; }
+    .btn-saddle:hover { background: var(--saddle-hover); }
+    .btn-espresso { background: var(--espresso); color: #F6F1E7; }
+    .btn-outline { background: var(--surface); color: var(--espresso); border-color: #C7B69C; }
+    .btn-outline:hover { border-color: var(--saddle); background: var(--surface-warm); }
+    .btn-sm { padding: 8px 13px; font-size: 13px; }
+
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--espresso);
+      place-items: center;
+    }
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(28, 25, 23, 0.52);
+    }
+    .nav-drawer.open { display: flex; justify-content: flex-end; }
+    .nav-drawer-panel {
+      width: min(320px, 86vw);
+      height: 100%;
+      background: var(--bg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer-link {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--espresso);
+      font-weight: 600;
+    }
+    .drawer-link.active { background: var(--saddle); color: #FFFFFF; border-color: var(--saddle); }
+
+    .view-panel { display: none; padding-bottom: 64px; }
+    .view-panel.active { display: block; animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Workshop Hero */
+    .hero { padding: 42px 0 34px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .hero h1 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); max-width: 14ch; text-wrap: balance; }
+    .hero p { margin-top: 14px; font-size: 16.5px; color: var(--ink-soft); max-width: 55ch; }
+    .hero-photo {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 40px -16px rgba(28, 25, 23, 0.22);
+    }
+    .hero-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 34px;
+    }
+    .channel-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .channel-card h3 { font-size: 24px; }
+
+    /* Retail Catalog & Monogram Studio */
+    .catalog-top {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    .leather-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+    .leather-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #C7B69C;
+      background: var(--surface);
+      color: var(--espresso);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .leather-chip.active { background: var(--espresso); color: #F6F1E7; border-color: var(--espresso); }
+    .swatch-dot { width: 14px; height: 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); }
+
+    .goods-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .good-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .good-art {
+      height: 150px;
+      background: var(--surface-warm);
+      display: grid;
+      place-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .good-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .good-body h3 { font-size: 22px; }
+
+    .bag-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+      position: sticky;
+      top: 90px;
+    }
+    .monogram-stamp {
+      border-radius: 14px;
+      padding: 18px;
+      color: #F6F1E7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px dashed rgba(246, 241, 231, 0.35);
+      transition: background 0.2s ease;
+    }
+    .stamp-letters {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #F6E6C9;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+    }
+
+    .field { display: grid; gap: 5px; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--espresso); }
+    .field input, .field select, .field textarea {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #C7B69C;
+      background: var(--bg);
+      color: var(--espresso);
+      font-size: 14px;
+    }
+
+    /* B2B & Maklon */
+    .b2b-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      margin-top: 22px;
+      align-items: start;
+    }
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .maklon-stages {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .stage-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    footer {
+      background: var(--espresso);
+      color: #E7DEC8;
+      padding: 34px 0;
+      margin-top: 34px;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .channel-grid, .catalog-top, .b2b-grid { grid-template-columns: 1fr; }
+      .maklon-stages { grid-template-columns: repeat(2, 1fr); }
+      .bag-panel { position: static; }
+      .nav-tabs, .header-cta-desktop { display: none; }
+      .nav-toggle { display: grid; }
+    }
+    @media (max-width: 640px) {
+      .goods-grid, .maklon-stages { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#workshop" class="brand" data-nav-view="workshop">
+        <span class="brand-seal" aria-hidden="true">FWK</span>
+        <span class="brand-title">
+          <strong>FWK Leather</strong>
+          <span>Bandung · Est. 2014 · Authentic Leather Goods</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Navigasi utama">
+        <button type="button" class="nav-tab active" data-nav-view="workshop">Workshop</button>
+        <button type="button" class="nav-tab" data-nav-view="katalog">Katalog Retail &amp; Monogram</button>
+        <button type="button" class="nav-tab" data-nav-view="b2b">Corporate Gifting (B2B)</button>
+        <button type="button" class="nav-tab" data-nav-view="maklon">Maklon Private Label</button>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" class="btn btn-saddle btn-sm header-cta-desktop" data-nav-view="katalog">Tas Belanja (<span id="hdr-bag-count" class="tabular">0</span>)</button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+    <div class="nav-drawer-panel" role="dialog" aria-label="Menu navigasi">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--line);">
+        <strong style="font-family:var(--font-serif); font-size:21px;">FWK Leather</strong>
+        <button type="button" class="btn btn-outline btn-sm" id="nav-drawer-close">Tutup</button>
+      </div>
+      <button type="button" class="drawer-link active" data-nav-view="workshop">Workshop</button>
+      <button type="button" class="drawer-link" data-nav-view="katalog">Katalog Retail &amp; Monogram</button>
+      <button type="button" class="drawer-link" data-nav-view="b2b">Corporate Gifting (B2B)</button>
+      <button type="button" class="drawer-link" data-nav-view="maklon">Maklon Private Label</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- VIEW 1: WORKSHOP -->
+    <section id="view-workshop" class="view-panel active">
+      <div class="container hero">
+        <div class="hero-grid">
+          <div>
+            <h1>Kulit asli pilihan dari bengkel pengrajin Bandung sejak 2014.</h1>
+            <p>
+              FWK Leather memadukan teknik potong pola presisi, benang lilin jahitan tangan, dan kulit sapi full-grain Indonesia—melayani kolektor retail kustom monogram, pengadaan souvenir eksekutif B2B, hingga produksi maklon brand fashion lokal.
+            </p>
+            <div style="margin-top:22px; display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-saddle" data-nav-view="katalog">Jelajahi Katalog &amp; Uji Monogram</button>
+              <button type="button" class="btn btn-outline" data-nav-view="b2b">Hitung Penawaran Corporate B2B</button>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <img src="/images/demo/fwk-leather-hero.webp" alt="Kerajinan kulit asli FWK Leather Bandung" loading="eager" />
+          </div>
+        </div>
+
+        <div class="channel-grid">
+          <article class="channel-card">
+            <div>
+              <h3>1. Retail &amp; Custom Monogram</h3>
+              <p style="font-size:14px; color:var(--ink-soft); margin-top:6px;">Pilih material kulit (Full-Grain Veg-Tan, Crazy Horse, atau Pull-Up) dan lihat langsung pratinjau embossing inisial Anda.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-nav-view="katalog">Buka Katalog Retail →</button>
+          </article>
+          <article class="channel-card">
+            <div>
+              <h3>2. Corporate Gifting (B2B)</h3>
+              <p style="font-size:14px; color:var(--ink-soft); margin-top:6px;">Seminar kit kulit, cardholder, dan notebook cover dengan logo perusahaan deboss serta box eksklusif siap kirim.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-nav-view="b2b">Kalkulator RFQ B2B →</button>
+          </article>
+          <article class="channel-card" style="background:var(--espresso); color:#F6F1E7; border-color:var(--espresso);">
+            <div>
+              <h3 style="color:#F6F1E7;">3. Maklon Private Label</h3>
+              <p style="font-size:14px; color:#D6CBB8; margin-top:6px;">Partner produksi tas, dompet, dan sabuk kulit untuk brand fashion dengan tahapan sampling transparan dan MOQ fleksibel.</p>
+            </div>
+            <button type="button" class="btn btn-saddle btn-sm" data-nav-view="maklon">Pelajari Alur Maklon →</button>
+          </article>
+        </div>
+
+        <div style="margin-top:36px; display:grid; grid-template-columns: 1fr 1fr; gap:24px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px;">
+          <img src="/images/demo/satria-print-packing.webp" alt="Kemasan dan kontrol kualitas pengiriman FWK Leather" style="width:100%; border-radius:12px; aspect-ratio:16/10; object-fit:cover; display:block;" loading="lazy" />
+          <div>
+            <h2 style="font-size:28px;">Standar Material &amp; Kontrol Kualitas Bengkel Cihampelas</h2>
+            <p style="margin-top:10px; font-size:14.5px; color:var(--ink-soft);">
+              Setiap lembar kulit diseleksi ketebalan 1.6–2.0 mm, dihaluskan tepiannya dengan burnishing alami, dan melalui pemeriksaan jahitan serta perangkat kuningan (brass hardware) sebelum masuk kemasan kain flanel.
+            </p>
+            <p style="margin-top:10px; font-size:13.5px; color:var(--gold-ink); font-weight:700;">
+              Garansi jahitan &amp; hardware kuningan 2 tahun · Workshop Jl. Cihampelas No. 142, Bandung
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: KATALOG RETAIL & MONOGRAM -->
+    <section id="view-katalog" class="view-panel">
+      <div class="container" style="padding-top:28px;">
+        <h2 style="font-size:32px;">Katalog Koleksi &amp; Studio Monogram</h2>
+        <p style="color:var(--ink-soft); margin-top:4px;">Pilih jenis kulit di bawah ini untuk melihat perubahan patina warna dan harga pada 6 produk unggulan.</p>
+
+        <div class="leather-switcher" id="fwk-leather-chips" role="group" aria-label="Pilih tipe kulit"></div>
+
+        <div class="catalog-top">
+          <div class="goods-grid" id="fwk-goods-grid"></div>
+
+          <aside class="bag-panel">
+            <div>
+              <h3 style="font-size:22px;">Pratinjau Stamp Monogram</h3>
+              <p style="font-size:13px; color:var(--ink-soft);">Maksimal 6 karakter (huruf kapital) dicetak panas dengan foil emas atau blind deboss.</p>
+            </div>
+
+            <div class="monogram-stamp" id="fwk-monogram-badge" style="background:#744625;">
+              <div>
+                <div style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color:#FAF5EB; font-weight:700;" id="fwk-stamp-leather-name">Full-Grain Veg-Tan</div>
+                <div style="font-size:12px; color:#F6E6C9;">Bandung · Est. 2014</div>
+              </div>
+              <div class="stamp-letters" id="fwk-stamp-preview">B.P.S</div>
+            </div>
+
+            <div class="field">
+              <label for="fwk-monogram-input">Teks Monogram Custom (Gratis)</label>
+              <input id="fwk-monogram-input" type="text" maxlength="6" value="B.P.S" placeholder="Misal: R.A.P" />
+            </div>
+
+            <div style="border-top:1px solid var(--line); padding-top:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:15px;">Tas Belanja (<span id="bag-count-label" class="tabular">0</span>)</strong>
+                <button type="button" class="btn btn-outline btn-sm" id="bag-clear-btn">Kosongkan</button>
+              </div>
+              <div id="fwk-bag-items" style="margin-top:10px; display:grid; gap:8px;"></div>
+              <div style="display:flex; justify-content:space-between; margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); font-size:15px;">
+                <span>Total Belanja</span>
+                <strong class="tabular" id="fwk-bag-total">Rp 0</strong>
+              </div>
+              <a id="fwk-bag-wa" class="btn btn-saddle" style="width:100%; margin-top:12px;" href="https://wa.me/6281122334455" target="_blank" rel="noopener">Checkout via WhatsApp Retail →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CORPORATE GIFTING B2B -->
+    <section id="view-b2b" class="view-panel">
+      <div class="container" style="padding-top:28px;">
+        <h2 style="font-size:32px;">Corporate Gifting &amp; Seminar Kit (B2B)</h2>
+        <p style="color:var(--ink-soft); margin-top:4px;">Susun estimasi pengadaan souvenir kantor dengan deboss logo perusahaan dan kemasan hardbox custom.</p>
+
+        <div class="b2b-grid">
+          <form class="card-box" id="fwk-b2b-form">
+            <div class="field">
+              <label for="b2b-kit">Pilihan Paket Souvenir Kulit</label>
+              <select id="b2b-kit">
+                <option value="245000|Executive Cardholder + Keychain Brass">Executive Cardholder + Keychain Brass (Rp 245.000/set)</option>
+                <option value="385000|A5 Leather Notebook Cover + Pen Sleeve">A5 Leather Notebook Cover + Pen Sleeve (Rp 385.000/set)</option>
+                <option value="540000|Pouch Clutch + Bifold Wallet Set">Pouch Clutch + Bifold Wallet Set (Rp 540.000/set)</option>
+              </select>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="field">
+                <label for="b2b-qty">Jumlah Paket (MOQ 25 set)</label>
+                <input id="b2b-qty" type="number" min="25" max="2000" value="100" />
+              </div>
+              <div class="field">
+                <label for="b2b-pack">Kemasan &amp; Branding</label>
+                <select id="b2b-pack">
+                  <option value="0|Pouch Kain + Deboss Logo Standar">Pouch Kain + Deboss Logo (Termasuk)</option>
+                  <option value="28000|Hardbox Hitam Foil Emas + Kartu Ucapan">Hardbox Foil Emas (+Rp 28.000/set)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="field">
+                <label for="b2b-company">Nama Instansi / Perusahaan</label>
+                <input id="b2b-company" type="text" placeholder="Contoh: Bank Mandiri Regional Jabar" />
+              </div>
+              <div class="field">
+                <label for="b2b-deadline">Target Tanggal Kirim</label>
+                <input id="b2b-deadline" type="text" placeholder="Contoh: 25 hari kerja" value="21 hari kerja" />
+              </div>
+            </div>
+          </form>
+
+          <div class="card-box" id="fwk-b2b-summary" style="background:var(--espresso); color:#F6F1E7; border-color:var(--espresso);" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MAKLON PRIVATE LABEL -->
+    <section id="view-maklon" class="view-panel">
+      <div class="container" style="padding-top:28px;">
+        <h2 style="font-size:32px;">Layanan Maklon &amp; Private Label Brand Fashion</h2>
+        <p style="color:var(--ink-soft); margin-top:4px; max-width:62ch;">Dari sketsa konsep hingga produksi massal dengan merek Anda sendiri. Tim pola dan pengrajin Bandung menjaga konsistensi jahitan setiap batch.</p>
+
+        <div class="maklon-stages">
+          <div class="stage-box">
+            <strong style="font-size:18px; font-family:var(--font-serif);">1. Konsultasi Tech-Pack &amp; Swatch</strong>
+            <p style="font-size:13.5px; color:var(--ink-soft); margin-top:6px;">Pemilihan ketebalan kulit, karakter patina, benang, dan aksesoris kuningan/YKK.</p>
+          </div>
+          <div class="stage-box">
+            <strong style="font-size:18px; font-family:var(--font-serif);">2. Prototyping &amp; Sample (7–10 Hari)</strong>
+            <p style="font-size:13.5px; color:var(--ink-soft); margin-top:6px;">Pembuatan 1–2 unit sampel fisik + pembuatan matras logo brand Anda.</p>
+          </div>
+          <div class="stage-box">
+            <strong style="font-size:18px; font-family:var(--font-serif);">3. Produksi Batch (MOQ 30 pcs/model)</strong>
+            <p style="font-size:13.5px; color:var(--ink-soft); margin-top:6px;">Pengerjaan di bengkel Cihampelas dengan update foto progres mingguan.</p>
+          </div>
+          <div class="stage-box">
+            <strong style="font-size:18px; font-family:var(--font-serif);">4. QC &amp; Pengiriman Aman</strong>
+            <p style="font-size:13.5px; color:var(--ink-soft); margin-top:6px;">Pengecekan jahitan tepi, aplikasi leather balm, dan pengemasan siap jual.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:24px; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+          <div>
+            <h3 style="font-size:24px;">Siap menjadwalkan diskusi sampling brand Anda?</h3>
+            <p style="font-size:14px; color:var(--ink-soft); margin-top:4px;">Kirim referensi model dan estimasi MOQ langsung ke koordinator produksi maklon kami.</p>
+          </div>
+          <a class="btn btn-saddle" href="https://wa.me/6281122334455?text=Halo%20Tim%20Maklon%20FWK%20Leather%20Bandung%2C%20saya%20ingin%20konsultasi%20produksi%20private%20label%20dan%20pembuatan%20sample." target="_blank" rel="noopener">Konsultasi Maklon via WhatsApp →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>© 2026 FWK Leather Bandung (Est. 2014) — Authentic Leather Goods, Corporate Gifting &amp; Private Label.</span>
+      <span>Workshop: Jl. Cihampelas No. 142, Bandung · Senin–Sabtu 09.00–18.00 WIB</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const LEATHERS = [
+        { id: "vegtan", name: "Full-Grain Veg-Tan", color: "#744625", addPrice: 0, note: "Matang nabati alami, membentuk patina keemasan seiring pemakaian." },
+        { id: "ch", name: "Crazy Horse", color: "#5C3A21", addPrice: 40000, note: "Tekstur berkarakter wax yang menonjolkan efek vintage saat tertekuk." },
+        { id: "pullup", name: "Pull-Up Leather", color: "#3E2414", addPrice: 60000, note: "Lentur berlapis minyak alami dengan kilau hangat dan tahan percikan." }
+      ];
+
+      const PRODUCTS = [
+        { id: "briefcase", name: "Briefcase Laptop 15\"", base: 1450000, dim: "39 × 28 × 9 cm", desc: "Kompartemen laptop berlapis suede + tali selempang kuningan.", shape: "briefcase" },
+        { id: "bifold", name: "Bifold Wallet", base: 420000, dim: "11 × 9 cm · 6 slot", desc: "Jahitan tangan benang lilin tebal dengan slot uang kertas penuh.", shape: "wallet" },
+        { id: "cardholder", name: "Minimalist Cardholder", base: 265000, dim: "10 × 7 cm · 4 slot", desc: "Profil tipis untuk saku depan dengan finishing burnished edge.", shape: "card" },
+        { id: "clutch", name: "Wristlet Clutch", base: 680000, dim: "24 × 15 × 4 cm", desc: "Ritsleting YKK Excella dan pengait tali pergelangan lepas pasang.", shape: "clutch" },
+        { id: "messenger", name: "Bandung Messenger Bag", base: 1290000, dim: "34 × 25 × 10 cm", desc: "Flap gesper kuningan klasik untuk komuter harian.", shape: "messenger" },
+        { id: "belt", name: "Hand-Stitched Belt", base: 395000, dim: "Lebar 3.5 cm · S–XL", desc: "Kulit satu lapis 3.8 mm tanpa sambungan kertas/sintetis.", shape: "belt" }
+      ];
+
+      let state = {
+        view: "workshop",
+        leatherId: "vegtan",
+        monogram: "B.P.S",
+        bag: []
+      };
+
+      function rp(n) { return "Rp " + Number(n).toLocaleString("id-ID"); }
+
+      function productSvg(shape, color) {
+        if (shape === "briefcase" || shape === "messenger") {
+          return `<svg viewBox="0 0 220 120" width="180" height="98" aria-hidden="true"><rect x="34" y="34" width="152" height="72" rx="10" fill="${color}"/><path d="M84 34 V22 Q110 14 136 22 V34" fill="none" stroke="${color}" stroke-width="6"/><rect x="34" y="44" width="152" height="22" rx="4" fill="#1C1917" fill-opacity="0.22"/><rect x="100" y="58" width="20" height="14" rx="3" fill="#D4AF37"/></svg>`;
+        }
+        if (shape === "belt") {
+          return `<svg viewBox="0 0 220 120" width="180" height="98" aria-hidden="true"><ellipse cx="110" cy="64" rx="74" ry="30" fill="none" stroke="${color}" stroke-width="16"/><rect x="28" y="50" width="22" height="28" rx="4" fill="#B48A4E"/></svg>`;
+        }
+        return `<svg viewBox="0 0 220 120" width="180" height="98" aria-hidden="true"><rect x="50" y="28" width="120" height="74" rx="10" fill="${color}"/><rect x="58" y="36" width="104" height="58" rx="6" fill="none" stroke="#F6E6C9" stroke-opacity="0.35" stroke-dasharray="4 4"/><circle cx="110" cy="65" r="9" fill="#D4AF37" fill-opacity="0.75"/></svg>`;
+      }
+
+      function renderLeatherChips() {
+        const container = document.getElementById("fwk-leather-chips");
+        container.innerHTML = LEATHERS.map((l) => `
+          <button type="button" class="leather-chip ${l.id === state.leatherId ? "active" : ""}" data-leather="${l.id}">
+            <span class="swatch-dot" style="background:${l.color};"></span>
+            <span>${l.name}</span>
+          </button>
+        `).join("");
+
+        const activeL = LEATHERS.find((x) => x.id === state.leatherId);
+        document.getElementById("fwk-monogram-badge").style.background = activeL.color;
+        document.getElementById("fwk-stamp-leather-name").textContent = activeL.name;
+
+        container.querySelectorAll("[data-leather]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.leatherId = btn.dataset.leather;
+            renderLeatherChips();
+            renderProducts();
+          });
+        });
+      }
+
+      function renderProducts() {
+        const activeL = LEATHERS.find((x) => x.id === state.leatherId);
+        const grid = document.getElementById("fwk-goods-grid");
+        grid.innerHTML = PRODUCTS.map((p) => {
+          const price = p.base + activeL.addPrice;
+          return `
+            <article class="good-card">
+              <div class="good-art">${productSvg(p.shape, activeL.color)}</div>
+              <div class="good-body">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+                  <h3>${p.name}</h3>
+                  <span style="font-size:12px; color:var(--gold-ink); font-weight:700;">${p.dim}</span>
+                </div>
+                <p style="font-size:13.5px; color:var(--ink-soft);">${p.desc}</p>
+                <div style="margin-top:auto; padding-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <strong class="tabular" style="font-size:16px;">${rp(price)}</strong>
+                  <button type="button" class="btn btn-saddle btn-sm" data-add-bag="${p.id}">+ Tambah</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-add-bag]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const p = PRODUCTS.find((x) => x.id === btn.dataset.addBag);
+            const activeL = LEATHERS.find((x) => x.id === state.leatherId);
+            state.bag.push({
+              name: p.name,
+              leather: activeL.name,
+              monogram: state.monogram || "Tanpa Monogram",
+              price: p.base + activeL.addPrice
+            });
+            renderBag();
+          });
+        });
+      }
+
+      function renderBag() {
+        document.getElementById("hdr-bag-count").textContent = state.bag.length;
+        document.getElementById("bag-count-label").textContent = state.bag.length;
+        const list = document.getElementById("fwk-bag-items");
+        if (!state.bag.length) {
+          list.innerHTML = `<div style="font-size:13px; color:var(--ink-soft);">Belum ada produk di tas belanja. Klik "+ Tambah" pada katalog.</div>`;
+        } else {
+          list.innerHTML = state.bag.map((item, idx) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; background:var(--bg); border:1px solid var(--line); font-size:13px;">
+              <div>
+                <strong>${item.name}</strong>
+                <div style="font-size:11.5px; color:var(--ink-soft);">${item.leather} · Stamp: ${item.monogram}</div>
+              </div>
+              <div style="text-align:right;">
+                <strong class="tabular" style="display:block;">${rp(item.price)}</strong>
+                <button type="button" style="border:none; background:none; color:var(--saddle); font-size:11.5px; font-weight:700; padding:0;" data-rm-idx="${idx}">Hapus</button>
+              </div>
+            </div>
+          `).join("");
+          list.querySelectorAll("[data-rm-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.bag.splice(Number(btn.dataset.rmIdx), 1);
+              renderBag();
+            });
+          });
+        }
+
+        const total = state.bag.reduce((s, i) => s + i.price, 0);
+        document.getElementById("fwk-bag-total").textContent = rp(total);
+
+        const waLines = state.bag.length
+          ? state.bag.map((i, idx) => `${idx + 1}. ${i.name} (${i.leather}, Monogram: ${i.monogram}) - ${rp(i.price)}`)
+          : ["Saya ingin bertanya tentang katalog retail & custom monogram FWK Leather."];
+        const msg = "Halo FWK Leather Bandung, berikut pesanan retail saya:\n" + waLines.join("\n") + (total ? `\nTotal: ${rp(total)}` : "");
+        document.getElementById("fwk-bag-wa").href = "https://wa.me/6281122334455?text=" + encodeURIComponent(msg);
+      }
+
+      document.getElementById("fwk-monogram-input").addEventListener("input", (e) => {
+        state.monogram = e.target.value.toUpperCase();
+        document.getElementById("fwk-stamp-preview").textContent = state.monogram || "FWK";
+      });
+      document.getElementById("bag-clear-btn").addEventListener("click", () => {
+        state.bag = [];
+        renderBag();
+      });
+
+      function updateB2B() {
+        const kitRaw = document.getElementById("b2b-kit").value.split("|");
+        const kitPrice = Number(kitRaw[0]) || 245000;
+        const kitName = kitRaw[1] || "Executive Set";
+        const qty = Math.max(25, Number(document.getElementById("b2b-qty").value) || 25);
+        const packRaw = document.getElementById("b2b-pack").value.split("|");
+        const packFee = Number(packRaw[0]) || 0;
+        const packName = packRaw[1] || "Standar";
+        const company = document.getElementById("b2b-company").value.trim() || "Instansi / Perusahaan";
+        const deadline = document.getElementById("b2b-deadline").value.trim() || "21 hari kerja";
+
+        const unitRate = kitPrice + packFee;
+        const discountPct = qty >= 200 ? 12 : (qty >= 100 ? 7 : 0);
+        const gross = unitRate * qty;
+        const discountAmt = Math.round(gross * (discountPct / 100));
+        const net = gross - discountAmt;
+
+        const msg = [
+          "Halo B2B Desk FWK Leather Bandung, kami ingin mengajukan RFQ Corporate Gifting:",
+          `- Perusahaan: ${company}`,
+          `- Paket: ${kitName}`,
+          `- Kemasan: ${packName}`,
+          `- Jumlah: ${qty} set`,
+          `- Target Pengiriman: ${deadline}`,
+          `- Estimasi Penawaran: ${rp(net)}`
+        ].join("\n");
+
+        document.getElementById("fwk-b2b-summary").innerHTML = `
+          <h3 style="font-size:26px; color:#F6F1E7;">Ringkasan RFQ Corporate</h3>
+          <div style="display:grid; gap:8px; font-size:14px; color:#E7DEC8;">
+            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #3F3731; padding-bottom:6px;">
+              <span>Paket Dipilih</span><strong>${kitName}</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #3F3731; padding-bottom:6px;">
+              <span>Harga Satuan + Kemasan</span><strong class="tabular">${rp(unitRate)} / set</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #3F3731; padding-bottom:6px;">
+              <span>Kuantitas</span><strong class="tabular">${qty} set</strong>
+            </div>
+            ${discountPct ? `<div style="display:flex; justify-content:space-between; border-bottom:1px solid #3F3731; padding-bottom:6px; color:#FCD34D;"><span>Potongan Volume (${discountPct}%)</span><strong class="tabular">-${rp(discountAmt)}</strong></div>` : ""}
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:4px;">
+            <span style="color:#D6CBB8;">Estimasi Total RFQ</span>
+            <strong class="tabular" style="font-family:var(--font-serif); font-size:32px; color:#F6E6C9;">${rp(net)}</strong>
+          </div>
+          <a class="btn btn-saddle" href="https://wa.me/6281122334455?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Kirim RFQ ke Tim B2B Bandung →</a>
+        `;
+      }
+
+      ["b2b-kit", "b2b-qty", "b2b-pack", "b2b-company", "b2b-deadline"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateB2B);
+        document.getElementById(id).addEventListener("change", updateB2B);
+      });
+
+      const drawer = document.getElementById("nav-drawer");
+      const toggleBtn = document.getElementById("nav-toggle");
+      function openDrawer() { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); toggleBtn.setAttribute("aria-expanded", "true"); }
+      function closeDrawer() { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); toggleBtn.setAttribute("aria-expanded", "false"); }
+      toggleBtn.addEventListener("click", openDrawer);
+      document.getElementById("nav-drawer-close").addEventListener("click", closeDrawer);
+      drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+      function switchView(viewName) {
+        state.view = viewName;
+        document.querySelectorAll(".view-panel").forEach((p) => p.classList.toggle("active", p.id === "view-" + viewName));
+        document.querySelectorAll("[data-nav-view]").forEach((b) => {
+          if (b.classList.contains("nav-tab") || b.classList.contains("drawer-link")) {
+            b.classList.toggle("active", b.dataset.navView === viewName);
+          }
+        });
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.querySelectorAll("[data-nav-view]").forEach((b) => {
+        b.addEventListener("click", (e) => {
+          if (b.tagName === "A") e.preventDefault();
+          switchView(b.dataset.navView);
+        });
+      });
+
+      renderLeatherChips();
+      renderProducts();
+      renderBag();
+      updateB2B();
+    })();
+  </script>
+</body>
+</html>

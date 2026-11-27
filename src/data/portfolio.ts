@@ -625,182 +625,6 @@ export const portfolioItems: PortfolioItem[] = [
     ],
   },
   {
-    id: "lead-dashboard",
-    slug: "lead-dashboard",
-    title: {
-      id: "Dashboard Lead Management untuk Mengelola Inquiry dari Banyak Channel",
-      en: "Lead Management Dashboard for Multi-Channel Inquiries",
-    },
-    category: "dashboard",
-    categoryLabel: same("LeadFlow CRM"),
-    niche: {
-      id: "UMKM, klinik, edukasi, properti, agency, konsultan — bisnis dengan inquiry dari website, iklan, WhatsApp, referral, dan event",
-      en: "SMBs, clinics, property agencies, educators, and B2B consultants managing leads from websites, ads, WhatsApp, and events",
-    },
-    summary: {
-      id: "Contoh CRM internal — LeadFlow CRM — untuk membantu bisnis mencatat lead, memantau status, mengatur follow-up, dan membaca performa inquiry dari website, iklan, WhatsApp, referral, dan event. Bukan CRM enterprise; ini dashboard ringan untuk owner, admin, dan tim sales kecil.",
-      en: "A lightweight internal CRM simulator—LeadFlow CRM—built to help businesses track leads, monitor pipeline status, schedule follow-ups, and analyze marketing channels. Designed for business owners, admins, and small sales teams.",
-    },
-    businessProblem: {
-      id: "Saat inquiry mulai ramai dari WhatsApp, website, event, dan iklan, spreadsheet dan chat saja sering tidak cukup. Lead mudah tercecer, admin sulit tahu prioritas, follow-up bergantung ingatan masing-masing orang, owner tidak punya ringkasan performa, status calon customer tidak jelas, dan data source sulit dibaca saat evaluasi campaign. Tim sales tidak punya satu sumber data yang sama — report bulanan pun sulit dibuat.",
-      en: "As client inquiries scale up across WhatsApp, websites, events, and ads, spreadsheets and chat logs become hard to manage. Leads are lost, sales follow-ups are missed or forgotten, performance metrics are unavailable, and owners lack a single source of truth for marketing campaigns.",
-    },
-    solution: {
-      id: "LeadFlow CRM menyatukan data lead, status, follow-up, dan laporan dalam satu dashboard ringan: lead inbox, pipeline kanban, detail drawer dengan catatan, source tracking, laporan ringkas, dan role owner/admin/sales/supervisor. Membantu lead tidak tercecer, follow-up lebih konsisten, dan owner mendapat visibilitas tanpa bertanya manual ke setiap admin.",
-      en: "LeadFlow CRM organizes lead inputs, pipeline statuses, contact history, and analytics into a lightweight dashboard. Features include a lead inbox, pipeline kanban, detail drawer, lead source tracking, summary reports, and user access levels.",
-    },
-    businessValue: {
-      id: [
-        "Owner melihat jumlah lead masuk, follow-up tertunda, source teraktif, dan potensi nilai pipeline",
-        "Admin punya daftar kerja harian — tahu lead mana yang harus dihubungi tanpa cari di banyak chat",
-        "Sales melihat lead berdasarkan prioritas dan konteks komunikasi sebelumnya",
-        "Mengurangi lead tercecer, follow-up lupa, data dobel, dan spreadsheet yang tidak update",
-        "Fondasi ringan yang bisa dikembangkan sebelum membangun sistem internal lebih besar",
-      ],
-      en: [
-        "Provides business owners with instant visibility on lead counts, overdue tasks, active channels, and pipeline value",
-        "Gives admins a clean daily task list, showing which leads to contact without searching through chats",
-        "Equips sales agents with priority rankings and complete communication history to streamline follow-ups",
-        "Reduces operational leakages like lost leads, duplicate entries, missed reminders, and outdated spreadsheets",
-        "Offers a lightweight, scalable dashboard foundation before committing to complex, ERP or enterprise CRM software",
-      ],
-    },
-    features: {
-      id: [
-        "Ringkasan Lead — 6 stat cards: lead bulan ini, baru hari ini, follow-up jatuh tempo, deal, estimasi pipeline, prioritas tinggi",
-        "Lead Inbox — tabel dengan search, filter source/status/priority, badge status, dan assigned admin",
-        "Pipeline Kanban — 5 kolom status (Baru, Dihubungi, Follow Up, Deal, Tidak Cocok) dengan lead cards",
-        "Detail Lead Drawer — profil, kontak, kebutuhan, status, prioritas, catatan, dan aksi berikutnya",
-        "Aktivitas & Follow-up — timeline riwayat kontak, jadwal follow-up, dan quick outcome buttons",
-        "Performa Source Lead — breakdown per Website, Facebook Ads, WhatsApp, Referral, Event",
-        "Laporan Ringkas — total lead, deal, tidak cocok, beban kerja admin, dan leads aging",
-        "Empty state & mobile view — setup checklist dan tampilan compact untuk admin di lapangan",
-      ],
-      en: [
-        "Lead summary dashboard featuring six key metrics: monthly leads, new today, overdue tasks, deals, and pipeline value",
-        "Lead Inbox table with advanced search, status/source/priority filters, status badges, and admin assignment",
-        "Pipeline Kanban board with five status columns (New, Contacted, Follow Up, Deal, Not a Fit) with lead cards",
-        "Lead Detail drawer displaying customer profiles, requirements, notes, priority levels, and next action items",
-        "Activity & Follow-up timeline tracking contact history, schedules, and quick outcome buttons",
-        "Lead Source analysis breaking down performance across Website, Facebook Ads, WhatsApp, Referrals, and Events",
-        "Summary Reports detailing lead conversion, admin workload distribution, and lead aging metrics",
-        "Compact mobile layout and empty state views featuring setup checklists and inline tips",
-      ],
-    },
-    tags: {
-      id: ["CRM", "Lead Management", "Sales Dashboard", "Follow-up Tracking", "Mock Data"],
-      en: ["CRM", "Lead Management", "Sales Dashboard", "Follow-up Tracking", "Analytics Dashboard"],
-    },
-    thumbnail: "/images/portfolio/lead-dashboard.webp",
-    demoPath: "/demo/lead-dashboard",
-    caseStudyPath: "/portfolio/lead-dashboard",
-    mockDataHighlights: {
-      id: [
-        "Produk demo: LeadFlow CRM — Kelola lead dari banyak channel tanpa tercecer",
-        "50 leads dengan variasi klinik, properti, kursus, agency, UMKM, event organizer",
-        "12 lead detail lengkap: Ayu Kartika, Bima Santoso, Citra Maharani, Dewi Lestari, dan 8 lainnya",
-        "4 tim dummy: Rina Wulandari (RW), Bayu Pratama (BP), Sari Melati (SM), Dimas Arya (DA)",
-        "5 status + 5 source + 3 level prioritas (Tinggi, Sedang, Rendah)",
-        "6 FAQ produk: integrasi form, WhatsApp, multi admin, filter source, klaim closing, vs CRM besar",
-        "Report metrics: 50 lead/bulan, 9 follow-up jatuh tempo, 7 deal, estimasi pipeline Rp186,5 jt",
-      ],
-      en: [
-        "LeadFlow CRM demo product—managing incoming inquiries across multiple marketing channels",
-        "50 simulated leads distributed across clinic, property, courses, agency, and B2B consulting niches",
-        "12 detailed customer profiles including Ayu Kartika, Bima Santoso, Citra Maharani, Dewi Lestari, and others",
-        "Four dummy team members: Rina Wulandari, Bayu Pratama, Sari Melati, and Dimas Arya",
-        "Five status stages, five lead sources, and three priority levels (High, Medium, Low)",
-        "Six product FAQs covering form integration, WhatsApp sync, multi-admin support, and CRM comparison",
-        "Report metrics: 50 monthly leads, 9 overdue tasks, 7 deals, and IDR 186.5M estimated pipeline value",
-      ],
-    },
-    userFlow: {
-      id: [
-        "Lead masuk dari form website, WhatsApp, referral, event, atau iklan — tercatat dengan source yang jelas",
-        "Admin membuka Lead Inbox dan melihat lead yang belum diproses atau perlu prioritas",
-        "Admin mengubah status (Baru → Dihubungi → Follow Up) agar tim membaca progres yang sama",
-        "Admin menambah catatan follow-up — konteks percakapan tidak mulai dari nol",
-        "Admin menjadwalkan follow-up untuk lead yang belum siap membeli",
-        "Owner melihat laporan: total lead, source aktif, pipeline, deal, dan beban kerja admin",
-        "Lead diberi keputusan akhir — Deal atau Tidak Cocok — pipeline tetap bersih",
-      ],
-      en: [
-        "Leads are captured from website forms, WhatsApp, referrals, events, or ads, and logged with their source",
-        "Admins open the Lead Inbox to identify unprocessed inquiries or high-priority follow-ups",
-        "Admins update lead status (New → Contacted → Follow Up) to maintain team alignment",
-        "Admins add follow-up notes to ensure client conversations do not start from scratch",
-        "Sales agents schedule follow-up tasks and reminders for prospects who are not yet ready to buy",
-        "Business owners review reports to evaluate conversion rates, active channels, pipeline health, and workload",
-        "Leads are marked with a final outcome (Deal or Not a Fit) to keep the pipeline clean and accurate",
-      ],
-    },
-    screens: [
-      {
-        title: { id: "Ringkasan Lead", en: "Lead Summary Dashboard" },
-        description: {
-          id: "Overview dengan stat cards, mini chart source, recent leads, dan follow-up reminders — owner langsung paham kondisi lead hari ini. Data contoh untuk demo portfolio.",
-          en: "High-level overview displaying stat cards, lead source charts, recent activity, and follow-up reminders for quick business health checks.",
-        },
-      },
-      {
-        title: { id: "Lead Inbox", en: "Lead Inbox Table" },
-        description: {
-          id: "Tabel 50 leads dengan kolom nama, kebutuhan, source, status, priority, assigned, last contact, estimasi nilai, dan next action — search dan filter aktif.",
-          en: "A comprehensive table of 50 leads with search and filter controls, showing contact status, value, and next actions.",
-        },
-      },
-      {
-        title: { id: "Pipeline Lead", en: "Pipeline Kanban Board" },
-        description: {
-          id: "Kanban 5 kolom status dengan lead cards, priority badge, source badge, assigned avatar, dan estimasi nilai — tim fokus pada yang perlu follow-up.",
-          en: "Visual tracking board across five status columns with cards, priority labels, assigned avatars, and pipeline values.",
-        },
-      },
-      {
-        title: { id: "Detail Lead", en: "Lead Detail Drawer" },
-        description: {
-          id: "Drawer kanan menampilkan Ayu Kartika: kontak 08XX-0000-1201, kebutuhan, status Follow Up, prioritas Tinggi, catatan, activity log, dan aksi berikutnya.",
-          en: "Slide-out profile drawer displaying Ayu Kartika's contact, requirements, Follow Up status, High priority, and action logs.",
-        },
-      },
-      {
-        title: { id: "Aktivitas & Follow-up", en: "Activity & Follow-ups" },
-        description: {
-          id: "Timeline riwayat kontak, form tambah catatan, chip jadwal follow-up Jumat 15:00, dan quick buttons — tim tahu konteks terakhir setiap lead.",
-          en: "Detailed contact timeline, task scheduler, and quick-save outcome buttons to maintain complete interaction histories.",
-        },
-      },
-      {
-        title: { id: "Performa Source Lead", en: "Lead Source Analytics" },
-        description: {
-          id: "Breakdown per Website (teraktif), Facebook Ads, WhatsApp, Referral, Event — jumlah lead, deal, follow-up pending, dan estimasi nilai per channel.",
-          en: "Breakdown of conversion rates, lead volumes, and estimated pipeline values across Website, ads, WhatsApp, and events.",
-        },
-      },
-      {
-        title: { id: "Laporan Ringkas", en: "Performance Reports" },
-        description: {
-          id: "6 metrik utama, conversion by status, top source, admin workload, dan leads aging — membantu owner memantau operasional sales tanpa spreadsheet.",
-          en: "Interactive charts tracking lead aging, conversion ratios, workload sharing, and team efficiency without spreadsheets.",
-        },
-      },
-      {
-        title: { id: "Belum Ada Lead", en: "Onboarding Empty State" },
-        description: {
-          id: "Empty state matang dengan setup checklist, CTA tambah lead pertama, dan saran integrasi form — dashboard tetap terasa produk sungguhan saat data kosong.",
-          en: "Polished zero-data state showing a setup checklist, 'Add Lead' CTA, and integration instructions to mimic a real CRM app.",
-        },
-      },
-      {
-        title: { id: "Lead Mobile View", en: "Mobile CRM Layout" },
-        description: {
-          id: "Tampilan compact untuk HP: stat cards ringkas, lead cards menggantikan tabel, sticky action filter/detail/catatan — admin cek prioritas dari lapangan.",
-          en: "Compact view optimized for mobile displays with quick actions, swipeable details, and simple status filters for field teams.",
-        },
-      },
-    ],
-  },
-  {
     id: "natura-skin-clinic",
     slug: "natura-skin-clinic",
     title: {
@@ -2016,7 +1840,7 @@ export const portfolioItems: PortfolioItem[] = [
       en: ["Multi-Location", "Pediatric Clinic", "WhatsApp Routing", "Astro", "React Islands"],
     },
     thumbnail: "/images/portfolio/littlestar.webp",
-    demoPath: "https://littlestar.appvibe.web.id/",
+    demoPath: "/demo/littlestar",
     caseStudyPath: "/portfolio/littlestar",
     mockDataHighlights: {
       id: [
@@ -2138,7 +1962,7 @@ export const portfolioItems: PortfolioItem[] = [
       en: ["Web App", "Next.js", "Interactive Fiction", "Supabase", "Gamification"],
     },
     thumbnail: "/images/portfolio/lakoku.webp",
-    demoPath: "/portfolio/lakoku",
+    demoPath: "/demo/lakoku",
     caseStudyPath: "/portfolio/lakoku",
     mockDataHighlights: {
       id: [
@@ -2258,7 +2082,7 @@ export const portfolioItems: PortfolioItem[] = [
       en: ["SaaS", "Next.js", "Cloudflare Workers", "Education OS", "WhatsApp Funnel"],
     },
     thumbnail: "/images/portfolio/promotor-class.webp",
-    demoPath: "/portfolio/promotor-class",
+    demoPath: "/demo/promotor-class",
     caseStudyPath: "/portfolio/promotor-class",
     mockDataHighlights: {
       id: [
@@ -2378,7 +2202,7 @@ export const portfolioItems: PortfolioItem[] = [
       en: ["Car Rental", "Fleet Catalog", "WhatsApp Booking", "Cloudflare", "Local Business"],
     },
     thumbnail: "/images/portfolio/zorro-rental.webp",
-    demoPath: "/portfolio/zorro-rental",
+    demoPath: "/demo/zorro-rental",
     caseStudyPath: "/portfolio/zorro-rental",
     mockDataHighlights: {
       id: [
@@ -2498,7 +2322,7 @@ export const portfolioItems: PortfolioItem[] = [
       en: ["Craft Brand", "B2B Manufacturing", "Private Label", "Corporate RFQ", "Leather Goods"],
     },
     thumbnail: "/images/portfolio/fwk-leather.webp",
-    demoPath: "/portfolio/fwk-leather",
+    demoPath: "/demo/fwk-leather",
     caseStudyPath: "/portfolio/fwk-leather",
     mockDataHighlights: {
       id: [
@@ -2550,6 +2374,160 @@ export const portfolioItems: PortfolioItem[] = [
         description: {
           id: "Halaman khusus tim procurement kantor dan brand fashion untuk memesan skala produksi.",
           en: "Dedicated intake portal for corporate procurement teams and fashion private-label orders.",
+        },
+      },
+    ],
+  },
+  {
+    id: "digicubes-sr12",
+    slug: "digicubes-sr12",
+    title: {
+      id: "Kampus Digital — Digicubes Indonesia × Mitra SR12 KHALIFA",
+      en: "Kampus Digital — Digicubes Indonesia × Mitra SR12 KHALIFA",
+    },
+    category: "saas",
+    categoryLabel: {
+      id: "Portal Kemitraan & LMS",
+      en: "Partnership Portal & LMS",
+    },
+    niche: {
+      id: "Inkubator bisnis, jaringan kemitraan distribusi FMCG/herbal syariah, portal mitra, dan LMS edukasi",
+      en: "Business incubators, Sharia-compliant FMCG/herbal distribution networks, partner portals, and LMS",
+    },
+    summary: {
+      id: "Platform inkubasi bisnis dan portal kemitraan produksi di sr12inkubatorbisnis.com — menyatukan funnel edukasi calon mitra, katalog +151 produk BPOM/Halal dengan 5 jenjang diskon (15%–50%), SR12 University LMS, serta otomasi WhatsApp & Telegram.",
+      en: "Production business incubation and partner portal at sr12inkubatorbisnis.com — unifying prospect onboarding funnels, a +151 BPOM/Halal catalog across 5 discount tiers (15%–50%), SR12 University LMS, and WhatsApp & Telegram operations.",
+    },
+    businessProblem: {
+      id: "Proses onboarding mitra sebelumnya tersebar di iklan Meta, chat WhatsApp, Google Drive, dan Zoom tanpa satu alur terstruktur. Calon mitra belum paham skema akad dan produk sebelum bergabung, sementara tim operasional kesulitan memantau pipeline lead, verifikasi identitas KTP/KK secara aman, dan memproses order grosir berjenjang.",
+      en: "Partner onboarding previously fragmented across Meta ads, manual WhatsApp chats, Google Drive, and Zoom. Prospects lacked clarity on the Sharia-compliant agreement and catalog before joining, while operations teams struggled with scattered lead tracking, secure ID verification, and tiered wholesale ordering.",
+    },
+    solution: {
+      id: "Aplikasi web Next.js 15 + React 19 dengan portal member dual-mode (Calon Mitra vs Mitra Aktif), katalog harga net otomatis 5 jenjang, SR12 University LMS, panel admin multi-role dengan verifikasi KTP/KK terenkripsi AES-256-GCM dan audit log, serta worker Baileys WhatsApp & Telegram outbox.",
+      en: "A Next.js 15 + React 19 platform featuring a dual-mode member portal (Prospect vs Active Partner), automated 5-tier net-pricing catalog, SR12 University LMS, multi-role admin ops with AES-256-GCM encrypted KTP/KK verification and audit logs, plus Baileys WhatsApp & Telegram outbox workers.",
+    },
+    businessValue: {
+      id: [
+        "Edukasi calon mitra tersaring rapi sebelum akad melalui 3 video pengantar BOS SR12, 8 slide infografis, dan skema kemitraan transparan",
+        "Harga grosir otomatis menyesuaikan 5 jenjang kemitraan (Marketer 15% hingga Distributor 50%) lengkap dengan validasi min-RO di checkout",
+        "Kurikulum SR12 University LMS menyatukan materi video, modul Drive, dan jadwal Zoom dengan pelacakan progres belajar mitra",
+        "Data sensitif KTP/KK terenkripsi AES-256-GCM dengan audit log setiap akses oleh admin atau leader",
+        "Notifikasi order dan operasional terhubung otomatis ke Baileys WhatsApp worker dan Telegram bot dengan transactional outbox",
+      ],
+      en: [
+        "Structured prospect education before formal akad via 3 BOS SR12 intro videos, 8 infographic slides, and a transparent partnership scheme",
+        "Wholesale pricing automatically adjusts across 5 tiers (Marketer 15% to Distributor 50%) with automatic min-RO threshold validation at checkout",
+        "SR12 University LMS centralizes video lessons, Drive modules, and Zoom schedules with per-partner progress tracking",
+        "Sensitive KTP/KK verification documents are encrypted with AES-256-GCM and logged in a PII access audit trail",
+        "Order and operational alerts flow reliably through a Baileys WhatsApp worker and a Telegram bot transactional outbox",
+      ],
+    },
+    features: {
+      id: [
+        "Landing funnel mobile-first dengan 3 video pengantar, 8 slide infografis peluang FMCG, dan halaman skema kemitraan 5 jenjang",
+        "Portal member dual-mode: onboarding khusus Calon Mitra (pending akad) dan dashboard penuh untuk Mitra Aktif",
+        "Katalog +151 produk BPOM & Halal dengan harga net per tier, keranjang, checkout min-RO otomatis, dan pelacakan status pesanan",
+        "SR12 University LMS lengkap dengan modul video, kit marketing PDF privat, agenda live, mailbox, dan simulator laba kotor terpisah dari omzet",
+        "Panel operasional multi-role (Admin, Leader scoped tim, CS): pipeline lead, aktivasi user, KTP/KK reveal terenkripsi, dan bulk import CSV LMS",
+        "Integrasi Better Auth + Cloudflare Turnstile, Baileys WhatsApp QR pairing & autoresponder, serta Telegram delivery worker berbasis outbox",
+      ],
+      en: [
+        "Mobile-first landing funnel with 3 intro videos, 8 FMCG opportunity infographic slides, and a 5-tier partnership scheme breakdown",
+        "Dual-mode member portal: dedicated onboarding for Prospects (pending akad) and full workspace for Active Partners",
+        "+151 BPOM & Halal product catalog with tier-based net pricing, cart, automatic min-RO checkout adjustment, and live order tracking",
+        "SR12 University LMS with lesson progress, private PDF marketing kits, live agenda, mailbox, and gross-profit tracking separate from order value",
+        "Multi-role operations panel (Admin, team-scoped Leader, CS): lead pipeline, user activation, encrypted KTP/KK reveal, and LMS CSV bulk import",
+        "Better Auth + Cloudflare Turnstile security, Baileys WhatsApp QR pairing & autoresponder, plus outbox-backed Telegram delivery worker",
+      ],
+    },
+    tags: {
+      id: [
+        "Next.js 15",
+        "React 19",
+        "Drizzle & Neon",
+        "Portal Mitra & LMS",
+        "WhatsApp & Telegram",
+      ],
+      en: [
+        "Next.js 15",
+        "React 19",
+        "Drizzle & Neon",
+        "Partner Portal & LMS",
+        "WhatsApp & Telegram",
+      ],
+    },
+    thumbnail: "/images/portfolio/digicubes-sr12.webp",
+    demoPath: "/demo/digicubes-sr12",
+    caseStudyPath: "/portfolio/digicubes-sr12",
+    mockDataHighlights: {
+      id: [
+        "Sistem produksi aktif di sr12inkubatorbisnis.com (PT Tekad Digital Indonesia / Kampus Digital × PT. SR12 Herbal Kosmetik)",
+        "5 jenjang kemitraan: Marketer (15%), Reseller (20%), Sub Agen (30%), Agen (40%), Distributor (50%) — +151 produk BPOM & Halal",
+        "Stack inti: Next.js 15, React 19, TypeScript, PostgreSQL (Neon), Drizzle ORM (15 migrasi), Better Auth + Cloudflare Turnstile",
+        "Worker & QA: Baileys WhatsApp worker (pg_advisory_lock) + Telegram outbox delivery worker, teruji 100 unit test Vitest & 5 spec E2E Playwright",
+      ],
+      en: [
+        "Live production system at sr12inkubatorbisnis.com (PT Tekad Digital Indonesia / Kampus Digital × PT. SR12 Herbal Kosmetik)",
+        "5 partnership tiers: Marketer (15%), Reseller (20%), Sub Agen (30%), Agen (40%), Distributor (50%) — +151 BPOM & Halal products",
+        "Core stack: Next.js 15, React 19, TypeScript, PostgreSQL (Neon), Drizzle ORM (15 migrations), Better Auth + Cloudflare Turnstile",
+        "Workers & QA: Baileys WhatsApp worker (pg_advisory_lock) + Telegram outbox delivery worker, backed by 100 Vitest unit suites & 5 Playwright E2E specs",
+      ],
+    },
+    userFlow: {
+      id: [
+        "Calon mitra mengunjungi funnel publik, menonton 3 video pengantar, mempelajari skema 5 jenjang, lalu mendaftar via form + Turnstile",
+        "Masuk ke mode Calon Mitra untuk membaca panduan awal dan berkonsultasi dengan Admin via WhatsApp sebelum akad",
+        "Admin/Leader memverifikasi dokumen KTP/KK terenkripsi dan mengaktifkan status menjadi Mitra Aktif sesuai jenjang",
+        "Mitra Aktif mengakses SR12 University LMS, kit marketing PDF privat, dan berbelanja grosir di katalog dengan diskon tier & min-RO otomatis",
+        "Order masuk ke inbox operasional admin dan memicu notifikasi ke WhatsApp CS serta bot Telegram staf secara real-time",
+      ],
+      en: [
+        "Prospects land on the public funnel, watch 3 intro videos, review the 5-tier scheme, and register via Turnstile-protected form",
+        "Enter Prospect mode to complete intro guides and consult Admin on WhatsApp prior to formal akad",
+        "Admin/Leader verifies encrypted KTP/KK documents and activates the account into Active Partner status",
+        "Active Partners access SR12 University LMS, private PDF kits, and wholesale catalog ordering with automatic tier & min-RO pricing",
+        "Submitted orders enter the admin ops inbox and trigger real-time notifications to WhatsApp CS and the staff Telegram bot",
+      ],
+    },
+    screens: [
+      {
+        title: {
+          id: "Funnel Publik & Skema Kemitraan",
+          en: "Public Funnel & Partnership Scheme",
+        },
+        description: {
+          id: "Landing page mobile-first dengan 3 video pengantar, 8 slide infografis peluang bisnis FMCG/herbal, dan rincian transparan 5 jenjang kemitraan.",
+          en: "Mobile-first landing funnel featuring 3 intro videos, 8 FMCG/herbal opportunity slides, and a transparent 5-tier partnership breakdown.",
+        },
+      },
+      {
+        title: {
+          id: "Portal Member Dual-Mode & Katalog Grosir",
+          en: "Dual-Mode Member Portal & Wholesale Catalog",
+        },
+        description: {
+          id: "Navigasi terpisah Calon Mitra vs Mitra Aktif lengkap dengan katalog +151 produk BPOM/Halal, harga net per jenjang, dan checkout min-RO otomatis.",
+          en: "Status-separated Prospect vs Active Partner navigation with a +151 BPOM/Halal catalog, tier-based net pricing, and automatic min-RO checkout.",
+        },
+      },
+      {
+        title: {
+          id: "SR12 University LMS & Kit Marketing",
+          en: "SR12 University LMS & Marketing Kit",
+        },
+        description: {
+          id: "Portal belajar terstruktur dengan pelacakan progres modul, jadwal agenda Zoom, mailbox pengumuman, dan unduhan kit PDF privat.",
+          en: "Structured learning portal with module progress tracking, live Zoom agenda, announcement mailbox, and private PDF marketing kit downloads.",
+        },
+      },
+      {
+        title: {
+          id: "Panel Admin, KTP/KK Terenkripsi & Worker Bot",
+          en: "Admin Ops Panel, Encrypted PII & Bot Workers",
+        },
+        description: {
+          id: "Dashboard operasional multi-role untuk pipeline lead, verifikasi KTP/KK terenkripsi AES-256-GCM dengan audit log, pairing QR WhatsApp, dan monitor outbox Telegram.",
+          en: "Multi-role ops console for lead pipelines, AES-256-GCM encrypted KTP/KK verification with audit logs, WhatsApp QR pairing, and Telegram outbox monitoring.",
         },
       },
     ],

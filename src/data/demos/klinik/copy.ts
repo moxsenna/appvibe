@@ -15,7 +15,8 @@ export type KlinikCopy = {
     visualScheduleWeekend: Localized<string>;
     visualExpertsLabel: Localized<string>;
     visualExpertsCount: Localized<string>;
-    visualWaCta: Localized<string>;
+    visualFooterNote: Localized<string>;
+    visualFooterBadge: Localized<string>;
     waHeroIntro: Localized<string>;
   };
   trust: {
@@ -71,8 +72,11 @@ export type KlinikCopy = {
     hoursTitle: Localized<string>;
     chatCta: Localized<string>;
     phoneCta: Localized<string>;
-    mapPlaceholder: Localized<string>;
-    mapAria: Localized<string>;
+    locationCardTitle: Localized<string>;
+    locationCardHours: Localized<string>;
+    locationParking: Localized<string>;
+    locationTransit: Localized<string>;
+    directionsCta: Localized<string>;
     simDisclaimerTitle: Localized<string>;
   };
   disclaimer: {
@@ -159,9 +163,13 @@ export const klinikCopy: KlinikCopy = {
       id: "4 dokter & bidan",
       en: "4 physicians & midwives",
     },
-    visualWaCta: {
-      id: "Tanya via WhatsApp",
-      en: "Ask via WhatsApp",
+    visualFooterNote: {
+      id: "Konfirmasi jadwal dibantu admin",
+      en: "Schedule confirmed by admin",
+    },
+    visualFooterBadge: {
+      id: "Non-emergency",
+      en: "Non-emergency",
     },
     waHeroIntro: {
       id: "Halo {name}, saya ingin bertanya tentang layanan klinik.",
@@ -278,10 +286,25 @@ export const klinikCopy: KlinikCopy = {
     hoursTitle: { id: "Jam Admin", en: "Admin hours" },
     chatCta: { id: "Chat Admin Sekarang", en: "Chat Admin Now" },
     phoneCta: { id: "Telepon", en: "Call" },
-    mapPlaceholder: { id: "Peta placeholder", en: "Map placeholder" },
-    mapAria: {
-      id: "Peta placeholder lokasi klinik",
-      en: "Clinic location map placeholder",
+    locationCardTitle: {
+      id: "Akses & Lokasi Klinik",
+      en: "Clinic Location & Access",
+    },
+    locationCardHours: {
+      id: "Buka Senin–Sabtu 08.30–17.00 · Minggu by appointment",
+      en: "Open Mon–Sat 08:30–17:00 · Sunday by appointment",
+    },
+    locationParking: {
+      id: "Parkir pasien tersedia di halaman depan (kapasitas 8 mobil & motor), akses lantai dasar ramah kursi roda.",
+      en: "On-site patient parking available (8 cars & motorcycles), with wheelchair-accessible ground-floor entry.",
+    },
+    locationTransit: {
+      id: "Sekitar 10 menit dari kawasan Gedung Sate / exit tol Pasteur via Jl. Riau.",
+      en: "Roughly 10 minutes from Gedung Sate / Pasteur toll exit via Jl. Riau.",
+    },
+    directionsCta: {
+      id: "Buka di Google Maps",
+      en: "Open in Google Maps",
     },
     simDisclaimerTitle: {
       id: "Informasi penting",

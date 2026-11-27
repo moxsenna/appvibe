@@ -1,162 +1,158 @@
-import { ArrowRight, MessageCircle, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { brand } from "@/data/demos/company-profile/brand";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
 import { useLang } from "@/i18n/use-lang";
-import type { Lang } from "@/i18n/types";
 
 const heroCopy = {
   id: {
-    badge: "Konsultan Bisnis & Operasional",
-    h1: "Konsultan operasional yang membantu bisnis jasa tampil dan berjalan lebih rapi",
-    sub: "Untuk UMKM naik kelas, perusahaan lokal, dan vendor B2B yang ingin operasional, layanan, dan presentasi bisnis lebih terstruktur.",
-    ctaPrimary: "Jadwalkan Konsultasi Awal",
+    h1: "Rapikan operasional, SOP, dan pipeline penjualan sebelum tim Anda kewalahan",
+    sub: "Pratama Karya Konsultan mendampingi direksi dan manajer operasional membangun sistem kerja yang terukur — dari audit alur kerja hingga dashboard kendali mingguan.",
+    ctaPrimary: "Jadwalkan Konsultasi",
+    ctaEstimator: "Hitung Estimasi Scope",
     ctaSecondary: "Chat via WhatsApp",
-    footnote: "Konsultasi awal untuk memahami kebutuhan — tanpa komitmen proyek.",
-    visualDemo: "Contoh tampilan",
-    visualOnline: "Online",
-    visualCta: "Jadwalkan Konsultasi Awal",
+    footnote:
+      "Konsultasi awal 45 menit bersama Managing Partner — tanpa komitmen proyek.",
+    photoAlt: "Diskusi strategi operasional tim eksekutif Pratama Karya Konsultan",
+    photoCaptionLeft: "JAKARTA · BANDUNG · REMOTE",
+    photoCaptionRight: "RESPONS ≤ 1 HARI KERJA",
+    ledger: [
+      { value: "68+", label: "proyek operasional & SOP selesai" },
+      { value: "4 tahap", label: "alur kerja diagnosis hingga serah terima" },
+      { value: "Jakarta & Bandung", label: "pendampingan onsite maupun remote" },
+    ],
   },
   en: {
-    badge: "Business & operations consulting",
-    h1: "Operations consulting that helps service businesses look and run more clearly",
-    sub: "For growing SMBs, local companies, and B2B vendors who want structured operations, services, and business presence.",
-    ctaPrimary: "Book an initial consultation",
+    h1: "Structure your operations, SOPs, and sales pipeline before growth overwhelms your team",
+    sub: "Pratama Karya Konsultan partners with leadership and operations managers to build measurable workflows — from process audits to weekly executive KPI dashboards.",
+    ctaPrimary: "Book Consultation",
+    ctaEstimator: "Estimate Scope & Timeline",
     ctaSecondary: "Chat on WhatsApp",
-    footnote: "Initial consultation to understand your needs — no project commitment.",
-    visualDemo: "Sample preview",
-    visualOnline: "Online",
-    visualCta: "Book an initial consultation",
+    footnote:
+      "45-minute discovery session with a Managing Partner — zero project obligation.",
+    photoAlt: "Executive operations strategy workshop at Pratama Karya Konsultan",
+    photoCaptionLeft: "JAKARTA · BANDUNG · REMOTE",
+    photoCaptionRight: "REPLY ≤ 1 BUSINESS DAY",
+    ledger: [
+      { value: "68+", label: "completed operations & SOP engagements" },
+      { value: "4 stages", label: "structured path from diagnosis to handover" },
+      { value: "Jakarta & Bandung", label: "on-site and remote partner advisory" },
+    ],
   },
 } as const;
 
-type HeroCopy = (typeof heroCopy)[Lang];
+type CompanyProfileHeroProps = {
+  onNavigate?: (view: string) => void;
+};
 
-export function CompanyProfileHero() {
+/**
+ * Swiss editorial asymmetric first-viewport hero for Pratama Karya Konsultan.
+ */
+export function CompanyProfileHero({ onNavigate }: CompanyProfileHeroProps) {
   const { lang } = useLang();
   const copy = heroCopy[lang];
   const whatsappUrl = buildWhatsAppUrl(brand.heroWhatsappIntro[lang]);
 
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <section
       id="top"
-      className="text-white"
-      style={{ backgroundColor: "#1E3A8A" }}
+      className="border-b border-[#E2E0D8] bg-white text-[#111315]"
     >
-      <Container className="grid gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:py-24">
-        <div className="lg:col-span-7">
-          <p className="mb-5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-blue-200">
-            {copy.badge}
-          </p>
+      <Container className="py-10 sm:py-14 lg:py-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
+          <div className="flex flex-col justify-between lg:col-span-7">
+            <div>
+              <h1 className="font-display text-[clamp(2.25rem,4.3vw,3.85rem)] font-normal leading-[1.05] tracking-[-0.025em] text-[#111315] [text-wrap:balance]">
+                {copy.h1}
+              </h1>
 
-          <h1 className="font-display text-display-lg font-normal tracking-tight text-white">
-            {copy.h1}
-          </h1>
-          <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-blue-100 sm:text-lg">
-            {copy.sub}
-          </p>
-          <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-blue-200/90 sm:text-base">
-            {brand.description[lang]}
-          </p>
+              <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-[#2F343A] sm:text-lg">
+                {copy.sub}
+              </p>
 
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {brand.trustChips[lang].map((chip) => (
-              <li
-                key={chip}
-                className="inline-flex items-center gap-1.5 rounded-[3px] border border-white/25 px-2.5 py-1 text-xs font-medium text-blue-50"
-              >
-                <CheckCircle2
-                  className="h-3.5 w-3.5 text-blue-200"
-                  aria-hidden
-                />
-                {chip}
-              </li>
-            ))}
-          </ul>
+              <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[#575D66] sm:text-[15px]">
+                {brand.description[lang]}
+              </p>
 
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Button
-              href="#inquiry"
-              size="lg"
-              className="bg-white text-av-ink hover:bg-av-canvas"
-              onClick={() =>
-                trackEvent("cta_whatsapp_click", {
-                  location: "cp_hero_primary",
-                })
-              }
-            >
-              {copy.ctaPrimary}
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Button>
-            <Button
-              href={whatsappUrl}
-              variant="secondary"
-              size="lg"
-              className="border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10"
-              onClick={() =>
-                trackEvent("cta_whatsapp_click", {
-                  location: "cp_hero_secondary",
-                })
-              }
-            >
-              <MessageCircle className="h-5 w-5" aria-hidden />
-              {copy.ctaSecondary}
-            </Button>
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onNavigate ? onNavigate("consult") : scrollToSection("inquiry")
+                  }
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[2px] border border-[#065F46] bg-[#065F46] px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#044E3A] hover:bg-[#044E3A]"
+                >
+                  {copy.ctaPrimary}
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onNavigate ? onNavigate("services") : scrollToSection("estimator")
+                  }
+                  className="inline-flex min-h-[46px] items-center justify-center rounded-[2px] border border-[#111315] bg-white px-5 py-3 text-sm font-semibold text-[#111315] transition-colors hover:bg-[#F5F4F0]"
+                >
+                  {copy.ctaEstimator}
+                </button>
+
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("cta_whatsapp_click", {
+                      location: "company_profile_hero",
+                      brand: brand.name[lang],
+                    })
+                  }
+                  className="inline-flex min-h-[44px] items-center gap-1 border-b border-[#111315]/30 px-1 text-sm font-medium text-[#111315] transition-colors hover:border-[#065F46] hover:text-[#065F46]"
+                >
+                  {copy.ctaSecondary}
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                </a>
+              </div>
+
+              <p className="mt-4 text-xs text-[#575D66]">{copy.footnote}</p>
+            </div>
+
+            <div className="mt-10 border-y border-[#111315] bg-[#FAF9F6] lg:mt-12">
+              <dl className="grid divide-y divide-[#E2E0D8] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {copy.ledger.map((row) => (
+                  <div key={row.value} className="px-4 py-4 first:sm:pl-4">
+                    <dt className="font-mono text-base font-medium tabular-nums text-[#111315] sm:text-lg">
+                      {row.value}
+                    </dt>
+                    <dd className="mt-1 text-xs leading-snug text-[#575D66]">
+                      {row.label}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
-          <p className="mt-3 text-xs text-blue-200/80">{copy.footnote}</p>
-        </div>
 
-        <div className="lg:col-span-5">
-          <HeroVisual lang={lang} copy={copy} />
+          <div className="flex flex-col border border-[#E2E0D8] bg-[#F5F4F0] lg:col-span-5">
+            <div className="relative flex-1 overflow-hidden bg-[#111315] min-h-[300px] sm:min-h-[380px] lg:min-h-[480px]">
+              <img
+                src="/images/demo/company-project-agency.webp"
+                alt={copy.photoAlt}
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E0D8] bg-[#F5F4F0] px-4 py-3 font-mono text-[11px] tabular-nums text-[#575D66]">
+              <span>{copy.photoCaptionLeft}</span>
+              <span className="text-[#065F46]">{copy.photoCaptionRight}</span>
+            </div>
+          </div>
         </div>
       </Container>
     </section>
-  );
-}
-
-function HeroVisual({
-  lang,
-  copy,
-}: {
-  lang: Lang;
-  copy: HeroCopy;
-}) {
-  return (
-    <div className="overflow-hidden rounded-[4px] border border-white/20 bg-white text-av-ink lg:sticky lg:top-24">
-      <div className="flex items-center gap-2.5 border-b border-av-border px-5 py-4">
-        <span className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#1E3A8A] font-mono text-xs text-white">
-          AR
-        </span>
-        <div className="flex-1">
-          <p className="text-sm font-semibold text-av-ink">{brand.name[lang]}</p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-av-muted">{copy.visualDemo}</p>
-        </div>
-        <span className="rounded-[3px] bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
-          {copy.visualOnline}
-        </span>
-      </div>
-
-      <dl className="divide-y divide-av-border-soft">
-        {brand.trustStats.map((stat) => (
-          <div
-            key={stat.label[lang]}
-            className="flex items-baseline justify-between gap-4 px-5 py-3.5"
-          >
-            <dt className="text-[13px] text-av-secondary">{stat.label[lang]}</dt>
-            <dd className="font-display text-xl text-av-ink">
-              {stat.value[lang]}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <div className="border-t border-av-border px-5 py-4">
-        <p className="rounded bg-[#1E3A8A] px-4 py-3 text-center text-sm font-semibold text-white">
-          {copy.visualCta}
-        </p>
-      </div>
-    </div>
   );
 }

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import type { PortfolioItem } from "@/types/portfolio";
+import type { Lang } from "@/i18n/types";
+import { pick } from "@/i18n/localized";
 import { useLang } from "@/i18n/use-lang";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -16,10 +18,6 @@ import {
   ClinicPreview,
   type ClinicPreviewVariant,
 } from "@/components/portfolio/visuals/ClinicPreview";
-import {
-  LeadDashboardPreview,
-  type LeadDashboardPreviewVariant,
-} from "@/components/portfolio/visuals/LeadDashboardPreview";
 import {
   WebinarLandingPreview,
   type WebinarLandingPreviewVariant,
@@ -55,18 +53,6 @@ const CLINIC_VARIANTS: ClinicPreviewVariant[] = [
   "contact",
 ];
 
-const LEAD_DASHBOARD_VARIANTS: LeadDashboardPreviewVariant[] = [
-  "overview",
-  "table",
-  "kanban",
-  "detail",
-  "activity",
-  "source",
-  "report",
-  "empty",
-  "mobile",
-];
-
 const WEBINAR_LANDING_VARIANTS: WebinarLandingPreviewVariant[] = [
   "hero",
   "problem-benefit",
@@ -88,7 +74,7 @@ const DEMO_GALLERY_MAP: Record<string, string[]> = {
     "/images/demo/nusa-grove-residences-courtyard.webp",
   ],
   "kelaspintar-ai": [
-    "/images/portfolio/kelaspintar-ai.webp",
+    "/images/demo/kelaspintar-ai-hero.webp",
     "/images/demo/kelaspintar-ai-mentor-1.webp",
     "/images/demo/kelaspintar-ai-mentor-2.webp",
   ],
@@ -127,22 +113,38 @@ const DEMO_GALLERY_MAP: Record<string, string[]> = {
   "mitra-legal": [
     "/images/demo/mitra-legal-office.webp",
     "/images/demo/mitra-legal-team.webp",
-    "/images/portfolio/mitra-legal.webp",
+    "/images/demo/mitra-legal-hero.webp",
   ],
   littlestar: [
-    "/images/portfolio/littlestar.webp",
+    "/images/demo/littlestar-1.webp",
+    "/images/demo/littlestar-2.webp",
+    "/images/demo/littlestar-3.webp",
   ],
   lakoku: [
-    "/images/portfolio/lakoku.webp",
+    "/images/demo/lakoku-1.webp",
+    "/images/demo/lakoku-2.webp",
+    "/images/demo/lakoku-3.webp",
   ],
   "promotor-class": [
-    "/images/portfolio/promotor-class.webp",
+    "/images/demo/promotor-class-1.webp",
+    "/images/demo/promotor-class-2.webp",
+    "/images/demo/promotor-class-3.webp",
   ],
   "zorro-rental": [
-    "/images/portfolio/zorro-rental.webp",
+    "/images/demo/zorro-rental-1.webp",
+    "/images/demo/zorro-rental-2.webp",
+    "/images/demo/zorro-rental-3.webp",
   ],
   "fwk-leather": [
-    "/images/portfolio/fwk-leather.webp",
+    "/images/demo/fwk-leather-1.webp",
+    "/images/demo/fwk-leather-2.webp",
+    "/images/demo/fwk-leather-3.webp",
+  ],
+  "digicubes-sr12": [
+    "/images/demo/digicubes-sr12-1.webp",
+    "/images/demo/digicubes-sr12-2.webp",
+    "/images/demo/digicubes-sr12-3.webp",
+    "/images/demo/digicubes-sr12-4.webp",
   ],
 };
 
@@ -150,24 +152,30 @@ function GenericScreenPlaceholder({
   item,
   index,
   total,
+  lang,
 }: {
   item: PortfolioItem;
   index: number;
   total: number;
+  lang: Lang;
 }) {
   const gallery = DEMO_GALLERY_MAP[item.slug];
-  const image = gallery ? gallery[index % gallery.length] : item.thumbnail;
+  const screen = item.screens[index];
+  const image = screen?.image ?? (gallery ? gallery[index % gallery.length] : item.thumbnail);
+  const titleText = pick(item.title, lang);
+  const screenTitle = screen ? pick(screen.title, lang) : "";
+  const altText = screenTitle ? `${titleText} — ${screenTitle}` : titleText;
 
   if (image) {
     return (
       <div className="relative h-full min-h-[220px] w-full overflow-hidden bg-slate-950">
         <img
           src={image}
-          alt={item.title.id}
+          alt={altText}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
       </div>
     );
   }
@@ -183,13 +191,15 @@ function GenericScreenPlaceholder({
         </div>
       </div>
       <p className="mt-4 text-xs text-av-muted">
-        Layar {index + 1} dari {total}
+        {lang === "id"
+          ? `Layar ${index + 1} dari ${total}`
+          : `Screen ${index + 1} of ${total}`}
       </p>
     </div>
   );
 }
 
-function renderScreenContent(item: PortfolioItem, index: number): ReactNode {
+function renderScreenContent(item: PortfolioItem, index: number, lang: Lang): ReactNode {
   if (item.slug === "company-profile") {
     const variant = COMPANY_PROFILE_VARIANTS[index] ?? "hero";
     return <CompanyProfilePreview variant={variant} />;
@@ -210,54 +220,81 @@ function renderScreenContent(item: PortfolioItem, index: number): ReactNode {
     return <PropertyPreview variant={variant} />;
   }
 
-  if (item.slug === "lead-dashboard") {
-    const variant = LEAD_DASHBOARD_VARIANTS[index] ?? "overview";
-    return <LeadDashboardPreview variant={variant} />;
-  }
-
   return (
     <GenericScreenPlaceholder
       item={item}
       index={index}
       total={item.screens.length}
+      lang={lang}
     />
   );
 }
 
 const SECTION_COPY: Record<
   string,
-  { title: string; description: string }
+  Record<Lang, { title: string; description: string }>
 > = {
   "company-profile": {
-    title: "Cuplikan website company profile untuk jasa profesional",
-    description:
-      "Preview CSS mockup Arunika Konsultan — hero, layanan, portfolio, inquiry, dan testimoni skenario. Gambar screenshot final dapat ditambahkan saat asset visual siap.",
+    id: {
+      title: "Cuplikan website company profile untuk jasa profesional",
+      description:
+        "Tampilan bagian utama Arunika Konsultan — hero, layanan, portfolio, form inquiry, dan testimoni skenario. Seluruh bagian dapat dicoba langsung pada demo interaktif.",
+    },
+    en: {
+      title: "Company profile website preview for professional services",
+      description:
+        "Key sections of Arunika Konsultan — hero, services, portfolio, inquiry form, and scenario testimonials. Every section can be explored in the live interactive demo.",
+    },
   },
   klinik: {
-    title: "Cuplikan website klinik, health, dan beauty",
-    description:
-      "Preview CSS mockup NaturaCare Clinic — 7 layar: hero, layanan, detail layanan, tenaga ahli, jadwal & booking, FAQ skenario, dan lokasi & kontak. Copy aman tanpa klaim medis berlebihan.",
+    id: {
+      title: "Cuplikan website klinik, health, dan beauty",
+      description:
+        "7 layar utama NaturaCare Clinic — hero, layanan, detail layanan, tenaga ahli, jadwal & booking, FAQ skenario, serta lokasi & kontak dengan copy konsultatif yang aman.",
+    },
+    en: {
+      title: "Clinic, health, and beauty website preview",
+      description:
+        "Seven core screens of NaturaCare Clinic — hero, services, service detail, practitioners, schedule & booking, scenario FAQ, and location & contact with safe consultative copy.",
+    },
   },
   "webinar-landing": {
-    title: "Cuplikan landing page webinar dan campaign",
-    description:
-      "Preview CSS mockup SkillPath Studio — hero, problem & benefit, agenda 5 sesi, speaker & bonus, form pendaftaran, FAQ, dan sticky CTA mobile.",
+    id: {
+      title: "Cuplikan landing page webinar dan campaign",
+      description:
+        "Bagian utama SkillPath Studio — hero dengan countdown, problem & benefit, agenda 5 sesi, pembicara & bonus, form pendaftaran, FAQ, dan CTA mobile.",
+    },
+    en: {
+      title: "Webinar and campaign landing page preview",
+      description:
+        "Core sections of SkillPath Studio — hero with countdown, problem & benefits, five-session agenda, speakers & bonuses, registration form, FAQ, and mobile CTA.",
+    },
   },
   properti: {
-    title: "Cuplikan website properti dan konstruksi",
-    description:
-      "Preview CSS mockup GrahaNusa Properti & Karya — hero dengan trust badges, listing & filter, detail spesifikasi, galeri visual, dan form survei lokasi. Data berlabel contoh.",
-  },
-  "lead-dashboard": {
-    title: "Cuplikan dashboard LeadFlow CRM untuk tim sales",
-    description:
-      "Preview CSS mockup 9 layar — ringkasan lead, inbox, pipeline kanban, detail drawer, aktivitas follow-up, source tracking, laporan, empty state, dan mobile view. Data contoh.",
+    id: {
+      title: "Cuplikan website properti dan konstruksi",
+      description:
+        "Tampilan utama GrahaNusa Properti & Karya — hero dengan ringkasan unit unggulan, listing & filter, detail spesifikasi dengan simulasi KPR, galeri, dan form survei lokasi.",
+    },
+    en: {
+      title: "Property and construction website preview",
+      description:
+        "Core sections of GrahaNusa Properti & Karya — hero with featured unit summary, listings & filters, specification detail with mortgage estimator, gallery, and site visit form.",
+    },
   },
 };
 
 export function ScreensPreview({ item }: ScreensPreviewProps) {
   const { lang } = useLang();
-  const sectionCopy = SECTION_COPY[item.slug];
+  const sectionCopy = SECTION_COPY[item.slug]?.[lang];
+  const isCaseStudyOnly = item.demoPath === item.caseStudyPath;
+  const fallbackDescription = isCaseStudyOnly
+    ? lang === "id"
+      ? "Cuplikan layar dan alur fitur utama dari studi kasus proyek ini."
+      : "Screen highlights and core feature flows from this project case study."
+    : lang === "id"
+      ? "Preview antarmuka per bagian. Setiap alur di bawah juga bisa dicoba langsung pada demo interaktif."
+      : "Interface preview per section. Every flow below can also be explored in the live interactive demo.";
 
   return (
     <section className="border-t border-av-border bg-av-surface">
@@ -270,12 +307,7 @@ export function ScreensPreview({ item }: ScreensPreviewProps) {
               ? "Cuplikan struktur halaman dalam solusi ini"
               : "Screen structure inside this solution")
           }
-          description={
-            sectionCopy?.description ??
-            (lang === "id"
-              ? "Preview antarmuka per bagian. Setiap layar juga bisa dibuka sebagai demo interaktif."
-              : "Interface preview per section. Each screen also opens as an interactive demo.")
-          }
+          description={sectionCopy?.description ?? fallbackDescription}
         />
         <div className="mt-10 grid gap-x-8 gap-y-12 lg:grid-cols-2">
           {item.screens.map((screen, index) => (
@@ -287,7 +319,7 @@ export function ScreensPreview({ item }: ScreensPreviewProps) {
             <figure
             >
               <div className="overflow-hidden rounded-[4px] border border-av-border bg-av-canvas">
-                {renderScreenContent(item, index)}
+                {renderScreenContent(item, index, lang)}
               </div>
               <figcaption className="mt-4 grid gap-2 sm:grid-cols-[56px_1fr] sm:gap-4">
                 <span className="font-mono text-xs text-av-muted">

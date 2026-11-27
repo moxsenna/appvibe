@@ -1,48 +1,88 @@
-import { Sparkles } from "lucide-react";
+import { Compass, FileText, MessageSquare, Share2 } from "lucide-react";
 import { whyUs } from "@/data/demos/properti/whyUs";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
 import { useLang } from "@/i18n/use-lang";
 import type { Lang } from "@/i18n/types";
+import { serifHeadingStyle } from "@/components/demos/properti/theme";
 
-const sectionCopy: Record<Lang, { eyebrow: string; title: string }> = {
+const sectionCopy: Record<
+  Lang,
+  { title: string; subtitle: string; caption: string }
+> = {
   id: {
-    eyebrow: "Kenapa listing GrahaNusa berbeda",
     title: "Listing yang informatif, bukan sekadar katalog",
+    subtitle:
+      "Setiap properti dan proyek karya disajikan seperti monograf ringkas: data ruang, status legalitas, dan kesiapan survei tersaji konsisten sebelum Anda melangkah ke lokasi.",
+    caption: "Interior Apartemen Senopati — referensi standar dokumentasi ruang GrahaNusa.",
   },
   en: {
-    eyebrow: "Why GrahaNusa listings stand out",
     title: "Informative listings, not just a catalog",
+    subtitle:
+      "Every property and construction work is presented like an architectural monograph: spatial specs, legal readiness, and viewing terms structured before you step on site.",
+    caption: "Senopati Apartment Interior — standard spatial documentation by GrahaNusa.",
   },
 };
+
+const icons = [Compass, FileText, MessageSquare, Share2] as const;
 
 export function PropertiWhyUs() {
   const { lang } = useLang();
   const copy = sectionCopy[lang];
 
   return (
-    <section className="section-padding bg-white">
+    <section className="border-t border-[#E5E0D5] bg-white py-16 sm:py-24">
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-            {copy.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">{copy.title}</h2>
-        </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {whyUs.map((item) => (
-            <Card key={item.title.id} hover className="flex gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] bg-[#0F4C5C] text-white">
-                <Sparkles className="h-5 w-5" aria-hidden />
-              </span>
-              <div>
-                <h3 className="text-base font-semibold text-brand-navy">{item.title[lang]}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-muted">
-                  {item.description[lang]}
-                </p>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <h2
+              style={serifHeadingStyle}
+              className="text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-[#1C1917] sm:text-4xl"
+            >
+              {copy.title}
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
+              {copy.subtitle}
+            </p>
+            <figure className="mt-7 border border-[#E5E0D5] bg-[#F5F2EC]">
+              <div className="aspect-[16/10] overflow-hidden">
+                <img
+                  src="/images/demo/properti-interior-senopati.webp"
+                  alt={copy.caption}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
               </div>
-            </Card>
-          ))}
+              <figcaption className="border-t border-[#E5E0D5] px-4 py-2.5 text-xs text-[#57534E]">
+                {copy.caption}
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="divide-y divide-[#E5E0D5] border-y border-[#E5E0D5] lg:col-span-7">
+            {whyUs.map((item, idx) => {
+              const Icon = icons[idx % icons.length];
+              return (
+                <div key={item.title.id} className="flex gap-4 py-6 first:pt-5 last:pb-5 sm:gap-5">
+                  <Icon
+                    className="mt-1 h-5 w-5 shrink-0 text-[#854D0E]"
+                    strokeWidth={1.6}
+                    aria-hidden
+                  />
+                  <div>
+                    <h3
+                      style={serifHeadingStyle}
+                      className="text-2xl font-normal leading-snug text-[#1C1917]"
+                    >
+                      {item.title[lang]}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#57534E] sm:text-[15px]">
+                      {item.description[lang]}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </Container>
     </section>

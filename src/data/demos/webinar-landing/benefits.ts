@@ -9,86 +9,86 @@ export type Benefit = {
 export const benefits: Benefit[] = [
   {
     title: {
-      id: "Peta skill digital untuk pemula",
-      en: "Beginner digital skills map",
+      id: "Matriks Prioritas Otomasi Bisnis",
+      en: "Business Automation Priority Matrix",
     },
     description: {
-      id: "Pemahaman singkat tentang 6–8 skill digital pemula yang paling relevan untuk tahap belajar awal, lengkap dengan ekspektasi waktu dan jalur karier.",
-      en: "A concise view of six to eight beginner digital skills—time expectations and realistic career paths included.",
+      id: "Kerangka skoring untuk menilai proses admin, CS, dan marketing mana yang menghasilkan penghematan waktu terbesar di minggu pertama.",
+      en: "A scoring rubric to pinpoint which admin, support, and marketing tasks yield immediate weekly time savings.",
     },
     bringHome: {
-      id: "Tidak lagi bingung 'mulai dari mana'",
-      en: "Clarity on where to start",
+      id: "3 proses prioritas siap dieksekusi Senin pagi",
+      en: "Top 3 workflows ready for Monday morning",
     },
   },
   {
     title: {
-      id: "Ide portofolio pertama",
-      en: "First portfolio ideas",
+      id: "Mesin Penyusun SOP dari Catatan Suara",
+      en: "Voice-to-SOP Generation System",
     },
     description: {
-      id: "Contoh portofolio sederhana yang bisa dibuat dalam 30–60 hari, bahkan untuk yang baru mulai belajar. Plus tips bagaimana cara menyusunnya.",
-      en: "Simple portfolio examples you can build in 30–60 days as a beginner, plus how to structure them.",
+      id: "Prompt terstruktur berbasis konteks untuk menyulap rekaman briefing rapat atau memo suara menjadi dokumen SOP lengkap dan checklist staf.",
+      en: "Context-anchored prompts that convert rough voice memos or meeting notes into complete step-by-step SOPs.",
     },
     bringHome: {
-      id: "Punya contoh konkret yang bisa ditiru",
-      en: "Concrete examples to follow",
+      id: "1 dokumen SOP tim selesai langsung di sesi",
+      en: "1 team-ready SOP built live during class",
     },
   },
   {
     title: {
-      id: "Kerangka diskusi keluarga",
-      en: "Family conversation framework",
+      id: "Sistem Brand Voice Multi-Channel",
+      en: "Multi-Channel Brand Voice Kit",
     },
     description: {
-      id: "Template dan pertanyaan pemantik untuk orang tua dan anak berdiskusi tentang rencana belajar dan karier, tanpa terasa memaksa.",
-      en: "Templates and starter questions for parents and children to discuss learning and careers without pressure.",
+      id: "Cara mengunci gaya bahasa perusahaan ke dalam prompt library agar konten IG, artikel, dan balasan CS tidak terdengar kaku seperti robot.",
+      en: "How to codify your company tone into a reusable prompt library so social posts, blogs, and replies sound unmistakably human.",
     },
     bringHome: {
-      id: "Diskusi lebih ringan, tidak saling menyalahkan",
-      en: "Lighter conversations, less blame",
+      id: "Kalender konten 2 minggu + guardrails brand",
+      en: "2-week content pack + brand guardrails",
     },
   },
   {
     title: {
-      id: "Daftar platform belajar terkurasi",
-      en: "Curated learning platforms",
+      id: "Asisten Riset & Proposal B2B 10 Menit",
+      en: "10-Minute B2B Research & Proposal Brief",
     },
     description: {
-      id: "Rekomendasi platform dan resource belajar yang gratis atau terjangkau, sudah dikurasi untuk level pemula Indonesia.",
-      en: "Free or affordable platforms curated for beginners in Indonesia.",
+      id: "Alur riset calon klien sebelum meeting menggunakan Perplexity dan ringkasan transkrip otomatis menjadi daftar tindak lanjut terukur.",
+      en: "Pre-call prospect research with Perplexity paired with automated transcript-to-action-item synthesis.",
     },
     bringHome: {
-      id: "Hemat waktu cari resource, langsung mulai",
-      en: "Less time searching, faster start",
+      id: "Template proposal eksekutif & notulen otomatis",
+      en: "Executive proposal template & auto-minutes",
     },
   },
   {
     title: {
-      id: "Roadmap 90 hari persiapan kerja",
-      en: "90-day job-readiness roadmap",
+      id: "Pipeline Follow-Up WhatsApp Tanpa CRM Mahal",
+      en: "Zero-Bloat WhatsApp Follow-Up Pipeline",
     },
     description: {
-      id: "Garis besar roadmap 90 hari untuk membangun kesiapan kerja digital, dari belajar skill sampai portofolio dan CV.",
-      en: "A 90-day outline from learning skills to portfolio and CV for digital job readiness.",
+      id: "Desain sheet pelacak lead dengan cadencing H+1, H+3, dan H+7 serta draf pesan personalisasi yang mudah dijalankan staf sales.",
+      en: "A lean Google Sheets lead tracker with Day-1, Day-3, and Day-7 follow-up scripts your sales reps can run immediately.",
     },
     bringHome: {
-      id: "Ada target realistis yang bisa dicapai",
-      en: "Realistic milestones you can hit",
+      id: "Sheet pelacak lead + 6 skrip balasan siap salin",
+      en: "Lead tracker sheet + 6 copy-ready scripts",
     },
   },
   {
     title: {
-      id: "Akses komunitas alumni",
-      en: "Alumni community access",
+      id: "Blueprint Rencana Aksi 14 Hari",
+      en: "14-Day Team Implementation Blueprint",
     },
     description: {
-      id: "Kesempatan untuk bergabung dengan komunitas alumni webinar (WhatsApp group) untuk diskusi lanjutan dan update info.",
-      en: "Optional alumni WhatsApp community for follow-up discussion and updates.",
+      id: "Panduan bertahap memperkenalkan alur kerja AI kepada tim non-teknis tanpa resistensi dan tetap menjaga akurasi data bisnis.",
+      en: "A staged rollout guide to onboard non-technical staff onto AI workflows with clear human review checkpoints.",
     },
     bringHome: {
-      id: "Tidak merasa sendirian dalam proses",
-      en: "You are not alone in the process",
+      id: "Roadmap implementasi tim minggu 1 & 2",
+      en: "Week 1 & Week 2 rollout checklist",
     },
   },
 ];

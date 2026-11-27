@@ -1,68 +1,103 @@
+import { ArrowRight } from "lucide-react";
 import { services } from "@/data/demos/company-profile/services";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
 import { useLang } from "@/i18n/use-lang";
 
 const copy = {
   id: {
-    eyebrow: "Layanan",
-    title: "Enam layanan untuk bisnis jasa yang ingin lebih terstruktur",
+    title: "Enam bidang praktik untuk perusahaan jasa yang siap bertumbuh rapi",
     subtitle:
-      "Pilih salah satu atau kombinasikan beberapa — semua layanan dirancang untuk saling melengkapi dan bisa dijalankan bertahap.",
-    learnMore: "Pelajari detail →",
+      "Pilih satu modul prioritas atau kombinasikan bertahap — seluruh praktik dirancang saling terhubung dari diagnosis hingga laporan mingguan.",
+    learnMore: "Lihat rincian modul",
   },
   en: {
-    eyebrow: "Services",
-    title: "Six services for service businesses ready to get structured",
+    title: "Six advisory practices for service firms ready to scale cleanly",
     subtitle:
-      "Choose one or combine several — every service is designed to complement the others and roll out in phases.",
-    learnMore: "View details →",
+      "Engage a single priority module or phase them sequentially — every practice connects from operational diagnosis through weekly reporting.",
+    learnMore: "View module specification",
   },
 } as const;
 
-export function CompanyProfileServicesOverview() {
+type CompanyProfileServicesOverviewProps = {
+  onSelectService?: (slug: string) => void;
+};
+
+/**
+ * Hairline-ruled architectural practice matrix on warm stone.
+ */
+export function CompanyProfileServicesOverview({
+  onSelectService,
+}: CompanyProfileServicesOverviewProps) {
   const { lang } = useLang();
   const t = copy[lang];
 
+  const handleSelect = (slug: string) => {
+    onSelectService?.(slug);
+    const el = document.getElementById("layanan-detail");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
-    <section id="layanan" className="section-padding bg-white">
+    <section
+      id="layanan"
+      className="section-padding border-b border-[#E2E0D8] bg-[#F5F4F0]"
+    >
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue">
-            {t.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">
+        <div className="max-w-3xl">
+          <h2 className="font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-[#111315] sm:text-3xl lg:text-[2.125rem] [text-wrap:balance]">
             {t.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+          <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-[#2F343A] sm:text-base">
             {t.subtitle}
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid border-l border-t border-[#D6D3C9] bg-white md:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => {
             const Icon = service.icon;
             return (
-              <Card key={service.slug} hover className="group flex flex-col">
-                <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-cta-gradient text-white shadow-sm transition-transform group-hover:scale-105">
-                  <Icon className="h-5 w-5" aria-hidden />
-                </span>
-                <h3 className="text-lg font-semibold text-brand-navy">
-                  {service.name[lang]}
-                </h3>
-                <p className="mt-1 text-xs font-medium text-brand-blue">
-                  {service.tagline[lang]}
-                </p>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-muted">
-                  {service.shortDescription[lang]}
-                </p>
+              <article
+                key={service.slug}
+                className="group flex flex-col justify-between border-b border-r border-[#D6D3C9] p-6 transition-colors hover:bg-[#FAF9F6] sm:p-7"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3 border-b border-[#E2E0D8] pb-4">
+                    <Icon className="h-5 w-5 text-[#065F46]" aria-hidden />
+                    <span className="text-right text-xs text-[#575D66]">
+                      {service.tagline[lang]}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-xl font-normal leading-snug text-[#111315]">
+                    {service.name[lang]}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-relaxed text-[#2F343A]">
+                    {service.shortDescription[lang]}
+                  </p>
+                </div>
+
                 <a
                   href={`#layanan-${service.slug}`}
-                  className="mt-4 inline-flex items-center text-sm font-semibold text-brand-blue transition-colors hover:text-brand-violet"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelect(service.slug);
+                    if (window.location.hash !== `#layanan-${service.slug}`) {
+                      window.history.replaceState(
+                        null,
+                        "",
+                        `#layanan-${service.slug}`,
+                      );
+                    }
+                  }}
+                  className="mt-6 inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#065F46] transition-colors hover:text-[#111315]"
                 >
                   {t.learnMore}
+                  <ArrowRight className="h-4 w-4" aria-hidden />
                 </a>
-              </Card>
+              </article>
             );
           })}
         </div>

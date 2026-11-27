@@ -1,7 +1,12 @@
-import { Calendar, MessageCircle, ShieldCheck, Sparkles, UserRound } from "lucide-react";
-import { trustSignals, klinikCopy } from "@/data/demos/klinik";
-import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
+import {
+  Calendar,
+  MessageCircle,
+  ShieldCheck,
+  Sparkles,
+  UserRound,
+} from "lucide-react";
+import { trustSignals, klinikCopy, klinik } from "@/data/demos/klinik";
+import { SERIF_STYLE } from "@/components/demos/klinik/klinikTheme";
 import { useLang } from "@/i18n/use-lang";
 import { pick } from "@/i18n/localized";
 
@@ -12,35 +17,48 @@ export function KlinikTrustSnapshot() {
   const section = klinikCopy.trust;
 
   return (
-    <section className="section-padding bg-white">
-      <Container>
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-teal-600">
-            {pick(section.eyebrow, lang)}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">
-            {pick(section.title, lang)}
-          </h2>
+    <section className="border-y border-[#E4DDD2] bg-[#E6EFE9]/70 py-14 sm:py-20">
+      <div className="mx-auto max-w-[82rem] px-5 sm:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2
+              style={SERIF_STYLE}
+              className="text-balance text-[clamp(1.85rem,3vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#1F2421]"
+            >
+              {pick(section.title, lang)}
+            </h2>
+            <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-[#465049]">
+              {pick(klinik.disclaimer, lang)}
+            </p>
+          </div>
+
+          <div className="lg:col-span-8">
+            <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+              {trustSignals.map((signal, idx) => {
+                const Icon = iconMap[idx] ?? Sparkles;
+                return (
+                  <div
+                    key={pick(signal.title, lang)}
+                    className="flex items-start gap-3.5 border-t border-[#D2DDD5] pt-5"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#9B2C3B] shadow-sm">
+                      <Icon className="h-4 w-4" aria-hidden />
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-semibold text-[#1F2421]">
+                        {pick(signal.title, lang)}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-[#465049] sm:text-[13px]">
+                        {pick(signal.description, lang)}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {trustSignals.map((signal, idx) => {
-            const Icon = iconMap[idx] ?? Sparkles;
-            return (
-              <Card key={pick(signal.title, lang)} hover className="flex flex-col">
-                <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
-                  <Icon className="h-5 w-5" aria-hidden />
-                </span>
-                <p className="text-sm font-semibold text-brand-navy">
-                  {pick(signal.title, lang)}
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-brand-muted">
-                  {pick(signal.description, lang)}
-                </p>
-              </Card>
-            );
-          })}
-        </div>
-      </Container>
+      </div>
     </section>
   );
 }

@@ -182,28 +182,28 @@ export const pagesId = {
   portfolio: {
     hero: {
       eyebrow: "Portfolio",
-      title: "Portfolio website dan app bisnis yang bisa kami buat",
+      title: "20 website bisnis dan sistem digital yang kami bangun",
       description:
-        "5 contoh studi kasus konseptual dari niche populer di Indonesia. Setiap project menunjukkan logika di balik desain dan fitur — bukan template generik, tapi solusi yang masuk akal untuk tahap bisnis Anda saat ini.",
+        "Jelajahi 20 showcase website interaktif dan studi kasus dari berbagai industri di Indonesia — dari klinik multi-cabang, properti, rental mobil, hingga portal kemitraan produksi.",
     },
     meta: {
-      title: "Portfolio Website dan App Bisnis | AppVibe Studio",
+      title: "Portfolio 20 Website & App Bisnis | AppVibe Studio",
       description:
-        "5 contoh case study konseptual dari niche populer: Company Profile, Webinar Landing, Klinik, Properti, dan Lead Dashboard.",
+        "20 website bisnis aktif & studi kasus: Konsultan, Klinik, Properti, Masterclass AI, Little Star, Lakoku, PromotorClass, Zorro's Rental, FWK Leather, hingga Digicubes × SR12.",
     },
   },
 
   demoIndex: {
     hero: {
-      eyebrow: "Demo & template",
-      title: "Coba dulu, lihat sendiri bagaimana hasil akhirnya terasa",
+      eyebrow: "Etalase Website",
+      title: "Coba langsung 20 website bisnis yang siap beroperasi",
       description:
-        "5 demo React interaktif (klik, form, filter) plus 10 landing template HTML per niche — dari company profile sampai CRM. Cocok? Lanjut diskusi.",
+        "4 website React multi-view interaktif plus 16 website HTML produksi lengkap per industri — dari company profile, klinik, properti, hingga portal kemitraan.",
     },
     meta: {
-      title: "Demo Interaktif Website & App | AppVibe Studio",
+      title: "20 Live Website & App Interaktif | AppVibe Studio",
       description:
-        "5 demo React interaktif + 10 landing template: Company Profile, Webinar, Klinik, Properti, CRM, dan niche lain. Contoh kerja AppVibe Studio.",
+        "4 website React interaktif + 16 website HTML per industri: Konsultan, Masterclass AI, Klinik, Properti, Little Star, Lakoku, PromotorClass, Zorro's Rental, FWK Leather, dan Digicubes × SR12.",
     },
     filter: {
       searchPlaceholder: "Cari demo berdasarkan judul, niche, atau tag...",

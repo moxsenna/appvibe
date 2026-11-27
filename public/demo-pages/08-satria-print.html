@@ -3,86 +3,1250 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Landing page demo jasa printing B2B dan manufaktur." />
-  <title>Satria Print — Demo AppVibe Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Satria Print & Packaging — Pabrik cetak offset, kemasan custom, seragam korporat, dan merchandise B2B di Kawasan Industri Jatake, Tangerang." />
+  <title>Satria Print &amp; Packaging — B2B Print, Packaging &amp; Merchandise Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --slate: #334155;
+      --muted: #475569;
+      --orange: #C2410C;
+      --orange-dark: #9A3412;
+      --orange-soft: #FFF7ED;
+      --line: #CBD5E1;
+      --line-soft: #E2E8F0;
+      --font-head: 'Archivo', system-ui, sans-serif;
+      --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --radius: 6px;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--slate) var(--bg);
+      scrollbar-width: thin;
+    }
+
+    ::selection {
+      background: var(--orange);
+      color: #FFFFFF;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Industrial Utility Strip */
+    .sp-strip {
+      background: var(--ink);
+      color: #E2E8F0;
+      font-size: 12.5px;
+      padding: 8px 24px;
+    }
+
+    .sp-strip-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sp-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sp-header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .sp-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .sp-brand-badge {
+      width: 34px;
+      height: 34px;
+      background: var(--orange);
+      color: #FFFFFF;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .sp-brand-name {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .sp-brand-name small {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .sp-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sp-nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 8px 13px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sp-nav-tab:hover {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .sp-nav-tab.active {
+      background: var(--orange-soft);
+      border-color: #FDBA74;
+      color: var(--orange-dark);
+    }
+
+    .sp-btn-orange {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #FFFFFF;
+      border: 1px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .sp-btn-orange:hover {
+      background: var(--orange-dark);
+      border-color: var(--orange-dark);
+    }
+
+    .sp-btn-slate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .sp-btn-slate:hover {
+      border-color: var(--ink);
+      background: var(--bg);
+    }
+
+    .sp-burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Drawer */
+    .sp-drawer-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+    }
+    .sp-drawer-bg.open { display: block; }
+
+    .sp-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      width: min(320px, 86vw);
+      background: #FFFFFF;
+      border-left: 1px solid var(--line);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(100%);
+      transition: transform 0.22s ease-out;
+    }
+    .sp-drawer.open { transform: translateX(0); }
+
+    .sp-drawer-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      background: transparent;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .sp-drawer-btn.active {
+      background: var(--orange-soft);
+      border-color: #FDBA74;
+      color: var(--orange-dark);
+    }
+
+    /* Main */
+    .sp-main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .sp-view { display: none; }
+    .sp-view.active { display: block; }
+
+    /* Hero */
+    .sp-hero {
+      padding: 40px 0 48px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sp-hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.2rem, 4.1vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .sp-hero p {
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 56ch;
+      margin: 0 0 24px;
+    }
+
+    .sp-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .sp-kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .sp-kpi-cell {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .sp-kpi-cell strong {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .sp-kpi-cell span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .sp-factory-frame {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .sp-factory-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .sp-factory-bar {
+      padding: 12px 16px;
+      background: var(--ink);
+      color: #F8FAFC;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    /* Section */
+    .sp-section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .sp-section:last-child { border-bottom: none; }
+
+    .sp-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .sp-sec-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .sp-sec-sub {
+      color: var(--muted);
+      max-width: 54ch;
+      margin: 0;
+    }
+
+    /* Machine Table */
+    .sp-table-wrap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      overflow-x: auto;
+    }
+
+    .sp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 14px;
+    }
+
+    .sp-table th {
+      text-align: left;
+      background: var(--bg);
+      padding: 12px 16px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      color: var(--slate);
+    }
+
+    .sp-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: top;
+    }
+
+    .sp-table tr:last-child td { border-bottom: none; }
+
+    /* Catalog */
+    .sp-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .sp-filter-chip {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+    }
+
+    .sp-filter-chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .sp-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .sp-prod-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sp-prod-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .sp-prod-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .sp-prod-sku {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--orange-dark);
+      font-weight: 600;
+    }
+
+    .sp-prod-title {
+      font-family: var(--font-head);
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .sp-prod-specs {
+      margin: 4px 0;
+      padding: 8px 0;
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: grid;
+      gap: 4px;
+    }
+
+    /* RFQ Workbench */
+    .sp-rfq-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sp-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .sp-field { margin-bottom: 16px; }
+
+    .sp-field label, .sp-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+
+    .sp-input, .sp-select, .sp-textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .sp-input::placeholder, .sp-textarea::placeholder {
+      color: var(--muted);
+    }
+
+    .sp-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .sp-preset-btn {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sp-preset-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .sp-tier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 14px 0 20px;
+    }
+
+    .sp-tier-table th, .sp-tier-table td {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .sp-tier-table tr.active-tier {
+      background: var(--orange-soft);
+      font-weight: 700;
+      color: var(--orange-dark);
+    }
+
+    .sp-quote-box {
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .sp-quote-total {
+      font-family: var(--font-head);
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-weight: 800;
+      margin: 4px 0;
+    }
+
+    .sp-quote-lines {
+      list-style: none;
+      margin: 16px 0;
+      padding: 0;
+      border-top: 1px solid rgba(248, 250, 252, 0.2);
+    }
+
+    .sp-quote-lines li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(248, 250, 252, 0.14);
+      font-size: 13.5px;
+    }
+
+    .sp-quote-lines span { color: #CBD5E1; }
+
+    .sp-receipt {
+      margin-top: 16px;
+      padding: 16px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2px solid var(--orange);
+      border-radius: var(--radius);
+      display: none;
+    }
+    .sp-receipt.show { display: block; }
+
+    /* Footer */
+    .sp-footer {
+      background: var(--ink);
+      color: #CBD5E1;
+      padding: 36px 24px;
+      font-size: 13.5px;
+    }
+
+    .sp-footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1120px) {
+      .sp-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 960px) {
+      .sp-hero, .sp-rfq-grid { grid-template-columns: 1fr; }
+      .sp-kpi-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 820px) {
+      .sp-nav, .sp-header-cta { display: none; }
+      .sp-burger { display: inline-flex; }
+    }
+
+    @media (max-width: 600px) {
+      .sp-main, .sp-header-inner, .sp-strip { padding-left: 16px; padding-right: 16px; }
+      .sp-cat-grid, .sp-kpi-bar, .sp-trio, [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+    }
+  </style>
 </head>
-<body class="theme-b2b">
+<body>
+  <div class="sp-strip">
+    <div class="sp-strip-inner">
+      <span><strong>Pabrik Jatake:</strong> Jl. Industri Raya Blok C-14, Tangerang · ISO 9001:2015 Quality Control</span>
+      <span class="tabular">Operasional Produksi: Sen–Sab 08.00–22.00 WIB (3 Shift)</span>
+    </div>
+  </div>
 
-<div class="b2b-top"><div class="container"><span><b>Factory direct.</b> Printing textile & corporate merchandise untuk seluruh Indonesia.</span><span>Mon–Sat · 08.00–17.00 WIB</span></div></div>
-<header class="site-nav container">
-  <a class="brand" href="index.html">satria<span>print</span>.<span>B2B PRINTING PARTNER</span></a>
-  <nav class="nav-links"><a href="#services">Solusi</a><a href="#keunggulan">Kenapa Kami</a><a href="#galeri">Galeri</a><a href="#faq">FAQ</a><a href="#contact">RFQ</a></nav>
-  <button class="nav-cta demo-action" data-message="Form RFQ Satria Print dibuka">Minta penawaran →</button>
-</header>
-<main><section class="b2b-hero"><div class="container hero hero-b2b"><div class="hero-copy"><span class="eyebrow">B2B PRINTING PARTNER · EST. 2012</span><h1>Merchandise yang siap kerja keras untuk brand Anda.</h1><p>Dari kaos event sampai kebutuhan produksi skala besar, kami bantu Anda bergerak lebih cepat dengan kualitas konsisten dan timeline jelas.</p><div class="hero-actions"><button class="button demo-action" data-message="Form RFQ Satria Print dibuka">Minta quotation</button><a class="text-button" href="#services">Lihat solusi produk</a></div></div><div class="factory-art"><img src="/images/demo/satria-print-factory.webp" alt="Satria Print Production Floor" class="factory-hero-img" loading="eager" /><div class="factory-label">PRINTING FLOOR<b>IN-HOUSE FACTORY</b></div></div></div></section></main>
-<section class="metric-band pale"><div class="container metric-grid"><div class="metric"><b>14 tahun</b><span>Mendampingi brand dan institusi.</span></div><div class="metric"><b>150K+</b><span>Kapasitas produksi per bulan.</span></div><div class="metric"><b>3 shift</b><span>Untuk deadline yang tidak menunggu.</span></div><div class="metric"><b>Nationwide</b><span>Pengiriman seluruh Indonesia.</span></div></div></section><section id="services" class="container section feature-section"><div class="section-heading"><div><span class="eyebrow">SOLUTIONS FOR SCALE</span><h2>Built for projects that need to move.</h2></div><p>Untuk campaign, seragam, merchandise, dan kebutuhan produksi yang tidak bisa ditangani print shop biasa.</p></div><div class="feature-grid"><article class="feature-card"><div class="feature-img-box"><img src="/images/demo/satria-print-apparel.webp" alt="Custom apparel" loading="lazy" /></div><div class="feature-card-body"><span class="card-number">01</span><h3>Custom apparel</h3><p>Kaos, polo, hoodie, jersey, dan seragam berbagai material.</p><span class="card-arrow">↗</span></div></article><article class="feature-card"><div class="feature-img-box"><img src="/images/demo/satria-print-packing.webp" alt="Corporate kits" loading="lazy" /></div><div class="feature-card-body"><span class="card-number">02</span><h3>Corporate kits</h3><p>Merchandise onboarding, event, dan campaign yang konsisten.</p><span class="card-arrow">↗</span></div></article><article class="feature-card"><div class="feature-img-box"><img src="/images/portfolio/satria-print.webp" alt="Bulk fulfillment" loading="lazy" /></div><div class="feature-card-body"><span class="card-number">03</span><h3>Bulk fulfillment</h3><p>Produksi besar, QC terstruktur, multi-drop shipping.</p><span class="card-arrow">↗</span></div></article></div></section><section class="workflow"><div class="container"><h2>Simple process. Controlled outcome.</h2><div class="workflow-grid"><article><span>01</span><b>Kirim brief</b><p>Ukuran, kebutuhan, referensi, target waktu.</p></article><article><span>02</span><b>Sample & approval</b><p>Visual dan material disepakati lebih dulu.</p></article><article><span>03</span><b>Production</b><p>Produksi dan QC dengan checkpoint jelas.</p></article><article><span>04</span><b>Delivery</b><p>Pengiriman ke lokasi atau banyak titik Anda.</p></article></div></div></section><section id="contact" class="container closing-card orange-close"><div><span class="eyebrow">LET’S QUOTE IT</span><h2>Punya brief? Biar tim produksi kami bantu menghitung jalannya.</h2><p>Kirim kebutuhan, minimal pesanan, dan target waktu. Kami akan balas dengan estimasi awal.</p></div><button class="button demo-action" data-message="Form RFQ Satria Print dibuka">Konsultasi produksi →</button></section>
-<section id="keunggulan" class="x-section tint">
-<div class="x-wrap x-split">
-<div class="x-reveal">
-<span class="eyebrow">KENAPA BRAND CORPORATE MEMILIH KAMI</span>
-<h2 style="margin:14px 0;font-size:clamp(30px,4vw,40px);letter-spacing:-.06em;line-height:1.06;color:var(--ink)">Pabrik sendiri. Standar korporat.</h2>
-<ul class="x-check">
-<li>Mesin digital, offset, dan large format in-house — tanpa subkontrak.</li>
-<li>QC 3 tahap: pre-press sampling, inline check, dan final audit.</li>
-<li>On-time delivery 98% dengan penalti keterlambatan di kontrak.</li>
-<li>NDA otomatis untuk artwork dan desain internal perusahaan.</li>
-</ul>
-</div>
-<div class="x-panel x-reveal x-d1">
-<figure><b class="stat">150K+</b><figcaption>Kapasitas produksi pcs/bulan.</figcaption></figure>
-<figure><b class="stat">300+</b><figcaption>Brand & institusi dilayani sejak 2012.</figcaption></figure>
-<figure><b class="stat">3 shift</b><figcaption>Produksi berjalan hampir nonstop.</figcaption></figure>
-<figure><b class="stat">98%</b><figcaption>Pesanan terkirim tepat timeline.</figcaption></figure>
-</div>
-</div>
-</section>
-<section id="testimoni" class="x-section">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">KATA TIM PROCUREMENT</span><h2>Dipercaya untuk produksi yang tidak boleh gagal.</h2><p>Dari kaos event nasional sampai seragam berjenjang.</p></div>
-<div class="x-grid c3">
-<article class="x-tcard x-reveal"><span class="x-stars">★★★★★</span><blockquote>“Order 12.000 pcs kaos untuk event nasional kami selesai 9 hari kerja, warna konsisten antar batch. Ini yang bikin kami repeat order tiap tahun.”</blockquote><div class="x-who"><span class="x-avatar">HP</span><div><b>Hendra Pratama</b><span>Procurement Lead, event organizer</span></div></div></article>
-<article class="x-tcard x-reveal x-d1"><span class="x-stars">★★★★★</span><blockquote>“Sample approval-nya disiplin. Warna Pantone dicek dulu di proof digital dan fisik — nggak ada drama beda warna saat barang datang.”</blockquote><div class="x-who"><span class="x-avatar">SL</span><div><b>Sari Lestari</b><span>Brand Manager, FMCG</span></div></div></article>
-<article class="x-tcard x-reveal x-d2"><span class="x-stars">★★★★☆</span><blockquote>“Kami drop-ship seragam ke 14 cabang sekaligus. Pengemasan per cabang sudah dipisah rapi, tim gudang tinggal distribusikan.”</blockquote><div class="x-who"><span class="x-avatar">BA</span><div><b>Budi Santoso</b><span>GA Manager, jaringan ritel</span></div></div></article>
-</div>
-</div>
-</section>
-<section id="galeri" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">GALERI PRODUKSI</span><h2>Lihat langsung lantai produksinya.</h2><p>Mesin, QC, dan proses packing — bukan sekadar kata-kata di brosur.</p></div>
-<div class="x-gallery">
-<figure class="x-reveal"><img src="/images/demo/satria-print-factory.webp" alt="Lantai produksi Satria Print" loading="lazy"><figcaption>Lantai produksi 3 shift — digital, offset &amp; large format.</figcaption></figure>
-<figure class="x-reveal x-d1"><img src="/images/demo/satria-print-apparel.webp" alt="Aplikasi cetak kaos" loading="lazy"><figcaption>Hasil cetak apparel — konsisten antar batch.</figcaption></figure>
-<figure class="x-reveal x-d2"><img src="/images/demo/satria-print-packing.webp" alt="Packing dan pengiriman" loading="lazy"><figcaption>Packing per lokasi — siap multi-drop shipping.</figcaption></figure>
-</div>
-</div>
-</section>
-<section id="faq" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head center x-reveal"><span class="eyebrow">PERTANYAAN UMUM</span><h2>Yang biasa ditanyakan tim procurement.</h2></div>
-<div class="x-faq" data-single>
-<div class="x-item"><button class="x-faq-q" type="button">Berapa minimum order (MOQ)?<i>+</i></button><div class="x-faq-a"><div><p>Digital printing tanpa minimum. Untuk sablon/offset harga terbaik mulai 50 pcs, dan pricing tier turun signifikan di 500 pcs ke atas.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Apakah bisa sample dulu sebelum produksi massal?<i>+</i></button><div class="x-faq-a"><div><p>Selalu. Kami kirim proof digital gratis dan physical sample untuk approval — produksi baru berjalan setelah PO dan sample disetujui tertulis.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Berapa timeline standar produksi?<i>+</i></button><div class="x-faq-a"><div><p>Rata-rata 7–12 hari kerja setelah approval, tergantung volume dan finishing. Untuk deadline mepet ada jalur express dengan penjadwalan shift khusus.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Termin pembayaran seperti apa?<i>+</i></button><div class="x-faq-a"><div><p>Standard: DP 50%, pelunasan saat barang siap kirim. Untuk perusahaan dengan PO resmi kami sediakan termin 30 hari setelah verifikasi.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Bisa kirim ke banyak alamat sekaligus?<i>+</i></button><div class="x-faq-a"><div><p>Bisa. Multi-drop shipping ke cabang/toko tersedia dengan packing per lokasi — cocok untuk seragam jaringan atau merchandise event nasional.</p></div></div></div>
-</div>
-</div>
-</section>
-<footer class="x-footer">
-<div class="x-wrap">
-<div><a class="brand" href="#">satria<span>print</span>.<span>B2B PRINTING PARTNER</span></a><p class="x-desc">Pabrik printing textile & corporate merchandise — factory direct untuk seluruh Indonesia sejak 2012.</p></div>
-<div><h4>Navigasi</h4><ul><li><a href="#services">Solusi produk</a></li><li><a href="#keunggulan">Kenapa kami</a></li><li><a href="#testimoni">Klien</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-<div><h4>Jam Operasional</h4><ul><li>Senin–Sabtu · 08.00–17.00 WIB</li><li>Produksi · 3 shift nonstop</li><li>Minggu · Tutup</li></ul></div>
-<div><h4>Kontak</h4><ul><li><b>Pabrik</b>Kawasan Industri MM2100 Blok F-9, Bekasi</li><li><b>WhatsApp Sales</b>0813-2244-6680</li><li><b>Email</b>quote@satriaprint.co.id</li></ul></div>
-</div>
-<div class="x-bottom"><div class="x-wrap"><p>© 2026 Satria Print. All rights reserved.</p><p class="byline">Website by AppVibe Studio</p></div></div>
-</footer>
-<button class="x-fab demo-action" data-message="Demo chat WhatsApp sales Satria Print dibuka" aria-label="Chat via WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M16 .8C7.6.8.8 7.6.8 16c0 2.7.7 5.3 2 7.6L.8 31.2l7.8-2c2.2 1.2 4.7 1.9 7.4 1.9 8.4 0 15.2-6.8 15.2-15.2S24.4.8 16 .8zm0 27.6c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.3 12.3 0 0 1 3.7 16C3.7 9.2 9.2 3.7 16 3.7S28.3 9.2 28.3 16 22.8 28.4 16 28.4zm6.2-9.2c-.3-.2-2-1-2.3-1.1-.3-.1-.6-.2-.8.1-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1a11.5 11.5 0 0 1-5.7-5c-.4-.8.4-.7 1.1-2.2.1-.2.1-.4 0-.6l-1.2-2.9c-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.9 1.6 4.1c.2.3 2.8 4.4 6.9 6.1 2.6 1.1 3.6 1.2 4.9 1 .8-.1 2.5-1 2.8-2 .4-1 .4-1.8.3-2z"/></svg></button>
+  <header class="sp-header">
+    <div class="sp-header-inner">
+      <a href="#pabrik" class="sp-brand" data-nav="pabrik">
+        <span class="sp-brand-badge">SP</span>
+        <span class="sp-brand-name">
+          Satria Print
+          <small>B2B PACKAGING &amp; MERCHANDISE</small>
+        </span>
+      </a>
 
-<script src="script.js"></script>
+      <nav class="sp-nav" aria-label="Navigasi utama Satria Print">
+        <button type="button" class="sp-nav-tab active" data-view="pabrik">Pabrik &amp; Mesin</button>
+        <button type="button" class="sp-nav-tab" data-view="katalog">Katalog Produk B2B</button>
+        <button type="button" class="sp-nav-tab" data-view="rfq">Kalkulator RFQ Grosir</button>
+        <button type="button" class="sp-nav-tab" data-view="sample">Sample Kit &amp; Klien</button>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="sp-btn-orange sp-header-cta" data-view="rfq">Buat Quotation RFQ</button>
+        <button type="button" class="sp-burger" id="sp-burger-open" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="sp-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sp-drawer-bg" id="sp-drawer-bg"></div>
+  <aside class="sp-drawer" id="sp-drawer" aria-label="Menu seluler Satria Print" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);">
+      <span style="font-family:var(--font-head);font-weight:800;font-size:18px;">Satria Print B2B</span>
+      <button type="button" class="sp-burger" style="display:inline-flex;" id="sp-burger-close" aria-label="Tutup menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <button type="button" class="sp-drawer-btn active" data-view="pabrik">Pabrik &amp; Mesin</button>
+    <button type="button" class="sp-drawer-btn" data-view="katalog">Katalog Produk B2B (8)</button>
+    <button type="button" class="sp-drawer-btn" data-view="rfq">Kalkulator RFQ Grosir</button>
+    <button type="button" class="sp-drawer-btn" data-view="sample">Sample Kit &amp; Klien</button>
+  </aside>
+
+  <main class="sp-main">
+    <!-- VIEW 1: PABRIK & MESIN -->
+    <section class="sp-view active" id="view-pabrik" aria-label="Pabrik dan Mesin">
+      <div class="sp-hero">
+        <div>
+          <h1>Produksi kemasan, seragam, dan merchandise langsung dari lantai pabrik.</h1>
+          <p>Melayani divisi pengadaan korporat, retail FMCG, dan penyelenggara acara nasional sejak 2012. Harga berjenjang transparan, toleransi warna ketat, serta pengiriman multi-drop hingga 15 cabang sekaligus.</p>
+          <div class="sp-hero-actions">
+            <button type="button" class="sp-btn-orange" data-view="rfq">Hitung Harga Grosir &amp; RFQ</button>
+            <button type="button" class="sp-btn-slate" data-view="katalog">Jelajahi 8 Produk B2B</button>
+          </div>
+          <div class="sp-kpi-bar">
+            <div class="sp-kpi-cell"><strong class="tabular">180.000</strong><span>Kapasitas pcs / bulan</span></div>
+            <div class="sp-kpi-cell"><strong class="tabular">99,2%</strong><span>Tingkat lolos QC warna</span></div>
+            <div class="sp-kpi-cell"><strong class="tabular">5–10 Hari</strong><span>Rata-rata lead time kerja</span></div>
+            <div class="sp-kpi-cell"><strong class="tabular">38 Kota</strong><span>Jaringan kargo multi-drop</span></div>
+          </div>
+        </div>
+
+        <div class="sp-factory-frame">
+          <img src="/images/demo/satria-print-factory.webp" alt="Lantai produksi mesin cetak offset dan inspeksi kemasan Satria Print di Jatake Tangerang" loading="eager" />
+          <div class="sp-factory-bar">
+            <span>Line Cetak Offset &amp; QC Kemasan · Jatake, Tangerang</span>
+            <span class="tabular">Shift 1–3 Aktif</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="sp-section">
+        <div class="sp-sec-head">
+          <h2 class="sp-sec-title">Kapasitas Lini Mesin In-House</h2>
+          <p class="sp-sec-sub">Seluruh tahapan pracetak, offset, laminasi, die-cut, bordir komputer, dan pengemasan akhir dikerjakan di dalam satu kompleks pabrik seluas 3.400 m².</p>
+        </div>
+        <div class="sp-table-wrap">
+          <table class="sp-table">
+            <thead>
+              <tr>
+                <th>Unit Mesin / Lini</th>
+                <th>Spesifikasi Teknis</th>
+                <th>Produk Utama</th>
+                <th>Kapasitas Harian</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Heidelberg Speedmaster SM74</strong></td>
+                <td>4-Warna + Coating UV Inline, akurasi warna Delta-E &lt; 2</td>
+                <td>Hardbox, Company Profile, Flyer</td>
+                <td class="tabular">42.000 lembar B2</td>
+              </tr>
+              <tr>
+                <td><strong>Mesin Pond &amp; Hot Foil Otomatis</strong></td>
+                <td>Die-cut presisi ±0.2mm, emboss, &amp; foil emas/perak</td>
+                <td>Mailer Box, Rigid Box, Insert</td>
+                <td class="tabular">18.000 box / hari</td>
+              </tr>
+              <tr>
+                <td><strong>Tajima 12-Head Embroidery</strong></td>
+                <td>Bordir komputer benang Madeira hingga 9 warna</td>
+                <td>Polo Lacoste, Jaket, Topi</td>
+                <td class="tabular">1.400 pcs / hari</td>
+              </tr>
+              <tr>
+                <td><strong>DTF Industrial &amp; Plastisol Conveyor</strong></td>
+                <td>Curing tunnel 170°C, tahan cuci 60+ siklus</td>
+                <td>Kaos Event, Tote Bag Kanvas</td>
+                <td class="tabular">3.200 pcs / hari</td>
+              </tr>
+              <tr>
+                <td><strong>Fiber Laser Engraver 50W</strong></td>
+                <td>Grafir permanen pada stainless 304 &amp; aluminium</td>
+                <td>Tumbler Vacuum, Pulpen Metal</td>
+                <td class="tabular">1.100 unit / hari</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sp-section">
+        <div class="sp-sec-head">
+          <h2 class="sp-sec-title">Lini Produksi Unggulan</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;" class="sp-trio">
+          <article class="sp-prod-card">
+            <img class="sp-prod-img" src="/images/demo/satria-print-hero.webp" alt="Kemasan corrugated dan rigid box custom" loading="eager" />
+            <div class="sp-prod-body">
+              <h3 class="sp-prod-title">Custom Retail &amp; E-Commerce Packaging</h3>
+              <p style="margin:0;font-size:14px;color:var(--muted);">Rigid magnetic box, corrugated mailer E-flute, dan standing pouch food-grade siap isi.</p>
+            </div>
+          </article>
+          <article class="sp-prod-card">
+            <img class="sp-prod-img" src="/images/demo/satria-print-apparel.webp" alt="Produksi polo seragam dan kaos event" loading="eager" />
+            <div class="sp-prod-body">
+              <h3 class="sp-prod-title">Seragam Kerja &amp; Apparel Event</h3>
+              <p style="margin:0;font-size:14px;color:var(--muted);">Pola ukuran konsisten XS–4XL, pilihan kain combed 24s hingga Lacoste CVC premium.</p>
+            </div>
+          </article>
+          <article class="sp-prod-card">
+            <img class="sp-prod-img" src="/images/demo/satria-print-packing.webp" alt="Pengemasan welcome kit korporat" loading="eager" />
+            <div class="sp-prod-body">
+              <h3 class="sp-prod-title">Corporate Kit &amp; Multi-Drop Packing</h3>
+              <p style="margin:0;font-size:14px;color:var(--muted);">Perakitan kotak seminar/onboarding lengkap dengan QC barcode dan pengiriman per kantor cabang.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: KATALOG PRODUK B2B -->
+    <section class="sp-view" id="view-katalog" aria-label="Katalog Produk B2B">
+      <div class="sp-section" style="padding-top:36px;">
+        <div class="sp-sec-head">
+          <h1 class="sp-sec-title">Katalog Pengadaan B2B (8 Item Standar Pabrik)</h1>
+          <p class="sp-sec-sub">Semua spesifikasi dapat disesuaikan ukuran, gramasi, dan cetak logo perusahaan. Klik produk untuk membuka simulasi harga berjenjang di Kalkulator RFQ.</p>
+        </div>
+
+        <div class="sp-filter-row" role="group" aria-label="Filter kategori produk">
+          <button type="button" class="sp-filter-chip active" data-pcat="all">Semua Produk (8)</button>
+          <button type="button" class="sp-filter-chip" data-pcat="Packaging">Packaging</button>
+          <button type="button" class="sp-filter-chip" data-pcat="Apparel">Apparel</button>
+          <button type="button" class="sp-filter-chip" data-pcat="Merchandise">Merchandise</button>
+          <button type="button" class="sp-filter-chip" data-pcat="Cetak Korporat">Cetak Korporat</button>
+        </div>
+
+        <div class="sp-cat-grid" id="sp-cat-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: KALKULATOR RFQ GROSIR -->
+    <section class="sp-view" id="view-rfq" aria-label="Kalkulator RFQ Grosir">
+      <div class="sp-section" style="padding-top:36px;">
+        <div class="sp-sec-head">
+          <h1 class="sp-sec-title">Kalkulator RFQ &amp; Tier Harga Grosir</h1>
+          <p class="sp-sec-sub">Simulasikan biaya produksi per unit berdasarkan volume 50–10.000 pcs, opsi finishing, dan pengiriman multi-drop. Cetak atau unduh ringkasan RFQ untuk pengajuan PO internal.</p>
+        </div>
+
+        <div class="sp-rfq-grid">
+          <form class="sp-panel" id="sp-rfq-form">
+            <div class="sp-field">
+              <label for="sp-rfq-prod">1. Pilih Produk B2B</label>
+              <select class="sp-select" id="sp-rfq-prod"></select>
+            </div>
+
+            <div class="sp-field">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <label for="sp-rfq-qty" style="margin:0;">2. Volume Pesanan (pcs / eks)</label>
+                <strong class="tabular" id="sp-qty-badge" style="color:var(--orange-dark);">500 pcs</strong>
+              </div>
+              <input type="range" id="sp-rfq-qty" min="50" max="10000" step="50" value="500" style="width:100%;accent-color:var(--orange);cursor:pointer;" />
+              <div class="sp-preset-row">
+                <button type="button" class="sp-preset-btn" data-qty="100">100</button>
+                <button type="button" class="sp-preset-btn active" data-qty="500">500</button>
+                <button type="button" class="sp-preset-btn" data-qty="1000">1.000</button>
+                <button type="button" class="sp-preset-btn" data-qty="2500">2.500</button>
+                <button type="button" class="sp-preset-btn" data-qty="5000">5.000</button>
+                <button type="button" class="sp-preset-btn" data-qty="10000">10.000</button>
+              </div>
+              <div id="sp-moq-note" style="font-size:12.5px;color:var(--muted);margin-top:6px;"></div>
+            </div>
+
+            <div class="sp-field">
+              <label for="sp-rfq-finish">3. Spesifikasi Finishing &amp; Branding</label>
+              <select class="sp-select" id="sp-rfq-finish">
+                <option value="standard">Standar Produksi (Cetak 1–2 Warna / Doff)</option>
+                <option value="premium">Premium (Spot UV / Bordir 12rb tusukan / Laser)</option>
+                <option value="bespoke">Custom Die-Cut + Foil Emas + Insert Busa/Karton</option>
+              </select>
+            </div>
+
+            <div class="sp-field">
+              <label for="sp-rfq-ship">4. Skema Pengiriman</label>
+              <select class="sp-select" id="sp-rfq-ship">
+                <option value="single">1 Gudang Pusat (Gratis kirim Jabodetabek min. 10 jt)</option>
+                <option value="multidrop">Multi-Drop Cabang (Sortir &amp; kirim ke 2–15 lokasi)</option>
+              </select>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="sp-field">
+                <label for="sp-co-name">Nama Perusahaan / Instansi</label>
+                <input class="sp-input" id="sp-co-name" type="text" required placeholder="PT Nusantara Logistik" />
+              </div>
+              <div class="sp-field">
+                <label for="sp-pic-wa">PIC Procurement &amp; WhatsApp</label>
+                <input class="sp-input" id="sp-pic-wa" type="text" required placeholder="Budi · 0813-xxxx-xxxx" />
+              </div>
+            </div>
+
+            <div class="sp-field">
+              <label for="sp-rfq-note">Catatan Ukuran / Tanggal Event / Kode PO</label>
+              <textarea class="sp-textarea" id="sp-rfq-note" rows="2" placeholder="Misal: Ukuran box 25x20x8cm, perlu tiba tanggal 20 bulan depan."></textarea>
+            </div>
+
+            <button type="submit" class="sp-btn-orange" style="width:100%;">Terbitkan Nomor RFQ Resmi</button>
+          </form>
+
+          <div>
+            <div class="sp-panel" style="margin-bottom:20px;">
+              <strong style="display:block;font-family:var(--font-head);font-size:16px;">Skema Diskon Volume Otomatis</strong>
+              <table class="sp-tier-table" id="sp-tier-table">
+                <thead>
+                  <tr><th>Rentang Qty</th><th>Diskon Volume</th><th>Harga / Unit</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="sp-quote-box" aria-live="polite">
+              <div style="font-family:var(--font-mono);font-size:12px;color:#CBD5E1;">ESTIMASI NILAI PENGADAAN (EX-PPN)</div>
+              <div class="sp-quote-total tabular" id="sp-quote-total">Rp 0</div>
+              <div style="font-size:13.5px;color:#CBD5E1;" id="sp-quote-meta">500 pcs · Estimasi 8 hari kerja</div>
+
+              <ul class="sp-quote-lines" id="sp-quote-lines"></ul>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="sp-btn-slate" id="sp-download-rfq" style="flex:1;">Unduh Ringkasan (.TXT)</button>
+                <button type="button" class="sp-btn-slate" id="sp-print-rfq" style="flex:1;">Cetak Lembar RFQ</button>
+              </div>
+
+              <div class="sp-receipt" id="sp-rfq-receipt"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SAMPLE KIT & KLIEN -->
+    <section class="sp-view" id="view-sample" aria-label="Sample Kit dan Klien">
+      <div class="sp-section" style="padding-top:36px;">
+        <div class="sp-sec-head">
+          <h1 class="sp-sec-title">Permintaan Sample Kit &amp; Rekam Klien</h1>
+          <p class="sp-sec-sub">Uji kekuatan karton, ketebalan kain, dan ketajaman cetak sebelum menerbitkan PO massal. Kami kirimkan paket sampel fisik ke kantor Anda dalam 2 hari kerja.</p>
+        </div>
+
+        <div class="sp-rfq-grid">
+          <form class="sp-panel" id="sp-sample-form">
+            <h2 style="font-family:var(--font-head);margin:0 0 14px;font-size:20px;">Formulir Permintaan Sample Pack</h2>
+            <div class="sp-field">
+              <label for="sp-smp-name">Nama PIC &amp; Jabatan</label>
+              <input class="sp-input" id="sp-smp-name" type="text" required placeholder="Contoh: Ratna Dewi — Procurement Lead" />
+            </div>
+            <div class="sp-field">
+              <label for="sp-smp-company">Perusahaan &amp; Alamat Pengiriman</label>
+              <input class="sp-input" id="sp-smp-company" type="text" required placeholder="Gedung Menara Karya Lt. 12, Kuningan, Jakarta" />
+            </div>
+            <div class="sp-field">
+              <label for="sp-smp-pick">Jenis Paket Sampel yang Dibutuhkan</label>
+              <select class="sp-select" id="sp-smp-pick">
+                <option value="Kit Kemasan (Hardbox Magnetic + Mailer E-Flute + Standing Pouch)">Kit Kemasan (Hardbox + Mailer + Pouch)</option>
+                <option value="Kit Apparel (Swatches Combed 24s, Lacoste CVC, Hasil Bordir)">Kit Apparel (Swatches Kain + Sampel Bordir)</option>
+                <option value="Kit Merchandise Korporat (Tumbler Laser + Buku Hardcover + Box)">Kit Merchandise Korporat (Tumbler + Buku + Box)</option>
+              </select>
+            </div>
+            <button type="submit" class="sp-btn-orange" style="width:100%;">Kirim Permintaan Sample Kit</button>
+            <div class="sp-receipt" id="sp-sample-receipt" aria-live="polite"></div>
+          </form>
+
+          <div style="display:grid;gap:16px;">
+            <article class="sp-panel">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--orange-dark);font-weight:700;margin-bottom:6px;">
+                <span>SEKTOR FMCG &amp; RETAIL</span><span class="tabular">18.000 Mailer Box / Bulan</span>
+              </div>
+              <h3 style="font-family:var(--font-head);margin:0 0 6px;font-size:18px;">Kopi Kenanga Roasters — Jawa &amp; Bali</h3>
+              <p style="margin:0;font-size:14px;color:var(--muted);">“Konsistensi warna oranye kemasan kami terjaga antar batch repeat order berkat standar kalibrasi Heidelberg di Jatake, serta kiriman tepat waktu ke 6 gudang regional.”</p>
+            </article>
+            <article class="sp-panel">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--orange-dark);font-weight:700;margin-bottom:6px;">
+                <span>PERBANKAN &amp; LOGISTIK</span><span class="tabular">3.200 Set Onboarding Kit</span>
+              </div>
+              <h3 style="font-family:var(--font-head);margin:0 0 6px;font-size:18px;">PT Sentra Kargo Nusantara</h3>
+              <p style="margin:0;font-size:14px;color:var(--muted);">“Tim Satria Print mengemas polo seragam, tumbler laser, dan buku panduan menjadi satu welcome kit lalu mendistribusikannya ke 11 kantor cabang tanpa salah ukuran.”</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sp-footer">
+    <div class="sp-footer-inner">
+      <div>
+        <strong style="color:#FFFFFF;font-family:var(--font-head);font-size:17px;">Satria Print &amp; Packaging</strong>
+        <div>Kawasan Industri Jatake, Jl. Industri Raya Blok C-14, Tangerang 15136</div>
+      </div>
+      <div class="tabular">
+        <div>Sales B2B: (021) 5902-8840 · rfq@satriaprint.co.id</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PRODUCTS = [
+        { id: 'hardbox', sku: 'PKG-01', cat: 'Packaging', name: 'Hardbox Magnetic Custom', moq: 100, basePrice: 52000, leadDays: 10, spec: 'Board 3mm + Art Paper 150gsm Laminasi Doff', img: '/images/demo/satria-print-hero.webp' },
+        { id: 'pouch', sku: 'PKG-02', cat: 'Packaging', name: 'Standing Pouch Aluminum + Zipper', moq: 500, basePrice: 4100, leadDays: 7, spec: 'PET/ALU/PE 130 micron Food Grade + Rotogravure', img: '/images/demo/satria-print-packing.webp' },
+        { id: 'mailer', sku: 'PKG-03', cat: 'Packaging', name: 'Corrugated Mailer Box E-Flute', moq: 250, basePrice: 13500, leadDays: 6, spec: 'K150/M125/K150 Die-Cut Full Color Offset', img: '/images/demo/satria-print-hero.webp' },
+        { id: 'polo', sku: 'APP-01', cat: 'Apparel', name: 'Polo Seragam Lacoste CVC 24s', moq: 50, basePrice: 115000, leadDays: 8, spec: 'Cotton Lacoste Pique 220gsm + Bordir Dada & Lengan', img: '/images/demo/satria-print-apparel.webp' },
+        { id: 'kaos', sku: 'APP-02', cat: 'Apparel', name: 'Kaos Event Combed 24s Plastisol', moq: 100, basePrice: 62000, leadDays: 5, spec: '100% Cotton Combed 24s + Sablon Plastisol High-Density', img: '/images/demo/satria-print-apparel.webp' },
+        { id: 'tumbler', sku: 'MRC-01', cat: 'Merchandise', name: 'Tumbler Vacuum 500ml Laser', moq: 50, basePrice: 85000, leadDays: 5, spec: 'Stainless Steel SUS304 Double-Wall + Grafir Logo', img: '/images/demo/satria-print-packing.webp' },
+        { id: 'compro', sku: 'PRT-01', cat: 'Cetak Korporat', name: 'Company Profile Book Hardcover', moq: 100, basePrice: 72000, leadDays: 7, spec: '48 Halaman Art Paper 150gsm + Jahit Benang + Spot UV', img: '/images/demo/satria-print-factory.webp' },
+        { id: 'kit', sku: 'MRC-02', cat: 'Merchandise', name: 'Corporate Welcome Kit Box (4-in-1)', moq: 50, basePrice: 245000, leadDays: 10, spec: 'Hardbox + Notebook A5 + Tumbler + Pen Metal + Insert', img: '/images/demo/satria-print-packing.webp' }
+      ];
+
+      const TIERS = [
+        { min: 50, max: 249, label: '50 – 249 pcs', disc: 0 },
+        { min: 250, max: 999, label: '250 – 999 pcs', disc: 0.12 },
+        { min: 1000, max: 4999, label: '1.000 – 4.999 pcs', disc: 0.22 },
+        { min: 5000, max: 10000, label: '5.000 – 10.000 pcs', disc: 0.30 }
+      ];
+
+      const views = document.querySelectorAll('.sp-view');
+      const navTabs = document.querySelectorAll('.sp-nav-tab');
+      const drawerBtns = document.querySelectorAll('.sp-drawer-btn');
+      const drawer = document.getElementById('sp-drawer');
+      const drawerBg = document.getElementById('sp-drawer-bg');
+      const burgerOpen = document.getElementById('sp-burger-open');
+      const burgerClose = document.getElementById('sp-burger-close');
+
+      function switchView(id) {
+        views.forEach((v) => v.classList.toggle('active', v.id === 'view-' + id));
+        navTabs.forEach((t) => t.classList.toggle('active', t.dataset.view === id));
+        drawerBtns.forEach((b) => b.classList.toggle('active', b.dataset.view === id));
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        drawerBg.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        burgerOpen.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        drawerBg.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        burgerOpen.setAttribute('aria-expanded', 'false');
+      }
+
+      document.querySelectorAll('[data-view]').forEach((el) => el.addEventListener('click', () => switchView(el.dataset.view)));
+      document.querySelector('[data-nav="pabrik"]').addEventListener('click', (e) => { e.preventDefault(); switchView('pabrik'); });
+      burgerOpen.addEventListener('click', openDrawer);
+      burgerClose.addEventListener('click', closeDrawer);
+      drawerBg.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+      // Catalog
+      const catGrid = document.getElementById('sp-cat-grid');
+      let activeCat = 'all';
+      function formatIDR(n) { return 'Rp ' + Math.round(n).toLocaleString('id-ID'); }
+
+      function renderCatalog() {
+        const items = activeCat === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.cat === activeCat);
+        catGrid.innerHTML = items.map((p) => `
+          <article class="sp-prod-card">
+            <img class="sp-prod-img" src="${p.img}" alt="${p.name}" loading="eager" />
+            <div class="sp-prod-body">
+              <div class="sp-prod-sku">${p.sku} · ${p.cat.toUpperCase()}</div>
+              <h2 class="sp-prod-title">${p.name}</h2>
+              <div class="sp-prod-specs">
+                <div>${p.spec}</div>
+                <div class="tabular">MOQ: <strong>${p.moq} pcs</strong> · Lead time: <strong>${p.leadDays} hari</strong></div>
+              </div>
+              <div class="tabular" style="font-weight:700;color:var(--ink);">Mulai ${formatIDR(p.basePrice * 0.7)} <small style="font-weight:500;color:var(--muted);">/ pcs</small></div>
+              <button type="button" class="sp-btn-orange" style="margin-top:auto;padding:9px 14px;font-size:13px;" data-pick-prod="${p.id}">Hitung di Kalkulator RFQ</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      document.querySelectorAll('.sp-filter-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.pcat;
+          document.querySelectorAll('.sp-filter-chip').forEach((b) => b.classList.toggle('active', b === btn));
+          renderCatalog();
+        });
+      });
+
+      // RFQ Calculator
+      const prodSelect = document.getElementById('sp-rfq-prod');
+      const qtyInput = document.getElementById('sp-rfq-qty');
+      const qtyBadge = document.getElementById('sp-qty-badge');
+      const moqNote = document.getElementById('sp-moq-note');
+      const finishSelect = document.getElementById('sp-rfq-finish');
+      const shipSelect = document.getElementById('sp-rfq-ship');
+      const tierTbody = document.querySelector('#sp-tier-table tbody');
+      const totalEl = document.getElementById('sp-quote-total');
+      const metaEl = document.getElementById('sp-quote-meta');
+      const linesEl = document.getElementById('sp-quote-lines');
+
+      prodSelect.innerHTML = PRODUCTS.map((p) => `<option value="${p.id}">${p.sku} — ${p.name} (MOQ ${p.moq})</option>`).join('');
+
+      let lastSummaryText = '';
+
+      function updateRfq() {
+        const prod = PRODUCTS.find((p) => p.id === prodSelect.value) || PRODUCTS[0];
+        let qty = Number(qtyInput.value);
+        if (qty < prod.moq) {
+          qty = prod.moq;
+          qtyInput.value = qty;
+        }
+        qtyBadge.textContent = `${qty.toLocaleString('id-ID')} pcs`;
+        moqNote.textContent = `Minimum Order Quantity (MOQ) produk ini: ${prod.moq} pcs · Estimasi standar ${prod.leadDays} hari kerja.`;
+
+        document.querySelectorAll('.sp-preset-btn').forEach((b) => {
+          b.classList.toggle('active', Number(b.dataset.qty) === qty);
+        });
+
+        const finishMult = finishSelect.value === 'premium' ? 1.14 : finishSelect.value === 'bespoke' ? 1.28 : 1.0;
+        const activeTier = TIERS.find((t) => qty >= t.min && qty <= t.max) || TIERS[TIERS.length - 1];
+
+        tierTbody.innerHTML = TIERS.map((t) => {
+          const unit = Math.round(prod.basePrice * finishMult * (1 - t.disc));
+          const isCur = t.min === activeTier.min;
+          return `<tr class="${isCur ? 'active-tier' : ''}">
+            <td class="tabular">${t.label}</td>
+            <td class="tabular">${t.disc === 0 ? 'Harga Dasar' : '-' + Math.round(t.disc * 100) + '%'}</td>
+            <td class="tabular">${formatIDR(unit)}</td>
+          </tr>`;
+        }).join('');
+
+        const unitPrice = Math.round(prod.basePrice * finishMult * (1 - activeTier.disc));
+        const prodSubtotal = unitPrice * qty;
+        const multiDropFee = shipSelect.value === 'multidrop' ? 850000 : 0;
+        const grandTotal = prodSubtotal + multiDropFee;
+        const leadDays = prod.leadDays + (qty >= 2500 ? 3 : 0) + (finishSelect.value === 'bespoke' ? 2 : 0);
+
+        totalEl.textContent = formatIDR(grandTotal);
+        metaEl.textContent = `${qty.toLocaleString('id-ID')} pcs · ${formatIDR(unitPrice)}/pcs · Lead time ${leadDays} hari kerja`;
+
+        const rows = [
+          [`${prod.name} (${qty.toLocaleString('id-ID')} × ${formatIDR(unitPrice)})`, formatIDR(prodSubtotal)],
+          ['QC Pra-Produksi & Digital Proofing', 'Termasuk']
+        ];
+        if (multiDropFee > 0) rows.push(['Sortir Multi-Drop Cabang (2–15 lokasi)', formatIDR(multiDropFee)]);
+        rows.push(['Estimasi Penghematan Volume', activeTier.disc > 0 ? `${Math.round(activeTier.disc * 100)}%` : 'Tier Dasar']);
+
+        linesEl.innerHTML = rows.map(([k, v]) => `<li><span>${k}</span><strong class="tabular">${v}</strong></li>`).join('');
+
+        lastSummaryText = [
+          'RINGKASAN RFQ — SATRIA PRINT & PACKAGING (JATAKE, TANGERANG)',
+          '==============================================================',
+          `Produk       : ${prod.sku} - ${prod.name}`,
+          `Spesifikasi  : ${prod.spec}`,
+          `Volume       : ${qty.toLocaleString('id-ID')} pcs`,
+          `Finishing    : ${finishSelect.options[finishSelect.selectedIndex].text}`,
+          `Pengiriman   : ${shipSelect.options[shipSelect.selectedIndex].text}`,
+          `Harga Satuan : ${formatIDR(unitPrice)} / pcs`,
+          `Total Ex-PPN : ${formatIDR(grandTotal)}`,
+          `Lead Time    : ${leadDays} hari kerja setelah approval dummy`
+        ].join('\n');
+      }
+
+      document.addEventListener('click', (e) => {
+        const pick = e.target.closest('[data-pick-prod]');
+        if (pick) {
+          const p = PRODUCTS.find((item) => item.id === pick.dataset.pickProd);
+          if (p) {
+            prodSelect.value = p.id;
+            qtyInput.value = Math.max(p.moq, 500);
+            updateRfq();
+            switchView('rfq');
+          }
+        }
+      });
+
+      document.querySelectorAll('.sp-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          qtyInput.value = btn.dataset.qty;
+          updateRfq();
+        });
+      });
+
+      [prodSelect, qtyInput, finishSelect, shipSelect].forEach((el) => {
+        el.addEventListener('input', updateRfq);
+        el.addEventListener('change', updateRfq);
+      });
+
+      document.getElementById('sp-download-rfq').addEventListener('click', () => {
+        const blob = new Blob([lastSummaryText], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `RFQ-SatriaPrint-${prodSelect.value}.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('sp-print-rfq').addEventListener('click', () => window.print());
+
+      document.getElementById('sp-rfq-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const co = document.getElementById('sp-co-name').value.trim();
+        const pic = document.getElementById('sp-pic-wa').value.trim();
+        const rfqNo = 'RFQ-SP-' + Math.floor(10000 + Math.random() * 90000);
+        const receipt = document.getElementById('sp-rfq-receipt');
+        receipt.innerHTML = `
+          <div class="tabular" style="font-size:12px;font-weight:700;color:var(--orange-dark);">QUOTATION RESMI DITERBITKAN · ${rfqNo}</div>
+          <strong style="display:block;font-size:16px;margin:4px 0;">Pengajuan ${co} telah masuk antrean estimasi.</strong>
+          <div style="font-size:13.5px;color:var(--muted);">
+            PIC: <strong style="color:var(--ink);">${pic}</strong> · Total Proyeksi: <strong class="tabular" style="color:var(--ink);">${totalEl.textContent}</strong>.<br />
+            Surat penawaran PDF bertanda tangan dikirim dalam 2 jam kerja.
+          </div>
+        `;
+        receipt.classList.add('show');
+      });
+
+      document.getElementById('sp-sample-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('sp-smp-name').value.trim();
+        const comp = document.getElementById('sp-smp-company').value.trim();
+        const kit = document.getElementById('sp-smp-pick').value;
+        const r = document.getElementById('sp-sample-receipt');
+        r.innerHTML = `
+          <div class="tabular" style="font-size:12px;font-weight:700;color:var(--orange-dark);">PENGIRIMAN SAMPLE DIJADWALKAN</div>
+          <strong style="display:block;margin:4px 0;">${kit}</strong>
+          <div style="font-size:13.5px;color:var(--muted);">Penerima: ${name} (${comp}). Resi kurir dikirim via WhatsApp.</div>
+        `;
+        r.classList.add('show');
+      });
+
+      renderCatalog();
+      updateRfq();
+    })();
+  </script>
 </body>
 </html>

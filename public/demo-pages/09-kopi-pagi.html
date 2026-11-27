@@ -3,83 +3,1189 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Landing page demo coffee shop dan F&B." />
-  <title>Kopi Pagi — Demo AppVibe Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Kopi Pagi Roastery & Brunch — Kedai kopi spesialti, roti hangat, order-ahead, dan reservasi meja di Kemang Jakarta Selatan dan Braga Bandung." />
+  <title>Kopi Pagi — Roastery &amp; Brunch | Kemang &amp; Braga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFF7E8;
+      --cream: #FFFDF8;
+      --espresso: #29170F;
+      --cocoa: #5C4033;
+      --tomato: #B93822;
+      --tomato-dark: #932A18;
+      --line: #EAD9BE;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --radius: 16px;
+      --shadow: 0 18px 40px rgba(41, 23, 15, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--cocoa) var(--bg);
+      scrollbar-width: thin;
+    }
+
+    ::selection {
+      background: var(--tomato);
+      color: #FFFFFF;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--espresso);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--tomato);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Header */
+    .kp-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 247, 232, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kp-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .kp-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .kp-brand-logo {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--espresso);
+      letter-spacing: -0.02em;
+    }
+
+    .kp-brand-logo span { color: var(--tomato); }
+
+    .kp-open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #EEF6EE;
+      color: #1B5E20;
+      border: 1px solid #C8E6C9;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .kp-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kp-nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cocoa);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .kp-nav-tab:hover { background: #F5E8CE; color: var(--espresso); }
+
+    .kp-nav-tab.active {
+      background: var(--espresso);
+      color: #FFF7E8;
+    }
+
+    .kp-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kp-bag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--tomato);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .kp-bag-btn:hover { background: var(--tomato-dark); }
+
+    .kp-btn-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--espresso);
+      color: #FFF7E8;
+      border: 1px solid var(--espresso);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .kp-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--cream);
+      color: var(--espresso);
+      border: 1px solid #CBB292;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .kp-burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid #CBB292;
+      background: var(--cream);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Nav & Bag Drawers */
+    .kp-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(41, 23, 15, 0.48);
+      display: none;
+    }
+    .kp-backdrop.open { display: block; }
+
+    .kp-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      width: min(400px, 92vw);
+      background: var(--cream);
+      border-left: 1px solid var(--line);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+    .kp-drawer.open { transform: translateX(0); }
+
+    .kp-drawer-link {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-weight: 600;
+      font-size: 15.5px;
+      cursor: pointer;
+    }
+    .kp-drawer-link.active {
+      background: var(--bg);
+      border-color: var(--line);
+      color: var(--tomato);
+    }
+
+    /* Main */
+    .kp-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .kp-view { display: none; }
+    .kp-view.active { display: block; }
+
+    /* Hero */
+    .kp-hero {
+      padding: 44px 0 56px;
+      display: grid;
+      grid-template-columns: 1fr 1.02fr;
+      gap: 40px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kp-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.7vw, 4.2rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .kp-hero p {
+      font-size: 17px;
+      color: var(--cocoa);
+      max-width: 50ch;
+      margin: 0 0 26px;
+    }
+
+    .kp-hero-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .kp-hero-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .kp-hero-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 6px 4px;
+      font-size: 13.5px;
+      color: var(--cocoa);
+    }
+
+    /* Section */
+    .kp-section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .kp-section:last-child { border-bottom: none; }
+
+    .kp-sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      margin: 0 0 10px;
+      line-height: 1.1;
+    }
+
+    .kp-sec-sub {
+      color: var(--cocoa);
+      max-width: 56ch;
+      margin: 0 0 28px;
+    }
+
+    /* Menu Filter & Grid */
+    .kp-cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .kp-cat-pill {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cocoa);
+      cursor: pointer;
+    }
+
+    .kp-cat-pill.active {
+      background: var(--tomato);
+      border-color: var(--tomato);
+      color: #FFFFFF;
+    }
+
+    .kp-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .kp-item-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kp-item-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .kp-item-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .kp-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .kp-item-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .kp-item-price {
+      font-weight: 700;
+      color: var(--tomato);
+      white-space: nowrap;
+    }
+
+    .kp-variant-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .kp-var-select {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      color: var(--espresso);
+    }
+
+    /* Roastery & Beans */
+    .kp-roast-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .kp-bean-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kp-brew-box {
+      background: var(--espresso);
+      color: #FFF7E8;
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    /* Branch & Reservation */
+    .kp-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .kp-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .kp-field { margin-bottom: 16px; }
+
+    .kp-field label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--espresso);
+    }
+
+    .kp-input, .kp-select, .kp-textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid #CBB292;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      color: var(--espresso);
+    }
+
+    .kp-input::placeholder, .kp-textarea::placeholder { color: var(--cocoa); }
+
+    .kp-cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kp-qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kp-qty-ctrl button {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .kp-receipt {
+      margin-top: 16px;
+      padding: 16px;
+      background: #FFFDF8;
+      border: 2px solid var(--tomato);
+      border-radius: 12px;
+      display: none;
+    }
+    .kp-receipt.show { display: block; }
+
+    .kp-footer {
+      border-top: 1px solid var(--line);
+      background: var(--cream);
+      padding: 36px 24px;
+      font-size: 14px;
+      color: var(--cocoa);
+    }
+
+    .kp-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .kp-hero, .kp-split, .kp-brew-box { grid-template-columns: 1fr; }
+      .kp-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 820px) {
+      .kp-nav, .kp-open-pill { display: none; }
+      .kp-burger { display: inline-flex; }
+    }
+
+    @media (max-width: 620px) {
+      .kp-main, .kp-header-inner { padding-left: 16px; padding-right: 16px; }
+      .kp-menu-grid, .kp-roast-grid, [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+    }
+  </style>
 </head>
-<body class="theme-cafe">
+<body>
+  <header class="kp-header">
+    <div class="kp-header-inner">
+      <a href="#kedai" class="kp-brand" data-nav="kedai">
+        <span class="kp-brand-logo">kopi pagi<span>.</span></span>
+        <span class="kp-open-pill">Buka · 07.00–22.00</span>
+      </a>
 
-<header class="site-nav container">
-  <a class="brand" href="index.html">kopi pagi<span>+</span><span>COFFEE · BRUNCH · GOOD MOOD</span></a>
-  <nav class="nav-links"><a href="#services">Menu</a><a href="#galeri">Galeri</a><a href="#cerita">Cerita Kami</a><a href="#faq">FAQ</a><a href="#contact">Kunjungi</a></nav>
-  <button class="nav-cta demo-action" data-message="Reservasi Kopi Pagi dipilih">Reserve a table</button>
-</header>
-<main><section class="container hero hero-playful"><div class="hero-copy"><span class="eyebrow">GOOD COFFEE · SLOW MORNINGS · 07.00–22.00</span><h1>Keep it simple. Make it good.</h1><p>Kopi, makanan hangat, dan ruang kecil untuk menghela napas sebelum hari Anda benar-benar dimulai.</p><div class="hero-actions"><button class="button demo-action" data-message="Reservasi Kopi Pagi dipilih">Order ahead →</button><span class="open-note">Open today · 07.00–22.00</span></div></div><div class="cafe-art"><div class="cafe-art-card"><img src="/images/portfolio/kopi-pagi.webp" alt="Suasana Kopi Pagi dan Seduhan Kopi Hangat" class="cafe-hero-img" loading="eager" /><div class="cafe-tape">freshly made, no rush</div><div class="cafe-badge"><b>✦ 4.8 / 5</b><span>300+ daily brews</span></div></div></div></section><section class="ticker playful-ticker"><span>COFFEE FIRST · THEN THE REST · COFFEE FIRST · THEN THE REST · COFFEE FIRST · THEN THE REST · COFFEE FIRST · THEN THE REST · </span></section><section id="services" class="container section"><div class="section-heading"><div><span class="eyebrow">MORNING FAVOURITES</span><h2>Menu kecil, dibuat dengan rasa yang tidak rumit.</h2></div><p>Bahan yang kami kenal, minuman yang ingin Anda pesan lagi besok.</p></div><div class="menu-grid"><article><img src="/images/demo/kopi-pagi-es-kopi-pagi.webp" alt="Es Kopi Pagi" class="menu-card-img" loading="lazy" /><div class="menu-card-overlay"></div><div class="menu-card-content"><small>01 / HOUSE FAVOURITE</small><b>Es Kopi Pagi</b><span>Bold espresso, gula aren, susu oat · Rp28K</span></div></article><article><img src="/images/demo/kopi-pagi-cloud-latte.webp" alt="Cloud Latte" class="menu-card-img" loading="lazy" /><div class="menu-card-overlay"></div><div class="menu-card-content"><small>02 / HOUSE FAVOURITE</small><b>Cloud Latte</b><span>Vanilla, milk foam, cinnamon · Rp34K</span></div></article><article><img src="/images/demo/kopi-pagi-butter-bun.webp" alt="Butter Bun" class="menu-card-img" loading="lazy" /><div class="menu-card-overlay"></div><div class="menu-card-content"><small>03 / HOUSE FAVOURITE</small><b>Butter Bun</b><span>Warm, flaky, a little salty · Rp24K</span></div></article></div></section><section id="contact" class="visit-section"><div class="container visit-grid"><h2>Come as you are.</h2><div><p>Meja untuk kerja sendiri, ngobrol lama, atau datang tanpa alasan khusus.</p><div class="address-card"><div><b>ADDRESS</b>Jl. Purnama No. 18, Bandung</div><div><b>OPEN</b>Every day · 07.00–22.00</div></div><button class="button demo-action" data-message="Reservasi Kopi Pagi dipilih">Reserve a table →</button></div></div></section></main>
-<section id="cerita" class="x-section tint">
-<div class="x-wrap x-split">
-<div class="x-reveal">
-<span class="eyebrow">CERITA KAMI</span>
-<h2 style="margin:14px 0;font-size:clamp(30px,4vw,40px);letter-spacing:-.06em;line-height:1.06;color:var(--ink)">Dimulai dari satu mesin espresso dan kebiasaan bangun pagi.</h2>
-<p style="font-size:15px;line-height:1.75;color:var(--muted,#6b7074)">Kopi Pagi lahir tahun 2021 dari dapur rumah di Bandung. Ide sederhananya: kopi enak nggak harus mahal, dan tempat nongkrong nggak harus berisik. Sekarang kami menyeduh 300+ cangkir setiap hari — masih dengan resep yang sama.</p>
-<ul class="x-check">
-<li>Biji dari petani lokal Gayo, Kintamani, dan Ijen — di-roast tiap pekan.</li>
-<li>Dapur tanpa stok lama: roti & pastry dibuat setiap pagi.</li>
-<li>Harga jujur, porsi yang bikin kenyang, wifi yang nggak putus-putus.</li>
-</ul>
-</div>
-<div class="x-panel x-reveal x-d1">
-<figure><b class="stat">300+</b><figcaption>Cangkir terseduh setiap hari.</figcaption></figure>
-<figure><b class="stat">3</b><figcaption>Origin biji lokal langsung dari petani.</figcaption></figure>
-<figure><b class="stat">4.8/5</b><figcaption>Rata-rata rating di Google Maps.</figcaption></figure>
-<figure><b class="stat">07.00</b><figcaption>Pintu buka — bahkan sebelum matahari panas.</figcaption></figure>
-</div>
-</div>
-</section>
-<section id="testimoni" class="x-section">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">KATA TAMU</span><h2>Yang sering balik bilang begini.</h2><p>Diambil dari ulasan Google Maps mereka.</p></div>
-<div class="x-grid c3">
-<article class="x-tcard x-reveal"><span class="x-stars">★★★★★</span><blockquote>“Es Kopi Pagi-nya emang beda, manisnya pas dan kopinya nendang. Tempatnya juga homey buat kerja, colokan banyak.”</blockquote><div class="x-who"><span class="x-avatar">RA</span><div><b>Raka Aditya</b><span>Regular sejak 2022</span></div></div></article>
-<article class="x-tcard x-reveal x-d1"><span class="x-stars">★★★★★</span><blockquote>“Butter Bun-nya wajib order dua. Datang jam 7 pagi masih hangat banget, apalagi pas hujan Bandung.”</blockquote><div class="x-who"><span class="x-avatar">DS</span><div><b>Dimas Setiawan</b><span>Tamu mingguan</span></div></div></article>
-<article class="x-tcard x-reveal x-d2"><span class="x-stars">★★★★☆</span><blockquote>“Barista-nya ramah dan hafal pesanan pelanggan langganan. Ini alasan aku makin betah sarapan di sini sebelum kerja.”</blockquote><div class="x-who"><span class="x-avatar">TP</span><div><b>Tania Putri</b><span>Tetangga sebelah kantor</span></div></div></article>
-</div>
-</div>
-</section>
-<section id="galeri" class="x-section">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">GALERI</span><h2>Dari dapur kami, untuk pagi Anda.</h2><p>Menu andalan dan suasana kedai yang bikin betah.</p></div>
-<div class="x-gallery">
-<figure class="x-reveal"><img src="/images/demo/kopi-pagi-es-kopi-pagi.webp" alt="Es Kopi Pagi" loading="lazy"><figcaption>Es Kopi Pagi — bold espresso, gula aren.</figcaption></figure>
-<figure class="x-reveal x-d1"><img src="/images/demo/kopi-pagi-butter-bun.webp" alt="Butter Bun hangat" loading="lazy"><figcaption>Butter Bun — keluar oven tiap pagi pukul 06.30.</figcaption></figure>
-<figure class="x-reveal x-d2"><img src="/images/demo/kopi-pagi-interior.webp" alt="Suasana kedai Kopi Pagi" loading="lazy"><figcaption>Sudut favorit untuk kerja &amp; ngobrol lama.</figcaption></figure>
-</div>
-</div>
-</section>
-<section id="faq" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head center x-reveal"><span class="eyebrow">PERTANYAAN UMUM</span><h2>Sebelum mampir, ini yang sering ditanya.</h2></div>
-<div class="x-faq" data-single>
-<div class="x-item"><button class="x-faq-q" type="button">Perlu reservasi?<i>+</i></button><div class="x-faq-a"><div><p>Untuk 1–4 orang biasanya langsung dapat meja. Reservasi disarankan untuk grup 5+ orang atau weekend brunch — cukup WhatsApp kami.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Laptop-friendly nggak?<i>+</i></button><div class="x-faq-a"><div><p>Sangat. WiFi fiber 100 Mbps, colokan di hampir semua meja, dan area quiet zone di lantai dua untuk yang butuh fokus.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Bisa buat acara private atau gathering?<i>+</i></button><div class="x-faq-a"><div><p>Bisa. Area belakang bisa ditutup privat untuk 20–40 orang — meeting komunitas, birthday, sampai baby shower. Tanyakan paket kateringnya.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Ada parkir?<i>+</i></button><div class="x-faq-a"><div><p>Ada parkir motor gratis dan lahan mobil di samping kedai (kapasitas 8 mobil). Kalau penuh, ada parkir umum 50 meter jalan kaki.</p></div></div></div>
-</div>
-</div>
-</section>
-<footer class="x-footer">
-<div class="x-wrap">
-<div><a class="brand" href="#">kopi pagi<span>+</span><span>COFFEE · BRUNCH · GOOD MOOD</span></a><p class="x-desc">Kopi enak nggak harus mahal, tempat nongkrong nggak harus berisik. Bandung sejak 2021.</p></div>
-<div><h4>Navigasi</h4><ul><li><a href="#services">Menu andalan</a></li><li><a href="#cerita">Cerita kami</a></li><li><a href="#testimoni">Ulasan tamu</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-<div><h4>Jam Buka</h4><ul><li>Senin–Jumat · 07.00–22.00</li><li>Sabtu–Minggu · 07.00–23.00</li><li>Dapur tutup 30 menit sebelumnya</li></ul></div>
-<div><h4>Kontak</h4><ul><li><b>Alamat</b>Jl. Purnama No. 18, Bandung</li><li><b>WhatsApp Order</b>0812-3456-7890</li><li><b>Instagram</b>@kopipagi.bdg</li></ul></div>
-</div>
-<div class="x-bottom"><div class="x-wrap"><p>© 2026 Kopi Pagi. All rights reserved.</p><p class="byline">Website by AppVibe Studio</p></div></div>
-</footer>
-<button class="x-fab demo-action" data-message="Demo chat WhatsApp order Kopi Pagi dibuka" aria-label="Order via WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M16 .8C7.6.8.8 7.6.8 16c0 2.7.7 5.3 2 7.6L.8 31.2l7.8-2c2.2 1.2 4.7 1.9 7.4 1.9 8.4 0 15.2-6.8 15.2-15.2S24.4.8 16 .8zm0 27.6c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.3 12.3 0 0 1 3.7 16C3.7 9.2 9.2 3.7 16 3.7S28.3 9.2 28.3 16 22.8 28.4 16 28.4zm6.2-9.2c-.3-.2-2-1-2.3-1.1-.3-.1-.6-.2-.8.1-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1a11.5 11.5 0 0 1-5.7-5c-.4-.8.4-.7 1.1-2.2.1-.2.1-.4 0-.6l-1.2-2.9c-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.9 1.6 4.1c.2.3 2.8 4.4 6.9 6.1 2.6 1.1 3.6 1.2 4.9 1 .8-.1 2.5-1 2.8-2 .4-1 .4-1.8.3-2z"/></svg></button>
+      <nav class="kp-nav" aria-label="Navigasi utama Kopi Pagi">
+        <button type="button" class="kp-nav-tab active" data-view="kedai">Kedai</button>
+        <button type="button" class="kp-nav-tab" data-view="menu">Menu &amp; Order-Ahead</button>
+        <button type="button" class="kp-nav-tab" data-view="roastery">Roastery &amp; Beans</button>
+        <button type="button" class="kp-nav-tab" data-view="reservasi">Reservasi Meja &amp; Cabang</button>
+      </nav>
 
-<script src="script.js"></script>
+      <div class="kp-header-actions">
+        <button type="button" class="kp-bag-btn" id="kp-open-bag" aria-label="Buka tas pesanan order-ahead">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Tas</span>
+          <span class="tabular" id="kp-bag-badge">0</span>
+        </button>
+        <button type="button" class="kp-burger" id="kp-menu-open" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="kp-nav-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="kp-backdrop" id="kp-backdrop"></div>
+
+  <!-- Mobile Nav Drawer -->
+  <aside class="kp-drawer" id="kp-nav-drawer" aria-label="Menu seluler Kopi Pagi" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);">
+      <span class="kp-brand-logo">kopi pagi<span>.</span></span>
+      <button type="button" class="kp-burger" style="display:inline-flex;" id="kp-menu-close" aria-label="Tutup menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <button type="button" class="kp-drawer-link active" data-view="kedai">Kedai</button>
+    <button type="button" class="kp-drawer-link" data-view="menu">Menu &amp; Order-Ahead (14)</button>
+    <button type="button" class="kp-drawer-link" data-view="roastery">Roastery &amp; Beans</button>
+    <button type="button" class="kp-drawer-link" data-view="reservasi">Reservasi Meja &amp; Cabang</button>
+  </aside>
+
+  <!-- Slide-over Cart Bag Drawer -->
+  <aside class="kp-drawer" id="kp-bag-drawer" aria-label="Tas Order-Ahead Kopi Pagi" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);">
+      <h2 style="font-family:var(--font-display);margin:0;font-size:22px;">Tas Order-Ahead</h2>
+      <button type="button" class="kp-burger" style="display:inline-flex;" id="kp-bag-close" aria-label="Tutup tas pesanan">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="kp-cart-list" style="flex:1;"></div>
+
+    <div style="border-top:1px solid var(--line);padding-top:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="font-weight:600;color:var(--cocoa);">Total Pembayaran</span>
+        <strong class="tabular" id="kp-cart-total" style="font-size:22px;color:var(--espresso);">Rp 0</strong>
+      </div>
+
+      <form id="kp-checkout-form">
+        <div class="kp-field">
+          <label for="kp-pickup-branch">Ambil di Cabang</label>
+          <select class="kp-select" id="kp-pickup-branch">
+            <option value="Kemang Selatan, Jakarta Selatan">Kemang Selatan, Jakarta Selatan</option>
+            <option value="Jalan Braga No. 54, Bandung">Jalan Braga No. 54, Bandung</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="kp-field">
+            <label for="kp-pickup-time">Waktu Ambil</label>
+            <select class="kp-select" id="kp-pickup-time">
+              <option value="15 menit lagi">15 menit lagi</option>
+              <option value="30 menit lagi">30 menit lagi</option>
+              <option value="Pagi besok · 08.00 WIB">Pagi besok · 08.00</option>
+            </select>
+          </div>
+          <div class="kp-field">
+            <label for="kp-buyer-name">Atas Nama</label>
+            <input class="kp-input" id="kp-buyer-name" type="text" required placeholder="Nama di cup" />
+          </div>
+        </div>
+        <button type="submit" class="kp-btn-dark" style="width:100%;background:var(--tomato);border-color:var(--tomato);">Kirim Pesanan Pickup</button>
+      </form>
+
+      <div class="kp-receipt" id="kp-order-receipt" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <main class="kp-main">
+    <!-- VIEW 1: KEDAI -->
+    <section class="kp-view active" id="view-kedai" aria-label="Beranda Kopi Pagi">
+      <div class="kp-hero">
+        <div>
+          <h1>Kopi yang jujur, roti hangat keluar oven, dan pagi yang tidak diburu-buru.</h1>
+          <p>Kami memanggang biji kopi Nusantara sendiri tiap Selasa di Braga dan menyeduhnya bersama sarapan hangat setiap hari mulai pukul 07.00 di Kemang &amp; Bandung.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="kp-btn-dark" data-view="menu">Pesan Order-Ahead</button>
+            <button type="button" class="kp-btn-outline" data-view="reservasi">Simpan Meja Pagi</button>
+          </div>
+        </div>
+        <div class="kp-hero-card">
+          <img src="/images/demo/kopi-pagi-hero.webp" alt="Secangkir latte hangat dan roti panggang di Kopi Pagi" loading="eager" />
+          <div class="kp-hero-cap">
+            <span><strong>House Blend 70% Gayo · 30% Flores</strong></span>
+            <span class="tabular">Panggang Segar · Kemang &amp; Braga</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="kp-section">
+        <h2 class="kp-sec-title">Favorit Jam 7–10 Pagi</h2>
+        <p class="kp-sec-sub">Klik langsung untuk menambahkan ke tas order-ahead, atau buka tab Menu lengkap untuk mengatur susu oat dan level gula.</p>
+        <div class="kp-menu-grid">
+          <article class="kp-item-card">
+            <img class="kp-item-img" src="/images/demo/kopi-pagi-es-kopi-pagi.webp" alt="Es Kopi Pagi dengan gula aren" loading="eager" />
+            <div class="kp-item-body">
+              <div class="kp-item-top"><h3 class="kp-item-name">Es Kopi Pagi Aren</h3><span class="kp-item-price tabular">Rp 28.000</span></div>
+              <p style="margin:0;font-size:14px;color:var(--cocoa);">Double ristretto house blend, gula aren organik Tasikmalaya, dan susu segar dingin.</p>
+              <button type="button" class="kp-btn-outline" style="margin-top:auto;" data-quick-item="es-kopi-pagi">+ Tambah ke Tas</button>
+            </div>
+          </article>
+          <article class="kp-item-card">
+            <img class="kp-item-img" src="/images/demo/kopi-pagi-cloud-latte.webp" alt="Cloud Latte dengan foam kayu manis" loading="eager" />
+            <div class="kp-item-body">
+              <div class="kp-item-top"><h3 class="kp-item-name">Cloud Vanilla Latte</h3><span class="kp-item-price tabular">Rp 34.000</span></div>
+              <p style="margin:0;font-size:14px;color:var(--cocoa);">Espresso halus dengan krim susu vanila Madagascar dan taburan kayu manis panggang.</p>
+              <button type="button" class="kp-btn-outline" style="margin-top:auto;" data-quick-item="cloud-latte">+ Tambah ke Tas</button>
+            </div>
+          </article>
+          <article class="kp-item-card">
+            <img class="kp-item-img" src="/images/demo/kopi-pagi-butter-bun.webp" alt="Butter Bun hangat Kopi Pagi" loading="eager" />
+            <div class="kp-item-body">
+              <div class="kp-item-top"><h3 class="kp-item-name">Salted Butter Bun</h3><span class="kp-item-price tabular">Rp 24.000</span></div>
+              <p style="margin:0;font-size:14px;color:var(--cocoa);">Roti brioche panggang mentega Normandy dengan sedikit garam laut Bali, renyah di tepi.</p>
+              <button type="button" class="kp-btn-outline" style="margin-top:auto;" data-quick-item="butter-bun">+ Tambah ke Tas</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="kp-section">
+        <div class="kp-split">
+          <img src="/images/demo/kopi-pagi-interior.webp" alt="Interior kayu hangat kedai Kopi Pagi" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);" loading="eager" />
+          <div>
+            <h2 class="kp-sec-title">Ruang Kerja Pagi Tanpa Musik Terlalu Keras</h2>
+            <p style="color:var(--cocoa);">Kedai kami di Kemang Selatan dan Jalan Braga dirancang untuk percakapan pagi, baca koran, atau menyelesaikan pekerjaan ringan dengan koneksi Wi-Fi 150 Mbps serta stopkontak di hampir setiap meja.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;">
+              <div class="kp-card" style="padding:16px;">
+                <strong style="display:block;font-family:var(--font-display);font-size:18px;">Kemang Selatan</strong>
+                <span style="font-size:13.5px;color:var(--cocoa);">Jl. Kemang Selatan VIII No. 12 · 48 Kursi + Teras Teduh</span>
+              </div>
+              <div class="kp-card" style="padding:16px;">
+                <strong style="display:block;font-family:var(--font-display);font-size:18px;">Braga Bandung</strong>
+                <span style="font-size:13.5px;color:var(--cocoa);">Jl. Braga No. 54 · 36 Kursi + Roastery Viewing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: MENU & ORDER-AHEAD -->
+    <section class="kp-view" id="view-menu" aria-label="Menu dan Order-Ahead">
+      <div class="kp-section" style="padding-top:36px;">
+        <h1 class="kp-sec-title">Menu Lengkap &amp; Order-Ahead</h1>
+        <p class="kp-sec-sub">Pilih suhu, penggantian Oat Milk (+Rp 8.000), atau level gula langsung pada tiap item sebelum dimasukkan ke tas pickup.</p>
+
+        <div class="kp-cats" role="group" aria-label="Filter kategori menu">
+          <button type="button" class="kp-cat-pill active" data-mcat="all">Semua (14)</button>
+          <button type="button" class="kp-cat-pill" data-mcat="Kopi">Kopi</button>
+          <button type="button" class="kp-cat-pill" data-mcat="Non-Kopi">Non-Kopi</button>
+          <button type="button" class="kp-cat-pill" data-mcat="Brunch">Brunch</button>
+          <button type="button" class="kp-cat-pill" data-mcat="Pastry">Pastry</button>
+          <button type="button" class="kp-cat-pill" data-mcat="Biji Kopi 250g">Biji Kopi 250g</button>
+        </div>
+
+        <div class="kp-menu-grid" id="kp-menu-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ROASTERY & BEANS -->
+    <section class="kp-view" id="view-roastery" aria-label="Roastery dan Biji Kopi">
+      <div class="kp-section" style="padding-top:36px;">
+        <h1 class="kp-sec-title">Roastery Mikro &amp; Single-Origin Nusantara</h1>
+        <p class="kp-sec-sub">Dipanggang setiap pekan dalam batch kecil 12 kg menggunakan drum cast-iron untuk menjaga manis alami karamel dan keasaman buah yang bersih.</p>
+
+        <div class="kp-roast-grid" id="kp-roast-grid"></div>
+
+        <div class="kp-brew-box">
+          <div>
+            <h2 style="font-family:var(--font-display);margin:0 0 8px;font-size:26px;color:#FFFFFF;">Panduan Seduh &amp; Gilingan</h2>
+            <p style="margin:0 0 18px;color:#EAD9BE;font-size:14.5px;">Pilih alat seduh yang Anda pakai di rumah agar barista kami menggiling biji kopi pada ukuran yang paling akurat.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;" id="kp-brew-tabs">
+              <button type="button" class="kp-cat-pill active" data-brew="v60">V60 / Pour Over</button>
+              <button type="button" class="kp-cat-pill" data-brew="espresso">Espresso Mesin</button>
+              <button type="button" class="kp-cat-pill" data-brew="french">French Press</button>
+              <button type="button" class="kp-cat-pill" data-brew="tubruk">Kopi Tubruk</button>
+            </div>
+          </div>
+          <div id="kp-brew-detail" style="background:rgba(255,247,232,0.08);border:1px solid rgba(255,247,232,0.2);border-radius:12px;padding:22px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: RESERVASI MEJA & CABANG -->
+    <section class="kp-view" id="view-reservasi" aria-label="Reservasi Meja dan Cabang">
+      <div class="kp-section" style="padding-top:36px;">
+        <h1 class="kp-sec-title">Reservasi Meja &amp; Informasi Cabang</h1>
+        <p class="kp-sec-sub">Simpan meja untuk rapat pagi, sarapan akhir pekan, atau sesi mencicipi seduhan manual brew bersama kepala barista.</p>
+
+        <div class="kp-split">
+          <form class="kp-card" id="kp-res-form">
+            <div class="kp-field">
+              <label for="kp-res-branch">Pilih Cabang Kedai</label>
+              <select class="kp-select" id="kp-res-branch">
+                <option value="Kemang Selatan, Jakarta Selatan">Kemang Selatan, Jakarta Selatan</option>
+                <option value="Jalan Braga No. 54, Bandung">Jalan Braga No. 54, Bandung</option>
+              </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="kp-field">
+                <label for="kp-res-date">Tanggal</label>
+                <input class="kp-input" id="kp-res-date" type="date" required />
+              </div>
+              <div class="kp-field">
+                <label for="kp-res-time">Jam Kedatangan</label>
+                <select class="kp-select" id="kp-res-time">
+                  <option value="08.00 WIB">08.00 WIB</option>
+                  <option value="10.00 WIB">10.00 WIB</option>
+                  <option value="13.30 WIB">13.30 WIB</option>
+                  <option value="16.30 WIB">16.30 WIB</option>
+                  <option value="19.00 WIB">19.00 WIB</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="kp-field">
+                <label for="kp-res-pax">Jumlah Tamu</label>
+                <select class="kp-select" id="kp-res-pax">
+                  <option value="2 Orang">2 Orang</option>
+                  <option value="4 Orang">4 Orang</option>
+                  <option value="6 Orang">6 Orang</option>
+                  <option value="8 Orang (Meja Komunal)">8 Orang (Meja Komunal)</option>
+                </select>
+              </div>
+              <div class="kp-field">
+                <label for="kp-res-area">Area Duduk</label>
+                <select class="kp-select" id="kp-res-area">
+                  <option value="Indoor AC (Dekat Stopkontak)">Indoor AC (Dekat Stopkontak)</option>
+                  <option value="Teras Semi-Outdoor">Teras Semi-Outdoor</option>
+                  <option value="Barista Slow Bar Counter">Barista Slow Bar Counter</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="kp-field">
+                <label for="kp-res-name">Nama Pemesan</label>
+                <input class="kp-input" id="kp-res-name" type="text" required placeholder="Contoh: Rina Kartika" />
+              </div>
+              <div class="kp-field">
+                <label for="kp-res-wa">Nomor WhatsApp</label>
+                <input class="kp-input" id="kp-res-wa" type="tel" required placeholder="0812-xxxx-xxxx" />
+              </div>
+            </div>
+            <button type="submit" class="kp-btn-dark" style="width:100%;">Konfirmasi Reservasi Meja</button>
+            <div class="kp-receipt" id="kp-res-receipt" aria-live="polite"></div>
+          </form>
+
+          <div style="display:grid;gap:18px;">
+            <div class="kp-card">
+              <h2 style="font-family:var(--font-display);margin:0 0 8px;font-size:22px;">Cabang Kemang Selatan</h2>
+              <p style="margin:0 0 10px;color:var(--cocoa);font-size:14.5px;">Jl. Kemang Selatan VIII No. 12, Jakarta Selatan · 07.00–22.00 WIB</p>
+              <div style="font-size:14px;color:var(--espresso);">48 Kursi · Parkir 14 mobil · Wi-Fi 150 Mbps · Baby Chair tersedia</div>
+            </div>
+            <div class="kp-card">
+              <h2 style="font-family:var(--font-display);margin:0 0 8px;font-size:22px;">Cabang Braga &amp; Roastery</h2>
+              <p style="margin:0 0 10px;color:var(--cocoa);font-size:14.5px;">Jl. Braga No. 54, Sumur Bandung, Kota Bandung · 07.00–22.30 WIB</p>
+              <div style="font-size:14px;color:var(--espresso);">36 Kursi · Halaman belakang teduh · Cupping publik setiap Sabtu 10.00 WIB</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kp-footer">
+    <div class="kp-footer-inner">
+      <div><strong style="font-family:var(--font-display);font-size:18px;color:var(--espresso);">kopi pagi.</strong> · Specialty Roastery &amp; All-Day Brunch</div>
+      <div>Kemang Selatan VIII No. 12, Jakarta · Jl. Braga No. 54, Bandung · halo@kopipagi.id</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const MENU = [
+        { id: 'es-kopi-pagi', cat: 'Kopi', type: 'drink', name: 'Es Kopi Pagi Aren', price: 28000, img: '/images/demo/kopi-pagi-es-kopi-pagi.webp', desc: 'Double ristretto house blend, gula aren organik, dan susu segar.' },
+        { id: 'cloud-latte', cat: 'Kopi', type: 'drink', name: 'Cloud Vanilla Latte', price: 34000, img: '/images/demo/kopi-pagi-cloud-latte.webp', desc: 'Espresso lembut, sirup vanila alami, dan foam susu kayu manis.' },
+        { id: 'flat-white', cat: 'Kopi', type: 'drink', name: 'Double Ristretto Flat White', price: 32000, img: '/images/demo/kopi-pagi-hero.webp', desc: 'Microfoam tipis 180ml dengan profil rasa cokelat hitam dan hazelnut.' },
+        { id: 'v60-gayo', cat: 'Kopi', type: 'drink', name: 'Manual Brew V60 Gayo', price: 36000, img: '/images/demo/kopi-pagi-interior.webp', desc: 'Seduh manual kertas Hario dengan catatan jeruk manis dan teh melati.' },
+        { id: 'uji-matcha', cat: 'Non-Kopi', type: 'drink', name: 'Uji Matcha Oat Latte', price: 38000, img: '/images/demo/kopi-pagi-cloud-latte.webp', desc: 'Matcha seremonial Kyoto kocok tangan, tanpa pemanis berlebih.' },
+        { id: 'choc-roast', cat: 'Non-Kopi', type: 'drink', name: 'Single-Origin Garut Dark Cacao', price: 33000, img: '/images/demo/kopi-pagi-es-kopi-pagi.webp', desc: 'Kakao panggang 70% dari Garut, tekstur kental dan hangat.' },
+        { id: 'kombucha-hibiscus', cat: 'Non-Kopi', type: 'drink', name: 'Kombucha Rosella & Jahe', price: 32000, img: '/images/demo/kopi-pagi-es-kopi-pagi.webp', desc: 'Fermentasi teh hitam ringan dengan bunga rosella dan jahe merah.' },
+        { id: 'avocado-toast', cat: 'Brunch', type: 'food', name: 'Sourdough Alpukat & Poached Egg', price: 54000, img: '/images/demo/kopi-pagi-hero.webp', desc: 'Roti sourdough fermentasi 24 jam, dua telur omega, dan dukkah wijen.' },
+        { id: 'truffle-scramble', cat: 'Brunch', type: 'food', name: 'Brioche Scramble & Jamur Panggang', price: 58000, img: '/images/demo/kopi-pagi-butter-bun.webp', desc: 'Telur orak-arik lembut di atas roti brioche panggang mentega.' },
+        { id: 'butter-bun', cat: 'Pastry', type: 'food', name: 'Salted Butter Bun', price: 24000, img: '/images/demo/kopi-pagi-butter-bun.webp', desc: 'Roti mentega Normandy hangat dengan taburan garam laut Bali.' },
+        { id: 'cinnamon-roll', cat: 'Pastry', type: 'food', name: 'Cardamom & Cinnamon Roll', price: 28000, img: '/images/demo/kopi-pagi-butter-bun.webp', desc: 'Gulungan adonan lapis kapulaga dan gula palem hangat.' },
+        { id: 'almond-croissant', cat: 'Pastry', type: 'food', name: 'Twice-Baked Almond Croissant', price: 34000, img: '/images/demo/kopi-pagi-butter-bun.webp', desc: 'Isian frangipane almon panggang dan irisan almon renyah.' },
+        { id: 'bean-gayo', cat: 'Biji Kopi 250g', type: 'bean', name: 'Gayo Pantan Musara 250g', price: 118000, img: '/images/demo/kopi-pagi-interior.webp', desc: 'Washed · 1.550 mdpl · Mandarin, Jasmin, Gula Tebu.' },
+        { id: 'bean-house', cat: 'Biji Kopi 250g', type: 'bean', name: 'Pagi House Blend 250g', price: 98000, img: '/images/demo/kopi-pagi-hero.webp', desc: '70% Gayo + 30% Flores · Cokelat Susu, Karamel, Kacang Panggang.' }
+      ];
+
+      const BEANS = [
+        { id: 'bean-gayo', name: 'Aceh Gayo Pantan Musara', region: 'Aceh Tengah · 1.550 mdpl', process: 'Full Washed', roast: 'Light-Medium', notes: 'Jeruk Mandarin, Teh Melati, Gula Tebu', price: 118000 },
+        { id: 'bean-toraja', name: 'Toraja Sapan Minanga', region: 'Sulawesi Selatan · 1.650 mdpl', process: 'Red Honey', roast: 'Medium', notes: 'Plum Merah, Kayu Manis, Cokelat Susu', price: 124000 },
+        { id: 'bean-flores', name: 'Flores Manggarai Colol', region: 'Nusa Tenggara Timur · 1.400 mdpl', process: 'Natural Anaerobic', roast: 'Medium', notes: 'Nanas Panggang, Kakao, Madu Hutan', price: 128000 },
+        { id: 'bean-house', name: 'Pagi House Blend (70/30)', region: 'Aceh Gayo & Flores', process: 'Washed + Natural', roast: 'Medium-Dark', notes: 'Dark Chocolate, Karamel, Kacang Panggang', price: 98000 }
+      ];
+
+      const BREW_GUIDES = {
+        v60: { title: 'V60 / Kalita Pour Over', grind: 'Medium-Fine (seukuran garam meja)', ratio: '1 : 15 (15g kopi · 225ml air)', temp: '92°C · Total waktu seduh 2 menit 35 detik' },
+        espresso: { title: 'Mesin Espresso Rumah / Komersial', grind: 'Fine (halus rapat)', ratio: '1 : 2 (18g kopi · 36g hasil ekstraksi)', temp: '93°C · Ekstraksi 27–30 detik' },
+        french: { title: 'French Press / Immersion', grind: 'Coarse (kasar merata)', ratio: '1 : 14 (20g kopi · 280ml air)', temp: '94°C · Rendam 4 menit sebelum tekan' },
+        tubruk: { title: 'Kopi Tubruk Nusantara', grind: 'Extra-Fine (halus bubuk)', ratio: '1 : 12 (12g kopi · 145ml air)', temp: '95°C · Diamkan 3 menit hingga ampas turun' }
+      };
+
+      const views = document.querySelectorAll('.kp-view');
+      const navTabs = document.querySelectorAll('.kp-nav-tab');
+      const drawerLinks = document.querySelectorAll('.kp-drawer-link');
+      const backdrop = document.getElementById('kp-backdrop');
+      const navDrawer = document.getElementById('kp-nav-drawer');
+      const bagDrawer = document.getElementById('kp-bag-drawer');
+      const menuOpen = document.getElementById('kp-menu-open');
+      const menuClose = document.getElementById('kp-menu-close');
+
+      function closeAllDrawers() {
+        navDrawer.classList.remove('open');
+        bagDrawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        navDrawer.setAttribute('aria-hidden', 'true');
+        bagDrawer.setAttribute('aria-hidden', 'true');
+        menuOpen.setAttribute('aria-expanded', 'false');
+      }
+
+      function switchView(id) {
+        views.forEach((v) => v.classList.toggle('active', v.id === 'view-' + id));
+        navTabs.forEach((t) => t.classList.toggle('active', t.dataset.view === id));
+        drawerLinks.forEach((l) => l.classList.toggle('active', l.dataset.view === id));
+        closeAllDrawers();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-view]').forEach((el) => el.addEventListener('click', () => switchView(el.dataset.view)));
+      document.querySelector('[data-nav="kedai"]').addEventListener('click', (e) => { e.preventDefault(); switchView('kedai'); });
+
+      menuOpen.addEventListener('click', () => {
+        closeAllDrawers();
+        navDrawer.classList.add('open');
+        backdrop.classList.add('open');
+        navDrawer.setAttribute('aria-hidden', 'false');
+        menuOpen.setAttribute('aria-expanded', 'true');
+      });
+      menuClose.addEventListener('click', closeAllDrawers);
+      document.getElementById('kp-open-bag').addEventListener('click', () => {
+        closeAllDrawers();
+        bagDrawer.classList.add('open');
+        backdrop.classList.add('open');
+        bagDrawer.setAttribute('aria-hidden', 'false');
+      });
+      document.getElementById('kp-bag-close').addEventListener('click', closeAllDrawers);
+      backdrop.addEventListener('click', closeAllDrawers);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllDrawers(); });
+
+      // Cart state
+      const cart = [];
+      function formatIDR(n) { return 'Rp ' + Math.round(n).toLocaleString('id-ID'); }
+
+      function addToCart(itemObj) {
+        const existing = cart.find((c) => c.key === itemObj.key);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ ...itemObj, qty: 1 });
+        }
+        renderCart();
+      }
+
+      function renderCart() {
+        const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+        const totalPrice = cart.reduce((s, c) => s + c.price * c.qty, 0);
+        document.getElementById('kp-bag-badge').textContent = totalQty;
+        document.getElementById('kp-cart-total').textContent = formatIDR(totalPrice);
+        const listEl = document.getElementById('kp-cart-list');
+
+        if (cart.length === 0) {
+          listEl.innerHTML = `<p style="color:var(--cocoa);font-size:14px;padding:18px 0;">Tas pesanan Anda masih kosong. Pilih kopi atau roti hangat dari menu.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = cart.map((c, idx) => `
+          <div class="kp-cart-item">
+            <div>
+              <strong style="display:block;font-size:14.5px;">${c.name}</strong>
+              <span style="font-size:12.5px;color:var(--cocoa);">${c.variant} · ${formatIDR(c.price)}</span>
+            </div>
+            <div class="kp-qty-ctrl">
+              <button type="button" data-cart-dec="${idx}" aria-label="Kurangi jumlah">−</button>
+              <span class="tabular" style="min-width:20px;text-align:center;font-weight:700;">${c.qty}</span>
+              <button type="button" data-cart-inc="${idx}" aria-label="Tambah jumlah">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('kp-cart-list').addEventListener('click', (e) => {
+        const dec = e.target.closest('[data-cart-dec]');
+        const inc = e.target.closest('[data-cart-inc]');
+        if (dec) {
+          const i = Number(dec.dataset.cartDec);
+          cart[i].qty -= 1;
+          if (cart[i].qty <= 0) cart.splice(i, 1);
+          renderCart();
+        }
+        if (inc) {
+          const i = Number(inc.dataset.cartInc);
+          cart[i].qty += 1;
+          renderCart();
+        }
+      });
+
+      // Render Menu
+      const menuGrid = document.getElementById('kp-menu-grid');
+      let activeMcat = 'all';
+
+      function renderMenu() {
+        const list = activeMcat === 'all' ? MENU : MENU.filter((m) => m.cat === activeMcat);
+        menuGrid.innerHTML = list.map((m) => {
+          let variantControls = '';
+          if (m.type === 'drink') {
+            variantControls = `
+              <div class="kp-variant-row">
+                <select class="kp-var-select" data-var-temp="${m.id}" aria-label="Pilih suhu ${m.name}">
+                  <option value="Iced">Iced</option>
+                  <option value="Hot">Hot</option>
+                </select>
+                <select class="kp-var-select" data-var-milk="${m.id}" aria-label="Pilih susu ${m.name}">
+                  <option value="0|Regular Milk">Regular Milk</option>
+                  <option value="8000|Oat Milk">Oat Milk (+8rb)</option>
+                </select>
+                <select class="kp-var-select" data-var-sugar="${m.id}" aria-label="Pilih gula ${m.name}">
+                  <option value="Normal Sugar">Normal Sugar</option>
+                  <option value="Less Sugar">Less Sugar</option>
+                  <option value="No Sugar">No Sugar</option>
+                </select>
+              </div>
+            `;
+          } else if (m.type === 'bean') {
+            variantControls = `
+              <div class="kp-variant-row">
+                <select class="kp-var-select" data-var-grind="${m.id}" aria-label="Pilih gilingan ${m.name}">
+                  <option value="Whole Bean (Biji Utuh)">Whole Bean (Biji Utuh)</option>
+                  <option value="Giling V60 / Pour Over">Giling V60 / Pour Over</option>
+                  <option value="Giling Espresso">Giling Espresso</option>
+                  <option value="Giling French Press">Giling French Press</option>
+                </select>
+              </div>
+            `;
+          } else {
+            variantControls = `
+              <div class="kp-variant-row">
+                <select class="kp-var-select" data-var-prep="${m.id}" aria-label="Opsi penyajian ${m.name}">
+                  <option value="Hangatkan Sebelum Diambil">Hangatkan Sebelum Diambil</option>
+                  <option value="Suhu Ruang">Suhu Ruang</option>
+                </select>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="kp-item-card">
+              <img class="kp-item-img" src="${m.img}" alt="${m.name}" loading="eager" />
+              <div class="kp-item-body">
+                <div class="kp-item-top">
+                  <h2 class="kp-item-name">${m.name}</h2>
+                  <span class="kp-item-price tabular">${formatIDR(m.price)}</span>
+                </div>
+                <p style="margin:0;font-size:13.5px;color:var(--cocoa);">${m.desc}</p>
+                ${variantControls}
+                <button type="button" class="kp-btn-dark" style="margin-top:auto;padding:9px 14px;font-size:13.5px;" data-add-menu="${m.id}">Tambah ke Tas</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('[data-mcat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMcat = btn.dataset.mcat;
+          document.querySelectorAll('[data-mcat]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderMenu();
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        const quick = e.target.closest('[data-quick-item]');
+        if (quick) {
+          const item = MENU.find((m) => m.id === quick.dataset.quickItem);
+          if (item) {
+            const defVar = item.type === 'drink' ? 'Iced · Regular Milk · Normal Sugar' : 'Hangatkan';
+            addToCart({ key: `${item.id}|${defVar}`, name: item.name, variant: defVar, price: item.price });
+            bagDrawer.classList.add('open');
+            backdrop.classList.add('open');
+            bagDrawer.setAttribute('aria-hidden', 'false');
+          }
+        }
+
+        const addBtn = e.target.closest('[data-add-menu]');
+        if (addBtn) {
+          const id = addBtn.dataset.addMenu;
+          const item = MENU.find((m) => m.id === id);
+          if (!item) return;
+          let variant = '';
+          let extra = 0;
+          if (item.type === 'drink') {
+            const temp = document.querySelector(`[data-var-temp="${id}"]`).value;
+            const [milkFee, milkLbl] = document.querySelector(`[data-var-milk="${id}"]`).value.split('|');
+            const sugar = document.querySelector(`[data-var-sugar="${id}"]`).value;
+            extra = Number(milkFee);
+            variant = `${temp} · ${milkLbl} · ${sugar}`;
+          } else if (item.type === 'bean') {
+            variant = document.querySelector(`[data-var-grind="${id}"]`).value;
+          } else {
+            variant = document.querySelector(`[data-var-prep="${id}"]`).value;
+          }
+          addToCart({ key: `${id}|${variant}`, name: item.name, variant, price: item.price + extra });
+          addBtn.textContent = 'Ditambahkan ke Tas';
+          setTimeout(() => { addBtn.textContent = 'Tambah ke Tas'; }, 900);
+        }
+      });
+
+      // Roastery & Brew Guide
+      document.getElementById('kp-roast-grid').innerHTML = BEANS.map((b) => `
+        <article class="kp-bean-card">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--tomato);font-weight:700;">
+            <span>${b.process}</span><span>${b.roast}</span>
+          </div>
+          <h2 style="font-family:var(--font-display);margin:0;font-size:22px;">${b.name}</h2>
+          <div style="font-size:13.5px;color:var(--cocoa);">${b.region}</div>
+          <div style="padding:10px 12px;background:var(--bg);border-radius:8px;font-size:14px;"><strong>Profil Rasa:</strong> ${b.notes}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;">
+            <strong class="tabular" style="font-size:18px;">${formatIDR(b.price)} <small style="font-weight:500;color:var(--cocoa);">/ 250g</small></strong>
+            <button type="button" class="kp-btn-outline" style="padding:8px 16px;font-size:13px;" data-buy-bean="${b.name}" data-bean-price="${b.price}">Beli 250g</button>
+          </div>
+        </article>
+      `).join('');
+
+      document.getElementById('kp-roast-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-buy-bean]');
+        if (!btn) return;
+        const name = btn.dataset.buyBean + ' (250g)';
+        const price = Number(btn.dataset.beanPrice);
+        addToCart({ key: `${name}|Whole Bean`, name, variant: 'Whole Bean (Biji Utuh)', price });
+        bagDrawer.classList.add('open');
+        backdrop.classList.add('open');
+      });
+
+      function renderBrew(key) {
+        const g = BREW_GUIDES[key];
+        document.getElementById('kp-brew-detail').innerHTML = `
+          <h3 style="font-family:var(--font-display);margin:0 0 10px;font-size:22px;color:#FFFFFF;">${g.title}</h3>
+          <div style="display:grid;gap:8px;font-size:14.5px;color:#FFF7E8;">
+            <div><strong>Ukuran Gilingan:</strong> ${g.grind}</div>
+            <div><strong>Rasio Air &amp; Kopi:</strong> <span class="tabular">${g.ratio}</span></div>
+            <div><strong>Suhu &amp; Durasi:</strong> <span class="tabular">${g.temp}</span></div>
+          </div>
+        `;
+      }
+
+      document.getElementById('kp-brew-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-brew]');
+        if (!btn) return;
+        document.querySelectorAll('#kp-brew-tabs .kp-cat-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        renderBrew(btn.dataset.brew);
+      });
+
+      // Order Checkout & Table Reservation
+      document.getElementById('kp-checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const receipt = document.getElementById('kp-order-receipt');
+        if (cart.length === 0) {
+          receipt.innerHTML = `<strong style="color:var(--tomato);">Tas masih kosong.</strong> Pilih minimal 1 menu sebelum mengirim order-ahead.`;
+          receipt.classList.add('show');
+          return;
+        }
+        const name = document.getElementById('kp-buyer-name').value.trim();
+        const branch = document.getElementById('kp-pickup-branch').value;
+        const time = document.getElementById('kp-pickup-time').value;
+        const code = 'KP-' + Math.floor(100 + Math.random() * 900);
+        const total = document.getElementById('kp-cart-total').textContent;
+        receipt.innerHTML = `
+          <div class="tabular" style="font-size:12px;font-weight:700;color:var(--tomato);">STRUK PICKUP BARISTA · #${code}</div>
+          <strong style="display:block;margin:4px 0;">Pesanan untuk ${name} sedang diseduh!</strong>
+          <div style="font-size:13.5px;color:var(--cocoa);">Cabang: ${branch} · Siap diambil: ${time} · Total: <strong class="tabular">${total}</strong></div>
+        `;
+        receipt.classList.add('show');
+      });
+
+      const resDate = document.getElementById('kp-res-date');
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      resDate.value = d.toISOString().split('T')[0];
+
+      document.getElementById('kp-res-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('kp-res-name').value.trim();
+        const branch = document.getElementById('kp-res-branch').value;
+        const time = document.getElementById('kp-res-time').value;
+        const pax = document.getElementById('kp-res-pax').value;
+        const area = document.getElementById('kp-res-area').value;
+        const receipt = document.getElementById('kp-res-receipt');
+        receipt.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:var(--tomato);">MEJA TERKONFIRMASI</div>
+          <strong style="display:block;margin:4px 0;">Sampai jumpa, ${name} (${pax})</strong>
+          <div style="font-size:13.5px;color:var(--cocoa);">${branch} · <span class="tabular">${resDate.value} · ${time}</span> · ${area}</div>
+        `;
+        receipt.classList.add('show');
+      });
+
+      renderMenu();
+      renderCart();
+      renderBrew('v60');
+    })();
+  </script>
 </body>
 </html>

@@ -1,24 +1,23 @@
 import { useEffect } from "react";
-import { X, MapPin, Calendar, Clock, ListChecks } from "lucide-react";
+import { X, MapPin, Calendar, Clock, Check } from "lucide-react";
 import type { Project } from "@/data/demos/company-profile/projects";
 import { projectCategoryLabels } from "@/data/demos/company-profile/projects";
-import { Badge } from "@/components/ui/Badge";
 import type { Lang } from "@/i18n/types";
 
 const labels = {
   id: {
-    close: "Tutup detail proyek",
+    close: "Tutup dossier proyek",
     challenge: "Tantangan",
     approach: "Pendekatan",
-    outcome: "Hasil",
-    scope: "Scope",
+    outcome: "Hasil Terukur",
+    scope: "Ruang Lingkup Deliverable",
   },
   en: {
-    close: "Close project details",
+    close: "Close project dossier",
     challenge: "Challenge",
     approach: "Approach",
-    outcome: "Outcome",
-    scope: "Scope",
+    outcome: "Measurable Outcome",
+    scope: "Scope of Deliverables",
   },
 } as const;
 
@@ -28,6 +27,9 @@ type CompanyProfilePortfolioModalProps = {
   lang: Lang;
 };
 
+/**
+ * Architectural dossier modal for viewing full project case details.
+ */
 export function CompanyProfilePortfolioModal({
   project,
   onClose,
@@ -52,100 +54,83 @@ export function CompanyProfilePortfolioModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
+      className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
       <div
-        className="absolute inset-0 bg-brand-navy/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-[#111315]/70 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden
       />
-      <div className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
-        <div className="relative h-44 overflow-hidden bg-slate-950 sm:h-52">
-          {project.image ? (
-            <img
-              src={project.image}
-              alt={project.title[lang]}
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <div
-              className="h-full w-full"
-              style={{
-                backgroundImage:
-                  "linear-gradient(135deg, #0F172A 0%, #1E3A8A 45%, #4C1D95 100%)",
-              }}
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
-          <div className="absolute bottom-4 left-5 sm:bottom-5 sm:left-6">
-            <Badge className="border border-white/20 bg-black/40 text-white backdrop-blur-md">
-              {projectCategoryLabels[project.category][lang]}
-            </Badge>
+      <div className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-[#111315] bg-white shadow-2xl">
+        <div className="relative h-52 overflow-hidden bg-[#111315] sm:h-60">
+          <img
+            src={project.image}
+            alt={project.title[lang]}
+            className="h-full w-full object-cover"
+          />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t.close}
+            className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#111315] bg-white text-[#111315] transition-colors hover:bg-[#F5F4F0]"
+          >
+            <X className="h-4 w-4" aria-hidden />
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 border-y border-[#E2E0D8] bg-[#F5F4F0] px-6 py-3 text-xs">
+          <span className="font-semibold text-[#065F46]">
+            {projectCategoryLabels[project.category][lang]}
+          </span>
+          <div className="flex flex-wrap gap-4 font-mono tabular-nums text-[#575D66]">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5" aria-hidden />
+              {project.location[lang]}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar className="h-3.5 w-3.5" aria-hidden />
+              {project.year}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5" aria-hidden />
+              {project.duration[lang]}
+            </span>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={t.close}
-          className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-brand-navy shadow-md transition-colors hover:bg-white"
-        >
-          <X className="h-4 w-4" aria-hidden />
-        </button>
 
         <div className="p-6 sm:p-8">
           <h3
             id="modal-title"
-            className="text-2xl font-bold text-brand-navy"
+            className="font-display text-2xl font-normal leading-snug text-[#111315] sm:text-3xl"
           >
             {project.title[lang]}
           </h3>
-          <p className="mt-2 text-base leading-relaxed text-brand-muted">
+          <p className="mt-3 text-sm leading-relaxed text-[#2F343A] sm:text-base">
             {project.summary[lang]}
           </p>
 
-          <div className="mt-5 flex flex-wrap gap-4 text-xs text-brand-muted">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5" aria-hidden />{" "}
-              {project.location[lang]}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5" aria-hidden /> {project.year}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5" aria-hidden />{" "}
-              {project.duration[lang]}
-            </span>
-          </div>
+          <dl className="mt-6 divide-y divide-[#E2E0D8] border-y border-[#111315]">
+            <DetailBlock label={t.challenge} body={project.challenge[lang]} />
+            <DetailBlock label={t.approach} body={project.approach[lang]} />
+            <DetailBlock label={t.outcome} body={project.outcome[lang]} highlight />
+          </dl>
 
-          <div className="mt-6 space-y-5">
-            <DetailBlock
-              label={t.challenge}
-              body={project.challenge[lang]}
-              tone="amber"
-            />
-            <DetailBlock
-              label={t.approach}
-              body={project.approach[lang]}
-              tone="blue"
-            />
-            <DetailBlock
-              label={t.outcome}
-              body={project.outcome[lang]}
-              tone="emerald"
-            />
-          </div>
-
-          <div className="mt-6 rounded-xl border border-brand-border bg-brand-light p-4">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-brand-blue">
-              <ListChecks className="h-3.5 w-3.5" aria-hidden /> {t.scope}
-            </p>
-            <ul className="mt-2 space-y-1">
+          <div className="mt-6 border border-[#E2E0D8] bg-[#FAF9F6] p-5">
+            <p className="text-xs font-semibold text-[#111315]">{t.scope}</p>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {project.scope[lang].map((item) => (
-                <li key={item} className="text-sm text-brand-muted">
-                  • {item}
+                <li
+                  key={item}
+                  className="flex items-start gap-2 text-sm text-[#2F343A]"
+                >
+                  <Check
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#065F46]"
+                    aria-hidden
+                  />
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
@@ -159,23 +144,24 @@ export function CompanyProfilePortfolioModal({
 function DetailBlock({
   label,
   body,
-  tone,
+  highlight = false,
 }: {
   label: string;
   body: string;
-  tone: "amber" | "blue" | "emerald";
+  highlight?: boolean;
 }) {
-  const toneClass = {
-    amber: "text-amber-800",
-    blue: "text-brand-navy",
-    emerald: "text-emerald-900",
-  }[tone];
   return (
-    <div>
-      <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue">
+    <div className="py-4">
+      <dt
+        className={
+          highlight
+            ? "text-xs font-semibold text-[#065F46]"
+            : "text-xs font-semibold text-[#111315]"
+        }
+      >
         {label}
-      </p>
-      <p className={`mt-1.5 text-sm leading-relaxed ${toneClass}`}>{body}</p>
+      </dt>
+      <dd className="mt-1.5 text-sm leading-relaxed text-[#2F343A]">{body}</dd>
     </div>
   );
 }

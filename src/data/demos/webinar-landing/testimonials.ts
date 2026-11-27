@@ -9,51 +9,51 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
-    name: { id: "Ibu Ratna", en: "Mrs. Ratna" },
-    role: { id: "Orang tua siswa SMA", en: "Parent of a high-school student" },
+    name: { id: "Hendra Wijaya", en: "Hendra Wijaya" },
+    role: { id: "Pemilik Agensi Properti · Jakarta", en: "Property Agency Owner · Jakarta" },
     quote: {
-      id: "Saya jadi lebih paham cara mendampingi anak memilih jalur skill. Sebelumnya selalu terasa berantem, sekarang lebih ringan karena ada kerangka diskusinya.",
-      en: "I understand better how to support my child's skill choices. Conversations used to feel tense; the framework makes them lighter.",
+      id: "Sebelumnya setiap agen baru butuh dua minggu hanya untuk memahami SOP follow-up. Dengan template Claude Projects dari sesi ini, dokumen SOP kami selesai dalam satu sore.",
+      en: "New agents used to spend two weeks just learning follow-up rules. Using the Claude Projects SOP flow from this session, our playbook was ready in one afternoon.",
     },
     outcome: {
-      id: "Komunikasi lebih ringan dengan anak",
-      en: "Easier communication with my child",
+      id: "Hemat 6 jam/minggu penyusunan SOP & briefing",
+      en: "Saved 6 hrs/week on SOPs & onboarding",
     },
   },
   {
-    name: { id: "Andika, 17 tahun", en: "Andika, 17" },
-    role: { id: "Siswa SMA kelas 12", en: "Grade 12 high-school student" },
+    name: { id: "Nadia Kusuma", en: "Nadia Kusuma" },
+    role: { id: "Marketing Lead · Klinik Kecantikan", en: "Marketing Lead · Aesthetic Clinic" },
     quote: {
-      id: "Bahasanya mudah dimengerti dan tidak menggurui. Saya jadi punya gambaran konkret mau mulai dari mana setelah lulus nanti.",
-      en: "Clear language without talking down. I have a concrete idea where to start after graduation.",
+      id: "Yang paling berguna adalah cara mengunci brand voice agar caption dan skrip balasan WhatsApp CS tidak terdengar seperti template AI pasaran.",
+      en: "The brand voice guardrails changed everything—our captions and WhatsApp customer replies stopped sounding like generic AI copy.",
     },
     outcome: {
-      id: "Punya target skill yang jelas",
-      en: "A clear skill target",
+      id: "Produksi konten 2 minggu selesai dalam 90 menit",
+      en: "2 weeks of content drafted in 90 minutes",
     },
   },
   {
-    name: { id: "Ibu Sumi", en: "Mrs. Sumi" },
-    role: { id: "Orang tua fresh graduate", en: "Parent of a recent graduate" },
+    name: { id: "Bima Pratama", en: "Bima Pratama" },
+    role: { id: "Operations Manager · Logistik B2B", en: "Operations Manager · B2B Logistics" },
     quote: {
-      id: "Anak saya yang baru lulus jadi lebih terbuka untuk diskusi soal rencana. Webinar ini beda dari yang lain karena membahas dari sisi orang tua juga.",
-      en: "My newly graduated child is more open about plans. This webinar stands out because it speaks to parents too.",
+      id: "Kami tidak jadi membeli 3 software CRM mahal karena pipeline pelacak lead di Google Sheets + skrip H+1/H+3 ternyata jauh lebih cepat dipakai tim admin.",
+      en: "We skipped buying three pricey CRM subscriptions because the Google Sheets lead tracker and H+1/H+3 scripts worked immediately for our admin team.",
     },
     outcome: {
-      id: "Diskusi keluarga lebih terbuka",
-      en: "More open family discussions",
+      id: "Zero biaya CRM tambahan, respons lead < 15 menit",
+      en: "Zero extra SaaS cost, < 15 min lead response",
     },
   },
   {
-    name: { id: "Riko, 22 tahun", en: "Riko, 22" },
-    role: { id: "Career switcher", en: "Career switcher" },
+    name: { id: "Sari Rahmawati", en: "Sari Rahmawati" },
+    role: { id: "Konsultan Pajak & Keuangan · Surabaya", en: "Tax & Finance Consultant · Surabaya" },
     quote: {
-      id: "Saya sudah kerja 2 tahun di bidang non-digital, tapi bingung mulai dari mana untuk switch ke digital. Roadmap 90 hari-nya sangat membantu untuk action plan.",
-      en: "Two years in a non-digital role—I did not know where to start switching. The 90-day roadmap became my action plan.",
+      id: "Alur riset calon klien sebelum meeting dan rangkuman notulen otomatis membuat saya bisa menangani lebih banyak klien korporat tanpa lembur.",
+      en: "The pre-call prospect research flow and automated meeting summaries let me handle more corporate retainers without working past midnight.",
     },
     outcome: {
-      id: "Action plan 90 hari siap dijalankan",
-      en: "A 90-day action plan ready to run",
+      id: "Persiapan proposal B2B turun dari 3 jam ke 20 menit",
+      en: "Proposal prep cut from 3 hrs to 20 minutes",
     },
   },
 ];

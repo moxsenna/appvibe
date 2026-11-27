@@ -3,57 +3,63 @@ import type { Localized } from "@/i18n/localized";
 export type Problem = {
   title: Localized<string>;
   description: Localized<string>;
+  metric: Localized<string>;
 };
 
 export const problems: Problem[] = [
   {
     title: {
-      id: "Terlalu banyak pilihan skill digital",
-      en: "Too many digital skill options",
+      id: "Tim sudah coba ChatGPT, tapi hasilnya tetap generik",
+      en: "Your team tried ChatGPT, yet outputs still sound generic",
     },
     description: {
-      id: "Anak (atau Anda) bingung menentukan dari mana mulai karena info tersebar di mana-mana.",
-      en: "Your child (or you) struggle to know where to start because information is scattered everywhere.",
+      id: "Tanpa struktur konteks bisnis dan guardrail gaya bahasa, AI hanya menghasilkan teks kaku yang justru memakan waktu edit ulang.",
+      en: "Without structured business context and tone guardrails, AI produces stiff drafts that take longer to rewrite than writing from scratch.",
     },
+    metric: { id: "Revisi 3× lebih lama", en: "3× slower editing" },
   },
   {
     title: {
-      id: "Informasi acara webinar tidak lengkap",
-      en: "Webinar listings lack clear detail",
+      id: "SOP & onboarding staf baru masih mengandalkan ingatan lisan",
+      en: "SOPs and staff onboarding still rely on verbal handoffs",
     },
     description: {
-      id: "Banyak webinar cuma jual tapi tidak jelas membahas apa, siapa pembicaranya, dan apa yang akan dibawa pulang.",
-      en: "Many webinars sell hype without stating the agenda, speakers, or concrete takeaways.",
+      id: "Setiap kali ada staf baru masuk atau pindah divisi, founder harus mengulang penjelasan yang sama berjam-jam.",
+      en: "Every time a new hire joins, founders repeat the same verbal walkthroughs for hours instead of handing over a living playbook.",
     },
+    metric: { id: "4–6 jam/minggu terbuang", en: "4–6 hrs/week lost" },
   },
   {
     title: {
-      id: "Takut salah pilih kursus atau bootcamp",
-      en: "Fear of choosing the wrong course or bootcamp",
+      id: "Follow-up lead di WhatsApp sering kelewat saat jam sibuk",
+      en: "WhatsApp lead follow-ups slip through during peak hours",
     },
     description: {
-      id: "Sudah bayar mahal tapi ternyata tidak sesuai, atau tidak menghasilkan portofolio yang relevan.",
-      en: "You paid a premium but the program did not fit—or failed to produce a relevant portfolio.",
+      id: "Calon klien yang sudah tanya harga tidak ter-tracking rapi, sehingga konversi bocor tanpa software CRM mahal.",
+      en: "Warm inquiries go cold because there is no lightweight tracking sheet or structured H+1/H+3 reply cadence.",
     },
+    metric: { id: "Konversi bocor", en: "Leaked pipeline" },
   },
   {
     title: {
-      id: "Anak tidak terbuka soal rencana masa depannya",
-      en: "Your child will not open up about future plans",
+      id: "Riset calon klien & penyusunan proposal B2B memakan setengah hari",
+      en: "Prospect research and B2B proposal prep eat half a workday",
     },
     description: {
-      id: "Orang tua sulit mengajak diskusi karena anak belum punya gambaran yang jelas.",
-      en: "Parents find it hard to start conversations when the child has no clear picture yet.",
+      id: "Menyiapkan brief meeting, merangkum transkrip panggilan, dan menyusun penawaran personal sering menumpuk sampai malam.",
+      en: "Pre-call research, meeting notes, and tailored proposal drafts pile up after hours when done manually.",
     },
+    metric: { id: "3 jam per proposal", en: "3 hrs per proposal" },
   },
   {
     title: {
-      id: "Tidak ada yang membahas dari sudut pandang orang tua",
-      en: "Little content speaks to parents",
+      id: "Takut langganan banyak AI tools tapi tidak terintegrasi ke alur kerja",
+      en: "Paying for multiple AI subscriptions that never stick in daily work",
     },
     description: {
-      id: "Banyak konten skill digital sasaran anak muda, tapi tidak ada yang membahas bagaimana orang tua bisa mendampingi dengan benar.",
-      en: "Most digital skills content targets youth, not how parents can guide without pushing.",
+      id: "Banyak tim membeli lisensi berbayar sebelum memetakan proses mana yang benar-benar layak diotomasi lebih dulu.",
+      en: "Teams buy tool seats before scoring which operational bottlenecks actually deliver measurable time savings.",
     },
+    metric: { id: "Biaya tool mubazir", en: "Wasted SaaS spend" },
   },
 ];

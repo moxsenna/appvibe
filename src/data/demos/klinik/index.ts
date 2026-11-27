@@ -26,8 +26,8 @@ Could you share availability and how to book?`,
 
 export const klinik = {
   ...NATURACARE_CLINIC,
-  primaryColor: "#0F9F8F",
-  accentColor: "#06B6D4",
+  primaryColor: "#9B2C3B",
+  accentColor: "#E6EFE9",
   whatsappPrefill: klinikWhatsappPrefill,
 };
 

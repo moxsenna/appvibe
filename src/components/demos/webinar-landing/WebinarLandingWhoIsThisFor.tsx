@@ -1,8 +1,7 @@
-import { User } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { whoIsThisFor } from "@/data/demos/webinar-landing/whoIsThisFor";
 import { webinarLandingCopy } from "@/data/demos/webinar-landing/copy";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
 import { useLang } from "@/i18n/use-lang";
 
 export function WebinarLandingWhoIsThisFor() {
@@ -10,35 +9,38 @@ export function WebinarLandingWhoIsThisFor() {
   const copy = webinarLandingCopy.whoIsThisFor;
 
   return (
-    <section className="section-padding bg-white">
+    <section className="border-b border-[#27272A] bg-[#121216] py-16 sm:py-20">
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-violet">
-            {copy.eyebrow[lang]}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">
+        <div className="max-w-3xl">
+          <h2 className="sp-display text-2xl font-bold leading-tight text-[#FAFAFA] sm:text-3xl lg:text-4xl text-balance">
             {copy.title[lang]}
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {whoIsThisFor.map((persona, idx) => (
-            <Card key={persona.title[lang]} hover className="flex gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] bg-[#4C1D95] text-white">
-                <User className="h-5 w-5" aria-hidden />
-              </span>
+        <div className="mt-10 grid gap-px border border-[#27272A] bg-[#27272A] sm:grid-cols-2">
+          {whoIsThisFor.map((persona) => (
+            <article
+              key={persona.title[lang]}
+              className="flex flex-col justify-between bg-[#09090B] p-6 transition-colors hover:bg-[#121216] sm:p-7"
+            >
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-brand-violet">
-                  {copy.personaLabel[lang]} {String(idx + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-1.5 text-base font-semibold text-brand-navy">
+                <h3 className="sp-display text-lg font-bold leading-snug text-[#FAFAFA]">
                   {persona.title[lang]}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-muted">
+                <p className="mt-3 max-w-[54ch] text-sm leading-relaxed text-[#A1A1AA]">
                   {persona.description[lang]}
                 </p>
               </div>
-            </Card>
+              <div className="mt-6 flex items-center justify-between border-t border-[#27272A] pt-3 text-xs">
+                <span className="font-medium text-[#BEF264]">
+                  {persona.focus[lang]}
+                </span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 text-[#A1A1AA]"
+                  aria-hidden
+                />
+              </div>
+            </article>
           ))}
         </div>
       </Container>

@@ -3,102 +3,1570 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Landing page demo perumahan dan properti premium." />
-  <title>Nusa Grove Residences — Demo AppVibe Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Nusa Grove Residences — Hunian arsitektural tropis modern di Sentul Selatan dengan Marketing Gallery di Jakarta Selatan. Tipe Azure, Terra, dan Grove Duo." />
+  <title>Nusa Grove Residences — Hunian Arsitektural Sentul Selatan &amp; Jakarta Selatan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --travertine: #F5F2EB;
+      --stone: #EAE4D7;
+      --paper: #FCFBF8;
+      --forest: #1E3024;
+      --forest-deep: #142219;
+      --forest-tint: #E2E9E3;
+      --brass-decor: #9A722E;
+      --brass-ink: #6D4E19;
+      --brass-tint: #F2E9D5;
+      --ink: #1B241D;
+      --ink-muted: #454E46;
+      --border: #D6CEC0;
+      --border-strong: #B9AF9E;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+      --shadow-soft: 0 18px 42px rgba(20, 34, 25, 0.08);
+      --radius: 14px;
+      --container: 1240px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--forest) var(--stone);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--travertine);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    ::selection { background: var(--forest); color: var(--travertine); }
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: var(--stone); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--forest); }
+    :focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* Architectural Left-Brand + Right-Nav Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 242, 235, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 78px;
+    }
+    .arch-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .arch-monogram {
+      width: 42px;
+      height: 42px;
+      background: var(--forest);
+      color: var(--travertine);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .arch-brand-text strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--forest);
+    }
+    .arch-brand-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .nav-inline {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-link {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--ink-muted);
+      padding: 10px 13px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--forest); }
+    .nav-link[aria-current="page"] {
+      color: var(--forest);
+      border-bottom-color: var(--brass-decor);
+    }
+    .nav-cta {
+      margin-left: 10px;
+      background: var(--forest);
+      color: var(--travertine);
+      border: 1px solid var(--forest);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease;
+    }
+    .nav-cta:hover { background: var(--forest-deep); }
+
+    .mobile-toggle {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      color: var(--forest);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Mobile Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 34, 25, 0.5);
+      z-index: 60;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(340px, 88vw);
+      background: var(--travertine);
+      z-index: 70;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-left: 1px solid var(--border);
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+    }
+    .mobile-drawer.open { transform: translateX(0); visibility: visible; }
+    .drawer-item {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .drawer-item[aria-current="page"] {
+      background: var(--forest);
+      color: var(--travertine);
+    }
+
+    /* Views */
+    .view-panel { display: none; padding-bottom: 68px; }
+    .view-panel.active { display: block; }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      margin: 0;
+      color: var(--forest-deep);
+      letter-spacing: -0.015em;
+    }
+    .hero-title {
+      font-size: clamp(2.65rem, 5.2vw, 4.7rem);
+      line-height: 1.01;
+      text-wrap: balance;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--brass-ink);
+    }
+    .page-title {
+      font-size: clamp(2.15rem, 3.6vw, 3.2rem);
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+    .lead-copy {
+      font-size: 16.5px;
+      color: var(--ink-muted);
+      max-width: 62ch;
+      margin: 12px 0 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-forest { background: var(--forest); color: var(--travertine); border-color: var(--forest); }
+    .btn-forest:hover { background: var(--forest-deep); }
+    .btn-outline { background: var(--paper); color: var(--forest); border-color: var(--border-strong); }
+    .btn-outline:hover { border-color: var(--forest); background: var(--stone); }
+    .btn-brass { background: var(--brass-tint); color: #4A330B; border-color: var(--brass-decor); }
+    .btn-brass:hover { background: #E9DAB9; }
+
+    /* Kawasan Hero */
+    .kawasan-hero {
+      padding: 40px 0 0;
+    }
+    .hero-top-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .hero-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--forest-deep);
+      box-shadow: var(--shadow-soft);
+    }
+    .hero-frame-img {
+      aspect-ratio: 16 / 8;
+      width: 100%;
+      overflow: hidden;
+    }
+    .hero-frame-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-spec-bar {
+      background: var(--forest);
+      color: var(--travertine);
+      padding: 20px 26px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .spec-cell span {
+      display: block;
+      font-size: 12px;
+      color: #C8D4C9;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .spec-cell strong {
+      display: block;
+      font-size: 17px;
+      color: var(--travertine);
+      margin-top: 3px;
+    }
+
+    /* Editorial Masterplan Pillars */
+    .masterplan-band {
+      margin-top: 56px;
+      padding: 54px 0;
+      background: var(--stone);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .split-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .gallery-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .gallery-tile {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 5;
+      background: var(--paper);
+    }
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .data-ledger {
+      margin-top: 22px;
+      border-top: 1px solid var(--border-strong);
+    }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 14.5px;
+    }
+    .ledger-row strong { color: var(--forest); }
+    .ledger-row span { color: var(--ink-muted); }
+
+    /* Unit Preview Cards on Kawasan */
+    .units-preview-band { padding: 58px 0 12px; }
+    .unit-cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 28px;
+    }
+    .unit-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .unit-card:hover { transform: translateY(-2px); border-color: var(--forest); }
+    .unit-img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--stone);
+    }
+    .unit-img img { width: 100%; height: 100%; object-fit: cover; }
+    .unit-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .unit-body h3 { font-size: 29px; line-height: 1.1; }
+    .unit-specs-mini {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .unit-specs-mini span { display: block; color: var(--ink-muted); }
+    .unit-specs-mini strong { color: var(--ink); }
+
+    /* View Header */
+    .view-banner {
+      background: var(--forest);
+      color: var(--travertine);
+      padding: 40px 0 34px;
+    }
+    .view-banner h1 { color: var(--travertine); }
+    .view-banner p { color: #D4DFD5; margin: 10px 0 0; max-width: 64ch; }
+
+    /* Tipe Unit & Denah Interactive View */
+    .scheme-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 28px 0 22px;
+      padding: 16px 20px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .scheme-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .scheme-pill {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--travertine);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .scheme-pill[aria-pressed="true"] {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--travertine);
+    }
+
+    .unit-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 26px;
+      margin-bottom: 36px;
+    }
+    .unit-feature-panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .floorplan-box {
+      background: var(--forest-deep);
+      color: var(--travertine);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .floorplan-svg-wrap {
+      background: rgba(245, 242, 235, 0.06);
+      border: 1px solid rgba(245, 242, 235, 0.2);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .compare-wrap {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      overflow-x: auto;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 14px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .compare-table th {
+      background: var(--stone);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Simulasi KPR */
+    .kpr-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 26px;
+      margin-top: 28px;
+      align-items: start;
+    }
+    .kpr-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .field-stack { display: flex; flex-direction: column; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--forest); }
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--travertine);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 14.5px;
+    }
+    .range-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+    .kpr-hero-output {
+      background: var(--forest);
+      color: var(--travertine);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .kpr-hero-output span { display: block; font-size: 13px; color: #C8D4C9; }
+    .kpr-hero-output strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 42px;
+      line-height: 1.08;
+      margin-top: 4px;
+    }
+    .kpr-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .kpr-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Fasilitas & Progres */
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .facility-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .facility-card h3 { font-size: 27px; margin-bottom: 6px; }
+    .progress-list {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .progress-row {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .progress-track {
+      height: 10px;
+      background: var(--stone);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--forest);
+      border-radius: 999px;
+    }
+
+    /* Viewing Scheduler */
+    .viewing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 26px;
+      margin-top: 28px;
+      align-items: start;
+    }
+    .pass-card {
+      background: var(--forest);
+      color: var(--travertine);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .pass-card h2 { color: var(--travertine); font-size: 30px; }
+    .pass-ledger {
+      margin: 18px 0;
+      border-top: 1px solid rgba(245, 242, 235, 0.2);
+    }
+    .pass-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(245, 242, 235, 0.16);
+      font-size: 14px;
+    }
+    .pass-row span { color: #C8D4C9; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--forest-deep);
+      color: var(--travertine);
+      padding: 50px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(245, 242, 235, 0.15);
+    }
+    .footer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: #D2DDD3;
+    }
+    .footer-list button {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: #D2DDD3;
+      cursor: pointer;
+      text-align: left;
+    }
+    .footer-list button:hover { color: var(--travertine); text-decoration: underline; }
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: #BDCABB;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--forest-deep);
+      color: var(--travertine);
+      border: 1px solid var(--brass-decor);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      z-index: 80;
+      display: none;
+      box-shadow: var(--shadow-soft);
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1020px) {
+      .hero-top-split, .split-showcase, .unit-detail-grid, .kpr-grid, .viewing-grid {
+        grid-template-columns: 1fr;
+      }
+      .unit-cards-3, .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-spec-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .nav-inline { display: none; }
+      .mobile-toggle { display: inline-flex; }
+    }
+    @media (max-width: 620px) {
+      .container { padding-inline: 16px; }
+      .unit-cards-3, .facility-grid, .footer-grid, .hero-spec-bar, .gallery-duo {
+        grid-template-columns: 1fr;
+      }
+      .ledger-row { grid-template-columns: 1fr; gap: 4px; }
+      .hero-frame-img { aspect-ratio: 4 / 3; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
-<body class="theme-property">
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-bar">
+      <button type="button" class="arch-brand" data-view="kawasan" aria-label="Nusa Grove Residences Beranda">
+        <span class="arch-monogram" aria-hidden="true">NG</span>
+        <span class="arch-brand-text">
+          <strong>Nusa Grove Residences</strong>
+          <span>Sentul Selatan · Jakarta Selatan</span>
+        </span>
+      </button>
 
-<div class="dark-shell">
-<header class="site-nav container">
-  <a class="brand" href="index.html">NUSA GROVE<span>RESIDENCES · JATINANGOR</span></a>
-  <nav class="nav-links"><a href="#unit">Tipe Unit</a><a href="#galeri">Galeri</a><a href="#testimoni">Testimoni</a><a href="#faq">FAQ</a><a href="#contact">Kontak</a></nav>
-  <button class="nav-cta demo-action" data-message="Jadwal private viewing dipilih">Private viewing</button>
-</header>
-<main>
-<section class="hero container hero-dark">
- <div class="hero-copy"><span class="eyebrow">A QUIETER WAY TO COME HOME</span><h1>Rumah yang memberi ruang untuk hidup lebih utuh.</h1><p>Koleksi rumah urban tropis dengan taman, cahaya alami, dan lingkungan yang dibuat untuk tumbuh bersama keluarga.</p><div class="hero-actions"><button class="button demo-action" data-message="Jadwal private viewing dipilih">Minta e-brochure</button><a class="ghost-button" href="#services">Lihat tipe unit</a></div></div>
- <div class="dark-visual property-art"><img src="/images/demo/nusa-grove-residences-exterior.webp" alt="Nusa Grove Residences Cluster Exterior" class="property-hero-img" loading="eager" /><div class="visual-label"><span>LIMITED RELEASE</span><b>18 UNIT</b></div></div>
-</section></main></div>
-<section class="metric-band warm"><div class="container metric-grid"><div class="metric"><b>120–180 m²</b><span>Luas bangunan yang terasa lega.</span></div><div class="metric"><b>3–4 BR</b><span>Untuk keluarga hari ini dan nanti.</span></div><div class="metric"><b>8 menit</b><span>Ke akses tol dan pusat aktivitas.</span></div><div class="metric"><b>24/7</b><span>Keamanan dan lingkungan terjaga.</span></div></div></section>
-<section id="services" class="container section feature-section"><div class="section-heading"><div><span class="eyebrow">DESIGNED FOR DAILY LIVING</span><h2>Ruang yang tidak hanya indah di gambar.</h2></div><p>Setiap sudut mendukung cara tinggal yang terang, sederhana, dan dekat dengan elemen alami.</p></div><div class="feature-grid"><article class="feature-card"><div class="feature-img-box"><img src="/images/demo/nusa-grove-residences-courtyard.webp" alt="The courtyard" loading="lazy" /></div><div class="feature-card-body"><span class="card-number">01</span><h3>The courtyard</h3><p>Ruang tengah yang menyambung ke taman pribadi.</p><span class="card-arrow">↗</span></div></article><article class="feature-card"><div class="feature-img-box"><img src="/images/demo/nusa-grove-residences-interior.webp" alt="Warm materials" loading="lazy" /></div><div class="feature-card-body"><span class="card-number">02</span><h3>Warm materials</h3><p>Palet alami untuk rumah yang terasa menenangkan.</p><span class="card-arrow">↗</span></div></article><article class="feature-card"><div class="feature-img-box"><img src="/images/portfolio/nusa-grove-residences.webp" alt="Open light" loading="lazy" /></div><div class="feature-card-body"><span class="card-number">03</span><h3>Open light</h3><p>Bukaan besar untuk ritme pagi yang lebih baik.</p><span class="card-arrow">↗</span></div></article></div></section>
-<section id="contact" class="container closing-card dark-close"><div><span class="eyebrow">PRIVATE VIEWING</span><h2>Kunjungi lokasi. Rasakan ukurannya secara langsung.</h2><p>Tim kami akan memandu private viewing, pilihan tipe unit, dan simulasi pembayaran awal.</p></div><button class="button demo-action" data-message="Jadwal private viewing dipilih">Atur jadwal survei →</button></section>
-<section id="unit" class="x-section">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">PILIH TIPE UNIT</span><h2>Tiga tipe, satu standar kenyamanan.</h2><p>Semua unit menggunakan material alami, pencahayaan silang, dan orientasi taman.</p></div>
-<div class="x-grid c3">
-<article class="x-card x-reveal"><h3>Azure</h3><span style="font:500 11px 'DM Mono',monospace;color:var(--muted,#5f6b7c)">120 m² · 2 KAMAR · LT 1</span><p>Untuk pasangan muda yang memulai — taman belakang dan dapur terbuka.</p><b style="font-size:20px;letter-spacing:-.04em;color:var(--accent,#1f6eff)">Rp985 juta</b></article>
-<article class="x-card x-price hot x-reveal x-d1"><span class="x-tag">Terlaris</span><h3>Terra</h3><span style="font:500 11px 'DM Mono',monospace;color:var(--muted,#5f6b7c)">150 m² · 3 KAMAR · LT 2</span><p>Rumah keluarga dengan courtyard tengah dan ruang kerja menghadap taman.</p><b style="font-size:20px;letter-spacing:-.04em;color:var(--accent,#1f6eff)">Rp1,25 M</b></article>
-<article class="x-card x-reveal x-d2"><h3>Grove Duo</h3><span style="font:500 11px 'DM Mono',monospace;color:var(--muted,#5f6b7c)">180 m² · 4 KAMAR · LT 2</span><p>Untuk keluarga besar — dua area santai, carport dua mobil, taman pribadi.</p><b style="font-size:20px;letter-spacing:-.04em;color:var(--accent,#1f6eff)">Rp1,48 M</b></article>
-</div>
-</div>
-</section>
-<section id="tentang" class="x-section tint">
-<div class="x-wrap x-split">
-<div class="x-reveal">
-<span class="eyebrow">BELI DENGAN TENANG</span>
-<h2 style="margin:14px 0;font-size:clamp(30px,4vw,40px);letter-spacing:-.06em;line-height:1.06;color:var(--ink)">Legalitas rapi, proses transparan.</h2>
-<ul class="x-check">
-<li>Sertifikat SHM atas nama pembeli — bukan gabungan.</li>
-<li>PBG lengkap dan serah terima sesuai timeline kontrak.</li>
-<li>Skema pembayaran jelas: booking fee Rp15 juta, DP bertahap 12 bulan.</li>
-<li>Pengembang lokal berpengalaman sejak 2014 di Jatinangor.</li>
-</ul>
-</div>
-<div class="x-panel x-reveal x-d1">
-<figure><b class="stat">18</b><figcaption>Total unit rilis pertama — lingkungan tetap eksklusif.</figcaption></figure>
-<figure><b class="stat">12</b><figcaption>Unit sudah terjual hingga pekan ini.</figcaption></figure>
-<figure><b class="stat">8 mnt</b><figcaption>Ke akses tol dan pusat aktivitas.</figcaption></figure>
-<figure><b class="stat">Q3 2027</b><figcaption>Estimasi serah terima kunci.</figcaption></figure>
-</div>
-</div>
-</section>
-<section id="testimoni" class="x-section">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">KATA PENGHUNI</span><h2>Keluarga yang sudah lebih dulu menempati.</h2><p>Dari pembeli fase awal yang kini sudah merapikan rumahnya.</p></div>
-<div class="x-grid c3">
-<article class="x-tcard x-reveal"><span class="x-stars">★★★★★</span><blockquote>“Yang bikin yakin bukan brosurnya, tapi waktu survei — kami bisa lihat langsung material, sirkulasi udara, dan suasananya sore hari.”</blockquote><div class="x-who"><span class="x-avatar">AH</span><div><b>Aditya & Hana</b><span>Pemilik unit Terra</span></div></div></article>
-<article class="x-tcard x-reveal x-d1"><span class="x-stars">★★★★★</span><blockquote>“Proses KPR-nya dibantu dari awal sampai akad. Bank rekanannya banyak, jadi bisa bandingkan bunga tanpa bolak-balik ke kantor cabang.”</blockquote><div class="x-who"><span class="x-avatar">RW</span><div><b>Rina Wijaya</b><span>Pemilik unit Azure</span></div></div></article>
-<article class="x-tcard x-reveal x-d2"><span class="x-stars">★★★★☆</span><blockquote>“Lingkungannya benar-benar tenang. Anak-anak bisa main di courtyard dan kami nggak khawatir soal keamanan, ada patroli 24 jam.”</blockquote><div class="x-who"><span class="x-avatar">BS</span><div><b>Keluarga Santoso</b><span>Pemilik unit Grove Duo</span></div></div></article>
-</div>
-</div>
-</section>
-<section id="galeri" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">GALERI PROYEK</span><h2>Lihat langsung, bukan cuma brosur.</h2><p>Fasad, interior, dan courtyard dari unit yang sudah dan sedang dibangun.</p></div>
-<div class="x-gallery">
-<figure class="x-reveal"><img src="/images/demo/nusa-grove-residences-exterior.webp" alt="Fasad rumah Nusa Grove" loading="lazy"><figcaption>Fasad tipe Terra — material alami, bukaan lebar.</figcaption></figure>
-<figure class="x-reveal x-d1"><img src="/images/demo/nusa-grove-residences-interior.webp" alt="Interior rumah" loading="lazy"><figcaption>Interior — cahaya silang dan palet hangat.</figcaption></figure>
-<figure class="x-reveal x-d2"><img src="/images/demo/nusa-grove-residences-courtyard.webp" alt="Courtyard" loading="lazy"><figcaption>Courtyard tengah — ruang main keluarga.</figcaption></figure>
-</div>
-</div>
-</section>
-<section id="faq" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head center x-reveal"><span class="eyebrow">PERTANYAAN UMUM</span><h2>Sebelum survei, ini yang biasa ditanyakan.</h2></div>
-<div class="x-faq" data-single>
-<div class="x-item"><button class="x-faq-q" type="button">Berapa booking fee dan bisa dikembalikan?<i>+</i></button><div class="x-faq-a"><div><p>Booking fee Rp15 juta dan bersifat refundable dalam 14 hari pertama bila Anda membatalkan sebelum penandatanganan PPJB.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Bank mana saja yang jadi rekanan KPR?<i>+</i></button><div class="x-faq-a"><div><p>Kami bekerja dengan 6 bank nasional. Tim marketing membantu simulasi cicilan dan mengurus dokumen hingga akad — tanpa biaya tambahan.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Berapa DP minimal?<i>+</i></button><div class="x-faq-a"><div><p>DP mulai 10% dan bisa dicicil bertahap sampai 12 bulan selama masa konstruksi berjalan.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Ada biaya bulanan apa setelah menempati?<i>+</i></button><div class="x-faq-a"><div><p>IPL mencakup keamanan 24 jam, kebersihan area umum, dan perawatan taman. Besarannya disepakati transparan di awal dan tidak ada biaya tersembunyi lain.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Kapan kunci diserahkan?<i>+</i></button><div class="x-faq-a"><div><p>Estimasi serah terima Q3 2027 untuk rilis pertama, dengan progres konstruksi dilaporkan berkala lewat grup pembeli.</p></div></div></div>
-</div>
-</div>
-</section>
-<footer class="x-footer">
-<div class="x-wrap">
-<div><a class="brand" href="#">NUSA GROVE<span>RESIDENCES · JATINANGOR</span></a><p class="x-desc">Koleksi rumah urban tropis dengan taman pribadi — dibangun oleh pengembang lokal sejak 2014.</p></div>
-<div><h4>Navigasi</h4><ul><li><a href="#unit">Tipe unit</a></li><li><a href="#tentang">Legalitas & skema</a></li><li><a href="#testimoni">Testimoni</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-<div><h4>Kantor Pemasaran</h4><ul><li>Senin–Sabtu · 08.00–17.00</li><li>Minggu · 09.00–14.00</li><li>Survei lokasi by appointment</li></ul></div>
-<div><h4>Kontak</h4><ul><li><b>Alamat</b>Jl. Riau No. 8, Jatinangor, Sumedang</li><li><b>WhatsApp</b>0811-2350-889</li><li><b>Email</b>sales@nusagrove.id</li></ul></div>
-</div>
-<div class="x-bottom"><div class="x-wrap"><p>© 2026 Nusa Grove Residences. All rights reserved.</p><p class="byline">Website by AppVibe Studio</p></div></div>
-</footer>
-<button class="x-fab demo-action" data-message="Demo chat WhatsApp sales dipilih" aria-label="Chat via WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M16 .8C7.6.8.8 7.6.8 16c0 2.7.7 5.3 2 7.6L.8 31.2l7.8-2c2.2 1.2 4.7 1.9 7.4 1.9 8.4 0 15.2-6.8 15.2-15.2S24.4.8 16 .8zm0 27.6c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.3 12.3 0 0 1 3.7 16C3.7 9.2 9.2 3.7 16 3.7S28.3 9.2 28.3 16 22.8 28.4 16 28.4zm6.2-9.2c-.3-.2-2-1-2.3-1.1-.3-.1-.6-.2-.8.1-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1a11.5 11.5 0 0 1-5.7-5c-.4-.8.4-.7 1.1-2.2.1-.2.1-.4 0-.6l-1.2-2.9c-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.9 1.6 4.1c.2.3 2.8 4.4 6.9 6.1 2.6 1.1 3.6 1.2 4.9 1 .8-.1 2.5-1 2.8-2 .4-1 .4-1.8.3-2z"/></svg></button>
+      <nav class="nav-inline" aria-label="Navigasi utama">
+        <button type="button" class="nav-link" data-view="kawasan" aria-current="page">Kawasan</button>
+        <button type="button" class="nav-link" data-view="unit">Tipe Unit &amp; Denah</button>
+        <button type="button" class="nav-link" data-view="kpr">Simulasi KPR</button>
+        <button type="button" class="nav-link" data-view="fasilitas">Fasilitas &amp; Progres</button>
+        <button type="button" class="nav-link" data-view="survei">Jadwal Survei</button>
+        <button type="button" class="nav-cta" data-view="survei">Private Viewing</button>
+      </nav>
 
-<script src="script.js"></script>
+      <button type="button" class="mobile-toggle" id="drawer-open" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Navigasi seluler" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border);">
+      <strong style="font-family:var(--font-display);font-size:24px;color:var(--forest);">Nusa Grove</strong>
+      <button type="button" id="drawer-close" aria-label="Tutup menu" style="background:var(--stone);border:1px solid var(--border);border-radius:8px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <button type="button" class="drawer-item" data-view="kawasan" aria-current="page">Kawasan</button>
+    <button type="button" class="drawer-item" data-view="unit">Tipe Unit &amp; Denah</button>
+    <button type="button" class="drawer-item" data-view="kpr">Simulasi KPR</button>
+    <button type="button" class="drawer-item" data-view="fasilitas">Fasilitas &amp; Progres</button>
+    <button type="button" class="drawer-item" data-view="survei">Jadwal Survei</button>
+    <div style="margin-top:auto;font-size:13px;color:var(--ink-muted);padding-top:16px;border-top:1px solid var(--border);">
+      Site: Jl. Bukit Golf Hijau Kav. 12, Sentul Selatan<br />
+      Gallery: Jl. Gunawarman No. 68, Jakarta Selatan
+    </div>
+  </aside>
+
+  <main>
+    <!-- VIEW 1: KAWASAN -->
+    <section class="view-panel active" id="view-kawasan" aria-labelledby="kawasan-title">
+      <div class="kawasan-hero">
+        <div class="container">
+          <div class="hero-top-split">
+            <div>
+              <h1 class="hero-title" id="kawasan-title">Hunian batu alam dan <em>kanopi hutan</em> di tepi perbukitan Sentul.</h1>
+            </div>
+            <div>
+              <p class="lead-copy" style="margin-top:0;">
+                Dikembangkan di atas lahan berkontur seluas 8,4 hektare di Sentul Selatan dengan Marketing Gallery di Kebayoran Baru, Jakarta Selatan. Dirancang untuk keluarga yang menginginkan sirkulasi udara silang, halaman privat, dan jarak tempuh 35 menit menuju Sudirman.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
+                <button type="button" class="btn btn-forest" data-view="unit">Bandingkan Tipe Unit</button>
+                <button type="button" class="btn btn-outline" data-view="kpr">Hitung Simulasi KPR</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-frame">
+            <div class="hero-frame-img">
+              <img src="/images/demo/nusa-grove-residences-exterior.webp" alt="Fasad eksterior rumah batu travertine Nusa Grove Residences di Sentul Selatan" />
+            </div>
+            <div class="hero-spec-bar tabular">
+              <div class="spec-cell">
+                <span>Lokasi Site</span>
+                <strong>Sentul Selatan, Bogor</strong>
+              </div>
+              <div class="spec-cell">
+                <span>Rasio Ruang Hijau</span>
+                <strong>62% Lanskap &amp; Taman</strong>
+              </div>
+              <div class="spec-cell">
+                <span>Kisaran Harga Mulai</span>
+                <strong>Rp 2,12 Miliar</strong>
+              </div>
+              <div class="spec-cell">
+                <span>Legalitas Sertifikat</span>
+                <strong>SHM &amp; IMB Pecah Unit</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="masterplan-band">
+        <div class="container split-showcase">
+          <div class="gallery-duo">
+            <div class="gallery-tile">
+              <img src="/images/demo/nusa-grove-residences-interior.webp" alt="Ruang keluarga berplafon tinggi dan pencahayaan alami di Nusa Grove" />
+            </div>
+            <div class="gallery-tile" style="margin-top:26px;">
+              <img src="/images/demo/nusa-grove-residences-courtyard.webp" alt="Inner courtyard pribadi dengan kolam refleksi dan pohon kamboja" />
+            </div>
+          </div>
+
+          <div>
+            <h2 class="page-title">Arsitektur yang Bekerja Bersama Iklim Tropis</h2>
+            <p class="lead-copy">Setiap unit mengadopsi atap tritisan lebar 1,8 meter, dinding batu andesit lokal yang menyerap panas siang hari, serta courtyard tengah untuk menurunkan suhu ruang 3°C secara alami.</p>
+            <div class="data-ledger tabular">
+              <div class="ledger-row">
+                <strong>Aksesibilitas</strong>
+                <span>6 menit ke Gerbang Tol Sentul Selatan · 14 menit ke LRT Harjamukti via Jagorawi.</span>
+              </div>
+              <div class="ledger-row">
+                <strong>Utilitas Kawasan</strong>
+                <span>100% kabel listrik &amp; fiber optik bawah tanah, pipa PDAM + WTP mandiri, drainase tertutup.</span>
+              </div>
+              <div class="ledger-row">
+                <strong>Sales Gallery Jaksel</strong>
+                <span>Jl. Gunawarman No. 68, Kebayoran Baru — tersedia maket skala 1:100 dan sampel material batu &amp; kayu.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="units-preview-band">
+        <div class="container">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
+            <div>
+              <h2 class="page-title">Tiga Koleksi Kediaman</h2>
+              <p class="lead-copy">Total hanya 86 unit di seluruh kawasan untuk menjaga ketenangan penghuni dan kepadatan rendah.</p>
+            </div>
+            <button type="button" class="btn btn-outline" data-view="unit">Lihat Denah &amp; Skema Bayar</button>
+          </div>
+          <div class="unit-cards-3" id="home-unit-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TIPE UNIT & DENAH -->
+    <section class="view-panel" id="view-unit" aria-labelledby="unit-title">
+      <div class="view-banner">
+        <div class="container">
+          <h1 class="page-title" id="unit-title">Tipe Unit, Denah Lantai &amp; Skema Pembayaran</h1>
+          <p>Pilih skema pembayaran untuk melihat harga efektif, booking fee, dan cicilan bertahap masing-masing tipe unit.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="scheme-bar">
+          <div>
+            <strong style="display:block;color:var(--forest);">Skema Pembayaran</strong>
+            <span style="font-size:13px;color:var(--ink-muted);">Perbandingan langsung harga unit dan jadwal termin developer</span>
+          </div>
+          <div class="scheme-pills" role="group" aria-label="Pilih skema pembayaran">
+            <button type="button" class="scheme-pill" data-scheme="cash" aria-pressed="true">Tunai Keras (Diskon 6%)</button>
+            <button type="button" class="scheme-pill" data-scheme="installment" aria-pressed="false">Tunai Bertahap 24x</button>
+            <button type="button" class="scheme-pill" data-scheme="kpr" aria-pressed="false">KPR Bank Rekanan</button>
+          </div>
+        </div>
+
+        <div class="unit-cards-3" id="unit-catalog-cards" style="margin-top:0;margin-bottom:34px;"></div>
+
+        <div class="unit-detail-grid">
+          <div class="unit-feature-panel" id="selected-unit-panel"></div>
+
+          <div class="floorplan-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <h2 style="color:var(--travertine);font-size:28px;" id="fp-title">Skema Denah Tipe Azure</h2>
+                <span style="font-size:13px;color:#C8D4C9;" id="fp-sub">Klik tombol lantai untuk meninjau zonasi ruang</span>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="scheme-pill" id="fp-l1" aria-pressed="true">Lantai 1</button>
+                <button type="button" class="scheme-pill" id="fp-l2" aria-pressed="false">Lantai 2</button>
+              </div>
+            </div>
+            <div class="floorplan-svg-wrap" id="floorplan-svg"></div>
+            <div style="font-size:13.5px;color:#D4DFD5;" id="fp-notes"></div>
+          </div>
+        </div>
+
+        <div class="compare-wrap">
+          <h2 style="font-size:28px;margin-bottom:14px;">Tabel Perbandingan Spesifikasi Unit</h2>
+          <table class="compare-table tabular">
+            <thead>
+              <tr>
+                <th>Spesifikasi</th>
+                <th>Tipe Grove Duo</th>
+                <th>Tipe Terra</th>
+                <th>Tipe Azure</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Luas Tanah / Bangunan</strong></td><td>98 m² / 116 m²</td><td>120 m² / 148 m²</td><td>160 m² / 210 m²</td></tr>
+              <tr><td><strong>Kamar Tidur</strong></td><td>3 KT</td><td>3 + 1 KT</td><td>4 + 1 KT</td></tr>
+              <tr><td><strong>Kamar Mandi</strong></td><td>2 + 1 KM</td><td>3 + 1 KM</td><td>4 + 1 KM</td></tr>
+              <tr><td><strong>Carport &amp; EV Ready</strong></td><td>2 Mobil (7,4 kW Outlet)</td><td>2 Mobil (7,4 kW Outlet)</td><td>2 Mobil + Kanopi Kaca</td></tr>
+              <tr><td><strong>Inner Courtyard</strong></td><td>Taman Belakang 14 m²</td><td>Courtyard Tengah 18 m²</td><td>Courtyard + Plunge Pool</td></tr>
+              <tr><td><strong>Daya Listrik / Air</strong></td><td>3.500 VA / PDAM</td><td>4.400 VA / PDAM</td><td>5.500 VA / PDAM + Solar Water</td></tr>
+              <tr><td><strong>Harga KPR Standar</strong></td><td>Rp 2.255.000.000</td><td>Rp 2.850.000.000</td><td>Rp 4.095.000.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SIMULASI KPR -->
+    <section class="view-panel" id="view-kpr" aria-labelledby="kpr-title">
+      <div class="view-banner">
+        <div class="container">
+          <h1 class="page-title" id="kpr-title">Simulasi Angsuran KPR &amp; Biaya Akad</h1>
+          <p>Hitung estimasi cicilan bulanan dengan suku bunga fixed bank rekanan Nusa Grove (BCA, Mandiri, CIMB Niaga Syariah).</p>
+        </div>
+      </div>
+
+      <div class="container kpr-grid">
+        <div class="kpr-card field-stack">
+          <h2 style="font-size:28px;">Parameter Pembiayaan</h2>
+
+          <div class="field">
+            <label for="kpr-unit">Pilih Tipe Unit</label>
+            <select id="kpr-unit" class="select">
+              <option value="2255000000">Tipe Grove Duo — Harga KPR Rp 2.255.000.000</option>
+              <option value="2850000000" selected>Tipe Terra — Harga KPR Rp 2.850.000.000</option>
+              <option value="4095000000">Tipe Azure — Harga KPR Rp 4.095.000.000</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="range-head">
+              <label for="kpr-dp">Uang Muka (DP)</label>
+              <span class="tabular" id="kpr-dp-label" style="color:var(--forest);">20%</span>
+            </div>
+            <input id="kpr-dp" type="range" min="10" max="45" step="5" value="20" />
+          </div>
+
+          <div class="field">
+            <label for="kpr-bank">Program Suku Bunga Bank Rekanan</label>
+            <select id="kpr-bank" class="select">
+              <option value="4.75">BCA KPR Fixed 3 Tahun — 4,75% / thn</option>
+              <option value="5.25">Bank Mandiri Fixed 5 Tahun — 5,25% / thn</option>
+              <option value="5.50">CIMB Niaga Syariah Berjenjang — 5,50% / thn</option>
+              <option value="9.25">Estimasi Bunga Floating Tahun ke-4+ — 9,25% / thn</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="kpr-tenor">Jangka Waktu Pinjaman (Tenor)</label>
+            <select id="kpr-tenor" class="select">
+              <option value="10">10 Tahun (120 Bulan)</option>
+              <option value="15" selected>15 Tahun (180 Bulan)</option>
+              <option value="20">20 Tahun (240 Bulan)</option>
+              <option value="25">25 Tahun (300 Bulan)</option>
+            </select>
+          </div>
+
+          <div style="background:var(--brass-tint);border:1px solid var(--brass-decor);border-radius:10px;padding:14px;font-size:13.5px;color:#4A330B;">
+            <strong>Catatan Pengajuan:</strong> Konsumen menerima bebas biaya provisi dan subsidi biaya admin KPR hingga Rp 15.000.000 untuk akad sebelum akhir kuartal berjalan.
+          </div>
+        </div>
+
+        <div class="kpr-card">
+          <div class="kpr-hero-output tabular">
+            <span>Estimasi Cicilan per Bulan</span>
+            <strong id="kpr-monthly">Rp 0</strong>
+            <span id="kpr-subline" style="margin-top:6px;">Tenor 15 tahun · Bunga 4,75% efektif/tahun</span>
+          </div>
+
+          <div class="kpr-breakdown tabular" id="kpr-breakdown"></div>
+
+          <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-forest" id="kpr-to-survey">Ajukan Konsultasi KPR &amp; Survei</button>
+            <button type="button" class="btn btn-outline" data-view="unit">Ubah Pilihan Unit</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: FASILITAS & PROGRES -->
+    <section class="view-panel" id="view-fasilitas" aria-labelledby="fasilitas-title">
+      <div class="view-banner">
+        <div class="container">
+          <h1 class="page-title" id="fasilitas-title">Fasilitas Kawasan &amp; Progres Pembangunan</h1>
+          <p>Infrastruktur yang telah siap digunakan bersama laporan perkembangan konstruksi aktual per kuartal.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="facility-grid">
+          <article class="facility-card">
+            <h3>Nusa Grove Clubhouse &amp; Lap Pool</h3>
+            <p style="margin:6px 0 0;color:var(--ink-muted);">Kolam renang sepanjang 25 meter dengan area dangkal anak, ruang loker berpendingin udara, dan dek kayu ulin menghadap lembah pinus.</p>
+          </article>
+          <article class="facility-card">
+            <h3>Forest Jogging Loop 1,4 km</h3>
+            <p style="margin:6px 0 0;color:var(--ink-muted);">Jalur lari dan jalan kaki terpisah dari jalur kendaraan bermotor, dilengkapi lampu taman redup ramah malam.</p>
+          </article>
+          <article class="facility-card">
+            <h3>Paviliun Kerja Bersama &amp; Kopi</h3>
+            <p style="margin:6px 0 0;color:var(--ink-muted);">Ruang kerja berkecepatan internet fiber simetris 300 Mbps khusus penghuni untuk rapat daring tanpa harus keluar kawasan.</p>
+          </article>
+          <article class="facility-card">
+            <h3>Sistem Keamanan Satu Pintu 24 Jam</h3>
+            <p style="margin:6px 0 0;color:var(--ink-muted);">Akses RFID penghuni, registrasi QR tamu, serta patroli perimeter dan CCTV terintegrasi ke pos keamanan utama.</p>
+          </article>
+        </div>
+
+        <div class="split-showcase" style="margin-top:36px;">
+          <div style="border-radius:14px;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/10;">
+            <img src="/images/demo/properti-arunika-residence.webp" alt="Progres unit contoh siap huni di Klaster Pine Sentul Selatan" style="width:100%;height:100%;object-fit:cover;" />
+          </div>
+          <div style="border-radius:14px;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/10;">
+            <img src="/images/demo/properti-interior-senopati.webp" alt="Detail ruang tamu Marketing Gallery Kebayoran Baru Jakarta Selatan" style="width:100%;height:100%;object-fit:cover;" />
+          </div>
+        </div>
+
+        <div class="progress-list tabular">
+          <h2 style="font-size:30px;">Status Konstruksi Kawasan</h2>
+          <div class="progress-row">
+            <div class="progress-head">
+              <strong>Infrastruktur Utama, Gerbang &amp; Clubhouse</strong>
+              <span>100% — Beroperasi</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:100%;"></div></div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-head">
+              <strong>Klaster Pine (Tahap 1 — 38 Unit)</strong>
+              <span>92% — Finishing Fasad &amp; Serah Terima Bertahap</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:92%;"></div></div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-head">
+              <strong>Klaster Cedar (Tahap 2 — 48 Unit)</strong>
+              <span>64% — Pekerjaan Struktur Atap &amp; MEP</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:64%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: JADWAL SURVEI -->
+    <section class="view-panel" id="view-survei" aria-labelledby="survei-title">
+      <div class="view-banner">
+        <div class="container">
+          <h1 class="page-title" id="survei-title">Jadwalkan Private Viewing</h1>
+          <p>Pilih kunjungan langsung ke unit contoh Sentul Selatan atau konsultasi maket &amp; KPR di Marketing Gallery Jakarta Selatan.</p>
+        </div>
+      </div>
+
+      <div class="container viewing-grid">
+        <form class="kpr-card field-stack" id="survey-form">
+          <h2 style="font-size:28px;">Detail Kunjungan Anda</h2>
+
+          <div class="field">
+            <label for="sv-location">Lokasi Pertemuan</label>
+            <select id="sv-location" class="select">
+              <option value="Site Sentul Selatan (Jl. Bukit Golf Hijau Kav. 12)">Site Sentul Selatan (Unit Contoh &amp; Clubhouse)</option>
+              <option value="Marketing Gallery Kebayoran Baru (Jl. Gunawarman No. 68)">Marketing Gallery Jakarta Selatan (Maket &amp; KPR Desk)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sv-unit">Tipe Unit yang Diminati</label>
+            <select id="sv-unit" class="select">
+              <option value="Tipe Azure (LT 160 / LB 210)">Tipe Azure (LT 160 m² / LB 210 m²)</option>
+              <option value="Tipe Terra (LT 120 / LB 148)" selected>Tipe Terra (LT 120 m² / LB 148 m²)</option>
+              <option value="Tipe Grove Duo (LT 98 / LB 116)">Tipe Grove Duo (LT 98 m² / LB 116 m²)</option>
+            </select>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;">
+            <div class="field">
+              <label for="sv-date">Tanggal Survei</label>
+              <input id="sv-date" class="input tabular" type="date" required />
+            </div>
+            <div class="field">
+              <label for="sv-time">Sesi Waktu</label>
+              <select id="sv-time" class="select tabular">
+                <option value="09.30 WIB">09.30 WIB (Pagi Cerah)</option>
+                <option value="11.00 WIB">11.00 WIB</option>
+                <option value="14.00 WIB">14.00 WIB</option>
+                <option value="16.00 WIB">16.00 WIB (Sore Teduh)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;">
+            <div class="field">
+              <label for="sv-name">Nama Pengunjung</label>
+              <input id="sv-name" class="input" type="text" placeholder="Contoh: Hendra Wijaya" required />
+            </div>
+            <div class="field">
+              <label for="sv-phone">Nomor WhatsApp</label>
+              <input id="sv-phone" class="input tabular" type="tel" placeholder="0813-xxxx-xxxx" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sv-notes">Catatan Khusus (Misal: butuh info KPR atau membawa orang tua)</label>
+            <textarea id="sv-notes" class="textarea" rows="3" placeholder="Tuliskan pertanyaan mengenai arah hadap kavling, simulasi KPR, atau akses kursi roda..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-forest" style="width:100%;">Terbitkan Undangan Private Viewing</button>
+        </form>
+
+        <aside class="pass-card" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2>Kartu Akses Kunjungan</h2>
+            <span id="sv-code" class="tabular" style="background:var(--brass-tint);color:#4A330B;padding:4px 11px;border-radius:6px;font-size:12.5px;font-weight:700;">Draf Undangan</span>
+          </div>
+
+          <div class="pass-ledger tabular" id="sv-summary"></div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a id="sv-wa-link" class="btn btn-brass" href="#" target="_blank" rel="noopener noreferrer">Kirim Jadwal ke Property Advisor</a>
+            <button type="button" id="sv-copy-btn" class="btn btn-outline" style="background:transparent;color:var(--travertine);border-color:rgba(245,242,235,0.4);">Salin Ringkasan Survei</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--font-display);font-size:30px;font-weight:400;">Nusa Grove Residences</strong>
+          <p style="margin:10px 0 0;font-size:14px;color:#C8D4C9;max-width:36ch;">
+            Dikembangkan oleh PT Nusa Hijau Propertindo. Kawasan residensial berkepadatan rendah dengan sertifikat pecah per kavling.
+          </p>
+        </div>
+        <div>
+          <strong style="display:block;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;">Navigasi</strong>
+          <ul class="footer-list">
+            <li><button type="button" data-view="kawasan">Kawasan &amp; Masterplan</button></li>
+            <li><button type="button" data-view="unit">Tipe Unit &amp; Denah</button></li>
+            <li><button type="button" data-view="kpr">Simulasi KPR</button></li>
+            <li><button type="button" data-view="fasilitas">Fasilitas &amp; Progres</button></li>
+            <li><button type="button" data-view="survei">Jadwal Survei</button></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;">Lokasi &amp; Kontak</strong>
+          <ul class="footer-list tabular">
+            <li>Site: Jl. Bukit Golf Hijau Kav. 12, Sentul Selatan</li>
+            <li>Gallery: Jl. Gunawarman No. 68, Kebayoran Baru, Jaksel</li>
+            <li>Hotline: (021) 7278-4490 · WA +62 812-8840-3310</li>
+            <li>Buka setiap hari 09.00 – 18.00 WIB</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 PT Nusa Hijau Propertindo — Nusa Grove Residences</span>
+        <span>Sentul Selatan · Jakarta Selatan</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const UNITS = [
+        {
+          id: 'azure',
+          name: 'Tipe Azure',
+          tagline: 'Residence 2 Lantai dengan Plunge Pool & Courtyard Privat',
+          lt: 160, lb: 210, kt: '4 + 1', km: '4 + 1', carport: 2,
+          basePrice: 4095000000,
+          img: '/images/demo/nusa-grove-residences-hero.webp',
+          highlights: ['Master suite menghadap lembah pinus', 'Inner courtyard dengan dek kayu ulin', 'Dapur bersih & dapur kotor terpisah', 'Pre-wiring charger mobil listrik 7,4 kW'],
+          floor1: 'Carport 2 mobil, foyer tamu, ruang keluarga high-ceiling 6,2 m, ruang makan menghadap plunge pool & taman, dapur kotor, 1 kamar tamu bawah, dan area servis asisten.',
+          floor2: 'Master bedroom seluas 38 m² dengan walk-in closet & kamar mandi ganda, 2 kamar tidur anak masing-masing berkamar mandi dalam, serta ruang baca keluarga.'
+        },
+        {
+          id: 'terra',
+          name: 'Tipe Terra',
+          tagline: 'Tata Ruang Silang dengan Taman Tengah Tropis',
+          lt: 120, lb: 148, kt: '3 + 1', km: '3 + 1', carport: 2,
+          basePrice: 2850000000,
+          img: '/images/demo/nusa-grove-residences-interior.webp',
+          highlights: ['Ventilasi silang depan hingga courtyard tengah', 'Fasad batu travertine & kisi kayu kamper', 'Ruang kerja tenang di lantai dasar', 'Tangga kantilever dengan skylight alami'],
+          floor1: 'Carport 2 mobil, teras batu andesit, ruang tamu & makan menyatu ke taman tengah 18 m², 1 kamar belajar/tamu, dan kamar asisten dengan akses samping.',
+          floor2: 'Kamar utama menghadap taman depan, 2 kamar anak berjendela tinggi dengan jendela silang, serta area laundry tertutup di sudut belakang.'
+        },
+        {
+          id: 'grove-duo',
+          name: 'Tipe Grove Duo',
+          tagline: 'Hunian Kompak Fungsional untuk Keluarga Muda',
+          lt: 98, lb: 116, kt: '3', km: '2 + 1', carport: 2,
+          basePrice: 2255000000,
+          img: '/images/demo/nusa-grove-residences-courtyard.webp',
+          highlights: ['Taman belakang 14 m² siap perluasan dek', 'Lantai granit tile matte anti-slip', 'Jendela aluminium YKK Finish Anodized', 'Cicilan KPR paling terjangkau di kawasan'],
+          floor1: 'Carport 2 mobil, ruang keluarga terbuka, pantry bersih menghadap taman belakang, 1 kamar mandi tamu, dan teras santai belakang.',
+          floor2: '1 kamar tidur utama dengan balkon teduh, 2 kamar tidur tambahan, dan 1 kamar mandi bersama dengan ventilasi atas langsung.'
+        }
+      ];
+
+      const state = {
+        view: 'kawasan',
+        scheme: 'cash',
+        selectedUnitId: 'azure',
+        floorLevel: 1,
+        surveyCode: null
+      };
+
+      const formatIDR = (n) => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+      const formatMiliar = (n) => 'Rp ' + (n / 1000000000).toFixed(2).replace('.', ',') + ' M';
+
+      function getSchemePricing(unit) {
+        if (state.scheme === 'cash') {
+          const price = unit.basePrice * 0.94;
+          return { price, note: 'Diskon Tunai Keras 6% · Pelunasan H+30 dari NUP' };
+        }
+        if (state.scheme === 'installment') {
+          const price = unit.basePrice;
+          const monthly24 = (price - 25000000) / 24;
+          return { price, note: 'Booking Fee Rp 25 jt · Cicil 24x ' + formatIDR(monthly24) + '/bln (0%)' };
+        }
+        return { price: unit.basePrice, note: 'DP mulai 10% · Akad bersama BCA, Mandiri, CIMB Syariah' };
+      }
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000);
+      }
+
+      // Navigation & Drawer
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const openBtn = document.getElementById('drawer-open');
+      const closeBtn = document.getElementById('drawer-close');
+
+      function setDrawer(open) {
+        drawer.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        openBtn.setAttribute('aria-expanded', String(open));
+        if (open) closeBtn.focus();
+      }
+
+      openBtn.addEventListener('click', () => setDrawer(true));
+      closeBtn.addEventListener('click', () => setDrawer(false));
+      backdrop.addEventListener('click', () => setDrawer(false));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false);
+      });
+
+      function switchView(v) {
+        if (!['kawasan', 'unit', 'kpr', 'fasilitas', 'survei'].includes(v)) return;
+        state.view = v;
+        document.querySelectorAll('.view-panel').forEach((p) => p.classList.toggle('active', p.id === 'view-' + v));
+        document.querySelectorAll('[data-view]').forEach((b) => {
+          if (b.classList.contains('nav-link') || b.classList.contains('drawer-item')) {
+            b.setAttribute('aria-current', b.dataset.view === v ? 'page' : 'false');
+          }
+        });
+        setDrawer(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
+
+      // Render Home Unit Cards
+      document.getElementById('home-unit-cards').innerHTML = UNITS.map((u) => `
+        <article class="unit-card">
+          <div class="unit-img"><img src="${u.img}" alt="${u.name}" /></div>
+          <div class="unit-body">
+            <div>
+              <h3>${u.name}</h3>
+              <p style="margin:6px 0 0;font-size:14px;color:var(--ink-muted);">${u.tagline}</p>
+            </div>
+            <div class="unit-specs-mini tabular">
+              <div><span>Luas Tanah</span><strong>${u.lt} m²</strong></div>
+              <div><span>Luas Bangunan</span><strong>${u.lb} m²</strong></div>
+              <div><span>Kamar Tidur</span><strong>${u.kt} KT</strong></div>
+              <div><span>Harga Mulai</span><strong>${formatMiliar(u.basePrice * 0.94)}</strong></div>
+            </div>
+            <button type="button" class="btn btn-outline" data-inspect-unit="${u.id}">Lihat Denah &amp; Simulasi</button>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('[data-inspect-unit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedUnitId = btn.dataset.inspectUnit;
+          renderUnitCatalog();
+          renderUnitDetail();
+          switchView('unit');
+        });
+      });
+
+      // Unit Catalog & Floorplan
+      document.querySelectorAll('.scheme-pill[data-scheme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.scheme = btn.dataset.scheme;
+          document.querySelectorAll('.scheme-pill[data-scheme]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderUnitCatalog();
+          renderUnitDetail();
+        });
+      });
+
+      function renderUnitCatalog() {
+        document.getElementById('unit-catalog-cards').innerHTML = UNITS.map((u) => {
+          const sp = getSchemePricing(u);
+          const active = u.id === state.selectedUnitId;
+          return `
+            <article class="unit-card" style="${active ? 'border-color:var(--forest);box-shadow:var(--shadow-soft);' : ''}">
+              <div class="unit-img"><img src="${u.img}" alt="${u.name}" /></div>
+              <div class="unit-body">
+                <div>
+                  <h3>${u.name}</h3>
+                  <strong class="tabular" style="display:block;font-size:19px;color:var(--brass-ink);margin-top:4px;">${formatIDR(sp.price)}</strong>
+                  <span style="font-size:12.5px;color:var(--ink-muted);">${sp.note}</span>
+                </div>
+                <div class="unit-specs-mini tabular">
+                  <div><span>LT / LB</span><strong>${u.lt} / ${u.lb} m²</strong></div>
+                  <div><span>KT / KM</span><strong>${u.kt} / ${u.km}</strong></div>
+                </div>
+                <button type="button" class="btn ${active ? 'btn-forest' : 'btn-outline'}" data-select-unit="${u.id}">
+                  ${active ? 'Sedang Ditinjau' : 'Tinjau Denah Unit'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('[data-select-unit]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedUnitId = btn.dataset.selectUnit;
+            renderUnitCatalog();
+            renderUnitDetail();
+          });
+        });
+      }
+
+      function renderUnitDetail() {
+        const u = UNITS.find((x) => x.id === state.selectedUnitId) || UNITS[0];
+        const sp = getSchemePricing(u);
+        document.getElementById('selected-unit-panel').innerHTML = `
+          <h2 style="font-size:34px;">${u.name}</h2>
+          <p style="margin:6px 0 14px;color:var(--ink-muted);">${u.tagline}</p>
+          <div style="background:var(--stone);padding:14px 16px;border-radius:10px;margin-bottom:16px;" class="tabular">
+            <span style="font-size:12.5px;color:var(--ink-muted);display:block;">Harga Skema Terpilih</span>
+            <strong style="font-size:24px;color:var(--forest);">${formatIDR(sp.price)}</strong>
+            <span style="font-size:12.5px;color:var(--ink-muted);display:block;margin-top:2px;">${sp.note}</span>
+          </div>
+          <ul style="padding-left:18px;margin:0 0 20px;display:flex;flex-direction:column;gap:7px;color:var(--ink);">
+            ${u.highlights.map((h) => `<li>${h}</li>`).join('')}
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-forest" id="unit-go-kpr">Hitung KPR ${u.name}</button>
+            <button type="button" class="btn btn-outline" id="unit-go-survei">Booking Survei Unit Ini</button>
+          </div>
+        `;
+
+        document.getElementById('unit-go-kpr').addEventListener('click', () => {
+          document.getElementById('kpr-unit').value = String(u.basePrice);
+          computeKPR();
+          switchView('kpr');
+        });
+        document.getElementById('unit-go-survei').addEventListener('click', () => {
+          const svUnit = document.getElementById('sv-unit');
+          for (const opt of svUnit.options) {
+            if (opt.value.includes(u.name)) svUnit.value = opt.value;
+          }
+          renderSurveyPass();
+          switchView('survei');
+        });
+
+        document.getElementById('fp-title').textContent = 'Skema Denah ' + u.name;
+        document.getElementById('fp-sub').textContent = `LT ${u.lt} m² / LB ${u.lb} m² · Lantai ${state.floorLevel}`;
+        document.getElementById('fp-notes').textContent = state.floorLevel === 1 ? u.floor1 : u.floor2;
+
+        const isL1 = state.floorLevel === 1;
+        document.getElementById('floorplan-svg').innerHTML = isL1 ? `
+          <svg viewBox="0 0 440 220" width="100%" aria-label="Diagram denah lantai 1 ${u.name}">
+            <rect x="8" y="8" width="424" height="204" rx="6" fill="none" stroke="#D6CEC0" stroke-width="2"/>
+            <rect x="18" y="18" width="130" height="88" fill="rgba(245,242,235,0.12)" stroke="#9A722E"/>
+            <text x="83" y="66" text-anchor="middle" fill="#F5F2EB" font-size="12" font-family="Manrope">Carport (${u.carport} Mobil)</text>
+            <rect x="156" y="18" width="160" height="122" fill="rgba(245,242,235,0.18)" stroke="#D6CEC0"/>
+            <text x="236" y="78" text-anchor="middle" fill="#F5F2EB" font-size="12.5" font-family="Manrope">Ruang Keluarga &amp; Makan</text>
+            <rect x="324" y="18" width="98" height="122" fill="rgba(154,114,46,0.22)" stroke="#9A722E"/>
+            <text x="373" y="78" text-anchor="middle" fill="#F5F2EB" font-size="11.5" font-family="Manrope">Courtyard</text>
+            <rect x="18" y="114" width="130" height="88" fill="rgba(245,242,235,0.1)" stroke="#D6CEC0"/>
+            <text x="83" y="162" text-anchor="middle" fill="#F5F2EB" font-size="11.5" font-family="Manrope">Dapur &amp; Servis</text>
+            <rect x="156" y="148" width="266" height="54" fill="rgba(245,242,235,0.14)" stroke="#D6CEC0"/>
+            <text x="289" y="179" text-anchor="middle" fill="#F5F2EB" font-size="12" font-family="Manrope">Foyer &amp; Kamar Tamu Lantai 1</text>
+          </svg>
+        ` : `
+          <svg viewBox="0 0 440 220" width="100%" aria-label="Diagram denah lantai 2 ${u.name}">
+            <rect x="8" y="8" width="424" height="204" rx="6" fill="none" stroke="#D6CEC0" stroke-width="2"/>
+            <rect x="18" y="18" width="205" height="120" fill="rgba(245,242,235,0.18)" stroke="#9A722E"/>
+            <text x="120" y="75" text-anchor="middle" fill="#F5F2EB" font-size="13" font-family="Manrope">Master Suite + Balkon</text>
+            <rect x="232" y="18" width="190" height="90" fill="rgba(245,242,235,0.12)" stroke="#D6CEC0"/>
+            <text x="327" y="66" text-anchor="middle" fill="#F5F2EB" font-size="12" font-family="Manrope">Kamar Tidur Anak 1</text>
+            <rect x="232" y="114" width="190" height="88" fill="rgba(245,242,235,0.12)" stroke="#D6CEC0"/>
+            <text x="327" y="162" text-anchor="middle" fill="#F5F2EB" font-size="12" font-family="Manrope">Kamar Tidur Anak 2</text>
+            <rect x="18" y="146" width="205" height="56" fill="rgba(154,114,46,0.22)" stroke="#9A722E"/>
+            <text x="120" y="178" text-anchor="middle" fill="#F5F2EB" font-size="12" font-family="Manrope">Void Tangga &amp; Ruang Baca</text>
+          </svg>
+        `;
+      }
+
+      document.getElementById('fp-l1').addEventListener('click', () => {
+        state.floorLevel = 1;
+        document.getElementById('fp-l1').setAttribute('aria-pressed', 'true');
+        document.getElementById('fp-l2').setAttribute('aria-pressed', 'false');
+        renderUnitDetail();
+      });
+      document.getElementById('fp-l2').addEventListener('click', () => {
+        state.floorLevel = 2;
+        document.getElementById('fp-l1').setAttribute('aria-pressed', 'false');
+        document.getElementById('fp-l2').setAttribute('aria-pressed', 'true');
+        renderUnitDetail();
+      });
+
+      // KPR Calculator
+      function computeKPR() {
+        const price = Number(document.getElementById('kpr-unit').value);
+        const dpPct = Number(document.getElementById('kpr-dp').value);
+        const annualRate = Number(document.getElementById('kpr-bank').value);
+        const years = Number(document.getElementById('kpr-tenor').value);
+
+        document.getElementById('kpr-dp-label').textContent = dpPct + '%';
+
+        const dpAmount = price * (dpPct / 100);
+        const principal = price - dpAmount;
+        const r = annualRate / 100 / 12;
+        const n = years * 12;
+        const monthly = principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+        const bphtb = Math.max(0, (price - 80000000) * 0.05);
+        const notaryEst = price * 0.01;
+        const minIncome = monthly * 3;
+
+        document.getElementById('kpr-monthly').textContent = formatIDR(monthly);
+        document.getElementById('kpr-subline').textContent = `Tenor ${years} tahun (${n} bulan) · Bunga ${annualRate.toFixed(2).replace('.', ',')}% / tahun`;
+
+        document.getElementById('kpr-breakdown').innerHTML = `
+          <div class="kpr-row"><span>Harga Unit KPR</span><strong>${formatIDR(price)}</strong></div>
+          <div class="kpr-row"><span>Uang Muka (${dpPct}%)</span><strong>${formatIDR(dpAmount)}</strong></div>
+          <div class="kpr-row"><span>Pokok Pinjaman Bank</span><strong>${formatIDR(principal)}</strong></div>
+          <div class="kpr-row"><span>Estimasi BPHTB (5%)</span><strong>${formatIDR(bphtb)}</strong></div>
+          <div class="kpr-row"><span>Estimasi AJB &amp; Notaris (~1%)</span><strong>${formatIDR(notaryEst)}</strong></div>
+          <div class="kpr-row" style="border-bottom:0;"><span>Rekomendasi Penghasilan Gabungan</span><strong style="color:var(--forest);">${formatIDR(minIncome)} / bln</strong></div>
+        `;
+      }
+
+      ['kpr-unit', 'kpr-dp', 'kpr-bank', 'kpr-tenor'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', computeKPR);
+        document.getElementById(id).addEventListener('change', computeKPR);
+      });
+
+      document.getElementById('kpr-to-survey').addEventListener('click', () => {
+        const unitSel = document.getElementById('kpr-unit');
+        const label = unitSel.options[unitSel.selectedIndex].text.split('—')[0].trim();
+        const svUnit = document.getElementById('sv-unit');
+        for (const opt of svUnit.options) {
+          if (opt.value.includes(label)) svUnit.value = opt.value;
+        }
+        renderSurveyPass();
+        switchView('survei');
+      });
+
+      // Survey Scheduler
+      const svDate = document.getElementById('sv-date');
+      const nextDay = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      svDate.min = new Date().toISOString().split('T')[0];
+      svDate.value = nextDay;
+
+      function getSurveyData() {
+        return {
+          location: document.getElementById('sv-location').value,
+          unit: document.getElementById('sv-unit').value,
+          date: svDate.value || nextDay,
+          time: document.getElementById('sv-time').value,
+          name: document.getElementById('sv-name').value.trim() || 'Belum diisi',
+          phone: document.getElementById('sv-phone').value.trim() || 'Belum diisi',
+          notes: document.getElementById('sv-notes').value.trim()
+        };
+      }
+
+      function renderSurveyPass() {
+        const d = getSurveyData();
+        const code = state.surveyCode || 'Draf Undangan';
+        document.getElementById('sv-code').textContent = code;
+        document.getElementById('sv-summary').innerHTML = `
+          <div class="pass-row"><span>Lokasi</span><strong>${d.location}</strong></div>
+          <div class="pass-row"><span>Minat Unit</span><strong>${d.unit}</strong></div>
+          <div class="pass-row"><span>Jadwal</span><strong>${d.date} · ${d.time}</strong></div>
+          <div class="pass-row"><span>Tamu</span><strong>${d.name}</strong></div>
+          <div class="pass-row" style="border-bottom:0;"><span>WhatsApp</span><strong>${d.phone}</strong></div>
+        `;
+        const waText = [
+          `Halo Advisor Nusa Grove Residences, saya menjadwalkan Private Viewing:`,
+          `Kode: ${code}`,
+          `Nama: ${d.name} (${d.phone})`,
+          `Lokasi: ${d.location}`,
+          `Unit: ${d.unit}`,
+          `Jadwal: ${d.date} pukul ${d.time}`,
+          d.notes ? `Catatan: ${d.notes}` : ''
+        ].filter(Boolean).join('\n');
+        document.getElementById('sv-wa-link').href = 'https://wa.me/6281288403310?text=' + encodeURIComponent(waText);
+      }
+
+      ['sv-location', 'sv-unit', 'sv-date', 'sv-time', 'sv-name', 'sv-phone', 'sv-notes'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderSurveyPass);
+        document.getElementById(id).addEventListener('change', renderSurveyPass);
+      });
+
+      document.getElementById('survey-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.surveyCode = 'NGR-SV-' + Math.floor(1000 + Math.random() * 9000);
+        renderSurveyPass();
+        showToast('Undangan Private Viewing ' + state.surveyCode + ' telah dibuat.');
+      });
+
+      document.getElementById('sv-copy-btn').addEventListener('click', async () => {
+        const d = getSurveyData();
+        const txt = `Nusa Grove Private Viewing | ${state.surveyCode || 'Draf'} | ${d.location} | ${d.unit} | ${d.date} ${d.time} | Tamu: ${d.name}`;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('Ringkasan jadwal survei disalin.');
+        } catch {
+          showToast('Gunakan tombol WhatsApp untuk mengirim jadwal.');
+        }
+      });
+
+      // Init
+      renderUnitCatalog();
+      renderUnitDetail();
+      computeKPR();
+      renderSurveyPass();
+    })();
+  </script>
 </body>
 </html>

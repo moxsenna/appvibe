@@ -1,100 +1,79 @@
-import { Target, Wrench, Trophy } from "lucide-react";
 import { caseStudies } from "@/data/demos/company-profile/caseStudies";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
 import { useLang } from "@/i18n/use-lang";
 
 const copy = {
   id: {
-    eyebrow: "Studi Kasus Ringkas",
-    title: "Bagaimana struktur membantu bisnis jasa bertumbuh",
+    title: "Bagaimana struktur kerja membantu bisnis jasa bertumbuh terukur",
     subtitle:
-      "Tiga contoh naratif (bukan klien nyata) yang menggambarkan dampak dari menata proses kerja dengan cara yang lebih terstruktur.",
-    study: "Studi",
+      "Tiga studi ilustratif (bukan klien nyata) yang menunjukkan dampak nyata penataan alur inquiry, standar CS, dan pelaporan mingguan.",
     challenge: "Tantangan",
     approach: "Pendekatan",
     outcome: "Hasil",
   },
   en: {
-    eyebrow: "Brief case studies",
-    title: "How structure helps service businesses grow",
+    title: "How structured workflows help service firms scale measurably",
     subtitle:
-      "Three narrative examples (not real clients) showing the impact of more structured ways of working.",
-    study: "Study",
+      "Three illustrative advisory briefs (not real clients) demonstrating the impact of disciplined inquiry routing, CS standards, and weekly reporting.",
     challenge: "Challenge",
     approach: "Approach",
     outcome: "Outcome",
   },
 } as const;
 
+/**
+ * Editorial advisory briefs displaying challenge, approach, outcome, and ledger metrics.
+ */
 export function CompanyProfileCaseStudies() {
   const { lang } = useLang();
   const t = copy[lang];
 
   return (
-    <section className="section-padding bg-white">
+    <section className="section-padding border-b border-[#E2E0D8] bg-white">
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue">
-            {t.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">
+        <div className="max-w-3xl">
+          <h2 className="font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-[#111315] sm:text-3xl lg:text-[2.125rem] [text-wrap:balance]">
             {t.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+          <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-[#2F343A] sm:text-base">
             {t.subtitle}
           </p>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {caseStudies.map((cs, idx) => (
-            <Card key={cs.id} hover className="flex flex-col">
-              <div className="mb-4 flex items-center gap-2">
-                <span className="rounded-full bg-cta-gradient px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white">
-                  {t.study} {String(idx + 1).padStart(2, "0")}
-                </span>
-                <span className="text-xs font-medium text-brand-blue">
+          {caseStudies.map((cs) => (
+            <article
+              key={cs.id}
+              className="flex flex-col justify-between border border-[#E2E0D8] border-t-2 border-t-[#111315] bg-white p-6 sm:p-7"
+            >
+              <div>
+                <p className="text-xs font-semibold text-[#065F46]">
                   {cs.industry[lang]}
-                </span>
-              </div>
-              <p className="mb-4 text-sm font-medium text-brand-navy">
-                {cs.scope[lang]}
-              </p>
+                </p>
+                <h3 className="mt-2 font-display text-xl font-normal leading-snug text-[#111315]">
+                  {cs.scope[lang]}
+                </h3>
 
-              <div className="space-y-4">
-                <Block
-                  icon={Target}
-                  label={t.challenge}
-                  body={cs.challenge[lang]}
-                  tone="amber"
-                />
-                <Block
-                  icon={Wrench}
-                  label={t.approach}
-                  body={cs.approach[lang]}
-                  tone="blue"
-                />
-                <Block
-                  icon={Trophy}
-                  label={t.outcome}
-                  body={cs.outcome[lang]}
-                  tone="emerald"
-                />
+                <dl className="mt-6 divide-y divide-[#E2E0D8] border-t border-[#E2E0D8]">
+                  <BriefRow label={t.challenge} body={cs.challenge[lang]} />
+                  <BriefRow label={t.approach} body={cs.approach[lang]} />
+                  <BriefRow label={t.outcome} body={cs.outcome[lang]} highlight />
+                </dl>
               </div>
 
-              <div className="mt-5 grid grid-cols-3 gap-2 border-t border-brand-border pt-4">
+              <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-[#111315] pt-4">
                 {cs.metrics.map((m, mIdx) => (
-                  <div key={`${cs.id}-m-${mIdx}`} className="text-center">
-                    <p className="text-base font-bold text-brand-navy sm:text-lg">
+                  <div key={`${cs.id}-m-${mIdx}`}>
+                    <dt className="font-mono text-sm font-medium tabular-nums text-[#111315] sm:text-base">
                       {m.value[lang]}
-                    </p>
-                    <p className="mt-0.5 text-[10px] uppercase tracking-wider text-brand-muted">
+                    </dt>
+                    <dd className="mt-1 text-[11px] leading-snug text-[#575D66]">
                       {m.label[lang]}
-                    </p>
+                    </dd>
                   </div>
                 ))}
-              </div>
-            </Card>
+              </dl>
+            </article>
           ))}
         </div>
       </Container>
@@ -102,30 +81,27 @@ export function CompanyProfileCaseStudies() {
   );
 }
 
-function Block({
-  icon: Icon,
+function BriefRow({
   label,
   body,
-  tone,
+  highlight = false,
 }: {
-  icon: typeof Target;
   label: string;
   body: string;
-  tone: "amber" | "blue" | "emerald";
+  highlight?: boolean;
 }) {
-  const toneClass = {
-    amber: "bg-amber-100/70 text-amber-700",
-    blue: "bg-blue-100/70 text-brand-blue",
-    emerald: "bg-emerald-100/70 text-emerald-700",
-  }[tone];
   return (
-    <div>
-      <p
-        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest ${toneClass}`}
+    <div className="py-3.5">
+      <dt
+        className={
+          highlight
+            ? "text-xs font-semibold text-[#065F46]"
+            : "text-xs font-semibold text-[#111315]"
+        }
       >
-        <Icon className="h-3 w-3" aria-hidden /> {label}
-      </p>
-      <p className="mt-1.5 text-sm leading-relaxed text-brand-muted">{body}</p>
+        {label}
+      </dt>
+      <dd className="mt-1.5 text-sm leading-relaxed text-[#2F343A]">{body}</dd>
     </div>
   );
 }

@@ -120,8 +120,7 @@ for (const file of files) {
     !file.includes("CompanyProfile") &&
     !file.includes("Webinar") &&
     !file.includes("Properti") &&
-    !file.includes("Klinik") &&
-    !file.includes("LeadDashboard")
+    !file.includes("Klinik")
   ) {
     continue;
   }

@@ -3,71 +3,1512 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Landing page demo SaaS CRM untuk tim sales." />
-  <title>LeadLoop CRM — Demo AppVibe Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="LeadLoop — Software CRM WhatsApp multi-agen dan manajemen pipeline penjualan B2B &amp; UMKM Indonesia." />
+  <title>LeadLoop — Platform CRM WhatsApp &amp; Pipeline Penjualan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --slate-bg: #F8FAFC;
+      --slate-soft: #F1F5F9;
+      --dark: #0F172A;
+      --dark-elev: #1E293B;
+      --blue: #2563EB;
+      --blue-dark: #1D4ED8;
+      --blue-tint: #EFF6FF;
+      --emerald: #047857;
+      --emerald-tint: #ECFDF5;
+      --amber-ink: #92400E;
+      --amber-tint: #FEF3C7;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --container: 1260px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scrollbar-color: var(--blue) var(--slate-soft); scrollbar-width: thin; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    ::selection { background: var(--blue); color: #FFFFFF; }
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: var(--slate-soft); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 24px; }
+
+    /* SaaS Top Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 70px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--blue);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-muted);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--blue); background: var(--blue-tint); }
+    .nav-tab[aria-current="page"] { color: var(--blue); background: var(--blue-tint); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-blue { background: var(--blue); color: #FFFFFF; border-color: var(--blue); }
+    .btn-blue:hover { background: var(--blue-dark); }
+    .btn-dark { background: var(--dark); color: #FFFFFF; border-color: var(--dark); }
+    .btn-dark:hover { background: var(--dark-elev); }
+    .btn-outline { background: #FFFFFF; color: var(--ink); border-color: var(--border-strong); }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    .mobile-toggle {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      background: var(--slate-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); z-index: 60; display: none; }
+    .drawer-backdrop.open { display: block; }
+    .mobile-drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(320px, 88vw);
+      background: #FFFFFF;
+      z-index: 70;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-left: 1px solid var(--border);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      visibility: hidden;
+    }
+    .mobile-drawer.open { transform: translateX(0); visibility: visible; }
+    .drawer-btn {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .drawer-btn[aria-current="page"] { background: var(--blue-tint); color: var(--blue); }
+
+    /* Views */
+    .view { display: none; padding-bottom: 64px; }
+    .view.active { display: block; }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--dark);
+    }
+    .hero-h1 { font-size: clamp(2.35rem, 4.3vw, 3.8rem); line-height: 1.07; text-wrap: balance; }
+    .section-h2 { font-size: clamp(1.85rem, 3vw, 2.55rem); line-height: 1.12; text-wrap: balance; }
+    .lead { color: var(--ink-muted); font-size: 16.5px; max-width: 60ch; margin: 12px 0 0; }
+
+    /* Hero Dark Showcase */
+    .hero-band {
+      padding: 52px 0 60px;
+      background: var(--slate-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 38px;
+      align-items: center;
+    }
+    .hero-metrics-inline {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .hero-metrics-inline strong { display: block; font-size: 20px; color: var(--dark); font-family: var(--font-display); }
+    .hero-metrics-inline span { font-size: 13px; color: var(--ink-muted); }
+
+    .hero-device {
+      background: var(--dark);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid #334155;
+    }
+    .device-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      color: #CBD5E1;
+      font-size: 12.5px;
+    }
+    .device-img {
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid #334155;
+    }
+    .device-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Problem -> Solution Rows */
+    .workflow-band { padding: 56px 0; }
+    .workflow-rows {
+      margin-top: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .wf-row {
+      display: grid;
+      grid-template-columns: 240px 1fr 1fr;
+      gap: 20px;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+      background: #FFFFFF;
+      align-items: start;
+    }
+    .wf-row:last-child { border-bottom: 0; }
+    .wf-row:nth-child(even) { background: var(--slate-bg); }
+    .wf-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-tint);
+      color: var(--blue-dark);
+    }
+
+    /* LIVE WORKSPACE APP SHELL */
+    .workspace-shell-wrap {
+      padding: 28px 0 0;
+    }
+    .app-shell {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--slate-bg);
+      box-shadow: var(--shadow);
+      min-height: 640px;
+    }
+    .app-sidebar {
+      background: var(--dark);
+      color: #F8FAFC;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sidebar-brand {
+      padding: 4px 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+    .sidebar-brand strong { display: block; font-size: 16px; color: #FFFFFF; font-family: var(--font-display); }
+    .ws-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: #CBD5E1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .ws-nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+    .ws-nav-btn[aria-current="true"] { background: var(--blue); color: #FFFFFF; }
+
+    .app-main {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+    .app-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ws-pane { display: none; }
+    .ws-pane.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi-box span { display: block; font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+    .kpi-box strong { display: block; font-family: var(--font-display); font-size: 26px; color: var(--dark); margin-top: 4px; }
+
+    .overview-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 18px;
+    }
+    .panel-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .bar-row { margin-top: 12px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+    .bar-track { height: 9px; background: var(--slate-soft); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--blue); border-radius: 999px; }
+
+    /* Kanban */
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .kanban-col {
+      background: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .kanban-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .deal-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .deal-move-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .mini-btn {
+      background: var(--slate-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+    .mini-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Leads Table */
+    .table-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
+    .input, .select, .textarea {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 14px;
+      min-width: 0;
+    }
+    .table-scroll {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table.leads-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 13.5px;
+    }
+    .leads-table th, .leads-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .leads-table th { background: var(--slate-soft); color: var(--ink-muted); font-size: 12px; text-transform: uppercase; }
+    .stage-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-tint);
+      color: var(--blue-dark);
+    }
+    .stage-pill.won { background: var(--emerald-tint); color: var(--emerald); }
+
+    /* WhatsApp Inbox */
+    .wa-inbox-grid {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+      min-height: 460px;
+    }
+    .wa-thread-list {
+      border-right: 1px solid var(--border);
+      background: var(--slate-bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .wa-thread-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      padding: 13px 14px;
+      cursor: pointer;
+    }
+    .wa-thread-btn[aria-current="true"] { background: #FFFFFF; box-shadow: inset 3px 0 0 var(--blue); }
+    .wa-chat-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .wa-chat-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .wa-messages {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      background: #F8FAFC;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .msg-bubble {
+      max-width: 78%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-size: 13.5px;
+    }
+    .msg-bubble.in {
+      align-self: flex-start;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .msg-bubble.out {
+      align-self: flex-end;
+      background: var(--dark);
+      color: #FFFFFF;
+    }
+    .wa-composer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wa-quick-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Pricing & ROI */
+    .page-banner {
+      background: var(--dark);
+      color: #FFFFFF;
+      padding: 36px 0;
+    }
+    .page-banner h1 { color: #FFFFFF; }
+    .page-banner p { color: #CBD5E1; margin: 8px 0 0; max-width: 64ch; }
+
+    .billing-toggle {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 28px 0 24px;
+    }
+    .bill-btn {
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bill-btn[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+
+    .pricing-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .price-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .price-card.featured {
+      border-color: var(--blue);
+      box-shadow: var(--shadow);
+    }
+    .roi-box {
+      margin-top: 34px;
+      background: var(--slate-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: center;
+    }
+    .roi-result-panel {
+      background: var(--dark);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    /* Integrations */
+    .int-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .int-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 75;
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 14px;
+      width: min(480px, 100%);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--dark);
+      color: #F8FAFC;
+      padding: 46px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 26px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #CBD5E1; }
+    .footer-links button { background: transparent; border: 0; padding: 0; color: #CBD5E1; cursor: pointer; text-align: left; }
+    .footer-links button:hover { color: #FFFFFF; text-decoration: underline; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--dark);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      z-index: 80;
+      display: none;
+      box-shadow: var(--shadow);
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1060px) {
+      .hero-grid, .roi-box, .overview-split, .app-shell { grid-template-columns: 1fr; }
+      .app-sidebar { flex-direction: row; overflow-x: auto; align-items: center; padding: 12px; }
+      .sidebar-brand { display: none; }
+      .ws-nav-btn { width: auto; white-space: nowrap; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pricing-3, .int-grid, .wf-row { grid-template-columns: 1fr; }
+      .wa-inbox-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 880px) {
+      .nav-links, .nav-actions { display: none; }
+      .mobile-toggle { display: inline-flex; }
+    }
+    @media (max-width: 620px) {
+      .container { padding-inline: 16px; }
+      .hero-metrics-inline, .kpi-grid, .footer-grid { grid-template-columns: 1fr; }
+      .btn { white-space: normal; text-align: center; max-width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
-<body class="theme-saas">
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav-row">
+      <div class="nav-left">
+        <button type="button" class="brand-logo" data-view="produk" aria-label="LeadLoop Beranda">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+          </span>
+          <span class="brand-name">LeadLoop</span>
+        </button>
 
-<header class="site-nav container">
-  <a class="brand" href="index.html">lead<span>loop</span><span>SIMPLE CRM FOR GROWING TEAMS</span></a>
-  <nav class="nav-links"><a href="#services">Fitur</a><a href="#harga">Harga</a><a href="#faq">FAQ</a><a href="#contact">Kontak</a></nav>
-  <button class="nav-cta demo-action" data-message="Trial LeadLoop siap dimulai">Coba gratis</button>
-</header>
-<main><section class="saas-hero"><div class="container hero hero-saas"><div class="hero-copy"><span class="eyebrow">CRM RINGAN UNTUK TIM YANG SEDANG TUMBUH</span><h1>Setiap lead punya langkah berikutnya.</h1><p>LeadLoop membantu tim melihat, menindaklanjuti, dan mengubah percakapan menjadi peluang—tanpa spreadsheet yang makin berantakan.</p><button class="button demo-action" data-message="Trial LeadLoop siap dimulai">Mulai trial 14 hari →</button><small class="microcopy">Tidak perlu kartu kredit · Setup kurang dari 10 menit</small></div><div class="dashboard"><div class="dash-top"><b>leadloop / workspace</b><span>● ● ●</span></div><div class="dash-body"><aside><span>Overview</span><span class="active">Leads</span><span>Inbox</span><span>Pipeline</span></aside><div class="dash-main"><div class="dash-title"><b>Good morning, Adit 👋</b><button>+ Lead</button></div><div class="dash-metrics"><div><span>New leads</span><b>28</b></div><div><span>Follow-up</span><b class="green">12</b></div><div><span>Won</span><b>Rp34jt</b></div></div><div class="lead-list"><div><span>Ayu Kartika</span><i>Hot</i><small>Raka</small></div><div><span>Rudi Pranoto</span><i>Follow-up</i><small>Bayu</small></div><div><span>Nadia Sari</span><i>Follow-up</i><small>Ayu</small></div></div></div></div></div></div></section></main>
-<section class="metric-band"><div class="container metric-grid"><div class="metric"><b>28 lead baru</b><span>Masuk minggu ini.</span></div><div class="metric"><b>12 follow-up</b><span>Perlu tindakan hari ini.</span></div><div class="metric"><b>Rp34jt won</b><span>Nilai deal bulan ini.</span></div></div></section>
-<section id="services" class="container section feature-section"><div class="section-heading center"><div><span class="eyebrow">ONE CLEAR WORKSPACE</span><h2>CRM yang mengurangi kerja tambahan, bukan menambahnya.</h2></div><p>Semua yang perlu tim lihat untuk menindaklanjuti lead ada dalam satu tampilan ringan.</p></div><div class="feature-grid"><article class="feature-card"><span class="card-number">01</span><h3>Pipeline yang jelas</h3><p>Lihat posisi setiap lead dan kapan terakhir dihubungi.</p><span class="card-arrow">↗</span></article><article class="feature-card"><span class="card-number">02</span><h3>Inbox yang tertata</h3><p>Pastikan pertanyaan calon customer tidak terlewat.</p><span class="card-arrow">↗</span></article><article class="feature-card"><span class="card-number">03</span><h3>Follow-up konsisten</h3><p>Buat pengingat sederhana supaya hubungan tidak berhenti.</p><span class="card-arrow">↗</span></article></div></section>
-<section id="contact" class="container closing-card blue-close"><div><span class="eyebrow">READY TO TRY?</span><h2>Lead yang lebih rapi. Tim yang lebih fokus.</h2><p>Lihat apakah LeadLoop cocok dengan alur sales Anda tanpa komitmen di awal.</p></div><button class="button demo-action" data-message="Trial LeadLoop siap dimulai">Coba LeadLoop gratis →</button></section>
-<section id="harga" class="x-section">
-<div class="x-wrap">
-<div class="x-head center x-reveal"><span class="eyebrow">HARGA TRANSPARAN</span><h2>Mulai kecil. Tumbuh sesuai tim Anda.</h2><p>Semua paket termasuk update gratis dan support via WhatsApp di jam kerja.</p></div>
-<div class="x-grid c3">
-<article class="x-price x-reveal"><h3>Starter</h3><b class="amount">Rp499rb<small>/bln</small></b><p class="per">Untuk 3 user · 1.000 kontak</p><ul><li>Pipeline & follow-up reminder</li><li>Inbox WhatsApp terpusat</li><li>Laporan mingguan otomatis</li></ul><button class="button demo-action" data-message="Trial LeadLoop paket Starter dimulai">Coba 14 hari gratis</button></article>
-<article class="x-price hot x-reveal x-d1"><span class="x-tag">Paling populer</span><h3>Growth</h3><b class="amount">Rp1,2jt<small>/bln</small></b><p class="per">Untuk 10 user · 10.000 kontak</p><ul><li>Semua fitur Starter</li><li>Assign lead per sales & leaderboard</li><li>Integrasi form landing page</li><li>Ekspor laporan & dashboard khusus owner</li></ul><button class="button demo-action" data-message="Trial LeadLoop paket Growth dimulai">Coba 14 hari gratis</button></article>
-<article class="x-price x-reveal x-d2"><h3>Scale</h3><b class="amount">Custom</b><p class="per">User & kontak tanpa batas</p><ul><li>Semua fitur Growth</li><li>Onboarding & migrasi data dibantu</li><li>SLA support prioritas</li></ul><button class="button demo-action" data-message="Form diskusi paket Scale dibuka">Hubungi sales →</button></article>
-</div>
-</div>
-</section>
-<section id="testimoni" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">KATA PENGGUNA</span><h2>Tim sales yang berhenti kehilangan lead.</h2><p>Dari tim 3 orang sampai 40 orang yang pindah dari spreadsheet.</p></div>
-<div class="x-grid c3">
-<article class="x-tcard x-reveal"><span class="x-stars">★★★★★</span><blockquote>“Dulu follow-up numpang chat pribadi, sering bolong. Sekarang tiap lead punya status dan pengingat. Konversi kami naik lumayan dalam 2 bulan.”</blockquote><div class="x-who"><span class="x-avatar">GH</span><div><b>Gita Halim</b><span>Sales Manager, properti</span></div></div></article>
-<article class="x-tcard x-reveal x-d1"><span class="x-stars">★★★★★</span><blockquote>“Setup-nya beneran kurang dari 10 menit kayak klaimnya. Besoknya tim udah pakai tanpa training panjang.”</blockquote><div class="x-who"><span class="x-avatar">AS</span><div><b>Andre Saputra</b><span>Owner, agency digital</span></div></div></article>
-<article class="x-tcard x-reveal x-d2"><span class="x-stars">★★★★☆</span><blockquote>“Yang paling kepakai: dashboard buat owner. Aku nggak perlu tanya-tanya lagi posisi deal tiap minggu.”</blockquote><div class="x-who"><span class="x-avatar">MW</span><div><b>Mira Wulandari</b><span>Director, B2B distribution</span></div></div></article>
-</div>
-</div>
-</section>
-<figure class="x-shot x-reveal">
-<img src="/images/demo/leadloop-crm-dashboard.webp" alt="Tampilan dashboard LeadLoop CRM" loading="lazy">
-<figcaption>Tampilan dashboard LeadFlow — pipeline, inbox, dan laporan dalam satu layar.</figcaption>
-</figure>
-<section id="faq" class="x-section">
-<div class="x-wrap">
-<div class="x-head center x-reveal"><span class="eyebrow">PERTANYAAN UMUM</span><h2>Yang biasa ditanyakan sebelum trial.</h2></div>
-<div class="x-faq" data-single>
-<div class="x-item"><button class="x-faq-q" type="button">Bisa integrasi dengan WhatsApp kami?<i>+</i></button><div class="x-faq-a"><div><p>Ya. LeadLoop tersambung ke nomor WhatsApp bisnis Anda lewat API resmi, sehingga semua percakapan masuk tercatat otomatis di inbox tim.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Data di spreadsheet lama bisa dipindahkan?<i>+</i></button><div class="x-faq-a"><div><p>Bisa. Paket Growth ke atas dapat bantuan migrasi — cukup kirim file ekspor spreadsheet, tim kami rapikan dan impor beserta status lead-nya.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Trial 14 hari perlu kartu kredit?<i>+</i></button><div class="x-faq-a"><div><p>Tidak perlu. Cukup email kerja dan nama tim. Setelah 14 hari akun otomatis jadi versi gratis dengan batas kontak, tanpa tagihan kejutan.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Bagaimana keamanan data pelanggan kami?<i>+</i></button><div class="x-faq-a"><div><p>Data disimpan di server terenkripsi, akses per user berbasis role, dan backup harian. Kami tidak menjual atau membagikan data Anda ke pihak ketiga.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Apakah ada kontrak minimal?<i>+</i></button><div class="x-faq-a"><div><p>Tidak ada. Pembayaran bulanan dan bisa berhenti kapan saja — data tetap bisa diekspor sepenuhnya.</p></div></div></div>
-</div>
-</div>
-</section>
-<footer class="x-footer">
-<div class="x-wrap">
-<div><a class="brand" href="#">lead<span>loop</span><span>SIMPLE CRM FOR GROWING TEAMS</span></a><p class="x-desc">CRM ringan untuk tim yang sedang tumbuh — setiap lead punya langkah berikutnya yang jelas.</p></div>
-<div><h4>Produk</h4><ul><li><a href="#services">Fitur</a></li><li><a href="#harga">Harga</a></li><li><a href="#testimoni">Cerita pengguna</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-<div><h4>Dukungan</h4><ul><li>Support WhatsApp · 08.00–20.00</li><li>Panduan onboarding lengkap</li><li>Status sistem: ● Semua normal</li></ul></div>
-<div><h4>Kontak</h4><ul><li><b>Email</b>hello@leadloop.id</li><li><b>WhatsApp</b>0812-9000-1122</li><li><b>Kantor</b>Jl. Gandaria Raya No. 21, Jakarta Selatan</li></ul></div>
-</div>
-<div class="x-bottom"><div class="x-wrap"><p>© 2026 LeadLoop CRM. All rights reserved.</p><p class="byline">Website by AppVibe Studio</p></div></div>
-</footer>
-<button class="x-fab demo-action" data-message="Demo chat WhatsApp sales LeadLoop dibuka" aria-label="Chat via WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M16 .8C7.6.8.8 7.6.8 16c0 2.7.7 5.3 2 7.6L.8 31.2l7.8-2c2.2 1.2 4.7 1.9 7.4 1.9 8.4 0 15.2-6.8 15.2-15.2S24.4.8 16 .8zm0 27.6c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.3 12.3 0 0 1 3.7 16C3.7 9.2 9.2 3.7 16 3.7S28.3 9.2 28.3 16 22.8 28.4 16 28.4zm6.2-9.2c-.3-.2-2-1-2.3-1.1-.3-.1-.6-.2-.8.1-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1a11.5 11.5 0 0 1-5.7-5c-.4-.8.4-.7 1.1-2.2.1-.2.1-.4 0-.6l-1.2-2.9c-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.9 1.6 4.1c.2.3 2.8 4.4 6.9 6.1 2.6 1.1 3.6 1.2 4.9 1 .8-.1 2.5-1 2.8-2 .4-1 .4-1.8.3-2z"/></svg></button>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <button type="button" class="nav-tab" data-view="produk" aria-current="page">Produk</button>
+          <button type="button" class="nav-tab" data-view="workspace">Live Workspace</button>
+          <button type="button" class="nav-tab" data-view="harga">Harga &amp; Kalkulator ROI</button>
+          <button type="button" class="nav-tab" data-view="integrasi">Integrasi</button>
+        </nav>
+      </div>
 
-<script src="script.js"></script>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline" data-view="harga">Hitung ROI</button>
+        <button type="button" class="btn btn-blue" data-view="workspace">Buka Live Workspace</button>
+      </div>
+
+      <button type="button" class="mobile-toggle" id="drawer-open" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Navigasi seluler" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border);">
+      <strong style="font-family:var(--font-display);font-size:20px;">LeadLoop</strong>
+      <button type="button" id="drawer-close" aria-label="Tutup menu" style="background:var(--slate-soft);border:1px solid var(--border);border-radius:8px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <button type="button" class="drawer-btn" data-view="produk" aria-current="page">Produk</button>
+    <button type="button" class="drawer-btn" data-view="workspace">Live Workspace</button>
+    <button type="button" class="drawer-btn" data-view="harga">Harga &amp; Kalkulator ROI</button>
+    <button type="button" class="drawer-btn" data-view="integrasi">Integrasi</button>
+  </aside>
+
+  <main>
+    <!-- VIEW 1: PRODUK -->
+    <section class="view active" id="view-produk" aria-labelledby="prod-h1">
+      <div class="hero-band">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-h1" id="prod-h1">Satukan seluruh chat WhatsApp sales dan pipeline penawaran dalam satu meja kerja.</h1>
+            <p class="lead">
+              LeadLoop menghubungkan nomor WhatsApp bisnis resmi tim Anda ke papan Kanban, pengingat follow-up SLA, dan laporan omzet per sales—agar tidak ada lagi prospek iklan yang tenggelam di ponsel pribadi.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;">
+              <button type="button" class="btn btn-blue" data-view="workspace">Coba Live Workspace Sekarang</button>
+              <button type="button" class="btn btn-outline" data-view="harga">Lihat Paket &amp; Simulasi ROI</button>
+            </div>
+            <div class="hero-metrics-inline tabular">
+              <div>
+                <strong>&lt; 4 Menit</strong>
+                <span>Rata-rata waktu balas pertama tim pengguna</span>
+              </div>
+              <div>
+                <strong>1 Nomor WA</strong>
+                <span>Dibagi otomatis ke hingga 30 staf sales</span>
+              </div>
+              <div>
+                <strong>+28%</strong>
+                <span>Kenaikan konversi dari follow-up terjadwal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-device">
+            <div class="device-chrome">
+              <span>app.leadloop.id/pipeline</span>
+              <span style="color:#93C5FD;">Sinkronisasi WhatsApp Aktif</span>
+            </div>
+            <div class="device-img">
+              <img src="/images/demo/leadloop-crm-dashboard.webp" alt="Antarmuka dashboard LeadLoop menampilkan pipeline penjualan dan kotak masuk WhatsApp" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="workflow-band">
+        <div class="container">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
+            <div>
+              <h2 class="section-h2">Dirancang untuk Cara Kerja Tim Sales Indonesia</h2>
+              <p class="lead">Menggantikan spreadsheet manual dan tangkapan layar chat yang tersebar di grup WhatsApp.</p>
+            </div>
+            <button type="button" class="btn btn-dark" data-view="workspace">Masuk ke Live Workspace</button>
+          </div>
+
+          <div class="workflow-rows">
+            <div class="wf-row">
+              <div><span class="wf-tag">Distribusi Lead</span></div>
+              <div><strong>Masalah: Prospek dari Meta Ads menumpuk di satu HP CS</strong></div>
+              <div style="color:var(--ink-muted);">LeadLoop membagi chat masuk secara round-robin ke agen yang sedang aktif dan melacak SLA balasan pertama otomatis.</div>
+            </div>
+            <div class="wf-row">
+              <div><span class="wf-tag">Pipeline Kanban</span></div>
+              <div><strong>Masalah: Manajer tidak tahu nilai penawaran yang siap cair bulan ini</strong></div>
+              <div style="color:var(--ink-muted);">Setiap chat ditautkan ke kartu deal bernilai IDR dengan tahapan Lead Masuk, Kualifikasi, Penawaran, dan Closing.</div>
+            </div>
+            <div class="wf-row">
+              <div><span class="wf-tag">Riwayat Aman</span></div>
+              <div><strong>Masalah: Data pelanggan hilang saat staf sales berpindah kerja</strong></div>
+              <div style="color:var(--ink-muted);">Seluruh riwayat percakapan WhatsApp, dokumen penawaran, dan catatan negosiasi tetap tersimpan di akun perusahaan.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:42px;" class="roi-box">
+            <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/10;">
+              <img src="/images/demo/leadloop-crm-hero.webp" alt="Tampilan analitik konversi LeadLoop CRM" style="width:100%;height:100%;object-fit:cover;" />
+            </div>
+            <div>
+              <h2 style="font-size:28px;">Uji Langsung Tanpa Perlu Registrasi</h2>
+              <p style="color:var(--ink-muted);margin:10px 0 18px;">
+                Di tab <strong>Live Workspace</strong>, Anda dapat memindahkan kartu deal di papan Kanban, menambah prospek baru, mencari data tabel, dan membalas pesan di WhatsApp Inbox secara interaktif.
+              </p>
+              <button type="button" class="btn btn-blue" data-view="workspace">Buka Live Workspace</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LIVE WORKSPACE -->
+    <section class="view" id="view-workspace" aria-labelledby="ws-h1">
+      <div class="container workspace-shell-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;">
+          <div>
+            <h1 class="section-h2" id="ws-h1" style="font-size:28px;">LeadLoop Live Workspace — PT Niaga Digital</h1>
+            <span style="font-size:13.5px;color:var(--ink-muted);">Semua perubahan pada Kanban, Tabel Leads, dan WhatsApp Inbox langsung memperbarui angka KPI.</span>
+          </div>
+          <button type="button" class="btn btn-blue" id="open-add-lead">+ Tambah Lead</button>
+        </div>
+
+        <div class="app-shell">
+          <aside class="app-sidebar" aria-label="Menu workspace">
+            <div class="sidebar-brand">
+              <strong>Workspace Aktif</strong>
+              <span>Tim Sales B2B (6 Agen)</span>
+            </div>
+            <button type="button" class="ws-nav-btn" data-ws="overview" aria-current="true"><span>Overview KPI</span></button>
+            <button type="button" class="ws-nav-btn" data-ws="kanban"><span>Pipeline Kanban</span></button>
+            <button type="button" class="ws-nav-btn" data-ws="leads"><span>Leads Table</span></button>
+            <button type="button" class="ws-nav-btn" data-ws="inbox"><span>WhatsApp Inbox</span><span class="tabular" style="background:var(--emerald);color:#fff;padding:1px 7px;border-radius:999px;font-size:11px;">3</span></button>
+          </aside>
+
+          <div class="app-main">
+            <div class="app-topbar">
+              <strong id="ws-pane-title" style="font-size:18px;color:var(--dark);">Overview Performa Pipeline</strong>
+              <span class="tabular" style="font-size:13px;color:var(--ink-muted);" id="ws-sync-info">6 prospek aktif dalam pipeline</span>
+            </div>
+
+            <!-- PANE: OVERVIEW -->
+            <div class="ws-pane active" id="ws-overview">
+              <div class="kpi-grid tabular" id="ws-kpis"></div>
+              <div class="overview-split">
+                <div class="panel-card">
+                  <h3 style="font-size:18px;">Distribusi Nilai per Tahapan</h3>
+                  <div id="ws-stage-bars"></div>
+                </div>
+                <div class="panel-card">
+                  <h3 style="font-size:18px;">Aktivitas Tim Terakhir</h3>
+                  <ul id="ws-activity-log" style="list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:var(--ink-muted);"></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANE: KANBAN -->
+            <div class="ws-pane" id="ws-kanban">
+              <div class="kanban-board" id="kanban-board"></div>
+            </div>
+
+            <!-- PANE: LEADS TABLE -->
+            <div class="ws-pane" id="ws-leads">
+              <div class="table-tools">
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                  <div class="field">
+                    <label for="lead-search">Cari nama / perusahaan</label>
+                    <input id="lead-search" class="input" type="search" placeholder="Cari prospek..." />
+                  </div>
+                  <div class="field">
+                    <label for="lead-stage-filter">Filter tahapan</label>
+                    <select id="lead-stage-filter" class="select">
+                      <option value="all">Semua Tahap</option>
+                      <option value="Lead Masuk">Lead Masuk</option>
+                      <option value="Kualifikasi">Kualifikasi</option>
+                      <option value="Penawaran">Penawaran</option>
+                      <option value="Closing">Closing</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-blue" id="open-add-lead-2">+ Tambah Lead</button>
+              </div>
+              <div class="table-scroll">
+                <table class="leads-table tabular">
+                  <thead>
+                    <tr>
+                      <th>Prospek &amp; Perusahaan</th>
+                      <th>Sumber</th>
+                      <th>PIC Sales</th>
+                      <th>Tahap</th>
+                      <th>Nilai Estimasi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leads-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- PANE: WHATSAPP INBOX -->
+            <div class="ws-pane" id="ws-inbox">
+              <div class="wa-inbox-grid">
+                <div class="wa-thread-list" id="wa-thread-list"></div>
+                <div class="wa-chat-pane">
+                  <div class="wa-chat-head">
+                    <div>
+                      <strong id="wa-active-name">Pilih percakapan</strong>
+                      <span id="wa-active-meta" style="display:block;font-size:12px;color:var(--ink-muted);"></span>
+                    </div>
+                    <span class="stage-pill" id="wa-active-stage">Aktif</span>
+                  </div>
+                  <div class="wa-messages" id="wa-messages"></div>
+                  <form class="wa-composer" id="wa-reply-form">
+                    <div class="wa-quick-row">
+                      <button type="button" class="mini-btn" data-wa-tpl="Siap Pak/Bu, kami kirimkan ringkasan penawaran PDF dalam 5 menit ya.">Template: Kirim Penawaran</button>
+                      <button type="button" class="mini-btn" data-wa-tpl="Apakah besok pukul 10.00 WIB berkenan kami jadwalkan sesi call 15 menit?">Template: Jadwalkan Call</button>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <label for="wa-reply-input" style="position:absolute;width:1px;height:1px;overflow:hidden;">Tulis balasan WhatsApp</label>
+                      <input id="wa-reply-input" class="input" style="flex:1;" type="text" placeholder="Ketik balasan WhatsApp untuk dikirim..." />
+                      <button type="submit" class="btn btn-blue">Kirim</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: HARGA & KALKULATOR ROI -->
+    <section class="view" id="view-harga" aria-labelledby="harga-h1">
+      <div class="page-banner">
+        <div class="container">
+          <h1 class="section-h2" id="harga-h1">Paket Berlangganan &amp; Kalkulator ROI</h1>
+          <p>Harga transparan dalam Rupiah tanpa biaya tersembunyi per pesan tambahan pada kuota WhatsApp API standar.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="billing-toggle">
+          <button type="button" class="bill-btn" id="bill-monthly" aria-pressed="true">Tagihan Bulanan</button>
+          <button type="button" class="bill-btn" id="bill-annual" aria-pressed="false">Tagihan Tahunan (Hemat 20%)</button>
+        </div>
+
+        <div class="pricing-3" id="pricing-grid"></div>
+
+        <div class="roi-box">
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <h2 class="section-h2" style="font-size:30px;">Kalkulator Dampak Omzet</h2>
+            <p style="margin:0;color:var(--ink-muted);">Hitung potensi pemulihan pendapatan saat tim Anda membalas chat &lt; 5 menit dan tidak melewatkan follow-up H+2.</p>
+
+            <div class="field">
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;">
+                <label for="roi-seats">Jumlah Staf Sales / CS</label>
+                <span class="tabular" id="roi-seats-val">5 Agen</span>
+              </div>
+              <input id="roi-seats" type="range" min="2" max="30" value="5" style="accent-color:var(--blue);" />
+            </div>
+
+            <div class="field">
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;">
+                <label for="roi-leads">Rata-rata Lead WhatsApp / Bulan</label>
+                <span class="tabular" id="roi-leads-val">400 Lead</span>
+              </div>
+              <input id="roi-leads" type="range" min="100" max="2000" step="50" value="400" style="accent-color:var(--blue);" />
+            </div>
+
+            <div class="field">
+              <label for="roi-ticket">Rata-rata Nilai Transaksi (Deal Size)</label>
+              <select id="roi-ticket" class="select">
+                <option value="1500000">Rp 1.500.000 (Ritel / Klinik / Edukasi)</option>
+                <option value="6500000" selected>Rp 6.500.000 (Jasa B2B / Agensi / Paket Korporat)</option>
+                <option value="25000000">Rp 25.000.000 (Properti / Manufaktur / Distribusi)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="roi-result-panel tabular">
+            <span style="font-size:13px;color:#93C5FD;">Estimasi Tambahan Omzet Bulanan</span>
+            <strong id="roi-gain" style="display:block;font-family:var(--font-display);font-size:38px;margin:6px 0 12px;">Rp 0</strong>
+            <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#E2E8F0;">
+              <div style="display:flex;justify-content:space-between;"><span>Rekomendasi Paket</span><strong id="roi-rec-plan">Growth</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Estimasi Tambahan Closing</span><strong id="roi-extra-deals">+0 deal/bln</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Rasio Pengembalian (ROI)</span><strong id="roi-multiple">0x</strong></div>
+            </div>
+            <button type="button" class="btn btn-blue" style="width:100%;margin-top:18px;" data-view="workspace">Uji Alur Kerja di Live Workspace</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: INTEGRASI -->
+    <section class="view" id="view-integrasi" aria-labelledby="int-h1">
+      <div class="page-banner">
+        <div class="container">
+          <h1 class="section-h2" id="int-h1">Ekosistem Integrasi Lokal &amp; Global</h1>
+          <p>Hubungkan sumber iklan, gerbang pembayaran Indonesia, dan pembukuan tanpa menulis skrip sinkronisasi dari nol.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;" role="group" aria-label="Filter kategori integrasi">
+          <button type="button" class="bill-btn" data-int-cat="Semua" aria-pressed="true">Semua (6)</button>
+          <button type="button" class="bill-btn" data-int-cat="Pesan & Iklan" aria-pressed="false">Pesan &amp; Iklan</button>
+          <button type="button" class="bill-btn" data-int-cat="Pembayaran & ERP" aria-pressed="false">Pembayaran &amp; ERP</button>
+        </div>
+        <div class="int-grid" id="int-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Lead Modal -->
+  <div class="modal-backdrop" id="lead-modal" role="dialog" aria-modal="true" aria-labelledby="modal-lead-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 id="modal-lead-title" style="font-size:22px;">Tambah Prospek Baru</h2>
+        <button type="button" id="close-lead-modal" aria-label="Tutup modal" style="background:var(--slate-soft);border:1px solid var(--border);border-radius:8px;width:34px;height:34px;cursor:pointer;">✕</button>
+      </div>
+      <form id="add-lead-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field">
+          <label for="nl-name">Nama Kontak</label>
+          <input id="nl-name" class="input" type="text" placeholder="Contoh: Hendro Kusuma" required />
+        </div>
+        <div class="field">
+          <label for="nl-company">Nama Perusahaan</label>
+          <input id="nl-company" class="input" type="text" placeholder="Contoh: PT Karya Logam" required />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field">
+            <label for="nl-value">Nilai Estimasi (IDR)</label>
+            <input id="nl-value" class="input tabular" type="number" min="500000" step="500000" value="12500000" required />
+          </div>
+          <div class="field">
+            <label for="nl-stage">Tahap Awal</label>
+            <select id="nl-stage" class="select">
+              <option value="Lead Masuk">Lead Masuk</option>
+              <option value="Kualifikasi">Kualifikasi</option>
+              <option value="Penawaran">Penawaran</option>
+              <option value="Closing">Closing</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="nl-pic">PIC Sales</label>
+          <select id="nl-pic" class="select">
+            <option value="Rani">Rani</option>
+            <option value="Tegar">Tegar</option>
+            <option value="Dewi">Dewi</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-blue" style="margin-top:6px;">Simpan ke Pipeline</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--font-display);font-size:22px;">LeadLoop</strong>
+          <p style="margin:8px 0 0;font-size:14px;color:#CBD5E1;max-width:34ch;">
+            Platform CRM WhatsApp dan pipeline penjualan B2B untuk tim komersial yang mengutamakan kecepatan respons dan visibilitas omzet.
+          </p>
+        </div>
+        <div>
+          <strong style="display:block;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Navigasi</strong>
+          <ul class="footer-links">
+            <li><button type="button" data-view="produk">Produk</button></li>
+            <li><button type="button" data-view="workspace">Live Workspace</button></li>
+            <li><button type="button" data-view="harga">Harga &amp; Kalkulator ROI</button></li>
+            <li><button type="button" data-view="integrasi">Integrasi</button></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Kontak PT Loop Teknologi</strong>
+          <ul class="footer-links tabular">
+            <li>Menara Karya Lt. 14, Kuningan, Jakarta Selatan</li>
+            <li>Email: halo@leadloop.id</li>
+            <li>WhatsApp Bisnis: +62 811-1890-4420</li>
+          </ul>
+        </div>
+      </div>
+      <div style="padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#94A3B8;">
+        <span>&copy; 2026 PT Loop Teknologi Indonesia — LeadLoop CRM.</span>
+        <span>ISO 27001 Ready · WhatsApp Official BSP Partner</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STAGES = ['Lead Masuk', 'Kualifikasi', 'Penawaran', 'Closing'];
+
+      let leads = [
+        { id: 'L1', name: 'Bima Hartanto', company: 'CV Karya Boga Mandiri', source: 'Meta Ads', pic: 'Rani', stage: 'Lead Masuk', value: 8500000, phone: '+62 812-3401-9910' },
+        { id: 'L2', name: 'Sinta Permatasari', company: 'Klinik Gigi Senyum', source: 'WhatsApp Organik', pic: 'Tegar', stage: 'Kualifikasi', value: 14200000, phone: '+62 811-9822-3104' },
+        { id: 'L3', name: 'Arif Wicaksono', company: 'PT Logistik Cepat', source: 'Web Form', pic: 'Dewi', stage: 'Penawaran', value: 32000000, phone: '+62 813-7721-5509' },
+        { id: 'L4', name: 'Nadia Kusuma', company: 'Sekolah Alam Cendekia', source: 'Referral', pic: 'Rani', stage: 'Penawaran', value: 19500000, phone: '+62 815-4410-8821' },
+        { id: 'L5', name: 'Faisal Rahman', company: 'Distributor Surya Baja', source: 'TikTok Ads', pic: 'Tegar', stage: 'Closing', value: 48000000, phone: '+62 812-8870-1230' },
+        { id: 'L6', name: 'Clara Wijaya', company: 'Atelier Ruang Interior', source: 'Meta Ads', pic: 'Dewi', stage: 'Closing', value: 24000000, phone: '+62 818-2219-4400' }
+      ];
+
+      const threads = [
+        {
+          id: 'L1',
+          name: 'Bima Hartanto · CV Karya Boga',
+          stage: 'Lead Masuk',
+          messages: [
+            { dir: 'in', text: 'Halo tim LeadLoop, kami punya 4 cabang katering dan 6 admin WA. Bisa gabung satu nomor?', time: '09.14' },
+            { dir: 'out', text: 'Halo Pak Bima! Bisa sekali. Satu nomor WhatsApp Resmi dapat dibagi otomatis ke 6 admin sekaligus dengan laporan respons per cabang.', time: '09.16' }
+          ]
+        },
+        {
+          id: 'L3',
+          name: 'Arif Wicaksono · PT Logistik Cepat',
+          stage: 'Penawaran',
+          messages: [
+            { dir: 'in', text: 'Apakah invoice tahunan bisa menggunakan faktur pajak PPN 11% dan termin 14 hari untuk korporat?', time: '10.02' },
+            { dir: 'out', text: 'Bisa Pak Arif, seluruh paket tahunan Growth & Enterprise terbit e-Faktur resmi dan mendukung pembayaran via transfer bank VA.', time: '10.05' }
+          ]
+        },
+        {
+          id: 'L2',
+          name: 'Sinta Permatasari · Klinik Senyum',
+          stage: 'Kualifikasi',
+          messages: [
+            { dir: 'in', text: 'Kami ingin fitur pengingat kontrol pasien otomatis H-1 lewat WA, apakah sudah termasuk?', time: '11.20' }
+          ]
+        }
+      ];
+
+      const activities = [
+        'Tegar memindahkan Faisal Rahman (PT Surya Baja) ke tahap Closing.',
+        'Rani mengirim draf penawaran ke Nadia Kusuma via WhatsApp Inbox.',
+        'Lead baru masuk dari Meta Ads: Bima Hartanto (CV Karya Boga).'
+      ];
+
+      let activeWsPane = 'overview';
+      let activeThreadId = 'L1';
+      let billingAnnual = false;
+      let intCategory = 'Semua';
+
+      const formatIDR = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      // Navigation & Mobile Drawer
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const openBtn = document.getElementById('drawer-open');
+      const closeBtn = document.getElementById('drawer-close');
+      function setDrawer(open) {
+        drawer.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        openBtn.setAttribute('aria-expanded', String(open));
+        if (open) closeBtn.focus();
+      }
+      openBtn.addEventListener('click', () => setDrawer(true));
+      closeBtn.addEventListener('click', () => setDrawer(false));
+      backdrop.addEventListener('click', () => setDrawer(false));
+
+      function switchView(v) {
+        if (!['produk', 'workspace', 'harga', 'integrasi'].includes(v)) return;
+        document.querySelectorAll('.view').forEach((el) => el.classList.toggle('active', el.id === 'view-' + v));
+        document.querySelectorAll('[data-view]').forEach((b) => {
+          if (b.classList.contains('nav-tab') || b.classList.contains('drawer-btn')) {
+            b.setAttribute('aria-current', b.dataset.view === v ? 'page' : 'false');
+          }
+        });
+        setDrawer(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('[data-view]').forEach((el) => el.addEventListener('click', () => switchView(el.dataset.view)));
+
+      // Workspace Pane Switching
+      const paneTitles = {
+        overview: 'Overview Performa Pipeline',
+        kanban: 'Pipeline Kanban Penjualan',
+        leads: 'Direktori Prospek & Pencarian',
+        inbox: 'Kotak Masuk WhatsApp Terpadu'
+      };
+      document.querySelectorAll('.ws-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeWsPane = btn.dataset.ws;
+          document.querySelectorAll('.ws-nav-btn').forEach((b) => b.setAttribute('aria-current', String(b === btn)));
+          document.querySelectorAll('.ws-pane').forEach((p) => p.classList.toggle('active', p.id === 'ws-' + activeWsPane));
+          document.getElementById('ws-pane-title').textContent = paneTitles[activeWsPane] || '';
+        });
+      });
+
+      function renderWorkspaceAll() {
+        const totalPipeline = leads.reduce((a, b) => a + b.value, 0);
+        const wonLeads = leads.filter((l) => l.stage === 'Closing');
+        const wonVal = wonLeads.reduce((a, b) => a + b.value, 0);
+        const winRate = leads.length ? Math.round((wonLeads.length / leads.length) * 100) : 0;
+
+        document.getElementById('ws-sync-info').textContent = `${leads.length} prospek aktif · Total ${formatIDR(totalPipeline)}`;
+
+        document.getElementById('ws-kpis').innerHTML = `
+          <div class="kpi-box"><span>Total Nilai Pipeline</span><strong>${formatIDR(totalPipeline)}</strong></div>
+          <div class="kpi-box"><span>Nilai Closing</span><strong style="color:var(--emerald);">${formatIDR(wonVal)}</strong></div>
+          <div class="kpi-box"><span>Rasio Closing</span><strong>${winRate}%</strong></div>
+          <div class="kpi-box"><span>Rata-rata SLA Balas</span><strong>3m 42d</strong></div>
+        `;
+
+        document.getElementById('ws-stage-bars').innerHTML = STAGES.map((st) => {
+          const stLeads = leads.filter((l) => l.stage === st);
+          const sum = stLeads.reduce((a, b) => a + b.value, 0);
+          const pct = totalPipeline ? Math.round((sum / totalPipeline) * 100) : 0;
+          return `
+            <div class="bar-row tabular">
+              <div class="bar-head"><span>${st} (${stLeads.length})</span><strong>${formatIDR(sum)}</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('ws-activity-log').innerHTML = activities.slice(0, 5).map((act) => `
+          <li style="padding-bottom:8px;border-bottom:1px solid var(--border);">${act}</li>
+        `).join('');
+
+        // Render Kanban
+        document.getElementById('kanban-board').innerHTML = STAGES.map((st, sIdx) => {
+          const colLeads = leads.filter((l) => l.stage === st);
+          return `
+            <div class="kanban-col">
+              <div class="kanban-head">
+                <span>${st}</span>
+                <span class="tabular" style="color:var(--ink-muted);">${colLeads.length}</span>
+              </div>
+              ${colLeads.map((l) => `
+                <article class="deal-card">
+                  <strong style="font-size:14px;">${l.name}</strong>
+                  <span style="font-size:12.5px;color:var(--ink-muted);">${l.company}</span>
+                  <strong class="tabular" style="font-size:13.5px;color:var(--blue);">${formatIDR(l.value)}</strong>
+                  <span style="font-size:11.5px;color:var(--ink-muted);">PIC: ${l.pic} · ${l.source}</span>
+                  <div class="deal-move-row">
+                    <button type="button" class="mini-btn" data-move="${l.id}" data-dir="-1" ${sIdx === 0 ? 'disabled' : ''}>← Mundur</button>
+                    <button type="button" class="mini-btn" data-move="${l.id}" data-dir="1" ${sIdx === STAGES.length - 1 ? 'disabled' : ''}>Maju →</button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('[data-move]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const lead = leads.find((x) => x.id === btn.dataset.move);
+            if (!lead) return;
+            const idx = STAGES.indexOf(lead.stage);
+            const nextIdx = idx + Number(btn.dataset.dir);
+            if (nextIdx >= 0 && nextIdx < STAGES.length) {
+              lead.stage = STAGES[nextIdx];
+              activities.unshift(`${lead.pic} memindahkan ${lead.name} ke tahap ${lead.stage}.`);
+              renderWorkspaceAll();
+              showToast(`${lead.name} dipindahkan ke ${lead.stage}.`);
+            }
+          });
+        });
+
+        renderLeadsTable();
+      }
+
+      function renderLeadsTable() {
+        const q = document.getElementById('lead-search').value.trim().toLowerCase();
+        const stFilter = document.getElementById('lead-stage-filter').value;
+        const filtered = leads.filter((l) => {
+          const mQ = !q || l.name.toLowerCase().includes(q) || l.company.toLowerCase().includes(q);
+          const mS = stFilter === 'all' || l.stage === stFilter;
+          return mQ && mS;
+        });
+        document.getElementById('leads-tbody').innerHTML = filtered.map((l) => `
+          <tr>
+            <td><strong>${l.name}</strong><br /><span style="font-size:12px;color:var(--ink-muted);">${l.company}</span></td>
+            <td>${l.source}</td>
+            <td>${l.pic}</td>
+            <td><span class="stage-pill ${l.stage === 'Closing' ? 'won' : ''}">${l.stage}</span></td>
+            <td><strong>${formatIDR(l.value)}</strong></td>
+          </tr>
+        `).join('') || '<tr><td colspan="5">Tidak ada prospek yang sesuai filter.</td></tr>';
+      }
+
+      document.getElementById('lead-search').addEventListener('input', renderLeadsTable);
+      document.getElementById('lead-stage-filter').addEventListener('change', renderLeadsTable);
+
+      // WhatsApp Inbox
+      function renderInbox() {
+        document.getElementById('wa-thread-list').innerHTML = threads.map((th) => {
+          const last = th.messages[th.messages.length - 1];
+          return `
+            <button type="button" class="wa-thread-btn" data-thread="${th.id}" aria-current="${String(th.id === activeThreadId)}">
+              <strong style="display:block;font-size:13.5px;color:var(--dark);">${th.name}</strong>
+              <span style="display:block;font-size:12px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${last ? last.text : ''}</span>
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('[data-thread]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeThreadId = btn.dataset.thread;
+            renderInbox();
+          });
+        });
+
+        const current = threads.find((t) => t.id === activeThreadId) || threads[0];
+        document.getElementById('wa-active-name').textContent = current.name;
+        document.getElementById('wa-active-meta').textContent = 'WhatsApp Business Resmi · Terhubung ke Pipeline';
+        document.getElementById('wa-active-stage').textContent = current.stage;
+
+        const msgBox = document.getElementById('wa-messages');
+        msgBox.innerHTML = current.messages.map((m) => `
+          <div class="msg-bubble ${m.dir}">
+            <div>${m.text}</div>
+            <div class="tabular" style="font-size:11px;opacity:0.75;margin-top:4px;text-align:right;">${m.time} ${m.dir === 'out' ? '· Terkirim' : ''}</div>
+          </div>
+        `).join('');
+        msgBox.scrollTop = msgBox.scrollHeight;
+      }
+
+      document.querySelectorAll('[data-wa-tpl]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('wa-reply-input').value = btn.dataset.waTpl;
+          document.getElementById('wa-reply-input').focus();
+        });
+      });
+
+      document.getElementById('wa-reply-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('wa-reply-input');
+        const text = input.value.trim();
+        if (!text) return;
+        const current = threads.find((t) => t.id === activeThreadId) || threads[0];
+        const now = new Date();
+        const hhmm = String(now.getHours()).padStart(2, '0') + '.' + String(now.getMinutes()).padStart(2, '0');
+        current.messages.push({ dir: 'out', text, time: hhmm });
+        activities.unshift(`Balasan WhatsApp dikirim ke ${current.name}.`);
+        input.value = '';
+        renderInbox();
+        renderWorkspaceAll();
+        showToast('Pesan WhatsApp terkirim.');
+      });
+
+      // Add Lead Modal
+      const leadModal = document.getElementById('lead-modal');
+      function toggleLeadModal(open) {
+        leadModal.classList.toggle('open', open);
+        if (open) document.getElementById('nl-name').focus();
+      }
+      document.getElementById('open-add-lead').addEventListener('click', () => toggleLeadModal(true));
+      document.getElementById('open-add-lead-2').addEventListener('click', () => toggleLeadModal(true));
+      document.getElementById('close-lead-modal').addEventListener('click', () => toggleLeadModal(false));
+      leadModal.addEventListener('click', (e) => { if (e.target === leadModal) toggleLeadModal(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && leadModal.classList.contains('open')) toggleLeadModal(false); });
+
+      document.getElementById('add-lead-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('nl-name').value.trim();
+        const company = document.getElementById('nl-company').value.trim();
+        const value = Number(document.getElementById('nl-value').value) || 5000000;
+        const stage = document.getElementById('nl-stage').value;
+        const pic = document.getElementById('nl-pic').value;
+        const id = 'L' + (leads.length + 1);
+        leads.unshift({ id, name, company, source: 'Manual Input', pic, stage, value, phone: '+62 812-xxxx-xxxx' });
+        activities.unshift(`Prospek baru ditambahkan: ${name} (${company}) senilai ${formatIDR(value)}.`);
+        toggleLeadModal(false);
+        e.target.reset();
+        renderWorkspaceAll();
+        showToast(name + ' ditambahkan ke pipeline.');
+      });
+
+      // Pricing & ROI
+      const PLANS = [
+        { name: 'Starter', monthly: 299000, desc: 'Untuk tim kecil hingga 3 agen CS/Sales.', features: ['1 Nomor WhatsApp Official', 'Hingga 3 Kursi Agen', 'Pipeline Kanban Standar', 'Ekspor Laporan CSV'] },
+        { name: 'Growth', monthly: 699000, featured: true, desc: 'Paling populer untuk tim penjualan aktif.', features: ['2 Nomor WhatsApp Official', 'Hingga 10 Kursi Agen', 'Auto-Assign & Pengingat SLA', 'Integrasi Meta Ads & Sheets'] },
+        { name: 'Enterprise', monthly: 1650000, desc: 'Untuk operasional multi-cabang & ERP.', features: ['Nomor WA & Kursi Kustom (25+)', 'Webhook API & Integrasi Accurate', 'Dedicated Onboarding Manager', 'Faktur Pajak & SLA 99.9%'] }
+      ];
+
+      function renderPricing() {
+        document.getElementById('pricing-grid').innerHTML = PLANS.map((p) => {
+          const price = billingAnnual ? Math.round(p.monthly * 0.8) : p.monthly;
+          return `
+            <article class="price-card ${p.featured ? 'featured' : ''}">
+              <div>
+                <h3 style="font-size:24px;">${p.name}</h3>
+                <p style="margin:6px 0 14px;font-size:14px;color:var(--ink-muted);">${p.desc}</p>
+                <div class="tabular">
+                  <strong style="font-family:var(--font-display);font-size:32px;color:var(--dark);">${formatIDR(price)}</strong>
+                  <span style="font-size:13px;color:var(--ink-muted);"> / bulan ${billingAnnual ? '(dibayar tahunan)' : ''}</span>
+                </div>
+                <ul style="padding-left:18px;margin:16px 0 0;display:flex;flex-direction:column;gap:7px;font-size:14px;">
+                  ${p.features.map((f) => `<li>${f}</li>`).join('')}
+                </ul>
+              </div>
+              <button type="button" class="btn ${p.featured ? 'btn-blue' : 'btn-outline'}" data-view="workspace">Coba di Live Workspace</button>
+            </article>
+          `;
+        }).join('');
+        document.querySelectorAll('#pricing-grid [data-view]').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
+      }
+
+      document.getElementById('bill-monthly').addEventListener('click', () => {
+        billingAnnual = false;
+        document.getElementById('bill-monthly').setAttribute('aria-pressed', 'true');
+        document.getElementById('bill-annual').setAttribute('aria-pressed', 'false');
+        renderPricing();
+      });
+      document.getElementById('bill-annual').addEventListener('click', () => {
+        billingAnnual = true;
+        document.getElementById('bill-monthly').setAttribute('aria-pressed', 'false');
+        document.getElementById('bill-annual').setAttribute('aria-pressed', 'true');
+        renderPricing();
+      });
+
+      function computeROI() {
+        const seats = Number(document.getElementById('roi-seats').value);
+        const leadVol = Number(document.getElementById('roi-leads').value);
+        const ticket = Number(document.getElementById('roi-ticket').value);
+        document.getElementById('roi-seats-val').textContent = seats + ' Agen';
+        document.getElementById('roi-leads-val').textContent = leadVol + ' Lead';
+
+        const extraDeals = Math.max(1, Math.round(leadVol * 0.025));
+        const gain = extraDeals * ticket;
+        const planName = seats <= 3 ? 'Starter' : (seats <= 10 ? 'Growth' : 'Enterprise');
+        const planCost = seats <= 3 ? 299000 : (seats <= 10 ? 699000 : 1650000);
+        const mult = Math.round(gain / planCost);
+
+        document.getElementById('roi-gain').textContent = formatIDR(gain);
+        document.getElementById('roi-rec-plan').textContent = planName + ' (' + formatIDR(planCost) + '/bln)';
+        document.getElementById('roi-extra-deals').textContent = '+' + extraDeals + ' deal/bln';
+        document.getElementById('roi-multiple').textContent = mult + 'x nilai langganan';
+      }
+      ['roi-seats', 'roi-leads', 'roi-ticket'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', computeROI);
+        document.getElementById(id).addEventListener('change', computeROI);
+      });
+
+      // Integrations
+      const INTEGRATIONS = [
+        { name: 'WhatsApp Business Cloud API', cat: 'Pesan & Iklan', desc: 'Koneksi resmi centang hijau tanpa risiko blokir dengan dukungan template notifikasi.' },
+        { name: 'Meta Lead Ads & Click-to-WA', cat: 'Pesan & Iklan', desc: 'Tarik otomatis prospek dari iklan Instagram & Facebook beserta kampanye asalnya.' },
+        { name: 'TikTok Lead Generation', cat: 'Pesan & Iklan', desc: 'Sinkronisasi formulir instan TikTok langsung ke kolom Lead Masuk di Kanban.' },
+        { name: 'Midtrans & Xendit Payment Link', cat: 'Pembayaran & ERP', desc: 'Buat tautan pembayaran QRIS/VA di chat dan ubah status deal menjadi Closing saat lunas.' },
+        { name: 'Accurate Online & Mekari Jurnal', cat: 'Pembayaran & ERP', desc: 'Kirim data faktur penjualan dari tahap Closing ke pembukuan secara otomatis.' },
+        { name: 'Google Sheets & Webhook REST', cat: 'Pembayaran & ERP', desc: 'Sinkronisasi dua arah dengan spreadsheet tim atau kirim payload JSON ke sistem internal.' }
+      ];
+
+      function renderIntegrations() {
+        const list = INTEGRATIONS.filter((i) => intCategory === 'Semua' || i.cat === intCategory);
+        document.getElementById('int-grid').innerHTML = list.map((i) => `
+          <article class="int-card">
+            <span class="wf-tag">${i.cat}</span>
+            <h3 style="font-size:20px;margin:10px 0 6px;">${i.name}</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-muted);">${i.desc}</p>
+          </article>
+        `).join('');
+      }
+      document.querySelectorAll('[data-int-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          intCategory = btn.dataset.intCat;
+          document.querySelectorAll('[data-int-cat]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderIntegrations();
+        });
+      });
+
+      // Init
+      renderWorkspaceAll();
+      renderInbox();
+      renderPricing();
+      computeROI();
+      renderIntegrations();
+    })();
+  </script>
 </body>
 </html>

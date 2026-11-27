@@ -56,8 +56,6 @@ export function ProjectStatus({
     "webinar-landing",
     "klinik",
     "properti",
-    "lead-dashboard",
-    "littlestar",
     "natura-skin-clinic",
     "nusa-grove-residences",
     "kelaspintar-ai",
@@ -68,6 +66,12 @@ export function ProjectStatus({
     "satria-print",
     "kopi-pagi",
     "mitra-legal",
+    "littlestar",
+    "lakoku",
+    "promotor-class",
+    "zorro-rental",
+    "fwk-leather",
+    "digicubes-sr12",
   ].includes(slug);
 
   return (

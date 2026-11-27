@@ -3,97 +3,2528 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Landing page demo klinik kecantikan dan wellness." />
-  <title>Natura Skin Clinic — Demo AppVibe Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Natura Skin, Dental &amp; Wellness — Klinik dermatologi estetika, perawatan gigi modern, dan terapi kebugaran holistik di Jl. Cihampelas No. 45, Bandung." />
+  <title>Natura Skin, Dental &amp; Wellness — Klinik Perawatan Terpadu Bandung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-warm: #F2ECE1;
+      --sage: #E6ECE6;
+      --sage-deep: #24422C;
+      --sage-accent: #2E5238;
+      --ink: #22181C;
+      --ink-muted: #57484D;
+      --burgundy: #6B1D36;
+      --burgundy-dark: #521428;
+      --burgundy-tint: #F7EBEE;
+      --border: #DFD6C7;
+      --border-strong: #C8BCAE;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --shadow-soft: 0 14px 34px rgba(34, 24, 28, 0.07);
+      --shadow-card: 0 6px 20px rgba(34, 24, 28, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --container: 1220px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--burgundy) var(--surface-warm);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: var(--burgundy);
+      color: #FAF7F2;
+    }
+
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--surface-warm);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--burgundy);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--burgundy);
+      outline-offset: 3px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* Top Clinic Info Ribbon */
+    .top-ribbon {
+      background: var(--burgundy);
+      color: #FAF7F2;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 0;
+    }
+    .top-ribbon-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .ribbon-meta {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .ribbon-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ribbon-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+    .ribbon-link:hover {
+      color: #F2ECE1;
+    }
+
+    /* Split Editorial Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      min-height: 76px;
+    }
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-group.right {
+      justify-content: flex-end;
+    }
+    .nav-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-tab-btn:hover {
+      color: var(--burgundy);
+      background: var(--burgundy-tint);
+    }
+    .nav-tab-btn[aria-current="page"] {
+      color: var(--burgundy);
+      background: var(--burgundy-tint);
+      border-color: rgba(107, 29, 54, 0.22);
+    }
+    .header-cta {
+      background: var(--burgundy);
+      color: #FAF7F2;
+      border: 1px solid var(--burgundy);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 8px;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+    .header-cta:hover {
+      background: var(--burgundy-dark);
+      transform: translateY(-1px);
+    }
+    .brand-crest {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+    .brand-word {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      color: var(--burgundy);
+    }
+    .brand-sub {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 24, 28, 0.45);
+      z-index: 60;
+      display: none;
+    }
+    .mobile-drawer-backdrop.open {
+      display: block;
+    }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(340px, 88vw);
+      background: var(--bg);
+      z-index: 70;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 36px rgba(34, 24, 28, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+    }
+    .mobile-drawer.open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-close {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .drawer-link {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .drawer-link[aria-current="page"] {
+      background: var(--burgundy-tint);
+      color: var(--burgundy);
+      border-color: rgba(107, 29, 54, 0.22);
+    }
+    .drawer-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Views */
+    .view-section {
+      display: none;
+      padding-bottom: 72px;
+    }
+    .view-section.active {
+      display: block;
+      animation: fadeView 0.26s ease-out;
+    }
+    @keyframes fadeView {
+      from { opacity: 0.4; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .display-hero {
+      font-size: clamp(2.45rem, 4.7vw, 4.15rem);
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+    .display-hero em {
+      font-style: italic;
+      color: var(--burgundy);
+      font-weight: 500;
+    }
+    .section-title {
+      font-size: clamp(1.95rem, 3.2vw, 2.85rem);
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+    .section-lead {
+      color: var(--ink-muted);
+      font-size: 16.5px;
+      max-width: 62ch;
+      margin: 12px 0 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--burgundy);
+      color: #FAF7F2;
+      border-color: var(--burgundy);
+    }
+    .btn-primary:hover {
+      background: var(--burgundy-dark);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+    }
+    .btn-sage {
+      background: var(--sage-accent);
+      color: #FAF7F2;
+      border-color: var(--sage-accent);
+    }
+    .btn-sage:hover {
+      background: var(--sage-deep);
+    }
+
+    /* Home Hero */
+    .hero-band {
+      padding: 46px 0 60px;
+    }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-copy-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .hero-copy {
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 54ch;
+      margin: 18px 0 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .hero-promises {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .promise-item strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .promise-item span {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .hero-visual {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .hero-frame-main {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      background: var(--surface-warm);
+      aspect-ratio: 4 / 3;
+    }
+    .hero-frame-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-inset-card {
+      margin-top: -48px;
+      margin-left: auto;
+      margin-right: 18px;
+      width: min(330px, 90%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      z-index: 2;
+    }
+    .hero-inset-card img {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .hero-inset-card strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .hero-inset-card span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Three Pillars Asymmetric Showcase */
+    .pillars-band {
+      padding: 58px 0;
+      border-top: 1px solid var(--border);
+      background: var(--surface-warm);
+    }
+    .section-head-split {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .pillar-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .pillar-panel:hover {
+      transform: translateY(-2px);
+      border-color: var(--burgundy);
+    }
+    .pillar-panel.wide {
+      grid-column: span 6;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .pillar-panel.tall {
+      grid-column: span 3;
+    }
+    .pillar-media {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--surface-warm);
+    }
+    .pillar-panel.wide .pillar-media {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 260px;
+    }
+    .pillar-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pillar-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pillar-body h3 {
+      font-size: 26px;
+      line-height: 1.15;
+    }
+    .pillar-body p {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+    .pillar-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .pillar-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 4px;
+    }
+    .pillar-action {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--burgundy);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+    }
+    .pillar-action:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Sage Sanctuary Feature */
+    .sage-band {
+      padding: 64px 0;
+      background: var(--sage);
+      color: var(--sage-deep);
+      border-top: 1px solid #CED9CE;
+      border-bottom: 1px solid #CED9CE;
+    }
+    .sage-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .sage-gallery {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+    }
+    .sage-photo {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(36, 66, 44, 0.16);
+      aspect-ratio: 4 / 5;
+      background: #D6E0D6;
+    }
+    .sage-photo.secondary {
+      aspect-ratio: 3 / 4;
+      align-self: end;
+    }
+    .sage-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .sage-band h2 {
+      color: var(--sage-deep);
+    }
+    .sage-band .section-lead {
+      color: #2D4D36;
+    }
+    .sage-steps {
+      margin: 24px 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sage-step {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(36, 66, 44, 0.14);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .sage-step-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--sage-deep);
+      color: #FAF7F2;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sage-step strong {
+      display: block;
+      font-size: 15px;
+      color: var(--sage-deep);
+    }
+    .sage-step span {
+      display: block;
+      font-size: 13.5px;
+      color: #2F4F38;
+      margin-top: 2px;
+    }
+
+    /* Home Quick Doctors + Reviews Strip */
+    .home-doctors-band {
+      padding: 64px 0 20px;
+    }
+    .mini-doc-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .mini-doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .mini-doc-photo {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--surface-warm);
+    }
+    .mini-doc-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .mini-doc-info {
+      padding: 16px;
+    }
+    .mini-doc-info h3 {
+      font-size: 21px;
+      line-height: 1.15;
+    }
+    .mini-doc-role {
+      font-size: 13px;
+      color: var(--burgundy);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .mini-doc-sched {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    /* View Header Bar */
+    .page-header-band {
+      padding: 40px 0 28px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-warm);
+    }
+
+    /* Menu Treatment & Tarif View */
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 28px;
+      align-items: start;
+      margin-top: 28px;
+    }
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-btn {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+    }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FAF7F2;
+    }
+    .control-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field-group label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 14px;
+      min-width: 0;
+    }
+    .input-ctrl::placeholder, .textarea-ctrl::placeholder {
+      color: var(--ink-muted);
+      opacity: 0.9;
+    }
+
+    .treatment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .treatment-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .treatment-row:hover {
+      border-color: var(--burgundy);
+      box-shadow: var(--shadow-card);
+    }
+    .treatment-row.selected {
+      background: var(--burgundy-tint);
+      border-color: var(--burgundy);
+    }
+    .treatment-cat-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+    .treatment-cat-tag.dental {
+      background: var(--sage);
+      color: var(--sage-deep);
+      border-color: #C4D4C5;
+    }
+    .treatment-cat-tag.wellness {
+      background: var(--burgundy-tint);
+      color: var(--burgundy);
+      border-color: rgba(107, 29, 54, 0.25);
+    }
+    .treatment-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .treatment-desc {
+      margin: 6px 0 8px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .treatment-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .treatment-price-col {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .treatment-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+    .plan-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--burgundy);
+      background: var(--surface);
+      color: var(--burgundy);
+      transition: all 0.16s ease;
+    }
+    .plan-btn.added {
+      background: var(--burgundy);
+      color: #FAF7F2;
+    }
+
+    /* Sticky Estimator Card */
+    .estimator-card {
+      position: sticky;
+      top: 96px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+    .estimator-card h3 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+    .estimator-items {
+      margin: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .est-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-warm);
+      font-size: 13.5px;
+    }
+    .est-remove {
+      background: transparent;
+      border: 0;
+      color: var(--burgundy);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 13px;
+    }
+    .est-summary {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .est-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-muted);
+    }
+    .est-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      padding-top: 6px;
+    }
+
+    /* Doctors Detailed View */
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+    .doctor-profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      box-shadow: var(--shadow-card);
+    }
+    .doctor-photo-wrap {
+      background: var(--surface-warm);
+      min-height: 260px;
+    }
+    .doctor-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .doctor-profile-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .doctor-profile-body h3 {
+      font-size: 26px;
+      line-height: 1.15;
+    }
+    .doctor-cred {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--burgundy);
+    }
+    .doctor-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .doctor-meta-grid span {
+      display: block;
+      color: var(--ink-muted);
+    }
+    .doctor-meta-grid strong {
+      color: var(--ink);
+    }
+    .schedule-table-wrap {
+      margin-top: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      overflow-x: auto;
+    }
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+    .schedule-table th, .schedule-table td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .schedule-table th {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: var(--surface-warm);
+    }
+
+    /* Journal & Testimonials View */
+    .journal-layout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .article-card h3 {
+      font-size: 24px;
+      line-height: 1.2;
+    }
+    .article-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .article-reader {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .review-card {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .review-quote {
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 0;
+    }
+    .review-author strong {
+      display: block;
+      font-size: 14px;
+    }
+    .review-author span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 16px 20px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 15.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .faq-panel {
+      padding: 0 20px 18px;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+      display: none;
+    }
+    .faq-panel.open {
+      display: block;
+    }
+
+    /* Booking View */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+      margin-top: 28px;
+      align-items: start;
+    }
+    .booking-form-card, .booking-receipt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .slot-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+    }
+    .slot-btn[aria-pressed="true"] {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FAF7F2;
+    }
+    .slot-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+    .receipt-box {
+      background: var(--surface-warm);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin: 16px 0;
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .receipt-row:last-child {
+      border-bottom: 0;
+    }
+    .receipt-code {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--burgundy);
+      background: var(--burgundy-tint);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    /* Toast */
+    .toast-live {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 80;
+      background: var(--ink);
+      color: #FAF7F2;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(34, 24, 28, 0.25);
+      display: none;
+      max-width: min(360px, calc(100vw - 48px));
+    }
+    .toast-live.show {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #22181C;
+      color: #F2ECE1;
+      padding: 52px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 30px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(242, 236, 225, 0.16);
+    }
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #FAF7F2;
+    }
+    .footer-col h4 {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #E2D5C4;
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: #D9CFC2;
+    }
+    .footer-links button {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: #D9CFC2;
+      cursor: pointer;
+      text-align: left;
+    }
+    .footer-links button:hover {
+      color: #FAF7F2;
+      text-decoration: underline;
+    }
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: #CFC4B4;
+    }
+
+    @media (max-width: 1060px) {
+      .hero-layout, .sage-layout, .catalog-layout, .booking-layout {
+        grid-template-columns: 1fr;
+      }
+      .pillar-panel.wide, .pillar-panel.tall {
+        grid-column: span 12;
+        grid-template-columns: 1fr;
+      }
+      .mini-doc-strip, .doctors-grid, .journal-layout, .reviews-grid, .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .estimator-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .header-grid {
+        grid-template-columns: 1fr auto;
+      }
+      .nav-group {
+        display: none;
+      }
+      .brand-crest {
+        align-items: flex-start;
+        text-align: left;
+        padding-left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding-inline: 16px;
+      }
+      .hero-promises, .mini-doc-strip, .doctors-grid, .journal-layout, .reviews-grid, .footer-grid, .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .doctor-profile-card {
+        grid-template-columns: 1fr;
+      }
+      .treatment-row {
+        grid-template-columns: 1fr;
+      }
+      .treatment-price-col {
+        align-items: flex-start;
+        text-align: left;
+      }
+      .hero-inset-card {
+        margin-top: 14px;
+        margin-right: 0;
+        width: 100%;
+      }
+      .slot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
-<body class="theme-clinic">
-
-<header class="site-nav container">
-  <a class="brand" href="index.html">NATURA<span>SKIN · DENTAL · WELLNESS</span></a>
-  <nav class="nav-links"><a href="#services">Layanan</a><a href="#galeri">Galeri</a><a href="#testimoni">Testimoni</a><a href="#faq">FAQ</a><a href="#contact">Kontak</a></nav>
-  <button class="nav-cta demo-action" data-message="Demo booking konsultasi dibuka">Buat janji →</button>
-</header>
-<main>
-<section class="hero container hero-split">
-  <div class="hero-copy">
-    <span class="eyebrow">SKIN · DENTAL · WELLNESS</span><h1>Perawatan yang lebih tenang, personal, dan terarah.</h1><p>Klinik untuk Anda yang ingin memahami kebutuhan perawatan—tanpa janji berlebihan, tanpa rasa terburu-buru.</p>
-    <div class="hero-actions"><button class="button demo-action" data-message="Demo booking konsultasi dibuka">Jadwalkan konsultasi</button><a class="text-button" href="#services">Lihat layanan ↓</a></div>
-    <small class="microcopy">Konsultasi awal · privasi dijaga · jadwal fleksibel</small>
+<body>
+  <div class="top-ribbon">
+    <div class="container top-ribbon-inner">
+      <div class="ribbon-meta">
+        <span class="ribbon-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          Jl. Cihampelas No. 45, Bandung
+        </span>
+        <span class="ribbon-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Senin–Sabtu 09.00–20.00 · Minggu 10.00–17.00
+        </span>
+      </div>
+      <a class="ribbon-link tabular" href="tel:+62222034819">(022) 203-4819 · WhatsApp +62 811-2245-8900</a>
+    </div>
   </div>
-  <div class="hero-art clinic-art"><div class="clinic-hero-frame"><img src="/images/demo/natura-skin-clinic-reception.webp" alt="Natura Clinic Reception" class="clinic-hero-img" loading="eager" /><div class="art-card"><b>4.9 / 5</b><span>Rata-rata pengalaman pasien</span></div></div></div>
-</section>
-<section class="metric-band"><div class="container metric-grid"><div class="metric"><b>8 layanan</b><span>Untuk kulit, senyum, dan wellness.</span></div><div class="metric"><b>7 hari</b><span>Pilihan jadwal konsultasi.</span></div><div class="metric"><b>1 pendekatan</b><span>Jelas, personal, tidak terburu-buru.</span></div></div></section>
-<section id="services" class="container section feature-section"><div class="section-heading"><div><span class="eyebrow">PILIH SESUAI KEBUTUHAN</span><h2>Mulai dari hal yang paling Anda rasakan.</h2></div><p>Setiap layanan dirancang agar Anda tahu langkah berikutnya—bukan sekadar datang dan memilih paket.</p></div><div class="feature-grid"><article class="feature-card"><div class="feature-img-box"><img src="/images/demo/klinik-service-facial.webp" alt="Konsultasi kulit" loading="lazy" /></div><div class="feature-card-body"><span class="card-number">01</span><h3>Konsultasi kulit</h3><p>Pahami kondisi, rutinitas, dan pilihan perawatan yang relevan.</p><span class="card-arrow">↗</span></div></article><article class="feature-card"><div class="feature-img-box"><img src="/images/demo/klinik-service-dental.webp" alt="Dental care" loading="lazy" /></div><div class="feature-card-body"><span class="card-number">02</span><h3>Dental care</h3><p>Dari scaling hingga konsultasi estetika dengan alur yang jelas.</p><span class="card-arrow">↗</span></div></article><article class="feature-card"><div class="feature-img-box"><img src="/images/demo/natura-skin-clinic-treatment-room.webp" alt="Wellness ritual" loading="lazy" /></div><div class="feature-card-body"><span class="card-number">03</span><h3>Wellness ritual</h3><p>Ruang perawatan ringan untuk kembali merasa terurus.</p><span class="card-arrow">↗</span></div></article></div></section>
-<section id="contact" class="container closing-card"><div><span class="eyebrow">MASIH RAGU?</span><h2>Ceritakan concern Anda dalam dua menit.</h2><p>Tim kami akan membantu mengarahkan sesi konsultasi yang paling sesuai.</p></div><button class="button demo-action" data-message="Demo booking konsultasi dibuka">Mulai konsultasi singkat →</button></section>
-</main>
-<section id="tentang" class="x-section">
-<div class="x-wrap x-split">
-<div class="x-reveal">
-<span class="eyebrow">KENAPA NATURA</span>
-<h2 style="margin:14px 0;font-size:clamp(30px,4vw,40px);letter-spacing:-.06em;line-height:1.06;color:var(--ink)">Perawatan yang dimulai dari mendengarkan.</h2>
-<p style="font-size:15px;line-height:1.75;color:var(--muted,#6b7074)">Sebelum merekomendasikan apa pun, tim kami memahami kondisi, kebiasaan, dan tujuan Anda lebih dulu — supaya setiap perawatan relevan, bukan sekadar paket terlaris.</p>
-<ul class="x-check">
-<li>Konsultasi awal tanpa tekanan — tidak ada paket yang dipaksakan.</li>
-<li>Rencana perawatan tertulis dengan estimasi biaya transparan di depan.</li>
-<li>Didampingi dokter berpengalaman 10+ tahun di bidangnya.</li>
-<li>Produk ternama, instrumen tersterilisasi, dan protokol higiene ketat.</li>
-</ul>
-</div>
-<div class="x-panel x-reveal x-d1">
-<figure><b class="stat">12rb+</b><figcaption>Pasien terdaftar sejak 2015.</figcaption></figure>
-<figure><b class="stat">4.9/5</b><figcaption>Rata-rata penilaian pengalaman pasien.</figcaption></figure>
-<figure><b class="stat">8</b><figcaption>Layanan kulit, dental, dan wellness.</figcaption></figure>
-<figure><b class="stat">7 hari</b><figcaption>Pilihan jadwal konsultasi setiap pekan.</figcaption></figure>
-</div>
-</div>
-</section>
-<section id="testimoni" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">KATA PASIEN</span><h2>Pengalaman yang membuat mereka kembali.</h2><p>Cerita pasien yang merasakan langsung pendekatan Natura.</p></div>
-<div class="x-grid c3">
-<article class="x-tcard x-reveal"><span class="x-stars">★★★★★</span><blockquote>“Akhirnya ketemu klinik yang nggak maksa paket mahal. Dokternya jelasin kondisi kulit aku detail, kasih roadmap 3 bulan, dan hasilnya keliatan bertahap.”</blockquote><div class="x-who"><span class="x-avatar">SR</span><div><b>Sari Ramadhani</b><span>Program skincare 3 bulan</span></div></div></article>
-<article class="x-tcard x-reveal x-d1"><span class="x-stars">★★★★★</span><blockquote>“Booking-nya gampang, nggak nunggu lama, ruangannya tenang. Scaling gigi di sini jadi pengalaman yang nggak bikin deg-degan.”</blockquote><div class="x-who"><span class="x-avatar">DP</span><div><b>Daniel Prakoso</b><span>Pasien dental care</span></div></div></article>
-<article class="x-tcard x-reveal x-d2"><span class="x-stars">★★★★☆</span><blockquote>“Yang paling aku suka: semua estimasi biaya dijelasin di awal lewat rencana perawatan tertulis. Jadi bisa atur budget tanpa kejutan.”</blockquote><div class="x-who"><span class="x-avatar">MA</span><div><b>Maya Anggraini</b><span>Wellness ritual member</span></div></div></article>
-</div>
-</div>
-</section>
-<section id="galeri" class="x-section tint">
-<div class="x-wrap">
-<div class="x-head x-reveal"><span class="eyebrow">GALERI KLINIK</span><h2>Suasana yang menunggu Anda.</h2><p>Ruang perawatan, resepsionis, dan produk yang kami gunakan sehari-hari.</p></div>
-<div class="x-gallery">
-<figure class="x-reveal"><img src="/images/demo/natura-skin-clinic-treatment-room.webp" alt="Ruang perawatan Natura" loading="lazy"><figcaption>Ruang perawatan kulit — privat &amp; steril.</figcaption></figure>
-<figure class="x-reveal x-d1"><img src="/images/demo/natura-skin-clinic-reception.webp" alt="Resepsionis Natura" loading="lazy"><figcaption>Resepsionis — booking &amp; konsultasi awal.</figcaption></figure>
-<figure class="x-reveal x-d2"><img src="/images/demo/natura-skin-clinic-product.webp" alt="Produk skincare" loading="lazy"><figcaption>Produk ternama yang dipakai di setiap treatment.</figcaption></figure>
-</div>
-</div>
-</section>
-<section id="faq" class="x-section">
-<div class="x-wrap">
-<div class="x-head center x-reveal"><span class="eyebrow">PERTANYAAN UMUM</span><h2>Hal yang paling sering ditanyakan.</h2></div>
-<div class="x-faq" data-single>
-<div class="x-item"><button class="x-faq-q" type="button">Apakah harus booking sebelum datang?<i>+</i></button><div class="x-faq-a"><div><p>Kami sangat menyarankan booking agar dokter yang sesuai tersedia saat Anda datang. Walk-in tetap dilayani untuk slot yang kosong, tapi prioritas tetap untuk pemesan jadwal.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Berapa biaya konsultasi awal?<i>+</i></button><div class="x-faq-a"><div><p>Konsultasi kulit mulai Rp150rb dan dental check-up mulai Rp100rb. Biaya ini masuk ke rencana perawatan bila Anda lanjut treatment di hari yang sama.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Apakah hasilnya instan?<i>+</i></button><div class="x-faq-a"><div><p>Kami tidak menjanjikan hasil instan. Setiap rencana perawatan punya tahapan dan timeline realistis yang dijelaskan di konsultasi pertama, plus evaluasi berkala.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Aman untuk kulit sensitif?<i>+</i></button><div class="x-faq-a"><div><p>Ya. Kulit sensitif justru butuh asesmen lebih dulu — kami lakukan skin analysis sebelum menentukan produk dan prosedur yang cocok.</p></div></div></div>
-<div class="x-item"><button class="x-faq-q" type="button">Metode pembayaran apa saja yang tersedia?<i>+</i></button><div class="x-faq-a"><div><p>Tunai, debit, QRIS, kartu kredit, dan cicilan 0% untuk bank tertentu pada paket di atas Rp1 juta.</p></div></div></div>
-</div>
-</div>
-</section>
-<footer class="x-footer">
-<div class="x-wrap">
-<div><a class="brand" href="#">NATURA<span>SKIN · DENTAL · WELLNESS</span></a><p class="x-desc">Klinik perawatan kulit, gigi, dan wellness di Bandung — personal, transparan, dan tanpa tekanan sejak 2015.</p></div>
-<div><h4>Navigasi</h4><ul><li><a href="#tentang">Tentang kami</a></li><li><a href="#services">Layanan</a></li><li><a href="#testimoni">Testimoni</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-<div><h4>Jam Operasional</h4><ul><li>Senin–Jumat · 09.00–20.00</li><li>Sabtu · 09.00–17.00</li><li>Minggu · Tutup</li></ul></div>
-<div><h4>Kontak</h4><ul><li><b>Alamat</b>Jl. Cihampelas No. 45, Bandung</li><li><b>WhatsApp</b>0812-2000-4567</li><li><b>Email</b>hello@naturaskin.id</li></ul></div>
-</div>
-<div class="x-bottom"><div class="x-wrap"><p>© 2026 Natura Skin Clinic. All rights reserved.</p><p class="byline">Website by AppVibe Studio</p></div></div>
-</footer>
-<button class="x-fab demo-action" data-message="Demo chat WhatsApp dibuka" aria-label="Chat via WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M16 .8C7.6.8.8 7.6.8 16c0 2.7.7 5.3 2 7.6L.8 31.2l7.8-2c2.2 1.2 4.7 1.9 7.4 1.9 8.4 0 15.2-6.8 15.2-15.2S24.4.8 16 .8zm0 27.6c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.3 12.3 0 0 1 3.7 16C3.7 9.2 9.2 3.7 16 3.7S28.3 9.2 28.3 16 22.8 28.4 16 28.4zm6.2-9.2c-.3-.2-2-1-2.3-1.1-.3-.1-.6-.2-.8.1-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1a11.5 11.5 0 0 1-5.7-5c-.4-.8.4-.7 1.1-2.2.1-.2.1-.4 0-.6l-1.2-2.9c-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.9 1.6 4.1c.2.3 2.8 4.4 6.9 6.1 2.6 1.1 3.6 1.2 4.9 1 .8-.1 2.5-1 2.8-2 .4-1 .4-1.8.3-2z"/></svg></button>
 
-<script src="script.js"></script>
+  <header class="site-header" id="top">
+    <div class="container header-grid">
+      <nav class="nav-group" aria-label="Navigasi utama kiri">
+        <button type="button" class="nav-tab-btn" data-view="beranda" aria-current="page">Beranda</button>
+        <button type="button" class="nav-tab-btn" data-view="treatment">Menu Treatment &amp; Tarif</button>
+        <button type="button" class="nav-tab-btn" data-view="dokter">Tim Dokter</button>
+      </nav>
+
+      <button type="button" class="brand-crest" data-view="beranda" aria-label="Natura Skin, Dental & Wellness Beranda">
+        <span class="brand-word">NATURA</span>
+        <span class="brand-sub">Skin · Dental · Wellness</span>
+      </button>
+
+      <div class="nav-group right">
+        <button type="button" class="nav-tab-btn" data-view="jurnal">Jurnal &amp; Testimoni</button>
+        <button type="button" class="nav-tab-btn" data-view="booking">Booking Janji</button>
+        <button type="button" class="header-cta" data-view="booking">
+          <span>Buat Janji</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Navigasi seluler" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="brand-word" style="font-size:24px;">NATURA</div>
+        <div class="brand-sub" style="margin-top:2px;">Bandung · Cihampelas 45</div>
+      </div>
+      <button type="button" class="drawer-close" id="mobile-menu-close" aria-label="Tutup menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-nav">
+      <button type="button" class="drawer-link" data-view="beranda" aria-current="page">Beranda</button>
+      <button type="button" class="drawer-link" data-view="treatment">Menu Treatment &amp; Tarif</button>
+      <button type="button" class="drawer-link" data-view="dokter">Tim Dokter</button>
+      <button type="button" class="drawer-link" data-view="jurnal">Jurnal &amp; Testimoni</button>
+      <button type="button" class="drawer-link" data-view="booking">Booking Janji</button>
+    </div>
+    <div style="margin-top:12px;">
+      <button type="button" class="btn btn-primary" style="width:100%;" data-view="booking">Reservasi Konsultasi</button>
+    </div>
+    <div class="drawer-footer">
+      <strong>Jl. Cihampelas No. 45, Bandung</strong><br />
+      Parkir valet tersedia · BPJS Non-Klaim (Privat)
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- VIEW 1: BERANDA -->
+    <section class="view-section active" id="view-beranda" aria-labelledby="hero-heading">
+      <div class="hero-band">
+        <div class="container hero-layout">
+          <div class="hero-copy-block">
+            <h1 class="display-hero" id="hero-heading">Perawatan kulit, gigi, dan kebugaran dalam ruang yang <em>tenang dan terukur</em>.</h1>
+            <p class="hero-copy">
+              Di Natura Cihampelas, setiap pasien memulai dari konsultasi medis menyeluruh bersama dokter spesialis dermatologi, dokter gigi estetika, atau praktisi wellness—tanpa tekanan upselling dan dengan estimasi biaya yang terbuka sejak awal.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-view="booking">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span>Reservasi Konsultasi</span>
+              </button>
+              <button type="button" class="btn btn-secondary" data-view="treatment">
+                <span>Jelajahi 14 Treatment &amp; Tarif</span>
+              </button>
+            </div>
+            <div class="hero-promises">
+              <div class="promise-item">
+                <strong>4 Dokter Ber-SIP Aktif</strong>
+                <span>Ditangani langsung Sp.DVE, drg. Sp.KG, &amp; dokter estetika bersertifikat.</span>
+              </div>
+              <div class="promise-item">
+                <strong>Tarif Terbuka IDR</strong>
+                <span>Seluruh biaya tindakan &amp; kontrol tertera jelas sebelum terapi dimulai.</span>
+              </div>
+              <div class="promise-item">
+                <strong>Protokol Steril Ruang Privat</strong>
+                <span>1 ruang tindakan untuk 1 pasien dengan filtrasi udara HEPA medis.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-frame-main">
+              <img src="/images/demo/natura-skin-clinic-reception.webp" alt="Area resepsionis Natura Skin, Dental &amp; Wellness bernuansa kayu hangat dan alabaster di Bandung" />
+            </div>
+            <div class="hero-inset-card">
+              <img src="/images/demo/natura-skin-clinic-product.webp" alt="Formulasi serum botani Natura Dermatology" />
+              <div>
+                <strong>Formulasi Botani Teruji Klinis</strong>
+                <span>Dipersonalisasi dokter sesuai kondisi skin barrier &amp; iklim lembap Bandung.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars-band">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <h2 class="section-title">Tiga Pilar Layanan Terintegrasi</h2>
+              <p class="section-lead">Pilih divisi perawatan sesuai kebutuhan Anda—setiap pilar terhubung dalam satu rekam medis terpadu.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" data-view="treatment">Lihat Semua Menu &amp; Tarif</button>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-panel wide">
+              <div class="pillar-media">
+                <img src="/images/demo/klinik-service-facial.webp" alt="Layanan perawatan kulit medis dan laser dermatologi Natura" />
+              </div>
+              <div class="pillar-body">
+                <div>
+                  <h3>Skin &amp; Laser Dermatology</h3>
+                  <p>Penanganan jerawat meradang, melasma, tekstur bekas luka, dan pemulihan skin barrier menggunakan laser medis serta peel botani lembut.</p>
+                  <ul class="pillar-list tabular">
+                    <li><span>Botanical Barrier Facial</span><strong>Rp 420.000</strong></li>
+                    <li><span>Pico Toning Melasma</span><strong>Rp 1.650.000</strong></li>
+                    <li><span>Acne Clear Medical Peel</span><strong>Rp 550.000</strong></li>
+                  </ul>
+                </div>
+                <button type="button" class="pillar-action" data-go-cat="Skin">
+                  <span>Buka Menu Skin (6 Treatment)</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="pillar-panel tall">
+              <div class="pillar-media">
+                <img src="/images/demo/klinik-service-dental.webp" alt="Layanan estetika gigi dan konservasi dental di Natura" />
+              </div>
+              <div class="pillar-body">
+                <div>
+                  <h3>Aesthetic Dental</h3>
+                  <p>Perawatan gigi minim nyeri dari scaling airflow hingga veneer komposit alami.</p>
+                  <ul class="pillar-list tabular">
+                    <li><span>Airflow Scaling</span><strong>Rp 480.000</strong></li>
+                    <li><span>In-Office Whitening</span><strong>Rp 2.400.000</strong></li>
+                  </ul>
+                </div>
+                <button type="button" class="pillar-action" data-go-cat="Dental">
+                  <span>Menu Dental (4)</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="pillar-panel tall">
+              <div class="pillar-media">
+                <img src="/images/demo/klinik-service-wellness.webp" alt="Ruang infus vitamin dan terapi wellness Natura" />
+              </div>
+              <div class="pillar-body">
+                <div>
+                  <h3>Holistic Wellness</h3>
+                  <p>Pemulihan stamina, infus mikronutrien dokter, dan lymphatic facial drainage.</p>
+                  <ul class="pillar-list tabular">
+                    <li><span>IV Vitality Drip</span><strong>Rp 850.000</strong></li>
+                    <li><span>LED Recovery Therapy</span><strong>Rp 350.000</strong></li>
+                  </ul>
+                </div>
+                <button type="button" class="pillar-action" data-go-cat="Wellness">
+                  <span>Menu Wellness (4)</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="sage-band">
+        <div class="container sage-layout">
+          <div class="sage-gallery">
+            <div class="sage-photo">
+              <img src="/images/demo/natura-skin-clinic-treatment-room.webp" alt="Ruang perawatan privat Natura dengan pencahayaan tenang" />
+            </div>
+            <div class="sage-photo secondary">
+              <img src="/images/demo/natura-skin-clinic-hero.webp" alt="Suasana ruang konsultasi Natura Skin Clinic Bandung" />
+            </div>
+          </div>
+
+          <div>
+            <h2 class="section-title">Alur Kunjungan yang Dirancang Tanpa Terburu-buru</h2>
+            <p class="section-lead">Kami membatasi kuota harian per ruang agar dokter memiliki cukup waktu mendengar riwayat kesehatan kulit dan gigi Anda.</p>
+
+            <div class="sage-steps">
+              <div class="sage-step">
+                <div class="sage-step-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <div>
+                  <strong>1. Analisis Digital &amp; Wawancara Medis 20 Menit</strong>
+                  <span>Pemeriksaan tekstur epidermis, tingkat hidrasi, atau radiografi dental ringan sebelum rekomendasi terapi.</span>
+                </div>
+              </div>
+              <div class="sage-step">
+                <div class="sage-step-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <div>
+                  <strong>2. Persetujuan Biaya Tertulis</strong>
+                  <span>Anda menyetujui rincian tindakan dan estimasi waktu pemulihan sebelum ruang tindakan disiapkan.</span>
+                </div>
+              </div>
+              <div class="sage-step">
+                <div class="sage-step-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div>
+                  <strong>3. Pantauan Pasca-Tindakan Hari ke-3 &amp; ke-14</strong>
+                  <span>Perawat klinis menghubungi via WhatsApp untuk memantau respons kulit atau sensitivitas gigi Anda.</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-sage" data-view="booking">Jadwalkan Sesi Pertama Anda</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-doctors-band">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <h2 class="section-title">Tim Dokter Praktik</h2>
+              <p class="section-lead">Praktisi purna waktu yang menjaga konsistensi hasil dari kunjungan pertama hingga kontrol berkala.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" data-view="dokter">Lihat Jadwal &amp; SIP Lengkap</button>
+          </div>
+          <div class="mini-doc-strip" id="home-doctor-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MENU TREATMENT & TARIF -->
+    <section class="view-section" id="view-treatment" aria-labelledby="treatment-heading">
+      <div class="page-header-band">
+        <div class="container">
+          <h1 class="section-title" id="treatment-heading">Menu Treatment &amp; Tarif Transparan</h1>
+          <p class="section-lead">Seluruh tarif sudah termasuk konsultasi dokter pada sesi tindakan dan perlengkapan steril sekali pakai. Pilih treatment untuk menghitung estimasi biaya dan waktu kunjungan Anda.</p>
+        </div>
+      </div>
+
+      <div class="container catalog-layout">
+        <div>
+          <div class="catalog-controls">
+            <div class="filter-pills" role="group" aria-label="Filter kategori treatment">
+              <button type="button" class="pill-btn" data-cat="Semua" aria-pressed="true">Semua (14)</button>
+              <button type="button" class="pill-btn" data-cat="Skin" aria-pressed="false">Skin (6)</button>
+              <button type="button" class="pill-btn" data-cat="Dental" aria-pressed="false">Dental (4)</button>
+              <button type="button" class="pill-btn" data-cat="Wellness" aria-pressed="false">Wellness (4)</button>
+            </div>
+
+            <div class="control-inputs">
+              <div class="field-group">
+                <label for="treatment-search">Cari perawatan</label>
+                <input id="treatment-search" class="input-ctrl" type="search" placeholder="Contoh: pico, scaling, jerawat..." />
+              </div>
+              <div class="field-group">
+                <label for="treatment-sort">Urutkan</label>
+                <select id="treatment-sort" class="select-ctrl">
+                  <option value="default">Rekomendasi Klinik</option>
+                  <option value="price-asc">Tarif Terendah</option>
+                  <option value="price-desc">Tarif Tertinggi</option>
+                  <option value="duration-asc">Durasi Tercepat</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="treatment-list" id="treatment-list"></div>
+        </div>
+
+        <aside class="estimator-card" aria-label="Rencana Konsultasi Anda">
+          <h2 style="font-size:24px;margin-bottom:6px;">Rencana Konsultasi</h2>
+          <p style="margin:0;font-size:13.5px;color:var(--ink-muted);">Tambahkan satu atau beberapa perawatan untuk langsung dibawa ke halaman booking.</p>
+
+          <div class="estimator-items" id="estimator-items"></div>
+
+          <div class="est-summary tabular">
+            <div class="est-row">
+              <span>Jumlah Tindakan</span>
+              <strong id="est-count">0 item</strong>
+            </div>
+            <div class="est-row">
+              <span>Estimasi Durasi</span>
+              <strong id="est-duration">0 menit</strong>
+            </div>
+            <div class="est-total">
+              <span>Estimasi Total</span>
+              <span id="est-total" style="color:var(--burgundy);">Rp 0</span>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;flex-direction:column;gap:8px;">
+            <button type="button" class="btn btn-primary" id="btn-proceed-booking">Lanjut ke Booking Janji</button>
+            <button type="button" class="btn btn-secondary" id="btn-clear-plan">Kosongkan Pilihan</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: TIM DOKTER -->
+    <section class="view-section" id="view-dokter" aria-labelledby="dokter-heading">
+      <div class="page-header-band">
+        <div class="container">
+          <h1 class="section-title" id="dokter-heading">Tim Dokter &amp; Jadwal Praktik Cihampelas</h1>
+          <p class="section-lead">Setiap dokter memiliki Surat Izin Praktik (SIP) Kota Bandung yang aktif dan mendampingi pasien secara personal tanpa pendelegasian berlebih.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="doctors-grid" id="doctors-grid"></div>
+
+        <div class="schedule-table-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+            <div>
+              <h2 class="section-title" style="font-size:28px;">Jadwal Praktik Mingguan</h2>
+              <p style="margin:4px 0 0;font-size:14px;color:var(--ink-muted);">Filter hari kunjungan untuk melihat dokter yang bertugas di Jl. Cihampelas No. 45.</p>
+            </div>
+            <div class="field-group">
+              <label for="day-filter">Filter hari praktik</label>
+              <select id="day-filter" class="select-ctrl">
+                <option value="all">Semua Hari</option>
+                <option value="Senin">Senin</option>
+                <option value="Selasa">Selasa</option>
+                <option value="Rabu">Rabu</option>
+                <option value="Kamis">Kamis</option>
+                <option value="Jumat">Jumat</option>
+                <option value="Sabtu">Sabtu</option>
+                <option value="Minggu">Minggu</option>
+              </select>
+            </div>
+          </div>
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Dokter</th>
+                <th>Divisi</th>
+                <th>Hari Praktik</th>
+                <th>Jam Layanan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: JURNAL & TESTIMONI -->
+    <section class="view-section" id="view-jurnal" aria-labelledby="jurnal-heading">
+      <div class="page-header-band">
+        <div class="container">
+          <h1 class="section-title" id="jurnal-heading">Jurnal Medis, Testimoni Pasien &amp; Tanya Jawab</h1>
+          <p class="section-lead">Bacaan edukasi yang ditulis langsung oleh tim dokter Natura beserta pengalaman pasien yang telah menjalani perawatan.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="journal-layout" id="journal-cards"></div>
+
+        <article class="article-reader" id="article-reader" aria-live="polite">
+          <div class="article-meta" id="reader-meta"></div>
+          <h2 class="section-title" id="reader-title" style="font-size:32px;margin-top:6px;"></h2>
+          <div id="reader-body" style="margin-top:16px;color:var(--ink-muted);max-width:74ch;"></div>
+        </article>
+
+        <div style="margin-top:52px;">
+          <h2 class="section-title" style="font-size:32px;">Pengalaman Pasien Terverifikasi</h2>
+          <div class="reviews-grid" id="reviews-grid"></div>
+        </div>
+
+        <div style="margin-top:52px;">
+          <h2 class="section-title" style="font-size:32px;">Pertanyaan yang Sering Diajukan</h2>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: BOOKING JANJI -->
+    <section class="view-section" id="view-booking" aria-labelledby="booking-heading">
+      <div class="page-header-band">
+        <div class="container">
+          <h1 class="section-title" id="booking-heading">Reservasi Janji Temu Klinik</h1>
+          <p class="section-lead">Pilih perawatan, dokter, dan jam kedatangan yang nyaman. Anda langsung mendapatkan kode reservasi dan ringkasan untuk konfirmasi ke admin klinik.</p>
+        </div>
+      </div>
+
+      <div class="container booking-layout">
+        <form class="booking-form-card" id="booking-form">
+          <h2 style="font-size:28px;margin-bottom:18px;">Lengkapi Data Kunjungan</h2>
+
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="field-group">
+              <label for="book-treatment">Perawatan Utama</label>
+              <select id="book-treatment" class="select-ctrl" required></select>
+            </div>
+
+            <div class="field-group">
+              <label for="book-doctor">Dokter Pilihan</label>
+              <select id="book-doctor" class="select-ctrl" required></select>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="book-date">Tanggal Kunjungan</label>
+                <input id="book-date" class="input-ctrl tabular" type="date" required />
+              </div>
+              <div class="field-group">
+                <label for="book-branch-note">Jenis Kunjungan</label>
+                <select id="book-branch-note" class="select-ctrl">
+                  <option value="Pasien Baru — Konsultasi + Tindakan">Pasien Baru — Konsultasi + Tindakan</option>
+                  <option value="Pasien Lama — Kontrol Berkala">Pasien Lama — Kontrol Berkala</option>
+                  <option value="Konsultasi Awal Saja">Konsultasi Awal Saja</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span style="font-size:12.5px;font-weight:600;color:var(--ink-muted);">Pilih Jam Kedatangan (WIB)</span>
+              <div class="slot-grid" id="slot-grid" role="group" aria-label="Pilihan jam kunjungan"></div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="book-name">Nama Lengkap Pasien</label>
+                <input id="book-name" class="input-ctrl" type="text" placeholder="Contoh: Rania Putri Pratama" required />
+              </div>
+              <div class="field-group">
+                <label for="book-phone">Nomor WhatsApp Aktif</label>
+                <input id="book-phone" class="input-ctrl tabular" type="tel" placeholder="0812-xxxx-xxxx" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="book-notes">Keluhan atau Riwayat Alergi (Opsional)</label>
+              <textarea id="book-notes" class="textarea-ctrl" rows="3" placeholder="Tuliskan kondisi kulit/gigi saat ini atau produk yang sedang dipakai..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Konfirmasi &amp; Buat Bukti Reservasi</button>
+          </div>
+        </form>
+
+        <aside class="booking-receipt-card" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="font-size:26px;">Ringkasan &amp; Bukti Janji</h2>
+            <span class="receipt-code tabular" id="receipt-code">Menunggu Konfirmasi</span>
+          </div>
+
+          <div class="receipt-box" id="receipt-details"></div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a id="wa-booking-link" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Kirim ke WhatsApp Admin Klinik</span>
+            </a>
+            <button type="button" class="btn btn-secondary" id="copy-receipt-btn">Salin Rincian Booking</button>
+          </div>
+
+          <p style="margin:14px 0 0;font-size:13px;color:var(--ink-muted);">
+            Pembayaran dilakukan di klinik setelah tindakan selesai (Tunai, QRIS, Debit/Kredit BCA &amp; Mandiri). Reschedule gratis maksimal H-1 kunjungan.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">NATURA</div>
+          <p style="margin:10px 0 0;font-size:14px;color:#D9CFC2;max-width:34ch;">
+            Klinik perawatan kulit, estetika gigi, dan kebugaran medis berizin resmi di Bandung dengan pendekatan personal dan tarif terbuka.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h2 style="font-family:var(--font-body);font-size:13.5px;letter-spacing:0.06em;text-transform:uppercase;color:#E2D5C4;margin:0 0 12px;">Navigasi Klinik</h2>
+          <ul class="footer-links">
+            <li><button type="button" data-view="beranda">Beranda</button></li>
+            <li><button type="button" data-view="treatment">Menu Treatment &amp; Tarif</button></li>
+            <li><button type="button" data-view="dokter">Tim Dokter &amp; Jadwal</button></li>
+            <li><button type="button" data-view="jurnal">Jurnal &amp; Testimoni</button></li>
+            <li><button type="button" data-view="booking">Booking Janji</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 style="font-family:var(--font-body);font-size:13.5px;letter-spacing:0.06em;text-transform:uppercase;color:#E2D5C4;margin:0 0 12px;">Alamat &amp; Jam Buka</h2>
+          <ul class="footer-links tabular">
+            <li>Jl. Cihampelas No. 45, Tamansari, Bandung 40116</li>
+            <li>Senin–Sabtu: 09.00–20.00 WIB</li>
+            <li>Minggu: 10.00–17.00 WIB</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 style="font-family:var(--font-body);font-size:13.5px;letter-spacing:0.06em;text-transform:uppercase;color:#E2D5C4;margin:0 0 12px;">Kontak Resmi</h2>
+          <ul class="footer-links tabular">
+            <li><a href="tel:+62222034819">Telepon: (022) 203-4819</a></li>
+            <li><a href="https://wa.me/6281122458900" target="_blank" rel="noopener noreferrer">WhatsApp: +62 811-2245-8900</a></li>
+            <li><a href="mailto:halo@naturaclinic.id">halo@naturaclinic.id</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Natura Skin, Dental &amp; Wellness Bandung. Izin Operasional Klinik Pratama No. 445/118/Dinkes-BDG.</span>
+        <span>Jl. Cihampelas No. 45, Bandung</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-live" id="toast-live" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const TREATMENTS = [
+        { id: 'botanical-barrier', cat: 'Skin', name: 'Botanical Barrier Facial', price: 420000, duration: 60, downtime: 'Tanpa downtime', desc: 'Pembersihan mendalam lembut dengan ekstrak centella, ceramide, dan oksigenasi dingin untuk kulit sensitif atau dehidrasi.' },
+        { id: 'acne-peel', cat: 'Skin', name: 'Acne Clear Medical Peel', price: 550000, duration: 45, downtime: 'Pengelupasan mikro 2 hari', desc: 'Eksfoliasi asam salisilat & mandelat terkontrol untuk meredakan komedo tertutup, sebum berlebih, dan jerawat aktif.' },
+        { id: 'pico-toning', cat: 'Skin', name: 'Pico Toning Melasma & Brightening', price: 1650000, duration: 50, downtime: 'Kemerahan ringan 4 jam', desc: 'Laser picosecond non-ablatif untuk memudarkan flek melasma, bekas jerawat kecokelatan (PIH), dan meratakan warna kulit.' },
+        { id: 'rf-microneedling', cat: 'Skin', name: 'RF Microneedling Scar Repair', price: 2350000, duration: 75, downtime: 'Kemerahan 24–48 jam', desc: 'Stimulasi kolagen dermis dengan jarum mikro berlapis emas dan frekuensi radio untuk bopeng bekas jerawat serta pori besar.' },
+        { id: 'salmon-dna', cat: 'Skin', name: 'Skin Booster PN Salmon DNA', price: 2950000, duration: 60, downtime: 'Bintik mikro 24 jam', desc: 'Mikro-injeksi polinukleotida murni untuk meningkatkan elastisitas, kelembapan dalam, dan pemulihan kulit lelah.' },
+        { id: 'hifu-contour', cat: 'Skin', name: 'HIFU Lower-Face Contour', price: 3800000, duration: 70, downtime: 'Tanpa downtime', desc: 'Pengencangan garis rahang dan area pipi bawah menggunakan gelombang ultrasound terfokus tanpa sayatan.' },
+        { id: 'airflow-scaling', cat: 'Dental', name: 'Airflow Comfort Scaling & Polish', price: 480000, duration: 45, downtime: 'Tanpa downtime', desc: 'Pembersihan karang gigi dan noda kopi/teh dengan semprotan air hangat dan bubuk erythritol halus tanpa ngilu.' },
+        { id: 'whitening-office', cat: 'Dental', name: 'In-Office LED Teeth Whitening', price: 2400000, duration: 75, downtime: 'Hindari kopi/teh 48 jam', desc: 'Pencerahan warna gigi hingga 5 tingkat dengan gel desensitizing pelindung email agar aman bagi gigi sensitif.' },
+        { id: 'composite-veneer', cat: 'Dental', name: 'Natural Composite Veneer (per Gigi)', price: 1450000, duration: 60, downtime: 'Tanpa downtime', desc: 'Rekontur estetis gigi depan dengan komposit nano-hibrida berlapis alami yang menyatu dengan warna gigi asli.' },
+        { id: 'clear-aligner', cat: 'Dental', name: '3D Intraoral Scan & Aligner Plan', price: 850000, duration: 40, downtime: 'Tanpa downtime', desc: 'Pemindaian rahang 3D presisi beserta simulasi pergerakan gigi per minggu untuk rencana perawatan aligner transparan.' },
+        { id: 'iv-vitality', cat: 'Wellness', name: 'IV Vitality & Immune Drip', price: 850000, duration: 45, downtime: 'Tanpa downtime', desc: 'Infus vitamin C dosis terukur, B-kompleks, zinc, dan elektrolit steril untuk pemulihan energi dan daya tahan tubuh.' },
+        { id: 'collagen-drip', cat: 'Wellness', name: 'Glutathione & Skin Glow Infusion', price: 1150000, duration: 45, downtime: 'Tanpa downtime', desc: 'Antioksidan intravena terkontrol dokter untuk mengurangi stres oksidatif dan mendukung kecerahan kulit menyeluruh.' },
+        { id: 'led-recovery', cat: 'Wellness', name: 'Medical LED Phototherapy Recovery', price: 350000, duration: 30, downtime: 'Tanpa downtime', desc: 'Terapi cahaya merah 633nm dan inframerah dekat untuk mempercepat pemulihan peradangan kulit dan relaksasi otot wajah.' },
+        { id: 'lymphatic-sculpt', cat: 'Wellness', name: 'Buccal & Lymphatic Sculpting', price: 680000, duration: 60, downtime: 'Tanpa downtime', desc: 'Pijat drainase limfatik wajah dan area rahang untuk mengurangi retensi cairan, ketegangan TMJ, dan wajah sembab.' }
+      ];
+
+      const DOCTORS = [
+        {
+          id: 'amanda',
+          name: 'dr. Amanda Larasati, Sp.DVE',
+          role: 'Dokter Spesialis Dermatologi, Venereologi & Estetika',
+          cat: 'Skin',
+          sip: 'SIP: 446/0892/DKK-BDG/2024',
+          exp: '11 Tahun Praktik',
+          focus: 'Melasma, Laser Picosecond, Acne Scar & Skin Barrier',
+          days: ['Senin', 'Rabu', 'Jumat', 'Sabtu'],
+          hours: '10.00 – 18.00 WIB',
+          img: '/images/demo/doctor-amanda.webp'
+        },
+        {
+          id: 'budi',
+          name: 'drg. Budi Santoso, Sp.KG',
+          role: 'Dokter Gigi Spesialis Konservasi & Estetika Gigi',
+          cat: 'Dental',
+          sip: 'SIP: 446/1140/DKK-BDG/2023',
+          exp: '13 Tahun Praktik',
+          focus: 'Veneer Minimalis, Teeth Whitening & Perawatan Saluran Akar',
+          days: ['Selasa', 'Kamis', 'Sabtu'],
+          hours: '11.00 – 19.30 WIB',
+          img: '/images/demo/doctor-budi.webp'
+        },
+        {
+          id: 'dian',
+          name: 'dr. Dian Kusumawardhani',
+          role: 'Dokter Estetika Medis & Injeksi Rejuvenasi',
+          cat: 'Skin',
+          sip: 'SIP: 446/2031/DKK-BDG/2024',
+          exp: '8 Tahun Praktik',
+          focus: 'Skin Booster, HIFU Contour & Peeling Medis Kulit Sensitif',
+          days: ['Senin', 'Selasa', 'Kamis', 'Minggu'],
+          hours: '09.30 – 17.30 WIB',
+          img: '/images/demo/doctor-dian.webp'
+        },
+        {
+          id: 'rahma',
+          name: 'dr. Rahma Ayuningtyas, M.Gizi',
+          role: 'Dokter Nutrisi Klinis & Terapi Wellness',
+          cat: 'Wellness',
+          sip: 'SIP: 446/1577/DKK-BDG/2024',
+          exp: '9 Tahun Praktik',
+          focus: 'IV Micronutrient Therapy, Metabolisme Kulit & Imunitas',
+          days: ['Rabu', 'Jumat', 'Sabtu', 'Minggu'],
+          hours: '10.00 – 18.00 WIB',
+          img: '/images/demo/doctor-rahma.webp'
+        }
+      ];
+
+      const ARTICLES = [
+        {
+          id: 'barrier-bandung',
+          tag: 'Dermatologi',
+          author: 'dr. Amanda Larasati, Sp.DVE',
+          readTime: '4 menit baca',
+          title: 'Mengapa Skin Barrier Tetap Bisa Dehidrasi di Iklim Sejuk Bandung?',
+          excerpt: 'Udara pegunungan yang sejuk sering menipu rasa haus kulit—berikut tanda awal rusaknya lapisan lipid dan cara pemulihannya.',
+          paragraphs: [
+            'Banyak pasien di Bandung datang dengan keluhan kulit terasa kencang setelah mencuci muka namun tetap berminyak di area T-zone pada siang hari. Kondisi ini dikenal sebagai dehidrasi epidermis akibat ketidakseimbangan rasio ceramide, kolesterol, dan asam lemak bebas pada stratum korneum.',
+            'Perubahan suhu antara luar ruangan yang sejuk dan ruang kerja ber-AC mempercepat transepidermal water loss (TEWL). Mengganti pembersih wajah ber-SLS dengan surfaktan lembut pH 5.2 dan menunda eksfoliasi kimia agresif selama dua minggu sering kali sudah menurunkan kemerahan secara signifikan.',
+            'Pada kasus yang lebih persisten, tindakan Botanical Barrier Facial atau Skin Booster PN membantu memulihkan ketebalan hidrasi dermis tanpa memicu komedo baru.'
+          ]
+        },
+        {
+          id: 'dental-sensitivity',
+          tag: 'Dental Estetik',
+          author: 'drg. Budi Santoso, Sp.KG',
+          readTime: '3 menit baca',
+          title: 'Scaling Airflow dan Pemutihan Gigi: Kapan Aman untuk Gigi Sensitif?',
+          excerpt: 'Perbedaan teknologi semprotan erythritol hangat dibanding scaler konvensional serta protokol pelapisan mineral sebelum bleaching.',
+          paragraphs: [
+            'Rasa ngilu saat membersihkan karang gigi umumnya berasal dari getaran mekanis ujung logam dan suhu air yang dingin mengenai dentin terbuka di leher gigi. Pada prosedur Airflow Comfort Scaling, kombinasi air bersuhu tubuh dan partikel erythritol berdiameter mikro mengangkat biofilm lunak tanpa mengikis email.',
+            'Jika Anda berencana menjalani In-Office LED Teeth Whitening, kami selalu melakukan evaluasi karies mikro terlebih dahulu. Apabila ditemukan resesi gusi ringan, dokter akan mengaplikasikan gel desensitizing berbasis kalium nitrat dan hidroksiapatit sebelum serta sesudah sesi pencerahan.'
+          ]
+        },
+        {
+          id: 'iv-vs-oral',
+          tag: 'Nutrisi & Wellness',
+          author: 'dr. Rahma Ayuningtyas, M.Gizi',
+          readTime: '5 menit baca',
+          title: 'Memahami Kapan Tubuh Membutuhkan Infus Mikronutrien vs Suplemen Oral',
+          excerpt: 'Tidak semua kondisi kelelahan membutuhkan terapi intravena. Pelajari indikasi medis dan skrining fungsi ginjal yang wajib dilakukan.',
+          paragraphs: [
+            'Suplementasi oral tetap menjadi fondasi harian yang paling berkelanjutan bagi mayoritas orang dewasa sehat. Terapi intravena seperti IV Vitality Drip hanya direkomendasikan ketika absorpsi saluran cerna sedang menurun, pasca perjalanan panjang, atau saat jadwal pemulihan padat membutuhkan bioavailabilitas cepat.',
+            'Di Natura, setiap pasien yang baru pertama kali mengambil layanan IV Drip menjalani peninjauan riwayat tekanan darah, obat rutin, dan alergi oleh dokter jaga sebelum peracikan dosis steril dilakukan.'
+          ]
+        }
+      ];
+
+      const REVIEWS = [
+        { name: 'Nadine Wirawan', treatment: 'Pico Toning & Botanical Facial', rating: '5.0 / 5', quote: 'Dokter Amanda menjelaskan pola melasma saya dengan sangat sabar dan tidak memaksa ambil paket mahal. Setelah sesi kedua, flek di tulang pipi jauh memudar.' },
+        { name: 'Raka Mahendra', treatment: 'Airflow Comfort Scaling', rating: '5.0 / 5', quote: 'Biasanya paling takut ke dokter gigi karena ngilu, tapi pakai Airflow airnya hangat dan cepat sekali bersih. Ruang tunggunya juga tenang, tidak bau obat menyengat.' },
+        { name: 'Siska Permata', treatment: 'IV Vitality & Lymphatic Sculpt', rating: '4.9 / 5', quote: 'Sistem rincian tarifnya jelas sejak booking online. Pas tiba di Cihampelas langsung masuk ruang privat sesuai jadwal tanpa antre lama.' }
+      ];
+
+      const FAQS = [
+        { q: 'Apakah bisa konsultasi dokter dulu tanpa langsung mengambil tindakan?', a: 'Tentu. Anda dapat memilih opsi "Konsultasi Awal Saja" di halaman Booking Janji. Biaya konsultasi spesialis sebesar Rp 150.000 akan langsung memotong biaya tindakan apabila Anda memutuskan melanjutkan perawatan di hari yang sama.' },
+        { q: 'Apakah parkir tersedia di area Jl. Cihampelas No. 45?', a: 'Ya, klinik menyediakan area parkir halaman depan untuk 10 mobil serta layanan valet gratis bagi pasien yang memiliki janji terjadwal.' },
+        { q: 'Berapa lama jarak aman setelah Pico Toning atau Medical Peel untuk beraktivitas luar ruangan?', a: 'Anda dapat langsung beraktivitas ringan pada hari yang sama, cukup menggunakan tabir surya SPF 50 PA++++ secara merata dan menghindari paparan matahari langsung berlebih selama 72 jam pertama.' },
+        { q: 'Bagaimana ketentuan pembatalan atau ubah jadwal kunjungan?', a: 'Perubahan jadwal dapat dilakukan tanpa biaya maksimal 12 jam sebelum jam kedatangan melalui balasan WhatsApp konfirmasi klinik.' }
+      ];
+
+      const TIME_SLOTS = [
+        { time: '09:30', available: true },
+        { time: '11:00', available: true },
+        { time: '13:30', available: false },
+        { time: '15:00', available: true },
+        { time: '16:30', available: true },
+        { time: '18:30', available: true }
+      ];
+
+      const state = {
+        view: 'beranda',
+        cat: 'Semua',
+        search: '',
+        sort: 'default',
+        planIds: ['botanical-barrier'],
+        selectedDoctorId: 'amanda',
+        selectedSlot: '11:00',
+        activeArticleId: 'barrier-bandung',
+        dayFilter: 'all',
+        confirmedCode: null
+      };
+
+      const formatIDR = (num) => 'Rp ' + Number(num).toLocaleString('id-ID');
+
+      const toastEl = document.getElementById('toast-live');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+      }
+
+      // Navigation & Mobile Drawer
+      const drawer = document.getElementById('mobile-drawer');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const openDrawerBtn = document.getElementById('mobile-menu-open');
+      const closeDrawerBtn = document.getElementById('mobile-menu-close');
+
+      function setDrawer(open) {
+        drawer.classList.toggle('open', open);
+        drawerBackdrop.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        openDrawerBtn.setAttribute('aria-expanded', String(open));
+        if (open) {
+          closeDrawerBtn.focus();
+        }
+      }
+
+      openDrawerBtn.addEventListener('click', () => setDrawer(true));
+      closeDrawerBtn.addEventListener('click', () => setDrawer(false));
+      drawerBackdrop.addEventListener('click', () => setDrawer(false));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) {
+          setDrawer(false);
+          openDrawerBtn.focus();
+        }
+      });
+
+      function switchView(viewName) {
+        const valid = ['beranda', 'treatment', 'dokter', 'jurnal', 'booking'];
+        if (!valid.includes(viewName)) return;
+        state.view = viewName;
+        document.querySelectorAll('.view-section').forEach((sec) => {
+          sec.classList.toggle('active', sec.id === 'view-' + viewName);
+        });
+        document.querySelectorAll('[data-view]').forEach((btn) => {
+          if (btn.classList.contains('nav-tab-btn') || btn.classList.contains('drawer-link')) {
+            btn.setAttribute('aria-current', btn.dataset.view === viewName ? 'page' : 'false');
+          }
+        });
+        setDrawer(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (viewName === 'booking') {
+          syncBookingSelects();
+        }
+      }
+
+      document.querySelectorAll('[data-view]').forEach((el) => {
+        el.addEventListener('click', () => switchView(el.dataset.view));
+      });
+
+      document.querySelectorAll('[data-go-cat]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.cat = el.dataset.goCat;
+          updateCatPills();
+          renderTreatments();
+          switchView('treatment');
+        });
+      });
+
+      // Home Doctor Strip
+      const homeDocStrip = document.getElementById('home-doctor-strip');
+      homeDocStrip.innerHTML = DOCTORS.map((d) => `
+        <article class="mini-doc-card">
+          <div class="mini-doc-photo">
+            <img src="${d.img}" alt="${d.name}" />
+          </div>
+          <div class="mini-doc-info">
+            <h3>${d.name}</h3>
+            <div class="mini-doc-role">${d.role}</div>
+            <div class="mini-doc-sched">${d.days.join(', ')} · ${d.hours}</div>
+          </div>
+        </article>
+      `).join('');
+
+      // Treatments Catalog & Estimator
+      function updateCatPills() {
+        document.querySelectorAll('.pill-btn[data-cat]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.cat === state.cat));
+        });
+      }
+
+      document.querySelectorAll('.pill-btn[data-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.cat = btn.dataset.cat;
+          updateCatPills();
+          renderTreatments();
+        });
+      });
+
+      document.getElementById('treatment-search').addEventListener('input', (e) => {
+        state.search = e.target.value.trim().toLowerCase();
+        renderTreatments();
+      });
+
+      document.getElementById('treatment-sort').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderTreatments();
+      });
+
+      function renderTreatments() {
+        let items = TREATMENTS.filter((t) => {
+          const matchCat = state.cat === 'Semua' || t.cat === state.cat;
+          const matchSearch = !state.search || t.name.toLowerCase().includes(state.search) || t.desc.toLowerCase().includes(state.search);
+          return matchCat && matchSearch;
+        });
+
+        if (state.sort === 'price-asc') items = [...items].sort((a, b) => a.price - b.price);
+        if (state.sort === 'price-desc') items = [...items].sort((a, b) => b.price - a.price);
+        if (state.sort === 'duration-asc') items = [...items].sort((a, b) => a.duration - b.duration);
+
+        const listEl = document.getElementById('treatment-list');
+        if (!items.length) {
+          listEl.innerHTML = '<div class="treatment-row"><div><strong>Tidak ada perawatan yang cocok.</strong><p class="treatment-desc">Coba ubah kata kunci pencarian atau pilih kategori Semua.</p></div></div>';
+          return;
+        }
+
+        listEl.innerHTML = items.map((t) => {
+          const added = state.planIds.includes(t.id);
+          const tagClass = t.cat === 'Dental' ? 'dental' : (t.cat === 'Wellness' ? 'wellness' : '');
+          return `
+            <article class="treatment-row ${added ? 'selected' : ''}">
+              <div>
+                <span class="treatment-cat-tag ${tagClass}">${t.cat}</span>
+                <h3 class="treatment-name">${t.name}</h3>
+                <p class="treatment-desc">${t.desc}</p>
+                <div class="treatment-specs tabular">
+                  <span>Durasi: <strong>${t.duration} menit</strong></span>
+                  <span>Pemulihan: <strong>${t.downtime}</strong></span>
+                </div>
+              </div>
+              <div class="treatment-price-col">
+                <div class="treatment-price tabular">${formatIDR(t.price)}</div>
+                <button type="button" class="plan-btn ${added ? 'added' : ''}" data-toggle-plan="${t.id}">
+                  ${added ? 'Dipilih dalam Rencana' : '+ Tambah ke Rencana'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-toggle-plan]').forEach((btn) => {
+          btn.addEventListener('click', () => togglePlanItem(btn.dataset.togglePlan));
+        });
+      }
+
+      function togglePlanItem(id) {
+        if (state.planIds.includes(id)) {
+          state.planIds = state.planIds.filter((x) => x !== id);
+        } else {
+          state.planIds.push(id);
+          const item = TREATMENTS.find((t) => t.id === id);
+          if (item) showToast(item.name + ' ditambahkan ke rencana konsultasi.');
+        }
+        renderTreatments();
+        renderEstimator();
+      }
+
+      function renderEstimator() {
+        const container = document.getElementById('estimator-items');
+        const selected = TREATMENTS.filter((t) => state.planIds.includes(t.id));
+        if (!selected.length) {
+          container.innerHTML = '<p style="font-size:13.5px;color:var(--ink-muted);margin:8px 0;">Belum ada treatment yang dipilih. Klik "+ Tambah ke Rencana" pada daftar di samping.</p>';
+        } else {
+          container.innerHTML = selected.map((t) => `
+            <div class="est-item">
+              <div>
+                <strong style="display:block;color:var(--ink);">${t.name}</strong>
+                <span class="tabular" style="font-size:12.5px;color:var(--ink-muted);">${t.duration} menit · ${formatIDR(t.price)}</span>
+              </div>
+              <button type="button" class="est-remove" data-remove-plan="${t.id}" aria-label="Hapus ${t.name}">Hapus</button>
+            </div>
+          `).join('');
+          container.querySelectorAll('[data-remove-plan]').forEach((btn) => {
+            btn.addEventListener('click', () => togglePlanItem(btn.dataset.removePlan));
+          });
+        }
+        const totalDur = selected.reduce((acc, t) => acc + t.duration, 0);
+        const totalCost = selected.reduce((acc, t) => acc + t.price, 0);
+        document.getElementById('est-count').textContent = selected.length + ' item';
+        document.getElementById('est-duration').textContent = totalDur + ' menit';
+        document.getElementById('est-total').textContent = formatIDR(totalCost);
+      }
+
+      document.getElementById('btn-clear-plan').addEventListener('click', () => {
+        state.planIds = [];
+        renderTreatments();
+        renderEstimator();
+      });
+
+      document.getElementById('btn-proceed-booking').addEventListener('click', () => {
+        if (state.planIds.length) {
+          document.getElementById('book-treatment').value = state.planIds[0];
+        }
+        switchView('booking');
+      });
+
+      // Doctors View
+      function renderDoctors() {
+        document.getElementById('doctors-grid').innerHTML = DOCTORS.map((d) => `
+          <article class="doctor-profile-card">
+            <div class="doctor-photo-wrap">
+              <img src="${d.img}" alt="${d.name}" />
+            </div>
+            <div class="doctor-profile-body">
+              <div>
+                <h3>${d.name}</h3>
+                <div class="doctor-cred">${d.role}</div>
+              </div>
+              <p style="margin:0;font-size:14px;color:var(--ink-muted);">Fokus klinis: ${d.focus}.</p>
+              <div class="doctor-meta-grid tabular">
+                <div><span>Pengalaman</span><strong>${d.exp}</strong></div>
+                <div><span>Registrasi</span><strong>${d.sip}</strong></div>
+                <div><span>Hari Praktik</span><strong>${d.days.join(', ')}</strong></div>
+                <div><span>Jam Layanan</span><strong>${d.hours}</strong></div>
+              </div>
+              <button type="button" class="btn btn-primary" style="align-self:flex-start;padding:10px 18px;font-size:13.5px;" data-book-doc="${d.id}">
+                Buat Janji dengan Dokter Ini
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('[data-book-doc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedDoctorId = btn.dataset.bookDoc;
+            switchView('booking');
+          });
+        });
+      }
+
+      function renderScheduleTable() {
+        const filtered = DOCTORS.filter((d) => state.dayFilter === 'all' || d.days.includes(state.dayFilter));
+        const tbody = document.getElementById('schedule-tbody');
+        tbody.innerHTML = filtered.map((d) => `
+          <tr>
+            <td><strong>${d.name}</strong></td>
+            <td>${d.cat}</td>
+            <td>${d.days.join(', ')}</td>
+            <td class="tabular">${d.hours}</td>
+            <td><button type="button" class="plan-btn" data-sched-doc="${d.id}">Pilih Slot</button></td>
+          </tr>
+        `).join('');
+        tbody.querySelectorAll('[data-sched-doc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedDoctorId = btn.dataset.schedDoc;
+            switchView('booking');
+          });
+        });
+      }
+
+      document.getElementById('day-filter').addEventListener('change', (e) => {
+        state.dayFilter = e.target.value;
+        renderScheduleTable();
+      });
+
+      // Journal, Reviews, FAQ
+      function renderJournal() {
+        document.getElementById('journal-cards').innerHTML = ARTICLES.map((a) => `
+          <article class="article-card">
+            <div>
+              <div class="article-meta">${a.tag} · ${a.readTime}</div>
+              <h3 style="margin-top:8px;">${a.title}</h3>
+              <p style="margin:10px 0 0;font-size:14px;color:var(--ink-muted);">${a.excerpt}</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--border);">
+              <span style="font-size:12.5px;color:var(--ink-muted);">${a.author}</span>
+              <button type="button" class="plan-btn ${state.activeArticleId === a.id ? 'added' : ''}" data-read-art="${a.id}">
+                ${state.activeArticleId === a.id ? 'Sedang Dibaca' : 'Baca Artikel'}
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('[data-read-art]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeArticleId = btn.dataset.readArt;
+            renderJournal();
+          });
+        });
+
+        const art = ARTICLES.find((a) => a.id === state.activeArticleId) || ARTICLES[0];
+        document.getElementById('reader-meta').textContent = `${art.tag} · Ditulis oleh ${art.author} · ${art.readTime}`;
+        document.getElementById('reader-title').textContent = art.title;
+        document.getElementById('reader-body').innerHTML = art.paragraphs.map((p) => `<p style="margin:0 0 14px;">${p}</p>`).join('');
+      }
+
+      document.getElementById('reviews-grid').innerHTML = REVIEWS.map((r) => `
+        <article class="review-card">
+          <p class="review-quote">“${r.quote}”</p>
+          <div class="review-author">
+            <strong>${r.name} · <span class="tabular" style="color:var(--burgundy);">${r.rating}</span></strong>
+            <span>${r.treatment}</span>
+          </div>
+        </article>
+      `).join('');
+
+      document.getElementById('faq-list').innerHTML = FAQS.map((f, idx) => `
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="${idx === 0 ? 'true' : 'false'}" aria-controls="faq-panel-${idx}">
+            <span>${f.q}</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-panel ${idx === 0 ? 'open' : ''}" id="faq-panel-${idx}">
+            ${f.a}
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.faq-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          btn.setAttribute('aria-expanded', String(!expanded));
+          panel.classList.toggle('open', !expanded);
+        });
+      });
+
+      // Booking Form & Live Receipt
+      const treatSelect = document.getElementById('book-treatment');
+      const docSelect = document.getElementById('book-doctor');
+      const dateInput = document.getElementById('book-date');
+
+      const tomorrow = new Date(Date.now() + 86400000);
+      const isoDate = tomorrow.toISOString().split('T')[0];
+      dateInput.min = new Date().toISOString().split('T')[0];
+      dateInput.value = isoDate;
+
+      treatSelect.innerHTML = TREATMENTS.map((t) => `<option value="${t.id}">${t.cat} — ${t.name} (${formatIDR(t.price)})</option>`).join('');
+      docSelect.innerHTML = DOCTORS.map((d) => `<option value="${d.id}">${d.name} (${d.cat})</option>`).join('');
+
+      function renderSlots() {
+        const slotGrid = document.getElementById('slot-grid');
+        slotGrid.innerHTML = TIME_SLOTS.map((s) => `
+          <button type="button" class="slot-btn tabular" ${s.available ? '' : 'disabled'} data-slot="${s.time}" aria-pressed="${String(s.time === state.selectedSlot)}">
+            ${s.time} ${s.available ? '' : '(Penuh)'}
+          </button>
+        `).join('');
+        slotGrid.querySelectorAll('[data-slot]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedSlot = btn.dataset.slot;
+            renderSlots();
+            renderReceipt();
+          });
+        });
+      }
+
+      function syncBookingSelects() {
+        if (state.planIds.length && TREATMENTS.some((t) => t.id === state.planIds[0])) {
+          treatSelect.value = state.planIds[0];
+        }
+        if (DOCTORS.some((d) => d.id === state.selectedDoctorId)) {
+          docSelect.value = state.selectedDoctorId;
+        }
+        renderReceipt();
+      }
+
+      function getBookingData() {
+        const t = TREATMENTS.find((x) => x.id === treatSelect.value) || TREATMENTS[0];
+        const d = DOCTORS.find((x) => x.id === docSelect.value) || DOCTORS[0];
+        const extras = TREATMENTS.filter((x) => state.planIds.includes(x.id) && x.id !== t.id);
+        const total = t.price + extras.reduce((a, b) => a + b.price, 0);
+        const patientName = document.getElementById('book-name').value.trim() || 'Belum diisi';
+        const patientPhone = document.getElementById('book-phone').value.trim() || 'Belum diisi';
+        const visitType = document.getElementById('book-branch-note').value;
+        const notes = document.getElementById('book-notes').value.trim();
+        return {
+          t, d, extras, total,
+          date: dateInput.value || isoDate,
+          slot: state.selectedSlot,
+          patientName, patientPhone, visitType, notes
+        };
+      }
+
+      function renderReceipt() {
+        const b = getBookingData();
+        const extraLine = b.extras.length ? ` (+ ${b.extras.length} treatment rencana)` : '';
+        document.getElementById('receipt-details').innerHTML = `
+          <div class="receipt-row"><span>Klinik</span><strong>Natura Cihampelas 45, Bandung</strong></div>
+          <div class="receipt-row"><span>Perawatan</span><strong>${b.t.name}${extraLine}</strong></div>
+          <div class="receipt-row"><span>Dokter</span><strong>${b.d.name}</strong></div>
+          <div class="receipt-row"><span>Jadwal</span><strong class="tabular">${b.date} · ${b.slot} WIB</strong></div>
+          <div class="receipt-row"><span>Tipe Kunjungan</span><strong>${b.visitType}</strong></div>
+          <div class="receipt-row"><span>Pasien</span><strong>${b.patientName}</strong></div>
+          <div class="receipt-row"><span>Estimasi Biaya</span><strong class="tabular" style="color:var(--burgundy);">${formatIDR(b.total)}</strong></div>
+        `;
+        const codeLabel = state.confirmedCode ? state.confirmedCode : 'Draf Reservasi';
+        document.getElementById('receipt-code').textContent = codeLabel;
+
+        const msg = [
+          `Halo Natura Skin, Dental & Wellness Bandung, saya ingin konfirmasi reservasi:`,
+          `Kode: ${codeLabel}`,
+          `Nama: ${b.patientName} (${b.patientPhone})`,
+          `Treatment: ${b.t.name}${extraLine}`,
+          `Dokter: ${b.d.name}`,
+          `Tanggal/Jam: ${b.date} pukul ${b.slot} WIB`,
+          `Jenis: ${b.visitType}`,
+          b.notes ? `Catatan: ${b.notes}` : ''
+        ].filter(Boolean).join('\n');
+
+        document.getElementById('wa-booking-link').href = 'https://wa.me/6281122458900?text=' + encodeURIComponent(msg);
+      }
+
+      ['book-treatment', 'book-doctor', 'book-date', 'book-branch-note', 'book-name', 'book-phone', 'book-notes'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderReceipt);
+        document.getElementById(id).addEventListener('change', renderReceipt);
+      });
+
+      document.getElementById('booking-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        state.confirmedCode = 'NTR-BDG-' + rand;
+        renderReceipt();
+        showToast('Bukti reservasi ' + state.confirmedCode + ' berhasil dibuat.');
+      });
+
+      document.getElementById('copy-receipt-btn').addEventListener('click', async () => {
+        const b = getBookingData();
+        const text = `Natura Cihampelas 45 | Kode: ${state.confirmedCode || 'Draf'} | ${b.t.name} | ${b.d.name} | ${b.date} ${b.slot} WIB | Pasien: ${b.patientName} | Estimasi ${formatIDR(b.total)}`;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Rincian booking berhasil disalin.');
+        } catch {
+          showToast('Rincian siap dikirim melalui tombol WhatsApp.');
+        }
+      });
+
+      // Init
+      renderTreatments();
+      renderEstimator();
+      renderDoctors();
+      renderScheduleTable();
+      renderJournal();
+      renderSlots();
+      renderReceipt();
+    })();
+  </script>
 </body>
 </html>

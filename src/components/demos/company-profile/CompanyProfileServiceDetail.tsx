@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { CheckCircle2, ChevronDown } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, ChevronRight } from "lucide-react";
 import { services } from "@/data/demos/company-profile/services";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
@@ -7,50 +7,84 @@ import { useLang } from "@/i18n/use-lang";
 
 const copy = {
   id: {
-    eyebrow: "Detail Layanan",
-    title: "Lebih dalam: apa yang Anda dapatkan dari setiap layanan",
+    title: "Rincian ruang lingkup dan deliverable tiap modul praktik",
     subtitle:
-      "Klik salah satu layanan untuk melihat deskripsi lengkap, deliverable, dan pain point yang dijawab.",
-    bestFor: "Cocok untuk siapa",
-    deliverables: "Yang Anda dapatkan",
-    painLabel: "Pain point yang dijawab",
+      "Pilih salah satu modul di sebelah kiri untuk meninjau deskripsi lengkap, kecocokan organisasi, deliverable nyata, dan masalah yang diselesaikan.",
+    bestFor: "Paling relevan untuk",
+    deliverables: "Deliverable konkret",
+    painLabel: "Gejala operasional yang ditangani",
   },
   en: {
-    eyebrow: "Service detail",
-    title: "Go deeper: what you get from each service",
+    title: "Detailed scope and deliverables for every practice module",
     subtitle:
-      "Select a service to see the full description, deliverables, and pain points addressed.",
-    bestFor: "Best for",
-    deliverables: "What you receive",
-    painLabel: "Pain points addressed",
+      "Select a module on the left to review full scope, organizational fit, tangible deliverables, and the operational friction it resolves.",
+    bestFor: "Best suited for",
+    deliverables: "Tangible deliverables",
+    painLabel: "Operational friction addressed",
   },
 } as const;
 
-export function CompanyProfileServiceDetail() {
+type CompanyProfileServiceDetailProps = {
+  activeSlug?: string;
+  onSelectService?: (slug: string) => void;
+};
+
+/**
+ * Interactive tabbed dossier for inspecting each consulting service in detail.
+ */
+export function CompanyProfileServiceDetail({
+  activeSlug: controlledSlug,
+  onSelectService,
+}: CompanyProfileServiceDetailProps) {
   const { lang } = useLang();
   const t = copy[lang];
-  const [activeSlug, setActiveSlug] = useState(services[0].slug);
+  const [internalSlug, setInternalSlug] = useState(services[0].slug);
+  const activeSlug = controlledSlug ?? internalSlug;
+  const setActiveSlug = (slug: string) => {
+    setInternalSlug(slug);
+    onSelectService?.(slug);
+  };
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#layanan-")) return;
+      const slug = hash.replace("#layanan-", "");
+      if (services.some((s) => s.slug === slug)) {
+        setInternalSlug(slug);
+        onSelectService?.(slug);
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, [onSelectService]);
+
   const active = services.find((s) => s.slug === activeSlug) ?? services[0];
   const Icon = active.icon;
 
   return (
-    <section className="section-padding bg-slate-50">
+    <section
+      id="layanan-detail"
+      className="section-padding border-b border-[#E2E0D8] bg-white"
+    >
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue">
-            {t.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">
+        <div className="max-w-3xl">
+          <h2 className="font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-[#111315] sm:text-3xl [text-wrap:balance]">
             {t.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+          <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-[#2F343A] sm:text-base">
             {t.subtitle}
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-12">
+        <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <div className="rounded-2xl border border-brand-border bg-white p-2 shadow-sm">
+            <div
+              role="tablist"
+              aria-label={t.title}
+              className="divide-y divide-[#E2E0D8] border-y border-[#111315]"
+            >
               {services.map((service) => {
                 const ServiceIcon = service.icon;
                 const isActive = service.slug === activeSlug;
@@ -58,31 +92,30 @@ export function CompanyProfileServiceDetail() {
                   <button
                     key={service.slug}
                     type="button"
+                    role="tab"
+                    aria-selected={isActive}
                     onClick={() => setActiveSlug(service.slug)}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition-colors",
+                      "flex w-full items-center gap-3 px-3 py-3.5 text-left text-sm transition-colors",
                       isActive
-                        ? "bg-cta-gradient text-white shadow-sm"
-                        : "text-brand-navy hover:bg-brand-light",
+                        ? "bg-[#F5F4F0] font-semibold text-[#111315]"
+                        : "bg-white font-medium text-[#2F343A] hover:bg-[#FAF9F6] hover:text-[#111315]",
                     )}
                   >
-                    <span
+                    <ServiceIcon
                       className={cn(
-                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
-                        isActive
-                          ? "bg-white/20 text-white"
-                          : "bg-blue-50 text-brand-blue",
+                        "h-4 w-4 shrink-0",
+                        isActive ? "text-[#065F46]" : "text-[#575D66]",
                       )}
-                    >
-                      <ServiceIcon className="h-4 w-4" aria-hidden />
-                    </span>
+                      aria-hidden
+                    />
                     <span className="flex-1">{service.name[lang]}</span>
-                    <ChevronDown
+                    <ChevronRight
                       className={cn(
                         "h-4 w-4 shrink-0 transition-transform",
                         isActive
-                          ? "rotate-0 text-white"
-                          : "-rotate-90 text-brand-muted",
+                          ? "translate-x-0.5 text-[#065F46]"
+                          : "text-[#9AA0A6]",
                       )}
                       aria-hidden
                     />
@@ -94,39 +127,40 @@ export function CompanyProfileServiceDetail() {
 
           <div
             id={`layanan-${active.slug}`}
-            className="rounded-2xl border border-brand-border bg-white p-6 shadow-sm sm:p-8 lg:col-span-8"
+            role="tabpanel"
+            className="border border-[#E2E0D8] bg-[#FAF9F6] p-6 sm:p-8 lg:col-span-8"
           >
-            <div className="flex items-start gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cta-gradient text-white shadow-sm">
-                <Icon className="h-6 w-6" aria-hidden />
+            <div className="flex items-start gap-4 border-b border-[#E2E0D8] pb-5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#065F46] bg-[#065F46] text-white">
+                <Icon className="h-5 w-5" aria-hidden />
               </span>
               <div className="flex-1">
-                <h3 className="text-xl font-bold text-brand-navy sm:text-2xl">
+                <h3 className="font-display text-2xl font-normal text-[#111315]">
                   {active.name[lang]}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-brand-blue">
+                <p className="mt-1 text-sm font-medium text-[#065F46]">
                   {active.tagline[lang]}
                 </p>
               </div>
             </div>
 
-            <p className="mt-5 text-sm leading-relaxed text-brand-muted sm:text-base">
+            <p className="mt-5 max-w-[65ch] text-sm leading-relaxed text-[#2F343A] sm:text-base">
               {active.fullDescription[lang]}
             </p>
 
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            <div className="mt-7 grid gap-6 border-t border-[#E2E0D8] pt-6 sm:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue">
+                <p className="text-xs font-semibold text-[#111315]">
                   {t.bestFor}
                 </p>
-                <ul className="mt-3 space-y-2">
+                <ul className="mt-3 space-y-2.5">
                   {active.bestFor[lang].map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2 text-sm text-brand-muted"
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#2F343A]"
                     >
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#065F46]"
                         aria-hidden
                       />
                       <span>{item}</span>
@@ -135,17 +169,17 @@ export function CompanyProfileServiceDetail() {
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue">
+                <p className="text-xs font-semibold text-[#111315]">
                   {t.deliverables}
                 </p>
-                <ul className="mt-3 space-y-2">
+                <ul className="mt-3 space-y-2.5">
                   {active.deliverables[lang].map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2 text-sm text-brand-muted"
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#2F343A]"
                     >
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#065F46]"
                         aria-hidden
                       />
                       <span>{item}</span>
@@ -155,11 +189,11 @@ export function CompanyProfileServiceDetail() {
               </div>
             </div>
 
-            <div className="mt-6 rounded-xl border border-amber-100 bg-amber-50/60 p-4">
-              <p className="text-xs font-semibold uppercase tracking-widest text-amber-700">
+            <div className="mt-7 border-t border-[#D6D3C9] bg-white p-4">
+              <p className="text-xs font-semibold text-[#065F46]">
                 {t.painLabel}
               </p>
-              <p className="mt-1.5 text-sm text-amber-900">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#2F343A]">
                 {active.painPoint[lang]}
               </p>
             </div>

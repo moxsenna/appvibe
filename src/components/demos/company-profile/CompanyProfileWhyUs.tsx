@@ -1,51 +1,48 @@
 import { whyUs } from "@/data/demos/company-profile/whyUs";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
-import { Sparkles } from "lucide-react";
 import { useLang } from "@/i18n/use-lang";
 
 const copy = {
   id: {
-    eyebrow: "Kenapa Memilih Kami",
-    title: "Apa yang membuat pendekatan kami berbeda",
+    title: "Prinsip kerja yang membedakan pendekatan pendampingan kami",
   },
   en: {
-    eyebrow: "Why work with us",
-    title: "What makes our approach different",
+    title: "Operating principles that define how we advise client teams",
   },
 } as const;
 
+/**
+ * Architectural 2x2 differentiation grid on warm stone.
+ */
 export function CompanyProfileWhyUs() {
   const { lang } = useLang();
   const t = copy[lang];
 
   return (
-    <section className="section-padding bg-white">
+    <section className="section-padding border-b border-[#E2E0D8] bg-[#F5F4F0]">
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-blue">
-            {t.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">
+        <div className="max-w-3xl">
+          <h2 className="font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-[#111315] sm:text-3xl [text-wrap:balance]">
             {t.title}
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {whyUs.map((item) => (
-            <Card key={item.title[lang]} hover className="flex gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cta-gradient text-white shadow-sm">
-                <Sparkles className="h-5 w-5" aria-hidden />
+        <div className="mt-10 grid border-l border-t border-[#D6D3C9] bg-white sm:grid-cols-2">
+          {whyUs.map((item, idx) => (
+            <div
+              key={item.title[lang]}
+              className="border-b border-r border-[#D6D3C9] p-6 sm:p-8"
+            >
+              <span className="font-mono text-xs font-medium tabular-nums text-[#065F46]">
+                {String(idx + 1).padStart(2, "0")}
               </span>
-              <div>
-                <h3 className="text-base font-semibold text-brand-navy">
-                  {item.title[lang]}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-muted">
-                  {item.description[lang]}
-                </p>
-              </div>
-            </Card>
+              <h3 className="mt-3 font-display text-xl font-normal text-[#111315]">
+                {item.title[lang]}
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#2F343A]">
+                {item.description[lang]}
+              </p>
+            </div>
           ))}
         </div>
       </Container>

@@ -2,7 +2,6 @@ import { Check } from "lucide-react";
 import { followUpSteps } from "@/data/demos/webinar-landing/followUp";
 import { webinarLandingCopy } from "@/data/demos/webinar-landing/copy";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
 import { useLang } from "@/i18n/use-lang";
 
 export function WebinarLandingFollowUpTimeline() {
@@ -10,50 +9,47 @@ export function WebinarLandingFollowUpTimeline() {
   const copy = webinarLandingCopy.followUp;
 
   return (
-    <section className="section-padding bg-slate-50">
+    <section className="sp-stage-enter border-b border-[#27272A] bg-[#121216] py-16 sm:py-20">
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-violet">
-            {copy.eyebrow[lang]}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold text-brand-navy sm:text-3xl">
+        <div className="max-w-3xl">
+          <h2 className="sp-display text-2xl font-bold leading-tight text-[#FAFAFA] sm:text-3xl lg:text-4xl text-balance">
             {copy.title[lang]}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+          <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
             {copy.subtitle[lang]}
           </p>
         </div>
 
-        <div className="mx-auto mt-10 max-w-3xl">
-          <ol className="space-y-3">
-            {followUpSteps.map((step) => (
-              <li key={step.number}>
-                <Card hover className="flex gap-4 sm:gap-5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#4C1D95] font-mono text-xs text-white">
-                    {step.number}
-                  </span>
-                  <div className="flex-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-base font-semibold text-brand-navy">
-                        {step.title[lang]}
-                      </h3>
-                      <span className="text-xs font-medium text-brand-violet">
-                        {step.timing[lang]}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-brand-muted">
-                      {step.description[lang]}
-                    </p>
-                  </div>
-                  <Check
-                    className="hidden h-5 w-5 shrink-0 text-emerald-500 sm:block"
-                    aria-hidden
-                  />
-                </Card>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <ol className="mt-10 divide-y divide-[#27272A] border border-[#27272A] bg-[#09090B]">
+          {followUpSteps.map((step) => (
+            <li
+              key={step.number}
+              className="grid gap-4 p-5 sm:grid-cols-12 sm:items-center sm:p-6"
+            >
+              <div className="flex items-center gap-3 sm:col-span-4">
+                <span className="sp-mono flex h-9 w-9 shrink-0 items-center justify-center border border-[#27272A] bg-[#121216] text-xs font-bold text-[#BEF264]">
+                  {step.number}
+                </span>
+                <span className="sp-mono text-xs text-[#BEF264]">
+                  {step.timing[lang]}
+                </span>
+              </div>
+
+              <div className="sm:col-span-7">
+                <h3 className="sp-display text-base font-bold text-[#FAFAFA]">
+                  {step.title[lang]}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#A1A1AA]">
+                  {step.description[lang]}
+                </p>
+              </div>
+
+              <div className="hidden justify-end sm:col-span-1 sm:flex">
+                <Check className="h-4 w-4 text-[#BEF264]" aria-hidden />
+              </div>
+            </li>
+          ))}
+        </ol>
       </Container>
     </section>
   );
