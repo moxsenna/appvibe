@@ -1,8 +1,12 @@
 import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import type { PortfolioItem } from "@/types/portfolio";
 import { portfolioItems } from "@/data/portfolio";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { KineticText } from "@/components/motion/KineticText";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { AmbientHorizonLayer } from "@/components/portfolio/ShaderSpotlightMedia";
 import { routes } from "@/lib/routes";
 import { buildWhatsAppUrl, getPortfolioMessage } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
@@ -15,7 +19,9 @@ type CaseStudyCTAProps = {
 
 export function CaseStudyCTA({ item }: CaseStudyCTAProps) {
   const { lang, dict } = useLang();
-  const whatsappUrl = buildWhatsAppUrl(getPortfolioMessage(lang, pick(item.title, lang)));
+  const whatsappUrl = buildWhatsAppUrl(
+    getPortfolioMessage(lang, pick(item.title, lang)),
+  );
   const currentIndex = portfolioItems.findIndex((p) => p.slug === item.slug);
   const next =
     currentIndex >= 0
@@ -23,42 +29,58 @@ export function CaseStudyCTA({ item }: CaseStudyCTAProps) {
       : undefined;
 
   return (
-    <section className="border-t-2 border-av-ink bg-av-surface">
-      <Container className="py-12 lg:py-16">
+    <section className="relative overflow-x-clip border-t border-mint-glow/20 bg-obsidian bg-obsidian-radial text-[#F1F9F7]">
+      <div
+        aria-hidden="true"
+        className="bg-arch-grid pointer-events-none absolute inset-0 opacity-80"
+      />
+      <AmbientHorizonLayer intensity={0.55} />
+
+      <Container className="relative z-10 py-14 lg:py-20">
         <div className="max-w-3xl">
-          <p className="av-eyebrow text-av-signal">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-glow">
             {lang === "id" ? "Studi kasus" : "Case study"} ·{" "}
             {pick(item.categoryLabel, lang)}
           </p>
-          <h2 className="mt-3 max-w-[24ch] font-display text-display-md font-normal tracking-tight text-av-ink">
+          <KineticText
+            as="h2"
+            className="mt-3 max-w-[24ch] font-onest text-display-md font-bold tracking-tight text-[#F1F9F7]"
+          >
             {lang === "id"
               ? "Ingin sistem seperti ini untuk bisnis Anda?"
               : "Want a system like this for your business?"}
-          </h2>
-          <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-av-text">
+          </KineticText>
+          <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[#C4DBD7]">
             {lang === "id"
               ? "Ceritakan kebutuhan bisnis Anda — kami bantu rekomendasikan struktur dan fitur yang paling cocok untuk tahap bisnis Anda saat ini."
               : "Tell us about your business — we'll recommend the structure and features that fit where you stand today."}
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <Button
-              href={whatsappUrl}
-              size="lg"
-              onClick={() =>
-                trackEvent("cta_whatsapp_click", {
-                  location: "case_study_cta",
-                  portfolio: item.slug,
-                })
-              }
-            >
-              {dict.common.cta.consultShort}
-            </Button>
-            {item.demoPath !== item.caseStudyPath && (
-              item.demoPath.startsWith("http") ? (
+            <MagneticButton>
+              <Button
+                href={whatsappUrl}
+                size="lg"
+                data-cursor="cta"
+                className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+                onClick={() =>
+                  trackEvent("cta_whatsapp_click", {
+                    location: "case_study_cta",
+                    portfolio: item.slug,
+                  })
+                }
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden />
+                {dict.common.cta.consultShort}
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Button>
+            </MagneticButton>
+            {item.demoPath !== item.caseStudyPath &&
+              (item.demoPath.startsWith("http") ? (
                 <a
                   href={item.demoPath}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cursor="demo"
                   onClick={() =>
                     trackEvent("demo_open", {
                       location: "case_study_cta",
@@ -66,13 +88,15 @@ export function CaseStudyCTA({ item }: CaseStudyCTAProps) {
                       deferred: false,
                     })
                   }
-                  className="inline-flex min-h-[44px] items-center border-b border-av-ink pb-0.5 text-[15px] font-medium text-av-ink transition-colors hover:border-av-signal hover:text-av-signal"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-mint-glow/50 pb-0.5 text-[15px] font-medium text-mint-glow transition-colors hover:border-mint-rim hover:text-mint-rim"
                 >
-                  {dict.common.cta.openDemo} <span aria-hidden>↗</span>
+                  {dict.common.cta.openDemo}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </a>
               ) : (
                 <Link
                   to={routes.demoDetail(lang, item.slug)}
+                  data-cursor="demo"
                   onClick={() =>
                     trackEvent("demo_open", {
                       location: "case_study_cta",
@@ -80,31 +104,34 @@ export function CaseStudyCTA({ item }: CaseStudyCTAProps) {
                       deferred: false,
                     })
                   }
-                  className="inline-flex min-h-[44px] items-center border-b border-av-ink pb-0.5 text-[15px] font-medium text-av-ink transition-colors hover:border-av-signal hover:text-av-signal"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-mint-glow/50 pb-0.5 text-[15px] font-medium text-mint-glow transition-colors hover:border-mint-rim hover:text-mint-rim"
                 >
-                  {dict.common.cta.openDemo} <span aria-hidden>↗</span>
+                  {dict.common.cta.openDemo}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </Link>
-              )
-            )}
+              ))}
           </div>
-          <div className="mt-10 flex flex-col gap-2 border-t border-av-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+
+          <div className="mt-12 flex flex-col gap-3 border-t border-mint-glow/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <Link
               to={routes.portfolio(lang)}
-              className="inline-flex min-h-[44px] items-center text-sm font-medium text-av-secondary transition-colors hover:text-av-ink"
+              data-cursor="view"
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#A8C9C3] transition-colors hover:text-mint-glow"
             >
-              <span aria-hidden>← </span>
+              <ArrowLeft className="h-4 w-4" aria-hidden />
               {lang === "id" ? "Kembali ke Karya" : "Back to Work"}
             </Link>
             {next && (
               <Link
                 to={routes.portfolioDetail(lang, next.slug)}
-                className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-av-ink transition-colors hover:text-av-signal"
+                data-cursor="view"
+                className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#F1F9F7] transition-colors hover:text-mint-glow"
               >
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-av-muted">
+                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-mint-rim">
                   {lang === "id" ? "Berikutnya" : "Next"}
                 </span>
                 {pick(next.title, lang).slice(0, 42)}…
-                <span aria-hidden>→</span>
+                <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             )}
           </div>

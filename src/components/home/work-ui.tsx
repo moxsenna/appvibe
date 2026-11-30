@@ -72,6 +72,7 @@ export function ProjectStatus({
     "zorro-rental",
     "fwk-leather",
     "digicubes-sr12",
+    "nusantara-roastery-erp",
   ].includes(slug);
 
   return (

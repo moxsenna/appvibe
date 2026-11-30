@@ -189,7 +189,7 @@ export const pagesId = {
     meta: {
       title: "Portfolio 20 Website & App Bisnis | AppVibe Studio",
       description:
-        "20 website bisnis aktif & studi kasus: Konsultan, Klinik, Properti, Masterclass AI, Little Star, Lakoku, PromotorClass, Zorro's Rental, FWK Leather, hingga Digicubes × SR12.",
+        "20 website bisnis aktif & studi kasus: Konsultan, Klinik, Properti, Masterclass AI, Little Star, Lakoku, PromotorClass, Zorro's Rental, FWK Leather, hingga portal kemitraan & LMS Digicubes × SR12.",
     },
   },
 
@@ -203,7 +203,7 @@ export const pagesId = {
     meta: {
       title: "20 Live Website & App Interaktif | AppVibe Studio",
       description:
-        "4 website React interaktif + 16 website HTML per industri: Konsultan, Masterclass AI, Klinik, Properti, Little Star, Lakoku, PromotorClass, Zorro's Rental, FWK Leather, dan Digicubes × SR12.",
+        "4 website React interaktif + 16 website HTML per industri: Konsultan, Masterclass AI, Klinik, Properti, Little Star, Lakoku, PromotorClass, Zorro's Rental, FWK Leather, serta simulasi portal & LMS Digicubes × SR12.",
     },
     filter: {
       searchPlaceholder: "Cari demo berdasarkan judul, niche, atau tag...",

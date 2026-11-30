@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { routes } from "@/lib/routes";
+import { cn } from "@/lib/cn";
 import { Container } from "@/components/ui/Container";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
+import { MagneticButton } from "@/components/motion/MagneticButton";
 import { buildWhatsAppUrl, getDefaultConsultationMessage } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
 import { useLang } from "@/i18n/use-lang";
@@ -25,7 +27,11 @@ const SLUG_LABEL: Record<(typeof PORTFOLIO_SLUGS)[number], string> = {
   "digicubes-sr12": "Digicubes × SR12",
 };
 
-export function Footer() {
+type FooterProps = {
+  className?: string;
+};
+
+export function Footer({ className }: FooterProps) {
   const year = new Date().getFullYear();
   const { lang, dict } = useLang();
   const { common } = dict;
@@ -93,9 +99,39 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-av-ink text-av-dark-body">
-      <Container as="div" className="pb-8 pt-14 lg:pt-20">
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_2fr]">
+    <footer
+      data-surface="obsidian"
+      className={cn(
+        "relative overflow-hidden border-t border-mint-glow/15 bg-obsidian text-[#A8C9C3]",
+        className,
+      )}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-arch-grid opacity-45"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-0 h-[340px] w-[480px] rounded-full bg-mint-glow/[0.06] blur-[120px]"
+      />
+
+      <Container as="div" className="relative z-10 pb-8 pt-14 lg:pt-20">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-mint-glow/15 pb-5">
+          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-mint-glow/85">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-mint-rim shadow-[0_0_8px_rgba(94,234,212,0.85)]"
+            />
+            APPVIBE STUDIO // SYSTEM ARCHITECTURE & WEB CRAFT
+          </p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7D9F99]">
+            {lang === "id"
+              ? "Senin–Sabtu · 09.00–18.00 WIB · Indonesia"
+              : "Mon–Sat · 09:00–18:00 WIB · Indonesia"}
+          </p>
+        </div>
+
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
             <div className="flex items-center gap-2.5">
               <img
@@ -107,22 +143,50 @@ export function Footer() {
                 loading="lazy"
               />
             </div>
-            <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-av-dark-body">
+
+            <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-[#A8C9C3]">
               {common.footer.description}
             </p>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackEvent("cta_whatsapp_click", { location: "footer" })
-              }
-              className="mt-5 inline-flex min-h-[44px] items-center gap-2 border-b border-av-dark-border pb-1 text-sm font-medium text-white transition-colors hover:border-av-signal-on-dark hover:text-av-signal-on-dark"
-            >
-              {common.cta.consultShort}
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </a>
-            <div className="mt-6">
+
+            <div className="mt-6 flex flex-col gap-2.5 text-xs">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="cta"
+                onClick={() =>
+                  trackEvent("cta_whatsapp_click", { location: "footer_number" })
+                }
+                className="inline-flex min-h-[32px] w-fit items-center gap-2 font-mono text-[#F1F9F7] transition-colors hover:text-mint-glow"
+              >
+                <MessageCircle className="h-3.5 w-3.5 text-mint-rim" aria-hidden />
+                <span>+62 851-7959-5302</span>
+              </a>
+              <a
+                href="mailto:bima@appvibe.web.id"
+                className="inline-flex min-h-[32px] w-fit items-center gap-2 font-mono text-[#A8C9C3] transition-colors hover:text-mint-glow"
+              >
+                <Mail className="h-3.5 w-3.5 text-mint-rim" aria-hidden />
+                <span>bima@appvibe.web.id</span>
+              </a>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <MagneticButton strength={0.2}>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="cta"
+                  onClick={() =>
+                    trackEvent("cta_whatsapp_click", { location: "footer" })
+                  }
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded border border-mint-glow/30 bg-mint-glow/10 px-4 py-2 text-sm font-semibold text-[#F1F9F7] transition-all duration-200 hover:border-mint-glow hover:bg-mint-glow hover:text-obsidian"
+                >
+                  {common.cta.consultShort}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden />
+                </a>
+              </MagneticButton>
               <LanguageToggle variant="onDark" />
             </div>
           </div>
@@ -130,7 +194,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:gap-6">
             {columns.map((col) => (
               <nav key={col.heading} aria-label={col.heading}>
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-av-dark-muted">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-glow/75">
                   {col.heading}
                 </p>
                 <ul className="mt-4 flex flex-col gap-2.5">
@@ -138,7 +202,7 @@ export function Footer() {
                     <li key={link.to + link.label}>
                       <Link
                         to={link.to}
-                        className="text-sm text-av-dark-body transition-colors hover:text-white"
+                        className="inline-block text-sm text-[#A8C9C3] transition-colors duration-200 hover:text-[#F1F9F7]"
                       >
                         {link.label}
                       </Link>
@@ -150,12 +214,21 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-av-dark-border pt-6 sm:flex-row sm:items-center">
-          <p className="text-xs leading-relaxed text-av-dark-muted">
+        <div
+          aria-hidden="true"
+          className="mt-12 select-none overflow-hidden border-t border-mint-glow/10 pt-8"
+        >
+          <p className="font-onest text-[clamp(2.1rem,10.2vw,10rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-mint-glow/[0.06] whitespace-nowrap">
+            APPVIBE STUDIO
+          </p>
+        </div>
+
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-mint-glow/15 pt-6 sm:flex-row sm:items-center">
+          <p className="text-xs leading-relaxed text-[#7D9F99]">
             © {year} {APP_NAME}. {common.footer.copyright}
           </p>
           <nav aria-label={common.aria.legalNav}>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-av-dark-muted">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#7D9F99]">
               {legalLinks.map((link) =>
                 link.external ? (
                   <li key={link.label}>
@@ -163,7 +236,7 @@ export function Footer() {
                       href={link.to}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="transition-colors hover:text-white"
+                      className="transition-colors hover:text-[#F1F9F7]"
                     >
                       {link.label}
                     </a>
@@ -172,7 +245,7 @@ export function Footer() {
                   <li key={link.label}>
                     <Link
                       to={link.to}
-                      className="transition-colors hover:text-white"
+                      className="transition-colors hover:text-[#F1F9F7]"
                     >
                       {link.label}
                     </Link>

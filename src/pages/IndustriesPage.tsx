@@ -20,7 +20,10 @@ export function IndustriesPage() {
   return (
     <PageShell>
       <IndustriesHero />
-      <section id="industri-list">
+      <section
+        id="industri-list"
+        className="scroll-mt-20 bg-editorial-paper"
+      >
         <Container className="py-14 lg:py-20">
           <SectionHeader
             eyebrow={lang === "id" ? "Daftar industri" : "Industry list"}

@@ -1,11 +1,16 @@
-import { Linkedin, MapPin, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { KineticText } from "@/components/motion/KineticText";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { ParallaxFrame } from "@/components/motion/ParallaxFrame";
+import { AmbientHorizonLayer } from "@/components/portfolio/ShaderSpotlightMedia";
 import {
   buildWhatsAppUrl,
   getDefaultConsultationMessage,
   getWhatsAppDisplayNumber,
 } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
 import { useLang } from "@/i18n/use-lang";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/bima-putra-sena/";
@@ -55,89 +60,122 @@ export function AboutFounder() {
   const waUrl = buildWhatsAppUrl(getDefaultConsultationMessage(lang));
 
   return (
-    <section className="border-t border-av-border bg-av-surface">
-      <Container className="py-14 lg:py-20">
-        <div className="mx-auto max-w-4xl">
-          <div className="grid gap-8 lg:grid-cols-3">
-            <div className="lg:col-span-1">
-              <p className="av-eyebrow text-av-signal">
-                {t.eyebrow}
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-av-ink sm:text-3xl">
-                Bima Putra Sena
-              </h2>
-              <p className="mt-1 text-sm font-medium text-av-secondary">{t.role}</p>
-              <div className="mt-6">
-                <div className="flex items-center gap-3">
+    <section className="relative overflow-x-clip border-t border-mint-glow/20 bg-obsidian bg-obsidian-radial text-[#F1F9F7]">
+      <div
+        aria-hidden="true"
+        className="bg-arch-grid pointer-events-none absolute inset-0 opacity-75"
+      />
+      <AmbientHorizonLayer intensity={0.45} />
+
+      <Container className="relative z-10 py-14 lg:py-20">
+        <div className="mx-auto max-w-5xl">
+          <div className="grid items-start gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <div className="relative overflow-hidden rounded-2xl border border-mint-glow/25 bg-petrol-deep p-2 shadow-2xl">
+                <ParallaxFrame
+                  intensity={6}
+                  scale={1.08}
+                  className="aspect-[4/5] w-full rounded-xl bg-obsidian"
+                >
                   <img
                     src="/images/about/founder.webp"
-                    alt="Bima Putra Sena - Founder & Principal AppVibe"
+                    alt={t.photoAlt}
                     width={800}
                     height={1000}
-                    className="h-20 w-20 shrink-0 rounded border border-av-border object-cover"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
                     onError={(e) => {
-                      // Graceful fallback if image fails
-                      (e.currentTarget as HTMLElement).style.display = 'none';
+                      (e.currentTarget as HTMLElement).style.display = "none";
                     }}
                   />
+                </ParallaxFrame>
+                <div className="flex items-center justify-between px-3 pb-2 pt-3">
                   <div>
-                    <p className="text-sm font-semibold text-av-ink">
+                    <p className="font-onest text-sm font-bold text-[#F1F9F7]">
                       {t.involved}
                     </p>
-                    <p className="text-xs text-av-secondary">{t.involvedSub}</p>
-                    <p className="mt-2 inline-flex items-center gap-1 text-xs text-av-secondary">
-                      <MapPin className="h-3.5 w-3.5 text-av-signal" aria-hidden />
-                      {LOCATION[lang]}
-                    </p>
+                    <p className="text-xs text-[#A8C9C3]">{t.involvedSub}</p>
                   </div>
+                  <span className="inline-flex items-center gap-1 rounded border border-mint-glow/25 bg-obsidian/70 px-2.5 py-1 font-mono text-[10px] text-mint-glow">
+                    <MapPin className="h-3 w-3 text-mint-rim" aria-hidden />
+                    {LOCATION[lang]}
+                  </span>
                 </div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <Badge variant="gray">Web Development</Badge>
-                  <Badge variant="gray">Product Design</Badge>
-                  <Badge variant="gray">Business Strategy</Badge>
-                </div>
-                <ul className="mt-5 space-y-2 text-sm">
-                  <li>
-                    <a
-                      href={LINKEDIN_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 font-medium text-av-ink transition-colors hover:text-av-signal"
-                    >
-                      <Linkedin className="h-4 w-4" aria-hidden />
-                      {t.linkedin}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={`mailto:${EMAIL}`}
-                      className="inline-flex min-h-[44px] items-center gap-2 font-medium text-av-ink transition-colors hover:text-av-signal"
-                    >
-                      <Mail className="h-4 w-4" aria-hidden />
-                      {EMAIL}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={waUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 font-medium text-av-ink transition-colors hover:text-av-signal"
-                    >
-                      <MessageCircle className="h-4 w-4" aria-hidden />
-                      {waDisplay ? `${t.chat} · ${waDisplay}` : t.chat}
-                    </a>
-                  </li>
-                </ul>
               </div>
             </div>
-            <div className="lg:col-span-2">
-              <div className="h-full rounded border border-av-border bg-av-canvas p-6 sm:p-8">
-                <div className="space-y-5 text-[15px] leading-relaxed text-av-text">
-                  {t.paragraphs.map((p) => (
-                    <p key={p.slice(0, 24)}>{p}</p>
-                  ))}
-                </div>
+
+            <div className="lg:col-span-7">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-glow">
+                {t.eyebrow}
+              </p>
+              <KineticText
+                as="h2"
+                className="mt-2 font-onest text-display-md font-bold tracking-tight text-[#F1F9F7]"
+              >
+                Bima Putra Sena
+              </KineticText>
+              <p className="mt-1 font-mono text-xs uppercase tracking-[0.1em] text-mint-rim">
+                {t.role}
+              </p>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {["Web Development", "Product Design", "Business Strategy"].map(
+                  (badge) => (
+                    <span
+                      key={badge}
+                      className="rounded border border-mint-glow/20 bg-petrol-deep/80 px-2.5 py-1 font-mono text-[11px] text-[#C4DBD7]"
+                    >
+                      {badge}
+                    </span>
+                  ),
+                )}
+              </div>
+
+              <div className="mt-6 space-y-4 rounded-xl border border-mint-glow/15 bg-petrol-deep/65 p-6 text-[15px] leading-relaxed text-[#D0E4E0]">
+                {t.paragraphs.map((p) => (
+                  <p key={p.slice(0, 24)}>{p}</p>
+                ))}
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <MagneticButton>
+                  <Button
+                    href={waUrl}
+                    size="lg"
+                    data-cursor="cta"
+                    className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+                    onClick={() =>
+                      trackEvent("cta_whatsapp_click", {
+                        location: "about_founder_cta",
+                      })
+                    }
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden />
+                    {waDisplay ? `${t.chat} · ${waDisplay}` : t.chat}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Button>
+                </MagneticButton>
+
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="view"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-mint-glow/25 bg-petrol-deep px-4 py-2 text-sm font-medium text-[#F1F9F7] transition-colors hover:border-mint-glow/55 hover:text-mint-glow"
+                >
+                  <Linkedin className="h-4 w-4" aria-hidden />
+                  {t.linkedin}
+                </a>
+
+                <a
+                  href={`mailto:${EMAIL}`}
+                  data-cursor="view"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-mint-glow/25 bg-petrol-deep px-4 py-2 text-sm font-medium text-[#F1F9F7] transition-colors hover:border-mint-glow/55 hover:text-mint-glow"
+                >
+                  <Mail className="h-4 w-4" aria-hidden />
+                  {EMAIL}
+                </a>
               </div>
             </div>
           </div>

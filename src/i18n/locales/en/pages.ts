@@ -193,7 +193,7 @@ export const pagesEn: PagesDict = {
     meta: {
       title: "Portfolio — 20 Business Websites & Apps | AppVibe Studio",
       description:
-        "20 live websites & case studies: Consulting, Clinic, Property, AI Masterclass, Little Star, Lakoku, PromotorClass, Zorro's Rental, FWK Leather, and Digicubes × SR12.",
+        "20 live websites & case studies: Consulting, Clinic, Property, AI Masterclass, Little Star, Lakoku, PromotorClass, Zorro's Rental, FWK Leather, plus the Digicubes × SR12 partner portal & LMS.",
     },
   },
 
@@ -207,7 +207,7 @@ export const pagesEn: PagesDict = {
     meta: {
       title: "20 Interactive Business Websites & Apps | AppVibe Studio",
       description:
-        "4 React multi-view websites + 16 HTML industry sites: Consulting, AI Masterclass, Clinic, Property, Little Star, Lakoku, PromotorClass, Zorro's Rental, FWK Leather, and Digicubes × SR12.",
+        "4 React multi-view websites + 16 HTML industry sites: Consulting, AI Masterclass, Clinic, Property, Little Star, Lakoku, PromotorClass, Zorro's Rental, FWK Leather, and the Digicubes × SR12 portal & LMS.",
     },
     filter: {
       searchPlaceholder: "Search demos by title, niche, or tag...",

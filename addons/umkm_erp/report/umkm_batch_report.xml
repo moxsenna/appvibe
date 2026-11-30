@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_umkm_batch_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Kartu Batch Produksi &amp; Quality Control (QC)</h2>
+                        <p class="text-muted">
+                            <span t-field="o.company_id.name"/>
+                            <t t-if="o.company_id.umkm_nib">
+                                | NIB: <span t-field="o.company_id.umkm_nib"/>
+                            </t>
+                            <t t-if="o.company_id.umkm_halal_cert">
+                                | Halal: <span t-field="o.company_id.umkm_halal_cert"/>
+                            </t>
+                        </p>
+
+                        <table class="table table-sm table-bordered mt-3">
+                            <tbody>
+                                <tr>
+                                    <th style="width: 25%;">No. Batch</th>
+                                    <td style="width: 25%;"><strong t-field="o.name"/></td>
+                                    <th style="width: 25%;">Tanggal Produksi</th>
+                                    <td style="width: 25%;"><span t-field="o.date"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Produk Jadi</th>
+                                    <td>
+                                        <span t-field="o.product_id.display_name"/>
+                                        <t t-if="o.product_id.product_tmpl_id.umkm_sku">
+                                            (<span t-field="o.product_id.product_tmpl_id.umkm_sku"/>)
+                                        </t>
+                                    </td>
+                                    <th>Penanggung Jawab</th>
+                                    <td><span t-field="o.responsible_id.name"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Target Qty</th>
+                                    <td><span t-field="o.qty_planned"/></td>
+                                    <th>Qty Aktual Lolos QC</th>
+                                    <td><span t-field="o.qty_actual"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Status Batch &amp; QC</th>
+                                    <td colspan="3"><strong><span t-field="o.qc_status"/></strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="mt-4">Catatan Kualitas &amp; Organoleptik</h4>
+                        <div class="border p-2 mb-4" style="min-height: 60px;">
+                            <span t-field="o.qc_notes"/>
+                        </div>
+
+                        <t t-if="o.production_ids">
+                            <h4>Daftar Manufacturing Order (MO) Terkait</h4>
+                            <table class="table table-sm table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>No. MO</th>
+                                        <th>Profil Sangrai / Proses</th>
+                                        <th>Qty</th>
+                                        <th>Susut (%)</th>
+                                        <th>Status QC</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.production_ids" t-as="mo">
+                                        <td><span t-field="mo.name"/></td>
+                                        <td><span t-field="mo.umkm_roast_profile"/></td>
+                                        <td><span t-field="mo.product_qty"/></td>
+                                        <td><span t-field="mo.umkm_shrinkage_pct"/>%</td>
+                                        <td><span t-field="mo.umkm_qc_status"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <div class="row mt-5">
+                            <div class="col-6 text-center">
+                                <p>Dibuat oleh (Kepala Produksi),</p>
+                                <br/><br/>
+                                <p>(_______________________)</p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p>Diperiksa oleh (Staf QC),</p>
+                                <br/><br/>
+                                <p>(_______________________)</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

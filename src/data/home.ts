@@ -100,8 +100,8 @@ export const homeDeepDiveNote = {
     en: "Project deep-dive · Production client platform",
   },
   note: {
-    id: "Kampus Digital — Digicubes Indonesia × Mitra SR12 KHALIFA adalah platform produksi nyata di sr12inkubatorbisnis.com — lengkap dengan simulasi demo interaktif untuk melihat alur calon mitra, katalog grosir 5 jenjang, SR12 University LMS, dan panel admin.",
-    en: "Kampus Digital — Digicubes Indonesia × Mitra SR12 KHALIFA is a live production platform at sr12inkubatorbisnis.com — paired with an interactive simulation demo covering prospect onboarding, 5-tier wholesale pricing, SR12 University LMS, and the admin ops panel.",
+    id: "Kampus Digital — Digicubes Indonesia × Mitra SR12 KHALIFA adalah platform produksi nyata di sr12inkubatorbisnis.com (37 tabel PostgreSQL, 3 proses PM2) — mencakup autentikasi ganda Better Auth & WhatsApp LOGIN/CONFIRM, 4 peran RBAC & 3 status akun, katalog grosir 5 jenjang dengan step-down RO otomatis, SR12 University LMS, KTP/KK AES-256-GCM, serta worker Baileys WA & Telegram outbox.",
+    en: "Kampus Digital — Digicubes Indonesia × Mitra SR12 KHALIFA is a live production platform at sr12inkubatorbisnis.com (37 PostgreSQL tables, 3 PM2 processes) — covering dual Better Auth & WhatsApp LOGIN/CONFIRM auth, 4 RBAC roles & 3 account statuses, 5-tier wholesale with automatic step-down RO, SR12 University LMS, AES-256-GCM KTP/KK, and Baileys WA & Telegram outbox workers.",
   },
 };
 
@@ -260,4 +260,5 @@ export const projectStatusLabel: Record<string, Localized<string>> = {
   "zorro-rental": { id: "Studio Project", en: "Studio Project" },
   "fwk-leather": { id: "Studio Project", en: "Studio Project" },
   "digicubes-sr12": { id: "Client Project", en: "Client Project" },
+  "nusantara-roastery-erp": { id: "Studio Project", en: "Studio Project" },
 };

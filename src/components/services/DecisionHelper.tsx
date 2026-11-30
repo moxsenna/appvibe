@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { KineticText } from "@/components/motion/KineticText";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { AmbientHorizonLayer } from "@/components/portfolio/ShaderSpotlightMedia";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
 import { useLang } from "@/i18n/use-lang";
@@ -12,10 +14,22 @@ type NeedId = "landing-page" | "company-profile" | "dashboard" | "automation";
 type BudgetId = "lt10" | "10-25" | "25-50" | "gt50" | "unsure";
 
 const needs: { id: NeedId; label: { id: string; en: string } }[] = [
-  { id: "landing-page", label: { id: "Promosi / event / iklan", en: "Promo / event / ads" } },
-  { id: "company-profile", label: { id: "Profil bisnis resmi", en: "Official business profile" } },
-  { id: "dashboard", label: { id: "Kelola data / leads internal", en: "Manage internal data / leads" } },
-  { id: "automation", label: { id: "Sambungkan tools & pembayaran", en: "Connect tools & payments" } },
+  {
+    id: "landing-page",
+    label: { id: "Promosi / event / iklan", en: "Promo / event / ads" },
+  },
+  {
+    id: "company-profile",
+    label: { id: "Profil bisnis resmi", en: "Official business profile" },
+  },
+  {
+    id: "dashboard",
+    label: { id: "Kelola data / leads internal", en: "Manage internal data / leads" },
+  },
+  {
+    id: "automation",
+    label: { id: "Sambungkan tools & pembayaran", en: "Connect tools & payments" },
+  },
 ];
 
 const budgets: { id: BudgetId; label: { id: string; en: string } }[] = [
@@ -27,10 +41,22 @@ const budgets: { id: BudgetId; label: { id: string; en: string } }[] = [
 ];
 
 const recommendation: Record<NeedId, { id: string; en: string }> = {
-  "landing-page": { id: "Landing Page — mulai Rp499rb, jadi < 7 hari", en: "Landing Page — from IDR 499k, ready in < 7 days" },
-  "company-profile": { id: "Company Profile — mulai Rp2.500.000, 7–30 hari", en: "Company Profile — from IDR 2.5m, 7–30 days" },
-  dashboard: { id: "Web App / Dashboard — by scope, 30–90 hari", en: "Web App / Dashboard — by scope, 30–90 days" },
-  automation: { id: "Integrasi & Automation — by scope", en: "Integration & Automation — by scope" },
+  "landing-page": {
+    id: "Landing Page — mulai Rp499rb, jadi < 7 hari",
+    en: "Landing Page — from IDR 499k, ready in < 7 days",
+  },
+  "company-profile": {
+    id: "Company Profile — mulai Rp2.500.000, 7–30 hari",
+    en: "Company Profile — from IDR 2.5m, 7–30 days",
+  },
+  dashboard: {
+    id: "Web App / Dashboard — by scope, 30–90 hari",
+    en: "Web App / Dashboard — by scope, 30–90 days",
+  },
+  automation: {
+    id: "Integrasi & Automation — by scope",
+    en: "Integration & Automation — by scope",
+  },
 };
 
 export function DecisionHelper() {
@@ -49,33 +75,50 @@ export function DecisionHelper() {
 
   const optionCls = (active: boolean) =>
     cn(
-      "min-h-[48px] rounded border px-4 py-2.5 text-left text-sm font-medium transition-colors",
+      "min-h-[48px] rounded-lg border px-4 py-2.5 text-left text-sm font-medium transition-all duration-200",
       active
-        ? "border-av-ink bg-av-ink text-white"
-        : "border-av-border bg-av-surface text-av-secondary hover:border-av-ink hover:text-av-ink",
+        ? "border-mint-glow bg-mint-glow text-obsidian shadow-[0_0_24px_-8px_rgba(186,246,232,0.55)]"
+        : "border-mint-glow/20 bg-petrol-deep/80 text-[#D0E4E0] hover:border-mint-glow/55 hover:bg-petrol hover:text-white",
     );
 
   return (
-    <section id="panduan" aria-label={lang === "id" ? "Panduan pilih layanan" : "Service guide"} className="border-t border-av-border bg-av-surface scroll-mt-20">
-      <Container className="py-14 lg:py-20">
+    <section
+      id="panduan"
+      aria-label={lang === "id" ? "Panduan pilih layanan" : "Service guide"}
+      className="relative scroll-mt-20 overflow-x-clip border-t border-mint-glow/20 bg-obsidian bg-obsidian-radial text-[#F1F9F7]"
+    >
+      <div
+        aria-hidden="true"
+        className="bg-arch-grid pointer-events-none absolute inset-0 opacity-75"
+      />
+      <AmbientHorizonLayer intensity={0.48} />
+
+      <Container className="relative z-10 py-14 lg:py-20">
         <div className="max-w-3xl">
-          <SectionHeader
-            eyebrow={lang === "id" ? "Panduan 30 detik" : "30-second guide"}
-            title={lang === "id" ? "Bingung mulai dari mana?" : "Not sure where to start?"}
-            description={
-              lang === "id"
-                ? "Jawab 2 pertanyaan — kami tunjukkan layanan yang paling pas beserta tombol WhatsApp yang sudah terisi."
-                : "Answer 2 questions — we point you to the best-fit service with a prefilled WhatsApp button."
-            }
-          />
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-glow">
+            {lang === "id" ? "Panduan 30 detik" : "30-second guide"}
+          </p>
+          <KineticText
+            as="h2"
+            className="mt-3 font-onest text-display-md font-bold tracking-tight text-[#F1F9F7]"
+          >
+            {lang === "id"
+              ? "Bingung mulai dari mana?"
+              : "Not sure where to start?"}
+          </KineticText>
+          <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-[#C4DBD7]">
+            {lang === "id"
+              ? "Jawab 2 pertanyaan — kami tunjukkan layanan yang paling pas beserta tombol WhatsApp yang sudah terisi."
+              : "Answer 2 questions — we point you to the best-fit service with a prefilled WhatsApp button."}
+          </p>
         </div>
 
         <div className="mt-8 grid max-w-4xl gap-8 lg:grid-cols-2">
           <div>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-av-muted">
-              {lang === "id" ? "1 · Kebutuhan utama" : "1 · Main need"}
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-rim">
+              {lang === "id" ? "01 · Kebutuhan utama" : "01 · Main need"}
             </p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {needs.map((n) => (
                 <button
                   key={n.id}
@@ -90,10 +133,10 @@ export function DecisionHelper() {
             </div>
           </div>
           <div>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-av-muted">
-              {lang === "id" ? "2 · Kisaran budget" : "2 · Budget range"}
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-rim">
+              {lang === "id" ? "02 · Kisaran budget" : "02 · Budget range"}
             </p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {budgets.map((b) => (
                 <button
                   key={b.id}
@@ -111,42 +154,59 @@ export function DecisionHelper() {
 
         <div
           aria-live="polite"
-          className="mt-8 max-w-4xl rounded border border-av-border bg-av-canvas p-6"
-        >
-          <div key={need ?? "none"} className="anim-fade">
-          {ready && need ? (
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-av-signal">
-                  {lang === "id" ? "Rekomendasi untuk Anda" : "Recommended for you"}
-                </p>
-                <p className="mt-2 text-lg font-semibold text-av-ink">
-                  {recommendation[need][lang]}
-                </p>
-              </div>
-              <Button
-                href={waUrl}
-                size="lg"
-                className="shrink-0"
-                onClick={() =>
-                  trackEvent("cta_whatsapp_click", {
-                    location: "decision_helper",
-                    need,
-                    budget,
-                  })
-                }
-              >
-                {lang === "id" ? "Diskusikan rekomendasi ini" : "Discuss this pick"}
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </Button>
-            </div>
-          ) : (
-            <p className="text-sm text-av-secondary">
-              {lang === "id"
-                ? "Pilih 1 kebutuhan dan 1 kisaran budget untuk melihat rekomendasi."
-                : "Pick 1 need and 1 budget range to see the recommendation."}
-            </p>
+          className={cn(
+            "mt-8 max-w-4xl rounded-xl border p-6 transition-colors duration-300",
+            ready
+              ? "border-mint-glow/45 bg-petrol-deep/90 shadow-[0_20px_50px_-25px_rgba(94,234,212,0.3)]"
+              : "border-mint-glow/15 bg-petrol-deep/55",
           )}
+        >
+          <div key={`${need ?? "none"}-${budget ?? "none"}`} className="anim-fade">
+            {ready && need ? (
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-mint-glow">
+                    <Sparkles className="h-3.5 w-3.5 text-mint-rim" aria-hidden />
+                    {lang === "id"
+                      ? "Rekomendasi untuk Anda"
+                      : "Recommended for you"}
+                  </p>
+                  <p className="mt-2 font-onest text-lg font-bold text-[#F1F9F7]">
+                    {recommendation[need][lang]}
+                  </p>
+                  <p className="mt-1 font-mono text-xs text-[#A8C9C3]">
+                    {needLabel} · {budgetLabel}
+                  </p>
+                </div>
+                <MagneticButton>
+                  <Button
+                    href={waUrl}
+                    size="lg"
+                    data-cursor="cta"
+                    className="shrink-0 border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+                    onClick={() =>
+                      trackEvent("cta_whatsapp_click", {
+                        location: "decision_helper",
+                        need,
+                        budget,
+                      })
+                    }
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden />
+                    {lang === "id"
+                      ? "Diskusikan rekomendasi ini"
+                      : "Discuss this pick"}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Button>
+                </MagneticButton>
+              </div>
+            ) : (
+              <p className="text-sm text-[#A8C9C3]">
+                {lang === "id"
+                  ? "Pilih 1 kebutuhan dan 1 kisaran budget di atas untuk melihat rekomendasi."
+                  : "Pick 1 need and 1 budget range above to see the recommendation."}
+              </p>
+            )}
           </div>
         </div>
       </Container>

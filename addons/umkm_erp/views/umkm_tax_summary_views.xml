@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_umkm_tax_summary_list" model="ir.ui.view">
+        <field name="name">umkm.tax.summary.list</field>
+        <field name="model">umkm.tax.summary</field>
+        <field name="arch" type="xml">
+            <list string="Ringkasan Omzet &amp; PPh Final UMKM" decoration-success="state == 'paid'" decoration-info="state == 'confirmed'">
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="total_gross_revenue" sum="Total Omzet"/>
+                <field name="total_hpp" sum="Total HPP"/>
+                <field name="total_gross_profit" sum="Total Laba Kotor"/>
+                <field name="pph_final_amount" sum="Total PPh Final"/>
+                <field name="ntpn_code"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-info="state == 'confirmed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_umkm_tax_summary_form" model="ir.ui.view">
+        <field name="name">umkm.tax.summary.form</field>
+        <field name="model">umkm.tax.summary</field>
+        <field name="arch" type="xml">
+            <form string="Ringkasan Omzet &amp; PPh Final UMKM">
+                <header>
+                    <button name="action_recompute" string="Hitung Ulang Omzet" type="object" invisible="state == 'paid'"/>
+                    <button name="action_confirm" string="Konfirmasi" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_mark_paid" string="Tandai Sudah Lapor &amp; Bayar" type="object" class="btn-success" invisible="state != 'confirmed'"/>
+                    <button name="action_reset_draft" string="Reset ke Draft" type="object" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Contoh: 2026-11"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Periode Pajak">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Bukti Setor Pajak">
+                            <field name="payment_date"/>
+                            <field name="ntpn_code" placeholder="16 digit kode NTPN"/>
+                        </group>
+                    </group>
+                    <group string="Rekapitulasi Omzet, HPP &amp; PPh Final 0.5%">
+                        <group>
+                            <field name="total_gross_revenue"/>
+                            <field name="total_hpp"/>
+                        </group>
+                        <group>
+                            <field name="total_gross_profit"/>
+                            <field name="pph_final_amount"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_umkm_tax_summary_graph" model="ir.ui.view">
+        <field name="name">umkm.tax.summary.graph</field>
+        <field name="model">umkm.tax.summary</field>
+        <field name="arch" type="xml">
+            <graph string="Grafik Omzet &amp; PPh Final UMKM" type="bar">
+                <field name="name"/>
+                <field name="total_gross_revenue" type="measure"/>
+                <field name="total_gross_profit" type="measure"/>
+                <field name="pph_final_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_umkm_tax_summary_pivot" model="ir.ui.view">
+        <field name="name">umkm.tax.summary.pivot</field>
+        <field name="model">umkm.tax.summary</field>
+        <field name="arch" type="xml">
+            <pivot string="Pivot Omzet &amp; PPh Final UMKM">
+                <field name="name" type="row"/>
+                <field name="total_gross_revenue" type="measure"/>
+                <field name="total_hpp" type="measure"/>
+                <field name="total_gross_profit" type="measure"/>
+                <field name="pph_final_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_umkm_tax_summary_search" model="ir.ui.view">
+        <field name="name">umkm.tax.summary.search</field>
+        <field name="model">umkm.tax.summary</field>
+        <field name="arch" type="xml">
+            <search string="Cari Ringkasan Pajak">
+                <field name="name"/>
+                <field name="ntpn_code"/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_confirmed" string="Terkonfirmasi" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="filter_paid" string="Sudah Bayar" domain="[('state', '=', 'paid')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_umkm_tax_summary" model="ir.actions.act_window">
+        <field name="name">Ringkasan Pajak &amp; Omzet</field>
+        <field name="res_model">umkm.tax.summary</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+    </record>
+</odoo>

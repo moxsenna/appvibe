@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_umkm_erp_root"
+        name="UMKM ERP"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_umkm_tax_summary"
+        name="Ringkasan Pajak &amp; Omzet"
+        parent="menu_umkm_erp_root"
+        action="action_umkm_tax_summary"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_umkm_production_batch"
+        name="Batch Produksi &amp; QC"
+        parent="menu_umkm_erp_root"
+        action="action_umkm_production_batch"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_umkm_product_catalog"
+        name="Katalog Produk &amp; HPP"
+        parent="menu_umkm_erp_root"
+        action="action_umkm_product_catalog"
+        sequence="30"/>
+
+    <menuitem
+        id="menu_umkm_sale_orders"
+        name="Order Penjualan &amp; Margin"
+        parent="menu_umkm_erp_root"
+        action="action_umkm_sale_orders"
+        sequence="40"/>
+
+    <menuitem
+        id="menu_umkm_company_config"
+        name="Konfigurasi Legalitas UMKM"
+        parent="menu_umkm_erp_root"
+        action="action_umkm_company_config"
+        groups="umkm_erp.group_umkm_manager"
+        sequence="50"/>
+</odoo>

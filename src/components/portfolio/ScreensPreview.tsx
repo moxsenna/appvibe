@@ -6,6 +6,7 @@ import { useLang } from "@/i18n/use-lang";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
+import { ParallaxFrame } from "@/components/motion/ParallaxFrame";
 import {
   CompanyProfilePreview,
   type CompanyProfilePreviewVariant,
@@ -161,22 +162,29 @@ function GenericScreenPlaceholder({
 }) {
   const gallery = DEMO_GALLERY_MAP[item.slug];
   const screen = item.screens[index];
-  const image = screen?.image ?? (gallery ? gallery[index % gallery.length] : item.thumbnail);
+  const image =
+    screen?.image ??
+    (gallery ? gallery[index % gallery.length] : item.thumbnail);
   const titleText = pick(item.title, lang);
   const screenTitle = screen ? pick(screen.title, lang) : "";
   const altText = screenTitle ? `${titleText} — ${screenTitle}` : titleText;
 
   if (image) {
     return (
-      <div className="relative h-full min-h-[220px] w-full overflow-hidden bg-slate-950">
+      <ParallaxFrame
+        intensity={4}
+        scale={1.06}
+        className="aspect-[16/10] w-full bg-obsidian"
+      >
         <img
           src={image}
           alt={altText}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+          decoding="async"
+          className="h-full w-full object-cover object-top"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
-      </div>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/45 via-transparent to-transparent" />
+      </ParallaxFrame>
     );
   }
 
@@ -199,7 +207,11 @@ function GenericScreenPlaceholder({
   );
 }
 
-function renderScreenContent(item: PortfolioItem, index: number, lang: Lang): ReactNode {
+function renderScreenContent(
+  item: PortfolioItem,
+  index: number,
+  lang: Lang,
+): ReactNode {
   if (item.slug === "company-profile") {
     const variant = COMPANY_PROFILE_VARIANTS[index] ?? "hero";
     return <CompanyProfilePreview variant={variant} />;
@@ -297,8 +309,8 @@ export function ScreensPreview({ item }: ScreensPreviewProps) {
       : "Interface preview per section. Every flow below can also be explored in the live interactive demo.";
 
   return (
-    <section className="border-t border-av-border bg-av-surface">
-      <Container className="py-12 lg:py-16">
+    <section className="border-t border-av-border bg-editorial-paper">
+      <Container className="py-14 lg:py-20">
         <SectionHeader
           eyebrow={lang === "id" ? "Layar proyek" : "Project screens"}
           title={
@@ -309,32 +321,42 @@ export function ScreensPreview({ item }: ScreensPreviewProps) {
           }
           description={sectionCopy?.description ?? fallbackDescription}
         />
-        <div className="mt-10 grid gap-x-8 gap-y-12 lg:grid-cols-2">
+        <div className="mt-10 grid gap-8 lg:grid-cols-2">
           {item.screens.map((screen, index) => (
             <Reveal
               key={screen.title[lang]}
-              delay={Math.min(index % 2, 1) * 100}
+              delay={Math.min(index % 2, 1) * 90}
               className={index === 0 ? "lg:col-span-2" : undefined}
             >
-            <figure
-            >
-              <div className="overflow-hidden rounded-[4px] border border-av-border bg-av-canvas">
-                {renderScreenContent(item, index, lang)}
-              </div>
-              <figcaption className="mt-4 grid gap-2 sm:grid-cols-[56px_1fr] sm:gap-4">
-                <span className="font-mono text-xs text-av-muted">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="text-base font-semibold text-av-ink">
-                    {screen.title[lang]}
-                  </h3>
-                  <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-av-secondary">
-                    {screen.description[lang]}
-                  </p>
+              <figure className="overflow-hidden rounded-xl border border-av-border bg-av-surface shadow-card transition-shadow duration-300 hover:shadow-card-hover">
+                <div className="flex items-center justify-between border-b border-av-border-soft bg-obsidian px-4 py-2 text-[#A8C9C3]">
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <span className="h-2 w-2 rounded-full bg-white/25" />
+                    <span className="h-2 w-2 rounded-full bg-white/25" />
+                    <span className="h-2 w-2 rounded-full bg-mint-rim/70" />
+                  </div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
+                    {String(index + 1).padStart(2, "0")} /{" "}
+                    {String(item.screens.length).padStart(2, "0")}
+                  </span>
                 </div>
-              </figcaption>
-            </figure>
+                <div className="overflow-hidden border-b border-av-border-soft bg-av-canvas">
+                  {renderScreenContent(item, index, lang)}
+                </div>
+                <figcaption className="grid gap-2 p-5 sm:grid-cols-[44px_1fr] sm:gap-4 sm:p-6">
+                  <span className="font-mono text-xs font-semibold text-av-signal">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="font-onest text-base font-bold text-av-ink">
+                      {screen.title[lang]}
+                    </h3>
+                    <p className="mt-1.5 max-w-[62ch] text-sm leading-relaxed text-av-secondary">
+                      {screen.description[lang]}
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
             </Reveal>
           ))}
         </div>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_umkm_tax_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Laporan Ringkasan Omzet &amp; PPh Final UMKM (PP 55/2022)</h2>
+                        <p class="text-muted">
+                            <strong><span t-field="o.company_id.name"/></strong><br/>
+                            NIB: <span t-field="o.company_id.umkm_nib"/> |
+                            NPWP: <span t-field="o.company_id.umkm_npwp"/>
+                        </p>
+
+                        <table class="table table-sm table-bordered mt-3">
+                            <tbody>
+                                <tr>
+                                    <th style="width: 30%;">Periode Pajak</th>
+                                    <td><strong t-field="o.name"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Rentang Tanggal</th>
+                                    <td><span t-field="o.date_start"/> s/d <span t-field="o.date_end"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Rezim Pajak</th>
+                                    <td><span t-field="o.company_id.umkm_tax_regime"/> (<span t-field="o.company_id.umkm_pph_final_rate"/>%)</td>
+                                </tr>
+                                <tr>
+                                    <th>Status Pelaporan</th>
+                                    <td><strong><span t-field="o.state"/></strong></td>
+                                </tr>
+                                <tr t-if="o.payment_date">
+                                    <th>Tanggal Setor Pajak</th>
+                                    <td><span t-field="o.payment_date"/></td>
+                                </tr>
+                                <tr t-if="o.ntpn_code">
+                                    <th>Kode NTPN</th>
+                                    <td><span t-field="o.ntpn_code"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="mt-4">Rekapitulasi Keuangan &amp; Pajak</h4>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Komponen</th>
+                                    <th class="text-end">Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total Omzet Bruto (Penjualan Terkonfirmasi)</td>
+                                    <td class="text-end"><span t-field="o.total_gross_revenue"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Total Harga Pokok Penjualan (HPP)</td>
+                                    <td class="text-end"><span t-field="o.total_hpp"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Laba Kotor (Gross Profit)</strong></td>
+                                    <td class="text-end"><strong><span t-field="o.total_gross_profit"/></strong></td>
+                                </tr>
+                                <tr class="table-warning">
+                                    <td><strong>Estimasi / Kewajiban PPh Final UMKM (0,5%)</strong></td>
+                                    <td class="text-end"><strong><span t-field="o.pph_final_amount"/></strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="row mt-5">
+                            <div class="col-6 text-center">
+                                <p>Disiapkan oleh (Akuntansi &amp; Pajak),</p>
+                                <br/><br/>
+                                <p>(_______________________)</p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p>Disetujui oleh (Owner / Manajer),</p>
+                                <br/><br/>
+                                <p>(_______________________)</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

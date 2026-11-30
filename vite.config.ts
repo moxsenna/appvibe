@@ -16,13 +16,28 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: (id) => {
-          if (!id.includes("node_modules")) return undefined;
-          if (id.includes("@supabase")) return "supabase-vendor";
-          if (id.includes("react-router")) return "router-vendor";
+          const normalizedId = id.replace(/\\/g, "/");
+          if (!normalizedId.includes("/node_modules/")) return undefined;
           if (
-            id.includes("react-dom") ||
-            id.includes("react/") ||
-            id.includes("scheduler")
+            normalizedId.includes("/node_modules/three/") ||
+            normalizedId.includes("/node_modules/.pnpm/three@")
+          ) {
+            return "three-vendor";
+          }
+          if (
+            normalizedId.includes("/node_modules/gsap/") ||
+            normalizedId.includes("/node_modules/.pnpm/gsap@") ||
+            normalizedId.includes("/node_modules/lenis/") ||
+            normalizedId.includes("/node_modules/.pnpm/lenis@")
+          ) {
+            return "motion-vendor";
+          }
+          if (normalizedId.includes("@supabase")) return "supabase-vendor";
+          if (normalizedId.includes("react-router")) return "router-vendor";
+          if (
+            normalizedId.includes("react-dom") ||
+            normalizedId.includes("react/") ||
+            normalizedId.includes("scheduler")
           ) {
             return "react-vendor";
           }
