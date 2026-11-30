@@ -229,23 +229,23 @@ export const homeProcessHeader = {
 export const homeTrust = {
   eyebrow: { id: "Studio & founder", en: "Studio & founder" },
   title: {
-    id: "Diskusi langsung dengan orang yang merancang dan membangun proyek Anda.",
-    en: "Talk directly with the person who designs and builds your project.",
+    id: "Kenalan dengan Bima Putra Sena.",
+    en: "Meet Bima Putra Sena.",
   },
   body: {
-    id: "AppVibe Studio didirikan oleh Bima Putra Sena — founder yang juga developer. Berbasis di Indonesia dan remote-friendly, fokus pada project yang rapi dan komunikasi terbuka.",
-    en: "AppVibe Studio was founded by Bima Putra Sena — a founder who is also the developer. Based in Indonesia and remote-friendly, focused on tidy projects and open communication.",
+    id: "Bima, pendiri AppVibe Studio, punya enam tahun pengalaman di digital marketing dan telah membantu klien meraih omzet miliaran rupiah. Kini ia fokus mengembangkan website dan software. Saat berdiskusi dengannya, Anda bicara langsung dengan orang yang memahami pemasaran sekaligus membangun solusi Anda.",
+    en: "AppVibe Studio founder Bima has six years of digital marketing experience and has helped clients generate billions of rupiah in revenue. Today, he focuses on building websites and software. You’ll work directly with a developer who understands how customers find and choose a business.",
   },
-  link: { id: "Tentang AppVibe", en: "About AppVibe" },
+  link: { id: "Kenali Bima dan AppVibe", en: "Get to know Bima and AppVibe" },
 };
 
 export const homeFinalCta = {
-  title: { id: "Ceritakan kebutuhan bisnis Anda.", en: "Tell us what your business needs." },
+  title: { id: "Apa yang ingin Anda permudah di bisnis Anda?", en: "What would you like to make easier in your business?" },
   body: {
-    id: "Belum tahu bentuk sistemnya? Tidak masalah. Ceritakan proses yang ingin dirapikan — kami bantu memetakan mulai dari langkah terkecil, tanpa brief teknis formal.",
-    en: "Don't know what the system should look like? That's fine. Describe the process you want tidied — we help map it from the smallest step, no formal technical brief needed.",
+    id: "Mungkin Anda ingin calon pelanggan lebih mudah menghubungi Anda, atau tim tidak lagi mencatat pekerjaan di banyak tempat. Ceritakan situasinya lewat WhatsApp. Kami bantu menentukan langkah pertama, tanpa perlu menyiapkan brief teknis.",
+    en: "Maybe you want customers to reach you more easily, or your team is tired of tracking work in multiple places. Tell us what’s happening on WhatsApp. We’ll help you find a first step, no technical brief needed.",
   },
-  primary: { id: "Ceritakan kebutuhan", en: "Tell us what you need" },
+  primary: { id: "Konsultasi lewat WhatsApp", en: "Chat with us on WhatsApp" },
   secondary: { id: "Lihat Karya & Demo", en: "See Work & Demos" },
 };
 

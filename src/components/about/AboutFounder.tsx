@@ -26,9 +26,9 @@ const copy = {
     chat: "Chat WhatsApp",
     photoAlt: "Foto Bima Putra Sena, Founder AppVibe Studio",
     paragraphs: [
-      "Bima memulai AppVibe Studio setelah melihat banyak UMKM dan bisnis jasa kesulitan menampilkan diri secara profesional secara online — punya layanan yang bagus, tapi belum punya halaman resmi yang menjelaskannya dengan jelas. Sebagian masih bergantung pada DM Instagram, sebagian lagi punya website yang dibuat seadanya dan tidak menghasilkan apa-apa.",
-      "Sebagai founder yang juga developer, Bima terlibat langsung di setiap proyek — dari riset kebutuhan, desain antarmuka, hingga pengembangan dan iterasi setelah live. Tidak ada tim sales yang berbeda dari tim yang mengerjakan; orang yang Anda ajak diskusi adalah orang yang sama yang membangun website Anda.",
-      "Filosofinya sederhana: mulai dari yang paling dibutuhkan bisnis Anda hari ini, lalu kembangkan bertahap seiring pertumbuhan. AppVibe tidak akan menjadi agency besar dengan 50 orang — fokusnya adalah project rapi, komunikasi terbuka, dan hasil yang benar-benar dipakai oleh klien.",
+      "Sebelum fokus sebagai developer, Bima menghabiskan enam tahun di digital marketing dan membantu klien meraih omzet miliaran rupiah. Pengalaman itu membentuk cara ia melihat proyek: pahami dulu apa yang membuat pelanggan tertarik, apa yang membuat mereka ragu, dan langkah apa yang perlu dipermudah.",
+      "Di AppVibe Studio, Bima membawa cara berpikir itu ke pekerjaan sehari-hari. Ia membangun website yang membantu calon pelanggan memahami penawaran Anda, serta software yang mempermudah tim menangani prospek, pesanan, dan pekerjaan rutin.",
+      "Anda bisa berdiskusi langsung dengan Bima, dari menggali kebutuhan hingga proyek siap digunakan. Tak perlu datang dengan spesifikasi lengkap. Ceritakan bagian yang ingin Anda perbaiki; Bima akan membantu menentukan apa yang layak dibangun dulu dan apa yang bisa menyusul.",
     ],
   },
   en: {
@@ -41,9 +41,9 @@ const copy = {
     chat: "WhatsApp chat",
     photoAlt: "Photo of Bima Putra Sena, Founder of AppVibe Studio",
     paragraphs: [
-      "Bima started AppVibe Studio after seeing many SMBs and service businesses struggle to show up professionally online — strong services, but no clear official page. Some still rely on Instagram DMs; others have a thin site that converts nothing.",
-      "As founder and developer, Bima stays on every project — research, UI, build, and post-launch iteration. The person you talk to is the person who builds.",
-      "The philosophy is simple: start with what the business needs today, then grow in stages. AppVibe will not become a 50-person agency — the focus is clean projects, open communication, and work clients actually use.",
+      "Before focusing on development, Bima spent six years in digital marketing and helped clients generate billions of rupiah in revenue. That experience shapes where he starts: what draws customers in, what makes them hesitate, and how to make their next step easier.",
+      "At AppVibe Studio, Bima brings that perspective to what he builds: websites that help customers understand your offer, and software that makes it easier for your team to manage leads, orders, and everyday work.",
+      "You can work directly with Bima from your first conversation to launch. No detailed specification required. Tell him what you’d like to improve, and he’ll help you decide what to build first and what can wait.",
     ],
   },
 } as const;

@@ -1,15 +1,7 @@
 import { useEffect } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { HomeHero } from "@/components/home/HomeHero";
-import { TwoWorlds } from "@/components/home/TwoWorlds";
-import { FeaturedWork } from "@/components/home/FeaturedWork";
-import { ProjectDeepDive } from "@/components/home/ProjectDeepDive";
-import { Capabilities } from "@/components/home/Capabilities";
-import { IndustriesPreview } from "@/components/home/IndustriesPreview";
-import { HomeProcess } from "@/components/home/HomeProcess";
-import { StudioTrust } from "@/components/home/StudioTrust";
-import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
-import { FAQSection } from "@/components/sections/FAQSection";
+import { StudioChapters } from "@/components/home/StudioChapters";
 import { usePageMeta } from "@/i18n/use-page-meta";
 import { useLang } from "@/i18n/use-lang";
 import { faqItems } from "@/data/faq";
@@ -32,17 +24,9 @@ export function HomePage() {
   }, [lang]);
 
   return (
-    <PageShell>
+    <PageShell showMobileConsultation={false}>
       <HomeHero />
-      <TwoWorlds />
-      <FeaturedWork />
-      <ProjectDeepDive />
-      <Capabilities />
-      <IndustriesPreview />
-      <HomeProcess />
-      <StudioTrust />
-      <FAQSection />
-      <ConsultationCTA location="home_final" />
+      <StudioChapters />
     </PageShell>
   );
 }

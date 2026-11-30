@@ -6,9 +6,10 @@ import { useDict } from "@/i18n/use-dict";
 
 type PageShellProps = {
   children: ReactNode;
+  showMobileConsultation?: boolean;
 };
 
-export function PageShell({ children }: PageShellProps) {
+export function PageShell({ children, showMobileConsultation = true }: PageShellProps) {
   const { common } = useDict();
   return (
     <div className="flex min-h-screen flex-col">
@@ -19,11 +20,11 @@ export function PageShell({ children }: PageShellProps) {
         {common.aria.skipToContent}
       </a>
       <Navbar />
-      <main id="main-content" className="flex-1 pb-20 md:pb-0">
+      <main id="main-content" className={showMobileConsultation ? "flex-1 pb-20 md:pb-0" : "flex-1"}>
         {children}
       </main>
       <Footer />
-      <MobileStickyCTA />
+      {showMobileConsultation && <MobileStickyCTA />}
     </div>
   );
 }

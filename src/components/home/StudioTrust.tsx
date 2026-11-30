@@ -21,7 +21,7 @@ export function StudioTrust() {
                 alt="Bima Putra Sena"
                 width={800}
                 height={1000}
-                loading="lazy"
+                fetchPriority="low"
                 decoding="async"
                 className="aspect-[4/5] w-full max-w-[280px] rounded-[4px] border border-av-border object-cover"
                 onError={(e) => {

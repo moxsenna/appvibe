@@ -1,59 +1,48 @@
-import { ArrowRight } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
-import { routes } from "@/lib/routes";
-import {
-  buildWhatsAppUrl,
-  getHomeConsultationMessage,
-} from "@/lib/whatsapp";
+import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
+import { StudioInstrument } from "@/components/home/StudioInstrument";
+import { buildWhatsAppUrl, getHomeConsultationMessage } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
 import { useLang } from "@/i18n/use-lang";
-import { homeHero } from "@/data/home";
-import { pick } from "@/i18n/localized";
+import "@/styles/studio-hero.css";
 
 export function HomeHero() {
   const { lang } = useLang();
-  const waUrl = buildWhatsAppUrl(getHomeConsultationMessage(lang));
+  const id = lang === "id";
 
   return (
-    <section className="border-b border-av-border">
-      <Container className="pb-14 pt-14 sm:pt-20 lg:pb-20 lg:pt-24">
-        <div className="max-w-[62ch]">
-          <p className="av-eyebrow anim-rise ad-1">{pick(homeHero.eyebrow, lang)}</p>
-          <h1 className="mt-5 font-display text-display-xl font-light text-av-ink anim-rise ad-2">
-            {pick(homeHero.title, lang)}
+    <section className="studio-hero" aria-labelledby="studio-title">
+      <div className="studio-hero__inner">
+        <div className="studio-hero__intro">
+          <h1 id="studio-title">
+            <span className="studio-hero__offer">{id ? "Website & software" : "Websites & software"}</span>{" "}
+            <span className="studio-hero__promise">{id ? "untuk bisnis yang ingin tumbuh." : "for businesses ready to grow."}</span>
           </h1>
-          <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-av-text sm:text-lg anim-rise ad-3">
-            {pick(homeHero.support, lang)}
-          </p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6 anim-rise ad-4">
-            <Button
-              href={routes.portfolio(lang)}
-              size="lg"
-              onClick={() =>
-                trackEvent("portfolio_view", { location: "home_hero_primary" })
-              }
-            >
-              {pick(homeHero.primary, lang)}
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Button>
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackEvent("cta_whatsapp_click", { location: "home_hero_secondary" })
-              }
-              className="inline-flex min-h-[44px] items-center border-b border-av-ink pb-0.5 text-[15px] font-medium text-av-ink transition-colors hover:border-av-signal hover:text-av-signal"
-            >
-              {pick(homeHero.secondary, lang)}
-            </a>
+          <div className="studio-hero__brief">
+            <p>
+              {id
+                ? "Bantu calon pelanggan memahami dan memilih layanan Anda. Permudah kerja tim dengan dashboard dan CRM yang mengikuti alur bisnis Anda."
+                : "Help customers understand and choose your services. Give your team dashboards and CRM that fit the way you work."}
+            </p>
+            <div className="studio-hero__actions">
+              <a
+                className="studio-hero__consult"
+                href={buildWhatsAppUrl(getHomeConsultationMessage(lang))}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("cta_whatsapp_click", { location: "home_hero_secondary" })}
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                {id ? "Konsultasi gratis" : "Free consultation"}
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a className="studio-hero__jump" href="#studio-instrument">
+                {id ? "Jelajahi demo" : "Explore demos"} <ArrowDown size={14} aria-hidden="true" />
+              </a>
+            </div>
           </div>
-          <p className="mt-8 font-mono text-xs uppercase tracking-[0.1em] text-av-muted anim-fade ad-5">
-            {pick(homeHero.meta, lang)}
-          </p>
         </div>
-      </Container>
+        <StudioInstrument lang={lang} />
+      </div>
     </section>
   );
 }
