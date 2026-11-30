@@ -1,84 +1,124 @@
+import { Suspense, lazy } from "react";
+import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
+import { KineticText } from "@/components/motion/KineticText";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { TextScramble } from "@/components/motion/TextScramble";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
-import { routes } from "@/lib/routes";
-import {
-  buildWhatsAppUrl,
-  getHomeConsultationMessage,
-} from "@/lib/whatsapp";
-import { trackEvent } from "@/lib/analytics";
-import { useLang } from "@/i18n/use-lang";
 import { homeFinalCta } from "@/data/home";
 import { pick } from "@/i18n/localized";
-import { Reveal } from "@/components/ui/Reveal";
+import { useLang } from "@/i18n/use-lang";
+import { trackEvent } from "@/lib/analytics";
+import { routes } from "@/lib/routes";
+import { playUiClick } from "@/lib/sound";
+import { buildWhatsAppUrl, getHomeConsultationMessage } from "@/lib/whatsapp";
+
+const AmbientHorizonCanvas = lazy(
+  () => import("@/components/webgl/AmbientHorizonCanvas"),
+);
 
 export function ConsultationCTA({ location = "home_final" }: { location?: string }) {
   const { lang } = useLang();
+  const isId = lang === "id";
   const waUrl = buildWhatsAppUrl(getHomeConsultationMessage(lang));
 
+  const proofPoints = isId
+    ? [
+        "Garansi bug 30 hari pasca go-live",
+        "Full source code milik Anda",
+        "Revisi 2–3x sampai cocok",
+      ]
+    : [
+        "30-day bug-fix warranty after go-live",
+        "Full source code ownership for you",
+        "2–3 revision rounds until it fits",
+      ];
+
   return (
-    <section className="border-t-2 border-av-ink">
-      <Container className="py-14 lg:py-20">
-        <div className="max-w-3xl">
-          <Reveal>
-            <p className="av-eyebrow text-av-signal">
-              {lang === "id" ? "Konsultasi · WhatsApp-first" : "Consultation · WhatsApp-first"}
+    <section className="relative overflow-x-clip border-t border-mint-rim/24 bg-obsidian-radial bg-arch-grid text-[#F1F9F7]">
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <Suspense fallback={null}>
+          <AmbientHorizonCanvas intensity={1.15} />
+        </Suspense>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(6,17,19,0.78) 0%, rgba(6,17,19,0.34) 48%, rgba(6,17,19,0.88) 100%)",
+          }}
+        />
+      </div>
+
+      <Container className="relative z-10 py-20 lg:py-28">
+        <div className="relative border border-mint-rim/20 bg-[#061113]/55 p-7 backdrop-blur-[2px] sm:p-10 lg:p-12">
+          <span className="arch-bracket arch-bracket--tl text-mint-rim/70" aria-hidden="true" />
+          <span className="arch-bracket arch-bracket--tr text-mint-rim/70" aria-hidden="true" />
+          <span className="arch-bracket arch-bracket--bl text-mint-rim/70" aria-hidden="true" />
+          <span className="arch-bracket arch-bracket--br text-mint-rim/70" aria-hidden="true" />
+
+          <div className="max-w-3xl">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-rim">
+              <TextScramble
+                text={isId ? "[KONSULTASI // WHATSAPP-FIRST]" : "[CONSULTATION // WHATSAPP-FIRST]"}
+                trigger="inview"
+              />
             </p>
-            <h2 className="mt-3 font-display text-display-lg font-normal tracking-tight text-av-ink">
-              {pick(homeFinalCta.title, lang)}
+
+            <h2 className="mt-3 py-0.5 font-onest text-[clamp(2.15rem,4.6vw,4.15rem)] font-bold leading-[1.08] tracking-[-0.038em] text-[#F1F9F7]">
+              <KineticText as="span" splitBy="words" triggerStart="top bottom" className="block">
+                {pick(homeFinalCta.title, lang)}
+              </KineticText>
             </h2>
-            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-av-text">
+
+            <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-[#B4D5CE] sm:text-lg">
               {pick(homeFinalCta.body, lang)}
             </p>
-          </Reveal>
-          <Reveal delay={120}>
-          <ul className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-8">
-            {(lang === "id"
-              ? [
-                  "Garansi bug 30 hari pasca go-live",
-                  "Full source code milik Anda",
-                  "Revisi 2–3x sampai cocok",
-                ]
-              : [
-                  "30-day bug-fix warranty after go-live",
-                  "Full source code ownership for you",
-                  "2–3 revision rounds until it fits",
-                ]
-            ).map((point) => (
-              <li
-                key={point}
-                className="inline-flex items-center gap-2 text-sm font-medium text-av-ink"
+
+            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5 border-y border-mint-rim/18 py-3.5">
+              {proofPoints.map((point) => (
+                <li
+                  key={point}
+                  className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#E5F7F2]"
+                >
+                  <Check className="h-3.5 w-3.5 shrink-0 text-mint-glow" aria-hidden="true" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
+              <MagneticButton strength={0.28}>
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="cta"
+                  onClick={() => {
+                    playUiClick();
+                    trackEvent("cta_whatsapp_click", { location: `${location}_primary` });
+                  }}
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[2px] bg-mint-glow px-6 py-3 text-[15px] font-bold text-[#061113] shadow-[0_14px_40px_-14px_rgba(186,246,232,0.72)] transition-colors hover:bg-white"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  {pick(homeFinalCta.primary, lang)}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </MagneticButton>
+
+              <Link
+                to={routes.portfolio(lang)}
+                data-cursor="view"
+                onClick={() => {
+                  playUiClick();
+                  trackEvent("portfolio_view", { location: `${location}_secondary` });
+                }}
+                className="inline-flex min-h-[44px] items-center gap-2 border-b border-mint-rim/45 pb-0.5 text-[15px] font-semibold text-mint-glow transition-colors hover:border-white hover:text-white"
               >
-                <Check className="h-4 w-4 shrink-0 text-av-signal" aria-hidden />
-                {point}
-              </li>
-            ))}
-          </ul>
-          </Reveal>
-          <Reveal delay={200}>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <Button
-              href={waUrl}
-              size="lg"
-              onClick={() =>
-                trackEvent("cta_whatsapp_click", { location: `${location}_primary` })
-              }
-            >
-              {pick(homeFinalCta.primary, lang)}
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Button>
-            <Link
-              to={routes.portfolio(lang)}
-              onClick={() =>
-                trackEvent("portfolio_view", { location: `${location}_secondary` })
-              }
-              className="inline-flex min-h-[44px] items-center border-b border-av-ink pb-0.5 text-[15px] font-medium text-av-ink transition-colors hover:border-av-signal hover:text-av-signal"
-            >
-              {pick(homeFinalCta.secondary, lang)}
-            </Link>
+                {pick(homeFinalCta.secondary, lang)}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          </Reveal>
         </div>
       </Container>
     </section>

@@ -639,16 +639,16 @@ export const demoItems: DemoItem[] = [
     category: "saas",
     categoryLabel: { id: "Portal & LMS", en: "Portal & LMS" },
     niche: {
-      id: "Inkubator bisnis, jaringan mitra FMCG/herbal syariah, portal member, dan LMS",
-      en: "Business incubators, FMCG/herbal partner networks, member portals, and LMS",
+      id: "Inkubator bisnis, jaringan mitra FMCG/herbal syariah non-MLM, portal member, dan LMS",
+      en: "Business incubators, non-MLM Sharia FMCG/herbal partner networks, member portals, and LMS",
     },
     summary: {
-      id: "Simulasi interaktif Kampus Digital — Digicubes Indonesia × Mitra SR12 KHALIFA: funnel kemitraan 5 jenjang (15%–50%), katalog +151 produk BPOM/Halal, SR12 University LMS, dan panel operasional admin.",
-      en: "Interactive simulation of Kampus Digital — Digicubes Indonesia × Mitra SR12 KHALIFA: 5-tier partnership funnel (15%–50%), +151 BPOM/Halal product catalog, SR12 University LMS, and admin ops panel.",
+      id: "Simulasi interaktif platform produksi Kampus Digital — Digicubes Indonesia × Mitra SR12 KHALIFA (sr12inkubatorbisnis.com): auth ganda Better Auth & WA LOGIN/CONFIRM, 4 peran RBAC & 3 status akun, katalog +151 produk BPOM/Halal dengan step-down RO 5 jenjang (15%–50%), SR12 University LMS, serta worker Baileys WA & Telegram.",
+      en: "Interactive simulation of the production Kampus Digital — Digicubes Indonesia × Mitra SR12 KHALIFA platform (sr12inkubatorbisnis.com): dual Better Auth & WA LOGIN/CONFIRM auth, 4 RBAC roles & 3 statuses, +151 BPOM/Halal catalog with 5-tier step-down RO (15%–50%), SR12 University LMS, and Baileys WA & Telegram workers.",
     },
     tagline: {
-      id: "Portal kemitraan, grosir & LMS terintegrasi",
-      en: "Integrated partner portal, wholesale & LMS",
+      id: "Portal kemitraan 4 peran, grosir step-down RO & LMS terintegrasi",
+      en: "Integrated 4-role partner portal, step-down RO wholesale & LMS",
     },
     brandName: same("Digicubes × SR12"),
     brandColor: "#0F172A",
@@ -657,9 +657,42 @@ export const demoItems: DemoItem[] = [
     status: "template",
     kind: "template",
     tags: {
-      id: ["Next.js 15", "Portal Mitra", "LMS", "WhatsApp & Telegram"],
-      en: ["Next.js 15", "Partner Portal", "LMS", "WhatsApp & Telegram"],
+      id: ["Next.js 15", "4 Peran RBAC", "Step-Down RO 5 Tier", "Baileys WA & Telegram"],
+      en: ["Next.js 15", "4-Role RBAC", "5-Tier Step-Down RO", "Baileys WA & Telegram"],
     },
     relatedCaseStudySlug: "digicubes-sr12",
+  },
+  {
+    id: "demo-nusantara-roastery-erp",
+    slug: "nusantara-roastery-erp",
+    title: {
+      id: "Demo Sistem UMKM ERP — CV Nusantara Roastery & Artisan Bakery",
+      en: "SMB ERP System Demo — CV Nusantara Roastery & Artisan Bakery",
+    },
+    category: "dashboard",
+    categoryLabel: { id: "ERP & Operasional", en: "ERP & Operations" },
+    niche: {
+      id: "Manufaktur UMKM, coffee roastery, artisan bakery, distribusi B2B/B2C",
+      en: "SMB manufacturing, coffee roasteries, artisan bakeries, B2B/B2C distribution",
+    },
+    summary: {
+      id: "Simulasi interaktif sistem ERP manufaktur UMKM (`umkm_erp`): rekap PPh Final UMKM 0,5% (PP 55/2022), workflow Batch Produksi & QC, katalog 8 SKU & BOM HPP, serta margin order B2B/B2C.",
+      en: "Interactive simulation of an integrated SMB manufacturing ERP (`umkm_erp`): 0.5% PPh Final tax summary (PP 55/2022), Production Batch & QC workflow, 8-SKU BOM costing, and B2B/B2C order margins.",
+    },
+    tagline: {
+      id: "ERP Manufaktur, QC & Pajak UMKM 0,5% Terpadu",
+      en: "Integrated Manufacturing, QC & 0.5% SMB Tax ERP",
+    },
+    brandName: same("CV Nusantara Roastery"),
+    brandColor: "#2A1D16",
+    accentColor: "#D97706",
+    ctaLabel: { id: "Konsultasi Sistem ERP", en: "Discuss ERP System" },
+    status: "live",
+    kind: "interactive",
+    tags: {
+      id: ["Custom ERP", "PPh Final 0,5%", "8 BOM & Batch QC", "Margin B2B/B2C"],
+      en: ["Custom ERP", "0.5% PPh Final", "8 BOMs & Batch QC", "B2B/B2C Margin"],
+    },
+    relatedCaseStudySlug: "nusantara-roastery-erp",
   },
 ];

@@ -63,17 +63,19 @@ export function AboutFAQ() {
   const uid = useId().replace(/:/g, "");
 
   return (
-    <section className="border-t border-av-border bg-av-surface">
+    <section className="border-t border-av-border bg-editorial-paper">
       <Container className="py-14 lg:py-20">
         <div className="max-w-3xl">
           <p className="av-eyebrow text-av-signal">
             {lang === "id" ? "Pertanyaan tentang AppVibe" : "About AppVibe"}
           </p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-av-ink sm:text-3xl">
-            {lang === "id" ? "Hal yang sering ditanyakan calon klien" : "Common questions about our studio"}
+          <h2 className="mt-3 font-onest text-2xl font-bold tracking-tight text-av-ink sm:text-3xl">
+            {lang === "id"
+              ? "Hal yang sering ditanyakan calon klien"
+              : "Common questions about our studio"}
           </h2>
         </div>
-        <div className="mt-8 max-w-3xl divide-y divide-av-border-soft border-b border-t border-av-border-soft">
+        <div className="mt-8 max-w-3xl divide-y divide-av-border-soft rounded-xl border border-av-border bg-av-surface px-6">
           {faqs.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
@@ -85,13 +87,13 @@ export function AboutFAQ() {
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${uid}-${idx}`}
                 >
-                  <span className="text-[15px] font-medium text-av-ink">
+                  <span className="text-[15px] font-semibold text-av-ink">
                     {faq.question[lang]}
                   </span>
                   <Plus
                     className={cn(
                       "h-5 w-5 shrink-0 text-av-muted transition-transform duration-200",
-                      isOpen && "rotate-45",
+                      isOpen && "rotate-45 text-petrol",
                     )}
                     aria-hidden
                   />

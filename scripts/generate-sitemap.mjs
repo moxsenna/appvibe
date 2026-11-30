@@ -61,6 +61,7 @@ const portfolioSlugs = [
   "zorro-rental",
   "fwk-leather",
   "digicubes-sr12",
+  "nusantara-roastery-erp",
 ];
 
 const demoAppPaths = portfolioSlugs.map((slug) => [

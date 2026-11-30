@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 6 Pemasok (Suppliers) -->
+        <record id="partner_sup_001" model="res.partner">
+            <field name="name">Koperasi Tani Arjuno</field>
+            <field name="ref">SUP-001</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank">1</field>
+            <field name="city">Pasuruan</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Pemasok Green Bean Arabika Arjuno &amp; Ijen | Termin: Net 14 Hari</field>
+        </record>
+
+        <record id="partner_sup_002" model="res.partner">
+            <field name="name">CV Sumber Kopi Dampit</field>
+            <field name="ref">SUP-002</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank">1</field>
+            <field name="city">Kab. Malang</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Pemasok Green Bean Robusta Dampit | Termin: Net 14 Hari</field>
+        </record>
+
+        <record id="partner_sup_003" model="res.partner">
+            <field name="name">PT Boga Makmur Jaya</field>
+            <field name="ref">SUP-003</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank">1</field>
+            <field name="city">Surabaya</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Pemasok Tepung, Mentega, Cokelat Couverture, Susu | Termin: Net 30 Hari</field>
+        </record>
+
+        <record id="partner_sup_004" model="res.partner">
+            <field name="name">UD Gula Nusantara</field>
+            <field name="ref">SUP-004</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank">1</field>
+            <field name="city">Blitar</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Pemasok Gula Aren Semut Organik | Termin: Cash / COD</field>
+        </record>
+
+        <record id="partner_sup_005" model="res.partner">
+            <field name="name">CV Kemas Prima Malang</field>
+            <field name="ref">SUP-005</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank">1</field>
+            <field name="city">Kota Malang</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Pemasok Standing Pouch, Gusset Bag, Kotak Kue | Termin: Net 14 Hari</field>
+        </record>
+
+        <record id="partner_sup_006" model="res.partner">
+            <field name="name">Percetakan Karya Mandiri</field>
+            <field name="ref">SUP-006</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank">1</field>
+            <field name="city">Kota Malang</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Pemasok Stiker Label &amp; Tanggal Sangrai | Termin: Cash / COD</field>
+        </record>
+
+        <!-- 8 Pelanggan B2B & B2C (Customers) -->
+        <record id="partner_cust_001" model="res.partner">
+            <field name="name">Kopi Senja Malang</field>
+            <field name="ref">CUST-001</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="city">Kota Malang</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Segmen: B2B Kafe/Resto | Termin: Net 14 Hari</field>
+        </record>
+
+        <record id="partner_cust_002" model="res.partner">
+            <field name="name">Kedai Ruang Teduh</field>
+            <field name="ref">CUST-002</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="city">Kota Batu</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Segmen: B2B Kafe/Resto | Termin: Net 14 Hari</field>
+        </record>
+
+        <record id="partner_cust_003" model="res.partner">
+            <field name="name">Hotel &amp; Resto Lembah Hijau</field>
+            <field name="ref">CUST-003</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="city">Surabaya</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Segmen: B2B Kafe/Resto | Termin: Net 30 Hari</field>
+        </record>
+
+        <record id="partner_cust_004" model="res.partner">
+            <field name="name">Toko Oleh-Oleh Khas Malang</field>
+            <field name="ref">CUST-004</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="city">Kota Malang</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Segmen: B2B Reseller | Termin: Net 14 Hari</field>
+        </record>
+
+        <record id="partner_cust_005" model="res.partner">
+            <field name="name">Distributor Kopi Jatim Sejahtera</field>
+            <field name="ref">CUST-005</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="city">Sidoarjo</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Segmen: B2B Reseller | Termin: Net 30 Hari</field>
+        </record>
+
+        <record id="partner_cust_006" model="res.partner">
+            <field name="name">Pelanggan Retail Toko Offline</field>
+            <field name="ref">CUST-006</field>
+            <field name="is_company" eval="False"/>
+            <field name="customer_rank">1</field>
+            <field name="city">Kota Malang</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Segmen: B2C Retail/Online | Termin: Tunai / QRIS (Immediate)</field>
+        </record>
+
+        <record id="partner_cust_007" model="res.partner">
+            <field name="name">Toko Online Nusantara (Marketplace)</field>
+            <field name="ref">CUST-007</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="city">Kota Malang</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Segmen: B2C Retail/Online | Termin: Immediate (Transfer/Escrow)</field>
+        </record>
+
+        <record id="partner_cust_008" model="res.partner">
+            <field name="name">Ibu Ratna Sari (Pelanggan Korporat/Hampers)</field>
+            <field name="ref">CUST-008</field>
+            <field name="is_company" eval="False"/>
+            <field name="customer_rank">1</field>
+            <field name="city">Surabaya</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="comment">Segmen: B2C Retail/Online | Termin: Immediate</field>
+        </record>
+    </data>
+</odoo>

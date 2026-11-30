@@ -1,55 +1,90 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import {
+  ensureMotionPlugins,
+  gsap,
+  STUDIO_DURATION,
+  STUDIO_EASE,
+  useMotionCapabilities,
+} from "@/lib/motion";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
   y?: number;
+  duration?: number;
 };
 
-export function Reveal({ children, className, delay = 0, y = 24 }: RevealProps) {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  y = 24,
+  duration = STUDIO_DURATION.reveal,
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  const reduced = usePrefersReducedMotion();
+  const { reducedMotion } = useMotionCapabilities();
 
-  useEffect(() => {
-    if (reduced) {
-      setVisible(true);
-      return;
-    }
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setVisible(true);
+
+    if (reducedMotion) {
+      el.classList.add("is-visible");
       return;
     }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [reduced]);
+
+    ensureMotionPlugins();
+
+    const delaySeconds = Math.max(0, delay) / 1000;
+    const rect = el.getBoundingClientRect();
+    const isAlreadyInView =
+      typeof window !== "undefined" && rect.top <= window.innerHeight * 0.92;
+
+    const ctx = gsap.context(() => {
+      const baseVars: gsap.TweenVars = {
+        opacity: 1,
+        y: 0,
+        duration,
+        delay: delaySeconds,
+        ease: STUDIO_EASE,
+        clearProps: "transform,opacity",
+        onStart: () => {
+          el.classList.add("is-visible");
+        },
+      };
+
+      if (isAlreadyInView) {
+        gsap.fromTo(el, { opacity: 0, y }, baseVars);
+        return;
+      }
+
+      gsap.fromTo(
+        el,
+        { opacity: 0, y },
+        {
+          ...baseVars,
+          scrollTrigger: {
+            trigger: el,
+            start: "top 90%",
+            once: true,
+            fastScrollEnd: true,
+            onEnter: () => {
+              el.classList.add("is-visible");
+            },
+          },
+        },
+      );
+    }, ref);
+
+    return () => {
+      ctx.revert();
+    };
+  }, [reducedMotion, delay, y, duration]);
 
   return (
-    <div
-      ref={ref}
-      className={cn("reveal", visible && "is-visible", className)}
-      style={{ "--reveal-delay": `${delay}ms`, "--reveal-y": `${y}px` } as CSSProperties}
-    >
+    <div ref={ref} className={cn(reducedMotion && "is-visible", className)}>
       {children}
     </div>
   );

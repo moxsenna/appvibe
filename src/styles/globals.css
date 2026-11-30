@@ -2,14 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Onest";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/onest-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Onest";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/onest-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --scroll-velocity: 0;
+  --scroll-progress: 0;
+}
+
+/* Lenis smooth-scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
-    @apply overflow-x-hidden bg-av-canvas font-sans text-av-text antialiased;
+    @apply overflow-x-clip bg-av-canvas font-sans text-av-text antialiased;
   }
 
   h1,
@@ -27,7 +89,7 @@
   }
 
   *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-av-signal;
+    @apply outline-2 outline-offset-2 outline-teal-ink;
   }
 
   a:focus-visible,
@@ -37,7 +99,12 @@
   textarea:focus-visible,
   [role="button"]:focus-visible,
   [tabindex]:focus-visible {
-    @apply outline-2 outline-offset-2 outline-av-signal;
+    @apply outline-2 outline-offset-2 outline-teal-ink;
+  }
+
+  [data-surface="obsidian"] *:focus-visible,
+  [data-header-theme="dark"] header *:focus-visible {
+    outline-color: #7FB3BC;
   }
 
   ::selection {
@@ -245,6 +312,21 @@
       }
     }
 
+    @keyframes route-settle {
+      from {
+        opacity: 0.88;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .route-enter {
+      animation: route-settle 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(var(--reveal-y, 24px));
@@ -311,7 +393,8 @@
     .anim-fade,
     .anim-scale-in,
     .anim-rule,
-    .reveal {
+    .reveal,
+    .route-enter {
       opacity: 1;
     }
 
@@ -319,9 +402,17 @@
       transform: none;
     }
 
-    .reveal {
+    .reveal,
+    .route-enter {
       transform: none;
+      animation: none !important;
     }
+  }
+
+  /* Subtle section edge diagnostics when [GRID] blueprint mode is active */
+  html[data-blueprint="true"] main section {
+    outline: 1px dashed rgba(127, 179, 188, 0.22);
+    outline-offset: -1px;
   }
 }
 
@@ -404,5 +495,56 @@
   }
   .blog-prose td {
     @apply border-t border-av-border px-4 py-2 text-av-secondary;
+  }
+}
+
+@layer utilities {
+  /* Kinetic clip-path mask containers (descender-safe clipping) */
+  .kinetic-mask {
+    overflow: hidden;
+    display: block;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .kinetic-word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .kinetic-clip-hidden {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .kinetic-clip-reveal {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Subtle architectural 1px grid backgrounds */
+  .bg-arch-grid {
+    background-image:
+      linear-gradient(to right, rgba(147, 196, 205, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(147, 196, 205, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .bg-arch-grid-light {
+    background-image:
+      linear-gradient(to right, rgba(31, 63, 71, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(31, 63, 71, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .bg-obsidian-radial {
+    background-color: #0D1116;
+    background-image: radial-gradient(
+      ellipse 70% 65% at 64% 48%,
+      rgba(19, 26, 34, 0.94) 0%,
+      rgba(13, 17, 22, 0.97) 60%,
+      #0D1116 100%
+    );
   }
 }

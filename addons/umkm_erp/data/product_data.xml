@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Kategori Produk UMKM -->
+        <record id="cat_umkm_raw_material" model="product.category">
+            <field name="name">Bahan Baku UMKM</field>
+        </record>
+
+        <record id="cat_umkm_packaging" model="product.category">
+            <field name="name">Kemasan UMKM</field>
+        </record>
+
+        <record id="cat_umkm_finished_good" model="product.category">
+            <field name="name">Produk Jadi UMKM</field>
+        </record>
+
+        <record id="cat_umkm_bundle" model="product.category">
+            <field name="name">Paket &amp; Hampers UMKM</field>
+        </record>
+
+        <!-- 12 Bahan Baku & Kemasan (RM-*) -->
+        <record id="prod_rm_gb_arb" model="product.template">
+            <field name="name">Biji Kopi Mentah Arabika Arjuno (Green Bean)</field>
+            <field name="default_code">RM-GB-ARB</field>
+            <field name="umkm_sku">RM-GB-ARB</field>
+            <field name="umkm_category_type">raw_material</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="categ_id" ref="cat_umkm_raw_material"/>
+            <field name="uom_id" ref="uom.product_uom_kgm"/>
+            <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+            <field name="standard_price">95000.0</field>
+            <field name="umkm_hpp_target">95000.0</field>
+            <field name="list_price">0.0</field>
+            <field name="umkm_shelf_life_days">365</field>
+        </record>
+
+        <record id="prod_rm_gb_rbs" model="product.template">
+            <field name="name">Biji Kopi Mentah Robusta Dampit (Green Bean)</field>
+            <field name="default_code">RM-GB-RBS</field>
+            <field name="umkm_sku">RM-GB-RBS</field>
+            <field name="umkm_category_type">raw_material</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="categ_id" ref="cat_umkm_raw_material"/>
+            <field name="uom_id" ref="uom.product_uom_kgm"/>
+            <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+            <field name="standard_price">55000.0</field>
+            <field name="umkm_hpp_target">55000.0</field>
+            <field name="list_price">0.0</field>
+            <field name="umkm_shelf_life_days">365</field>
+        </record>
+
+        <record id="prod_rm_gb_ijn" model="product.template">
+            <field name="name">Biji Kopi Mentah Arabika Ijen (Green Bean)</field>
+            <field name="default_code">RM-GB-IJN</field>
+            <field name="umkm_sku">RM-GB-IJN</field>
+            <field name="umkm_category_type">raw_material</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="categ_id" ref="cat_umkm_raw_material"/>
+            <field name="uom_id" ref="uom.product_uom_kgm"/>
+            <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+            <field name="standard_price">105000.0</field>
+            <field name="umkm_hpp_target">105000.0</field>
+            <field name="list_price">0.0</field>
+            <field name="umkm_shelf_life_days">365</field>
+        </record>
+
+        <record id="prod_rm_tpg_trg" model="product.template">
+            <field name="name">Tepung Terigu Protein Sedang</field>
+            <field name="default_code">RM-TPG-TRG</field>
+            <field name="umkm_sku">RM-TPG-TRG</field>
+            <field name="umkm_category_type">raw_material</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="categ_id" ref="cat_umkm_raw_material"/>
+            <field name="uom_id" ref="uom.product_uom_kgm"/>
+            <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+            <field name="standard_price">14000.0</field>
+            <field name="umkm_hpp_target">14000.0</field>
+            <field name="list_price">0.0</field>
+            <field name="umkm_shelf_life_days">180</field>
+        </record>
+
+        <record id="prod_rm_mnt_brs" model="product.template">
+            <field name="name">Mentega Tawar Artisan (Unsalted Butter)</field>
+            <field name="default_code">RM-MNT-BRS</field>
+            <field name="umkm_sku">RM-MNT-BRS</field>
+            <field name="umkm_category_type">raw_material</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="categ_id" ref="cat_umkm_raw_material"/>
+            <field name="uom_id" ref="uom.product_uom_kgm"/>
+            <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+            <field name="standard_price">130000.0</field>
+            <field name="umkm_hpp_target">130000.0</field>
+            <field name="list_price">0.0</field>
+            <field name="umkm_shelf_life_days">120</field>
+        </record>
+
+        <record id="prod_rm_gla_arn" model="product.template">
+            <field name="name">Gula Aren Semut Organik</field>
+            <field name="default_code">RM-GLA-ARN</field>
+            <field name="umkm_sku">RM-GLA-ARN</field>
+            <field name="umkm_category_type">raw_material</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="categ_id" ref="cat_umkm_raw_material"/>
+            <field name="uom_id" ref="uom.product_uom_kgm"/>
+            <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+            <field name="standard_price">38000.0</field>
+            <field name="umkm_hpp_target">38000.0</field>
+            <field name="list_price">0.0</field>
+            <field name="umkm_shelf_life_days">270</field>
+        </record>
+
+        <record id="prod_rm_ckl_drk" model="product.template">
+            <field name="name">Cokelat Hitam Couverture 70%</field>
+            <field name="default_code">RM-CKL-DRK</field>
+            <field name="umkm_sku">RM-CKL-DRK</field>
+            <field name="umkm_category_type">raw_material</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="categ_id" ref="cat_umkm_raw_material"/>
+            <field name="uom_id" ref="uom.product_uom_kgm"/>
+            <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+            <field name="standard_price">165000.0</field>
+            <field name="umkm_hpp_target">165000.0</field>
+            <field name="list_price">0.0</field>
+            <field name="umkm_shelf_life_days">365</field>
+        </record>
+
+        <record id="prod_rm_ssu_uht" model="product.template">
+            <field name="name">Susu Cair Full Cream</field>
+            <field name="default_code">RM-SSU-UHT</field>
+            <field name="umkm_sku">RM-SSU-UHT</field>
+            <field name="umkm_category_type">raw_material</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="categ_id" ref="cat_umkm_raw_material"/>
+            <field name="uom_id" ref="uom.product_uom_litre"/>
+            <field name="uom_po_id" ref="uom.product_uom_litre"/>
+            <field name="standard_price">20000.0</field>
+            <field name="umkm_hpp_target">20000.0</field>
+            <field name="list_price">0.0</field>
+            <field name="umkm_shelf_life_days">180</field>
+        </record>
+
+        <record id="prod_rm_kms_k250" model="product.template">
+            <field name="name">Kemasan Standing Pouch Valve 250g</field>
+            <field name="default_code">RM-KMS-K250</field>
+            <field name="umkm_sku">RM-KMS-K250</field>
+            <field name="umkm_category_type">packaging</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="categ_id" ref="cat_umkm_packaging"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">3500.0</field>
+            <field name="umkm_hpp_target">3500.0</field>
+            <field name="list_price">0.0</field>
+            <field name="umkm_shelf_life_days">730</field>
+        </record>
+
+        <record id="prod_rm_kms_k1000" model="product.template">
+            <field name="name">Kemasan Gusset Bag Valve 1kg</field>
+            <field name="default_code">RM-KMS-K1000</field>
+            <field name="umkm_sku">RM-KMS-K1000</field>
+            <field name="umkm_category_type">packaging</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="categ_id" ref="cat_umkm_packaging"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">7000.0</field>
+            <field name="umkm_hpp_target">7000.0</field>
+            <field name="list_price">0.0</field>
+            <field name="umkm_shelf_life_days">730</field>
+        </record>
+
+        <record id="prod_rm_kms_box" model="product.template">
+            <field name="name">Kotak Kemasan Kue Artisan (Food Grade)</field>
+            <field name="default_code">RM-KMS-BOX</field>
+            <field name="umkm_sku">RM-KMS-BOX</field>
+            <field name="umkm_category_type">packaging</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="categ_id" ref="cat_umkm_packaging"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">4000.0</field>
+            <field name="umkm_hpp_target">4000.0</field>
+            <field name="list_price">0.0</field>
+            <field name="umkm_shelf_life_days">730</field>
+        </record>
+
+        <record id="prod_rm_lbl_stk" model="product.template">
+            <field name="name">Stiker Label Produk &amp; Tanggal Sangrai</field>
+            <field name="default_code">RM-LBL-STK</field>
+            <field name="umkm_sku">RM-LBL-STK</field>
+            <field name="umkm_category_type">packaging</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="categ_id" ref="cat_umkm_packaging"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">500.0</field>
+            <field name="umkm_hpp_target">500.0</field>
+            <field name="list_price">0.0</field>
+            <field name="umkm_shelf_life_days">730</field>
+        </record>
+
+        <!-- 8 Produk Jadi (FG-*) -->
+        <record id="prod_fg_kop_arj250" model="product.template">
+            <field name="name">Kopi Sangrai Arabika Arjuno 250g</field>
+            <field name="default_code">FG-KOP-ARJ250</field>
+            <field name="umkm_sku">FG-KOP-ARJ250</field>
+            <field name="umkm_category_type">finished_good</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="categ_id" ref="cat_umkm_finished_good"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">43000.0</field>
+            <field name="umkm_hpp_target">43000.0</field>
+            <field name="list_price">75000.0</field>
+            <field name="umkm_shelf_life_days">90</field>
+        </record>
+
+        <record id="prod_fg_kop_arj1000" model="product.template">
+            <field name="name">Kopi Sangrai Arabika Arjuno 1kg (B2B)</field>
+            <field name="default_code">FG-KOP-ARJ1000</field>
+            <field name="umkm_sku">FG-KOP-ARJ1000</field>
+            <field name="umkm_category_type">finished_good</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="categ_id" ref="cat_umkm_finished_good"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">160000.0</field>
+            <field name="umkm_hpp_target">160000.0</field>
+            <field name="list_price">260000.0</field>
+            <field name="umkm_shelf_life_days">90</field>
+        </record>
+
+        <record id="prod_fg_kop_hsb250" model="product.template">
+            <field name="name">Kopi House Blend Nusantara 250g</field>
+            <field name="default_code">FG-KOP-HSB250</field>
+            <field name="umkm_sku">FG-KOP-HSB250</field>
+            <field name="umkm_category_type">finished_good</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="categ_id" ref="cat_umkm_finished_good"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">34000.0</field>
+            <field name="umkm_hpp_target">34000.0</field>
+            <field name="list_price">60000.0</field>
+            <field name="umkm_shelf_life_days">90</field>
+        </record>
+
+        <record id="prod_fg_kop_hsb1000" model="product.template">
+            <field name="name">Kopi House Blend Nusantara 1kg (B2B)</field>
+            <field name="default_code">FG-KOP-HSB1000</field>
+            <field name="umkm_sku">FG-KOP-HSB1000</field>
+            <field name="umkm_category_type">finished_good</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="categ_id" ref="cat_umkm_finished_good"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">125000.0</field>
+            <field name="umkm_hpp_target">125000.0</field>
+            <field name="list_price">210000.0</field>
+            <field name="umkm_shelf_life_days">90</field>
+        </record>
+
+        <record id="prod_fg_kop_ijn250" model="product.template">
+            <field name="name">Kopi Sangrai Arabika Ijen Single Origin 250g</field>
+            <field name="default_code">FG-KOP-IJN250</field>
+            <field name="umkm_sku">FG-KOP-IJN250</field>
+            <field name="umkm_category_type">finished_good</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="categ_id" ref="cat_umkm_finished_good"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">47000.0</field>
+            <field name="umkm_hpp_target">47000.0</field>
+            <field name="list_price">82000.0</field>
+            <field name="umkm_shelf_life_days">90</field>
+        </record>
+
+        <record id="prod_fg_kue_choc150" model="product.template">
+            <field name="name">Artisan Dark Choco Cookies 150g</field>
+            <field name="default_code">FG-KUE-CHOC150</field>
+            <field name="umkm_sku">FG-KUE-CHOC150</field>
+            <field name="umkm_category_type">finished_good</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="categ_id" ref="cat_umkm_finished_good"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">22000.0</field>
+            <field name="umkm_hpp_target">22000.0</field>
+            <field name="list_price">42000.0</field>
+            <field name="umkm_shelf_life_days">60</field>
+        </record>
+
+        <record id="prod_fg_kue_aren150" model="product.template">
+            <field name="name">Artisan Palm Sugar Butter Cookies 150g</field>
+            <field name="default_code">FG-KUE-AREN150</field>
+            <field name="umkm_sku">FG-KUE-AREN150</field>
+            <field name="umkm_category_type">finished_good</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="categ_id" ref="cat_umkm_finished_good"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">19000.0</field>
+            <field name="umkm_hpp_target">19000.0</field>
+            <field name="list_price">38000.0</field>
+            <field name="umkm_shelf_life_days">60</field>
+        </record>
+
+        <record id="prod_fg_bnd_hamp" model="product.template">
+            <field name="name">Paket Hampers Kopi &amp; Cookies Nusantara</field>
+            <field name="default_code">FG-BND-HAMP</field>
+            <field name="umkm_sku">FG-BND-HAMP</field>
+            <field name="umkm_category_type">bundle</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="categ_id" ref="cat_umkm_bundle"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">69000.0</field>
+            <field name="umkm_hpp_target">69000.0</field>
+            <field name="list_price">125000.0</field>
+            <field name="umkm_shelf_life_days">60</field>
+        </record>
+    </data>
+</odoo>

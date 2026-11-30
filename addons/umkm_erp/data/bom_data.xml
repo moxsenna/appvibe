@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 1. BOM FG-KOP-ARJ250 -->
+        <record id="bom_fg_kop_arj250" model="mrp.bom">
+            <field name="product_tmpl_id" ref="prod_fg_kop_arj250"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+            <field name="type">normal</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="bom_line_arj250_gb" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_arj250"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_gb_arb'))]"/>
+            <field name="product_qty">0.31</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_arj250_pouch" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_arj250"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_kms_k250'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="bom_line_arj250_lbl" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_arj250"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_lbl_stk'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+
+        <!-- 2. BOM FG-KOP-ARJ1000 -->
+        <record id="bom_fg_kop_arj1000" model="mrp.bom">
+            <field name="product_tmpl_id" ref="prod_fg_kop_arj1000"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+            <field name="type">normal</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="bom_line_arj1000_gb" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_arj1000"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_gb_arb'))]"/>
+            <field name="product_qty">1.25</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_arj1000_gusset" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_arj1000"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_kms_k1000'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="bom_line_arj1000_lbl" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_arj1000"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_lbl_stk'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+
+        <!-- 3. BOM FG-KOP-HSB250 -->
+        <record id="bom_fg_kop_hsb250" model="mrp.bom">
+            <field name="product_tmpl_id" ref="prod_fg_kop_hsb250"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+            <field name="type">normal</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="bom_line_hsb250_arb" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_hsb250"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_gb_arb'))]"/>
+            <field name="product_qty">0.19</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_hsb250_rbs" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_hsb250"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_gb_rbs'))]"/>
+            <field name="product_qty">0.12</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_hsb250_pouch" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_hsb250"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_kms_k250'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="bom_line_hsb250_lbl" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_hsb250"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_lbl_stk'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+
+        <!-- 4. BOM FG-KOP-HSB1000 -->
+        <record id="bom_fg_kop_hsb1000" model="mrp.bom">
+            <field name="product_tmpl_id" ref="prod_fg_kop_hsb1000"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+            <field name="type">normal</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="bom_line_hsb1000_arb" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_hsb1000"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_gb_arb'))]"/>
+            <field name="product_qty">0.75</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_hsb1000_rbs" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_hsb1000"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_gb_rbs'))]"/>
+            <field name="product_qty">0.50</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_hsb1000_gusset" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_hsb1000"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_kms_k1000'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="bom_line_hsb1000_lbl" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_hsb1000"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_lbl_stk'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+
+        <!-- 5. BOM FG-KOP-IJN250 -->
+        <record id="bom_fg_kop_ijn250" model="mrp.bom">
+            <field name="product_tmpl_id" ref="prod_fg_kop_ijn250"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+            <field name="type">normal</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="bom_line_ijn250_gb" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_ijn250"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_gb_ijn'))]"/>
+            <field name="product_qty">0.31</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_ijn250_pouch" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_ijn250"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_kms_k250'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="bom_line_ijn250_lbl" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kop_ijn250"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_lbl_stk'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+
+        <!-- 6. BOM FG-KUE-CHOC150 -->
+        <record id="bom_fg_kue_choc150" model="mrp.bom">
+            <field name="product_tmpl_id" ref="prod_fg_kue_choc150"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+            <field name="type">normal</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="bom_line_choc150_tpg" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kue_choc150"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_tpg_trg'))]"/>
+            <field name="product_qty">0.08</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_choc150_mnt" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kue_choc150"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_mnt_brs'))]"/>
+            <field name="product_qty">0.05</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_choc150_ckl" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kue_choc150"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_ckl_drk'))]"/>
+            <field name="product_qty">0.04</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_choc150_gla" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kue_choc150"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_gla_arn'))]"/>
+            <field name="product_qty">0.03</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_choc150_ssu" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kue_choc150"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_ssu_uht'))]"/>
+            <field name="product_qty">0.02</field>
+            <field name="product_uom_id" ref="uom.product_uom_litre"/>
+        </record>
+        <record id="bom_line_choc150_box" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kue_choc150"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_kms_box'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="bom_line_choc150_lbl" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kue_choc150"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_lbl_stk'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+
+        <!-- 7. BOM FG-KUE-AREN150 -->
+        <record id="bom_fg_kue_aren150" model="mrp.bom">
+            <field name="product_tmpl_id" ref="prod_fg_kue_aren150"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+            <field name="type">normal</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="bom_line_aren150_tpg" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kue_aren150"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_tpg_trg'))]"/>
+            <field name="product_qty">0.09</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_aren150_mnt" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kue_aren150"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_mnt_brs'))]"/>
+            <field name="product_qty">0.06</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_aren150_gla" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kue_aren150"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_gla_arn'))]"/>
+            <field name="product_qty">0.05</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+        </record>
+        <record id="bom_line_aren150_ssu" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kue_aren150"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_ssu_uht'))]"/>
+            <field name="product_qty">0.02</field>
+            <field name="product_uom_id" ref="uom.product_uom_litre"/>
+        </record>
+        <record id="bom_line_aren150_box" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kue_aren150"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_kms_box'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="bom_line_aren150_lbl" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_kue_aren150"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_lbl_stk'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+
+        <!-- 8. BOM FG-BND-HAMP -->
+        <record id="bom_fg_bnd_hamp" model="mrp.bom">
+            <field name="product_tmpl_id" ref="prod_fg_bnd_hamp"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+            <field name="type">normal</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="bom_line_hamp_arj250" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_bnd_hamp"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_fg_kop_arj250'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="bom_line_hamp_choc150" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_bnd_hamp"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_fg_kue_choc150'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="bom_line_hamp_box" model="mrp.bom.line">
+            <field name="bom_id" ref="bom_fg_bnd_hamp"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_rm_kms_box'))]"/>
+            <field name="product_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+    </data>
+</odoo>

@@ -25,8 +25,6 @@ export function PortfolioDetailPage() {
 
   useEffect(() => {
     if (item) {
-      // Portfolio content is still Indonesian-only in Phase 3; meta mirrors that
-      // for now. Phase 3 will populate proper EN strings from a parallel data file.
       applyPageMeta(
         {
           id: { title: item.title.id, description: item.summary.id },
@@ -48,14 +46,19 @@ export function PortfolioDetailPage() {
 
   return (
     <CaseStudyLayout>
-      <Container className="pt-8">
-        <Breadcrumbs
-          items={[
-            { label: dict.common.nav.portfolio, to: routes.portfolio(lang) },
-            { label: pick(item.title, lang) },
-          ]}
-        />
-      </Container>
+      <div
+        data-surface="obsidian"
+        className="bg-obsidian text-[#F1F9F7] [&_a]:text-[#A8C9C3] [&_a:hover]:text-mint-glow [&_span[aria-current='page']]:text-[#F1F9F7] [&_span[aria-hidden]]:text-mint-glow/40"
+      >
+        <Container className="pt-6 sm:pt-8">
+          <Breadcrumbs
+            items={[
+              { label: dict.common.nav.portfolio, to: routes.portfolio(lang) },
+              { label: pick(item.title, lang) },
+            ]}
+          />
+        </Container>
+      </div>
       <CaseStudyHero item={item} />
       <CaseStudyProblemSolution item={item} />
       <FeatureGrid item={item} />

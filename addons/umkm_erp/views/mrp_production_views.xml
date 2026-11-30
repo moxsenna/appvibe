@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_view_umkm" model="ir.ui.view">
+        <field name="name">mrp.production.form.umkm</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="umkm_qc" string="Batch &amp; QC UMKM">
+                    <group>
+                        <group>
+                            <field name="umkm_batch_id"/>
+                            <field name="umkm_roast_profile"/>
+                            <field name="umkm_shrinkage_pct"/>
+                        </group>
+                        <group>
+                            <field name="umkm_qc_status"/>
+                            <field name="umkm_qc_notes"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

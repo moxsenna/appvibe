@@ -6,5 +6,5 @@ type CaseStudyLayoutProps = {
 };
 
 export function CaseStudyLayout({ children }: CaseStudyLayoutProps) {
-  return <PageShell>{children}</PageShell>;
+  return <PageShell headerTheme="dark">{children}</PageShell>;
 }

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 5 Departemen UMKM -->
+        <record id="dept_direksi" model="hr.department">
+            <field name="name">Direksi</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="dept_manajemen_keuangan" model="hr.department">
+            <field name="name">Manajemen &amp; Keuangan</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="dept_produksi" model="hr.department">
+            <field name="name">Produksi</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="dept_gudang" model="hr.department">
+            <field name="name">Gudang</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="dept_penjualan" model="hr.department">
+            <field name="name">Penjualan</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- 10 Karyawan (EMP-001 s/d EMP-010) -->
+        <record id="emp_001" model="hr.employee">
+            <field name="name">Budi Santoso</field>
+            <field name="job_title">Direktur / Owner (EMP-001)</field>
+            <field name="department_id" ref="dept_direksi"/>
+            <field name="work_email">budi.santoso@nusantararoastery.co.id</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="emp_002" model="hr.employee">
+            <field name="name">Siti Aminah</field>
+            <field name="job_title">Manajer Operasional &amp; Keuangan (EMP-002)</field>
+            <field name="department_id" ref="dept_manajemen_keuangan"/>
+            <field name="work_email">siti.aminah@nusantararoastery.co.id</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="emp_003" model="hr.employee">
+            <field name="name">Hendra Wijaya</field>
+            <field name="job_title">Kepala Produksi &amp; Head Roaster (EMP-003)</field>
+            <field name="department_id" ref="dept_produksi"/>
+            <field name="work_email">hendra.wijaya@nusantararoastery.co.id</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="emp_004" model="hr.employee">
+            <field name="name">Dewi Lestari</field>
+            <field name="job_title">Staf QC &amp; R&amp;D Produk (EMP-004)</field>
+            <field name="department_id" ref="dept_produksi"/>
+            <field name="work_email">dewi.lestari@nusantararoastery.co.id</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="emp_005" model="hr.employee">
+            <field name="name">Agus Pratama</field>
+            <field name="job_title">Operator Sangrai &amp; Pengemasan (EMP-005)</field>
+            <field name="department_id" ref="dept_produksi"/>
+            <field name="work_email">agus.pratama@nusantararoastery.co.id</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="emp_006" model="hr.employee">
+            <field name="name">Rina Marlina</field>
+            <field name="job_title">Baker / Pembuat Kue Artisan (EMP-006)</field>
+            <field name="department_id" ref="dept_produksi"/>
+            <field name="work_email">rina.marlina@nusantararoastery.co.id</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="emp_007" model="hr.employee">
+            <field name="name">Dimas Saputra</field>
+            <field name="job_title">Staf Gudang &amp; Logistik (EMP-007)</field>
+            <field name="department_id" ref="dept_gudang"/>
+            <field name="work_email">dimas.saputra@nusantararoastery.co.id</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="emp_008" model="hr.employee">
+            <field name="name">Putri Maharani</field>
+            <field name="job_title">Admin Penjualan B2B &amp; Kasir (EMP-008)</field>
+            <field name="department_id" ref="dept_penjualan"/>
+            <field name="work_email">putri.maharani@nusantararoastery.co.id</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="emp_009" model="hr.employee">
+            <field name="name">Rizky Fauzi</field>
+            <field name="job_title">Sales &amp; Account Executive B2B (EMP-009)</field>
+            <field name="department_id" ref="dept_penjualan"/>
+            <field name="work_email">rizky.fauzi@nusantararoastery.co.id</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="emp_010" model="hr.employee">
+            <field name="name">Yanti Kusuma</field>
+            <field name="job_title">Staf Akuntansi &amp; Pajak (EMP-010)</field>
+            <field name="department_id" ref="dept_manajemen_keuangan"/>
+            <field name="work_email">yanti.kusuma@nusantararoastery.co.id</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+    </data>
+</odoo>

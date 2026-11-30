@@ -1032,6 +1032,194 @@
       .row-item { flex-wrap: wrap; }
       .card-soft { flex-wrap: wrap; }
     }
+
+    /* Enriched Portal Components */
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .subtab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .subtab-btn:hover { color: var(--navy); background: var(--paper); }
+    .subtab-btn.is-active {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .alert-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .alert-banner.is-warn {
+      background: var(--gold-soft);
+      border-color: var(--gold-line);
+      color: var(--gold-text);
+    }
+    .alert-banner.is-teal {
+      background: var(--teal-soft);
+      border-color: var(--teal-line);
+      color: var(--teal-hover);
+    }
+    .alert-banner.is-rose {
+      background: var(--rose-soft);
+      border-color: rgba(180, 35, 24, 0.28);
+      color: var(--rose);
+    }
+    .alert-banner.is-navy {
+      background: var(--navy);
+      border-color: var(--navy-line);
+      color: #E2E8F0;
+    }
+
+    /* 5-Step Order Status Stepper */
+    .order-stepper {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .order-step-node {
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      font-size: 11px;
+      text-align: center;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+    .order-step-node.is-done {
+      background: var(--teal-soft);
+      border-color: var(--teal-line);
+      color: var(--teal-hover);
+    }
+    .order-step-node.is-current {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+    .order-step-node.is-cancelled {
+      background: var(--rose-soft);
+      border-color: rgba(180, 35, 24, 0.3);
+      color: var(--rose);
+    }
+
+    /* Digital Membership Card */
+    .digital-card {
+      background: radial-gradient(circle at 85% 15%, rgba(212, 162, 74, 0.25), transparent 50%),
+                  linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC;
+      border: 1px solid var(--navy-line);
+      border-radius: var(--r-xl);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .digital-card-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+
+    /* Priority Chain & Form Controls */
+    .chain-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .chain-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      color: var(--navy);
+    }
+    .chain-arrow {
+      color: var(--subtle);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mono-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--navy);
+    }
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 960px) {
+      .order-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid-3, .scope-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .subtabs { width: 100%; }
+      .subtab-btn { flex: 1; text-align: center; padding: 6px 8px; font-size: 11.5px; }
+      .order-stepper { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1078,7 +1266,9 @@
     <main class="main" id="main-content">
       <section id="view-beranda"></section>
       <section id="view-katalog" hidden></section>
+      <section id="view-perkembangan" hidden></section>
       <section id="view-lms" hidden></section>
+      <section id="view-portal" hidden></section>
       <section id="view-admin" hidden></section>
     </main>
   </div>
@@ -1091,7 +1281,7 @@
       </div>
       <p id="modal-desc" style="margin:0;color:var(--muted);font-size:13px"></p>
       <div class="wa-draft-box" id="modal-body"></div>
-      <div style="display:flex;justify-content:flex-end;gap:8px">
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn btn-quiet btn-sm" id="modal-copy">Salin Draf</button>
         <button type="button" class="btn btn-teal btn-sm" id="modal-wa-sim">Simulasi Buka WhatsApp</button>
       </div>
@@ -1112,12 +1302,17 @@
         modeActive: "Mitra Aktif",
         modeAdmin: "Admin & WA/TG",
         navPortal: "Portal Mitra",
-        navLearn: "Edukasi & Aset",
+        navLearn: "Edukasi & Layanan",
         navOps: "Operasional",
         navHome: "Beranda Portal",
-        navCatalog: "Katalog & Order",
-        navLms: "SR12 University",
-        navAdmin: "Panel Admin & Otomasi"
+        navCatalog: "Katalog, RO & Order",
+        navGrowth: "Perkembangan & Jaringan",
+        navLms: "SR12 University & Kit",
+        navWorkspace: "Agenda, Mailbox & Profil",
+        navAdmin: "Panel Admin, RBAC & WA/TG",
+        modalClose: "Tutup",
+        modalCopy: "Salin Draf",
+        modalWaSim: "Simulasi Buka WhatsApp"
       },
       en: {
         strip: "Interactive partnership platform preview (illustrative data · no live DB connection)",
@@ -1126,85 +1321,214 @@
         modeActive: "Active Partner",
         modeAdmin: "Admin & WA/TG",
         navPortal: "Partner Portal",
-        navLearn: "LMS & Assets",
+        navLearn: "LMS & Services",
         navOps: "Operations",
         navHome: "Member Dashboard",
-        navCatalog: "Catalog & Tier Cart",
-        navLms: "SR12 University",
-        navAdmin: "Admin & Automation"
+        navCatalog: "Catalog, Step-Down & Orders",
+        navGrowth: "Growth & Network",
+        navLms: "SR12 University & Kit",
+        navWorkspace: "Agenda, Mailbox & Profile",
+        navAdmin: "Admin, RBAC & WA/TG",
+        modalClose: "Close",
+        modalCopy: "Copy Draft",
+        modalWaSim: "Simulate Open WhatsApp"
       }
     };
 
     const TIERS = [
-      { id: "MARKETER", name: "Marketer", disc: 15, modal: 0, modalLabel: "Tanpa modal", minRoRetail: 0, minRoNet: 0, roLabel: "Tanpa minimal", target: 500000, selectable: true },
-      { id: "RESELLER", name: "Reseller", disc: 20, modal: 500000, modalLabel: "Rp500.000", minRoRetail: 50000, minRoNet: 40000, roLabel: "Rp40.000 net", target: 500000, selectable: true },
-      { id: "SUB_AGEN", name: "Sub Agen", disc: 30, modal: 5000000, modalLabel: "Rp5.000.000", minRoRetail: 1428571, minRoNet: 1000000, roLabel: "Rp1.000.000", target: 4000000, selectable: true },
-      { id: "AGEN", name: "Agen", disc: 40, modal: 25000000, modalLabel: "Rp25.000.000", minRoRetail: 3333333, minRoNet: 2000000, roLabel: "Rp2.000.000", target: 15000000, selectable: true },
-      { id: "DISTRIBUTOR", name: "Distributor", disc: 50, modal: null, modalLabel: "Jalur Prestasi", minRoRetail: 20000000, minRoNet: 10000000, roLabel: "Rp10.000.000", target: 120000000, selectable: false }
+      { id: "MARKETER", name: "Marketer", disc: 15, modal: 0, modalLabel: "Tanpa modal", modalLabelEn: "Zero capital", minRoRetail: 0, minRoNet: 0, roLabel: "Tanpa minimal", roLabelEn: "No minimum", target: 500000, selectable: true },
+      { id: "RESELLER", name: "Reseller", disc: 20, modal: 500000, modalLabel: "Rp500.000", modalLabelEn: "Rp500,000", minRoRetail: 50000, minRoNet: 40000, roLabel: "Rp40.000 net", roLabelEn: "Rp40,000 net", target: 500000, selectable: true },
+      { id: "SUB_AGEN", name: "Sub Agen", disc: 30, modal: 5000000, modalLabel: "Rp5.000.000", modalLabelEn: "Rp5,000,000", minRoRetail: 1428571, minRoNet: 1000000, roLabel: "Rp1.000.000", roLabelEn: "Rp1,000,000", target: 4000000, selectable: true },
+      { id: "AGEN", name: "Agen", disc: 40, modal: 25000000, modalLabel: "Rp25.000.000", modalLabelEn: "Rp25,000,000", minRoRetail: 3333333, minRoNet: 2000000, roLabel: "Rp2.000.000", roLabelEn: "Rp2,000,000", target: 15000000, selectable: true },
+      { id: "DISTRIBUTOR", name: "Distributor", disc: 50, modal: null, modalLabel: "Jalur Prestasi", modalLabelEn: "Achievement Track", minRoRetail: 20000000, minRoNet: 10000000, roLabel: "Rp10.000.000", roLabelEn: "Rp10,000,000", target: 120000000, selectable: false }
     ];
 
+    const TIER_DESC_ORDER = ["DISTRIBUTOR", "AGEN", "SUB_AGEN", "RESELLER", "MARKETER"];
+
     const PRODUCTS = [
-      { id: "gmk-600", sku: "SR12-GMK-600", cat: "Nutrisi", name: "Susu Kambing Gomilku SR12 600gr", desc: "Etawa + daun kelor, ikan gabus & madu. Kemasan keluarga.", price: 136000, color: "#D4A24A", tag: "Best Seller" },
-      { id: "gmk-200", sku: "SR12-GMK-200", cat: "Nutrisi", name: "Susu Kambing Gomilku SR12 200gr", desc: "Kemasan starter praktis untuk konsumsi nutrisi harian.", price: 56000, color: "#2A7B72", tag: "Starter" },
-      { id: "gmk-sch", sku: "SR12-GMK-SCH", cat: "Nutrisi", name: "Gomilku Sachet Pack (Box)", desc: "Paket sachet siap seduh praktis untuk stok repeat order.", price: 220000, color: "#0F172A", tag: "Hemat" },
-      { id: "deo-spy", sku: "SR12-DEO-SPY", cat: "Personal Care", name: "Deodorant Spray Natural SR12 60ml", desc: "Herbal alami pengontrol bau badan tanpa noda pakaian.", price: 30000, color: "#2A7B72", tag: "Fast Moving" },
-      { id: "vco-100", sku: "SR12-VCO-100", cat: "Herbal", name: "Vico Oil SR12 Virgin Coconut Oil 100ml", desc: "Minyak kelapa murni untuk imunitas & perawatan kulit.", price: 42000, color: "#96691B", tag: "BPOM & Halal" },
-      { id: "fwg-100", sku: "SR12-FWG-100", cat: "Skincare", name: "Facial Wash Green Tea SR12 100ml", desc: "Pembersih wajah lembut ekstrak teh hijau pencerah alami.", price: 45000, color: "#21625B", tag: "BPOM & Halal" }
+      { id: "gmk-600", sku: "SR12-GMK-600", cat: "Nutrisi", name: "Susu Kambing Gomilku SR12 600gr", desc: "Etawa + daun kelor, ikan gabus & madu. Kemasan keluarga.", descEn: "Goat milk + moringa, snakehead fish & honey. Family pack.", price: 136000, color: "#D4A24A", tag: "Best Seller" },
+      { id: "gmk-200", sku: "SR12-GMK-200", cat: "Nutrisi", name: "Susu Kambing Gomilku SR12 200gr", desc: "Kemasan starter praktis untuk konsumsi nutrisi harian.", descEn: "Compact starter pack for daily family nutrition.", price: 56000, color: "#2A7B72", tag: "Starter" },
+      { id: "gmk-sch", sku: "SR12-GMK-SCH", cat: "Nutrisi", name: "Gomilku Sachet Pack (Box)", desc: "Paket sachet siap seduh praktis untuk stok repeat order.", descEn: "Ready-to-brew sachet box for fast repeat orders.", price: 220000, color: "#0F172A", tag: "Hemat" },
+      { id: "deo-spy", sku: "SR12-DEO-SPY", cat: "Personal Care", name: "Deodorant Spray Natural SR12 60ml", desc: "Herbal alami pengontrol bau badan tanpa noda pakaian.", descEn: "Natural herbal deodorant spray, zero stain.", price: 30000, color: "#2A7B72", tag: "Fast Moving" },
+      { id: "vco-100", sku: "SR12-VCO-100", cat: "Herbal", name: "Vico Oil SR12 Virgin Coconut Oil 100ml", desc: "Minyak kelapa murni untuk imunitas & perawatan kulit.", descEn: "Cold-pressed virgin coconut oil for immunity & skin.", price: 42000, color: "#96691B", tag: "BPOM & Halal" },
+      { id: "fwg-100", sku: "SR12-FWG-100", cat: "Skincare", name: "Facial Wash Green Tea SR12 100ml", desc: "Pembersih wajah lembut ekstrak teh hijau pencerah alami.", descEn: "Gentle green tea facial wash for daily brightening.", price: 45000, color: "#21625B", tag: "BPOM & Halal" }
+    ];
+
+    const ORDER_STATUS_STEPS = [
+      { key: "pending_wa", id: "Pending WA", en: "Pending WA" },
+      { key: "confirmed", id: "Confirmed", en: "Confirmed" },
+      { key: "paid", id: "Paid", en: "Paid" },
+      { key: "shipped", id: "Shipped", en: "Shipped" },
+      { key: "done", id: "Done", en: "Done" }
     ];
 
     const ORDERS = [
-      { code: "ORD-1042", date: "26 Nov 2026", items: "Gomilku 600gr × 3, Deodorant Spray × 2", net: 374400, status: "Dikonfirmasi Admin", chip: "chip-teal" },
-      { code: "ORD-1039", date: "22 Nov 2026", items: "Gomilku 200gr × 10", net: 448000, status: "Dikirim", chip: "chip-teal" },
-      { code: "ORD-1036", date: "17 Nov 2026", items: "Vico Oil 100ml × 5, Facial Wash × 4", net: 312000, status: "Selesai", chip: "chip-navy" }
+      {
+        code: "ORD-20261130-0042",
+        date: "30 Nov 2026 · 14:22 WIB",
+        items: "Gomilku 600gr × 3, Deodorant Spray × 2",
+        retail: 468000,
+        net: 374400,
+        tierApplied: "RESELLER (20%)",
+        potentialProfit: 93600,
+        attribution: "first_touch · KD-0042",
+        statusKey: "confirmed",
+        adminNote: "Stok siap di gudang Cirebon, tunggu transfer BCA.",
+        history: ["pending_wa (14:22 WIB)", "confirmed by Admin (14:35 WIB)"]
+      },
+      {
+        code: "ORD-20261126-0039",
+        date: "26 Nov 2026 · 09:15 WIB",
+        items: "Gomilku 200gr × 10",
+        retail: 560000,
+        net: 448000,
+        tierApplied: "RESELLER (20%)",
+        potentialProfit: 112000,
+        attribution: "first_touch · KD-0042",
+        statusKey: "shipped",
+        adminNote: "Resi ekspedisi lokal dikirim via WA CS.",
+        history: ["pending_wa (09:15)", "confirmed (09:30)", "paid via TG (10:12)", "shipped (15:40)"]
+      },
+      {
+        code: "ORD-20261117-0036",
+        date: "17 Nov 2026 · 16:05 WIB",
+        items: "Vico Oil 100ml × 5, Facial Wash × 4",
+        retail: 390000,
+        net: 312000,
+        tierApplied: "RESELLER (20%)",
+        potentialProfit: 78000,
+        attribution: "first_touch · KD-0042",
+        statusKey: "done",
+        adminNote: "Lunas & diterima mitra.",
+        history: ["pending_wa", "confirmed", "paid", "shipped", "done"]
+      },
+      {
+        code: "ORD-20261130-0043",
+        date: "30 Nov 2026 · 17:40 WIB",
+        items: "Gomilku Sachet Pack × 1",
+        retail: 220000,
+        net: 176000,
+        tierApplied: "RESELLER (20%)",
+        potentialProfit: 44000,
+        attribution: "last_touch · KD-0042",
+        statusKey: "pending_wa",
+        adminNote: "Menunggu konfirmasi WA dari CS.",
+        history: ["pending_wa (17:40 WIB)"]
+      }
     ];
 
     const BOS_VIDEOS = [
-      { id: "bos-1", no: "01", dur: "08:42", title: "BOS SR12: Modal Kecil Bukan Halangan", desc: "Peluang memulai bisnis syariah dari rumah dengan produk kebutuhan harian (FMCG) berizin BPOM & Halal." },
-      { id: "bos-2", no: "02", dur: "11:15", title: "BOS SR12: Chat Tiap Hari Kok Belum Jadi Penghasilan", desc: "Strategi komunikasi penjualan konsultatif & follow-up WhatsApp yang membangun kepercayaan calon pembeli." },
-      { id: "bos-3", no: "03", dur: "09:50", title: "BOS SR12: Ibu Rumah Tangga Berpenghasilan dari Rumah", desc: "Langkah taktis membangun penghasilan harian mandiri bersama pendampingan mentor Kampus Digital." }
+      { id: "bos-1", no: "01", dur: "08:42", ytId: "BOS-SR12-01", title: "BOS SR12: Modal Kecil Bukan Halangan", desc: "Peluang memulai bisnis syariah dari rumah dengan produk kebutuhan harian (FMCG) berizin BPOM & Halal." },
+      { id: "bos-2", no: "02", dur: "11:15", ytId: "BOS-SR12-02", title: "BOS SR12: Chat Tiap Hari Kok Belum Jadi Penghasilan", desc: "Strategi komunikasi penjualan konsultatif & follow-up WhatsApp yang membangun kepercayaan calon pembeli." },
+      { id: "bos-3", no: "03", dur: "09:50", ytId: "BOS-SR12-03", title: "BOS SR12: Ibu Rumah Tangga Berpenghasilan dari Rumah", desc: "Langkah taktis membangun penghasilan harian mandiri bersama pendampingan mentor Kampus Digital." }
     ];
 
     const LMS_LESSONS = [
-      { id: "l1", pillar: "Fondasi Bisnis", title: "5 Pondasi Fundamental Memulai Bisnis Tanpa Beban", type: "E-Modul PDF", dur: "15 mnt", done: true },
-      { id: "l2", pillar: "Fondasi Bisnis", title: "TEMU BAKAT ST30: Klaster Potensi & Peran Tim", type: "Video + Lembar Kerja", dur: "24 mnt", done: true },
-      { id: "l3", pillar: "Penjualan & WA", title: "Teknik Penjualan Konsultatif Berbasis Solusi Kebutuhan", type: "Rekaman Zoom", dur: "38 mnt", done: true },
-      { id: "l4", pillar: "Penjualan & WA", title: "Teknik Closing WhatsApp & Follow-Up Anti-Ghosting", type: "E-Modul + Skrip", dur: "20 mnt", done: true },
-      { id: "l5", pillar: "Penjualan & WA", title: "17 Teknik Closing Praktis & Penanganan Keberatan", type: "Rekaman Zoom", dur: "42 mnt", done: false },
-      { id: "l6", pillar: "Digital Marketing", title: "Google Bisnis Profile (GBP) & Local SEO Pelanggan", type: "Panduan Praktis", dur: "28 mnt", done: true },
-      { id: "l7", pillar: "Digital Marketing", title: "Setup & Optimasi Toko Shopee Pemula Hingga Pecah Telur", type: "Video Tutorial", dur: "35 mnt", done: false },
-      { id: "l8", pillar: "Product Knowledge", title: "Bedah Manfaat Susu Kambing Etawa Gomilku & 151+ Produk", type: "PPTX + Video", dur: "30 mnt", done: true }
+      { id: "l1", pillar: "Fondasi Bisnis", access: "intro", format: "pdf", formatLabel: "PDF Privat", fileEndpoint: "/api/files/private/kit-pondasi-01", speaker: "Coach Hendra", team: "KHALIFA Pusat", title: "5 Pondasi Fundamental Memulai Bisnis Tanpa Beban", dur: "15 mnt", done: true },
+      { id: "l2", pillar: "Fondasi Bisnis", access: "intro", format: "youtube", formatLabel: "YouTube", speaker: "Founder Digicubes", team: "Kampus Digital", title: "TEMU BAKAT ST30: Klaster Potensi & Peran Tim", dur: "24 mnt", done: true },
+      { id: "l3", pillar: "Penjualan & WA", access: "member", format: "external_video", formatLabel: "Zoom + Passcode", passcode: "SR12KHALIFA26", zoomUrl: "https://us06web.zoom.us/rec/share/sr12-konsultatif", speaker: "Mentor Fitri", team: "Wilayah 3 Cirebon", title: "Teknik Penjualan Konsultatif Berbasis Solusi Kebutuhan", dur: "38 mnt", done: true },
+      { id: "l4", pillar: "Penjualan & WA", access: "member", format: "doc", formatLabel: "Markdown Doc", speaker: "Tim Kurikulum", team: "KHALIFA Pusat", title: "Teknik Closing WhatsApp & Follow-Up Anti-Ghosting", dur: "20 mnt", done: true },
+      { id: "l5", pillar: "Penjualan & WA", access: "member", format: "external_video", formatLabel: "Zoom + Passcode", passcode: "CLOSING17!", zoomUrl: "https://us06web.zoom.us/rec/share/sr12-17closing", speaker: "Leader Nadia", team: "Cirebon Timur", title: "17 Teknik Closing Praktis & Penanganan Keberatan", dur: "42 mnt", done: false },
+      { id: "l6", pillar: "Digital Marketing", access: "member", format: "doc", formatLabel: "Markdown Doc", speaker: "Digicubes Lab", team: "Kampus Digital", title: "Google Bisnis Profile (GBP) & Local SEO Pelanggan", dur: "28 mnt", done: true },
+      { id: "l7", pillar: "Digital Marketing", access: "member", format: "youtube", formatLabel: "YouTube", speaker: "Coach Rizky", team: "SRPreneurs", title: "Setup & Optimasi Toko Shopee Pemula Hingga Pecah Telur", dur: "35 mnt", done: false },
+      { id: "l8", pillar: "Product Knowledge", access: "member", format: "pdf", formatLabel: "PDF Privat", fileEndpoint: "/api/files/private/gomilku-spec-2026", speaker: "Apt. Sari Dewi", team: "PT SR12 Herbal", title: "Bedah Manfaat Susu Kambing Etawa Gomilku & 151+ Produk", dur: "30 mnt", done: true }
+    ];
+
+    const CSV_IMPORT_SAMPLES = [
+      { year: "2024", month: "Nov 2024", title: "Bedah Copywriting Iklan Organik Facebook", speaker: "Mentor Fitri", team: "Wilayah 3 Cirebon", passcode: "FB2024SR12", status: "Deduplicated OK" },
+      { year: "2025", month: "Agu 2025", title: "Skema Repeat Order & Retensi Pelanggan", speaker: "Leader Nadia", team: "Cirebon Timur", passcode: "RO2025KHALIFA", status: "New Zoom Lesson" },
+      { year: "2026", month: "Jan 2026", title: "Update Aturan Kemitraan Resmi Jan 2026", speaker: "Coach Hendra", team: "KHALIFA Pusat", passcode: "AKAD2026", status: "New Zoom Lesson" }
     ];
 
     const MARKETING_KITS = [
-      { title: "Katalog Resmi SR12 KHALIFA 2026", meta: "PDF Siap Sebar · 151+ Produk BPOM & Halal", badge: "PDF · 4.2 MB" },
-      { title: "Pack Template Copywriting WhatsApp & Status", meta: "32 Skrip Broadcast, Follow-Up & Edukasi Gomilku", badge: "DOCX · 1.1 MB" },
-      { title: "Kit Visual Promo Mitra Wilayah 3 Cirebon", meta: "Poster Feed, Story & Spanduk Resmi Cabang", badge: "ZIP · 12 Aset" }
+      { id: "kit-1", title: "Katalog Resmi SR12 KHALIFA 2026", meta: "PDF Siap Sebar · 151+ Produk BPOM & Halal", badge: "PDF Privat · /api/files/private/kit-katalog-2026" },
+      { id: "kit-2", title: "Pack Template Copywriting WhatsApp & Status", meta: "32 Skrip Broadcast, Follow-Up & Edukasi Gomilku", badge: "PDF Privat · /api/files/private/kit-copy-wa" },
+      { id: "kit-3", title: "Panduan Visual Promo Mitra Wilayah 3 Cirebon", meta: "Materi cetak & banner resmi cabang", badge: "PDF Privat · /api/files/private/kit-promo-w3" }
+    ];
+
+    const CURATED_KIT_SOURCES = [
+      { name: "SR12 Official Drive", desc: "Foto produk high-res, sertifikat BPOM & Halal resmi pusat", url: "https://drive.google.com/sr12-official" },
+      { name: "WBB Agency Assets", desc: "Template reels edukasi Gomilku & VCO untuk IG/TikTok", url: "https://drive.google.com/wbb-agency" },
+      { name: "SRPreneurs Community", desc: "Bank testimoni pelanggan & materi edukasi harian", url: "https://drive.google.com/srpreneurs" }
+    ];
+
+    const DIRECT_NETWORK = [
+      { name: "Dewi Anggraini", code: "KD-0224", status: "active", tier: "Reseller (20%)", joined: "14 Okt 2026" },
+      { name: "Budi Santoso", code: "KD-0231", status: "active", tier: "Marketer (15%)", joined: "02 Nov 2026" },
+      { name: "Lestari Wulandari", code: "KD-0239", status: "pending_akad", tier: "Calon Mitra", joined: "24 Nov 2026" }
+    ];
+
+    const AGENDA_ITEMS = [
+      { title: "Live Zoom: Bedah Gomilku & Closing WA", time: "Selasa, 02 Des 2026 · 19:30 WIB", loc: "Zoom Meeting (Link di SR12 University)", tag: "Mitra Aktif" },
+      { title: "Sesi Konsultasi & Akad Kemitraan Batch 14", time: "Kamis, 04 Des 2026 · 10:00 WIB", loc: "Hub Kampus Digital Cirebon + WA Call", tag: "Pra-Akad" },
+      { title: "Kopdar Bisnis Syariah Wilayah 3 Cirebon", time: "Sabtu, 13 Des 2026 · 09:00 WIB", loc: "Aula Digicubes Indonesia, Cirebon", tag: "Semua Mitra" }
+    ];
+
+    const MAILBOX_ITEMS = [
+      { id: "m1", audience: "all", audienceLabel: "Semua Pengguna", title: "Jadwal Pemeliharaan & Update Kurikulum Des 2026", date: "30 Nov 2026 · 09:00 WIB", body: "3 modul rekaman Zoom baru telah ditambahkan ke SR12 University (pilar Penjualan & WA).", read: false },
+      { id: "m2", audience: "prospects", audienceLabel: "Calon Mitra", title: "Panduan Persiapan Akad Kemitraan SR12 KHALIFA", date: "28 Nov 2026 · 13:15 WIB", body: "Pastikan telah menonton 3 video BOS SR12 sebelum konsultasi jadwal akad bersama Admin.", read: false },
+      { id: "m3", audience: "active_members", audienceLabel: "Mitra Aktif", title: "Penyesuaian Aturan Step-Down RO Resmi Jan 2026", date: "25 Nov 2026 · 16:40 WIB", body: "Pembelanjaan di bawah minimal RO tier otomatis turun bertahap hingga Marketer (15%).", read: true }
+    ];
+
+    const KNOWLEDGE_ARTICLES = [
+      { id: "k1", access: "public", readMin: 4, title: "Mengapa Bisnis Syariah Non-MLM Berfokus pada Margin Produk Riil", excerpt: "Penjelasan akad jual-beli putus, stok nyata, dan larangan skema piramida komisi." },
+      { id: "k2", access: "registered", readMin: 6, title: "Checklist Calon Mitra Sebelum Konsultasi Akad Bersama Admin", excerpt: "Menentukan target harian, kesiapan modal produk (Marketer–Agen), dan verifikasi KTP/KK." },
+      { id: "k3", access: "member", readMin: 8, title: "SOP Repeat Order & Strategi Menjaga Level Agen / Sub Agen", excerpt: "Cara memaksimalkan keranjang agar memenuhi minimal RO dan menghindari step-down diskon." }
     ];
 
     const LEADS = [
-      { id: "ld-1", name: "Rina Marlina", city: "Cirebon", wa: "0812-****-4821", ktp: "Terverifikasi AES", tier: "RESELLER", status: "pending" },
-      { id: "ld-2", name: "Ahmad Fauzan", city: "Kuningan", wa: "0857-****-9104", ktp: "Terverifikasi AES", tier: "MARKETER", status: "pending" },
-      { id: "ld-3", name: "Nadia Putri", city: "Indramayu", wa: "0813-****-2278", ktp: "Terverifikasi AES", tier: "SUB_AGEN", status: "active", code: "KD-0217" },
-      { id: "ld-4", name: "Hendra Wijaya", city: "Majalengka", wa: "0821-****-6630", ktp: "Menunggu KK", tier: "RESELLER", status: "review" }
+      { id: "ld-1", name: "Rina Marlina", city: "Cirebon", wa: "0812-****-4821", ktpMasked: "3209••••••••4821", ktpPlain: "3209124804910004", kkPlain: "3209120102180009", piiStatus: "Terverifikasi AES-256-GCM", tier: "RESELLER", pipeline: "akad_invite", status: "pending", leaderId: "leader-fitri", utm: "meta_ads" },
+      { id: "ld-2", name: "Ahmad Fauzan", city: "Kuningan", wa: "0857-****-9104", ktpMasked: "3208••••••••9104", ktpPlain: "3208051408930002", kkPlain: "3208051109200014", piiStatus: "Terverifikasi AES-256-GCM", tier: "MARKETER", pipeline: "watched", status: "pending", leaderId: "leader-other", utm: "referral" },
+      { id: "ld-3", name: "Nadia Putri", city: "Indramayu", wa: "0813-****-2278", ktpMasked: "3212••••••••2278", ktpPlain: "3212095507960001", kkPlain: "3212090404190003", piiStatus: "Terverifikasi AES-256-GCM", tier: "SUB_AGEN", pipeline: "akad_done", status: "active", code: "KD-0217", leaderId: "leader-fitri", utm: "meta_ads" },
+      { id: "ld-4", name: "Hendra Wijaya", city: "Majalengka", wa: "0821-****-6630", ktpMasked: "3210••••••••6630", ktpPlain: "3210112103890005", kkPlain: "3210111906170002", piiStatus: "Menunggu KK", tier: "RESELLER", pipeline: "follow_up", status: "review", leaderId: "leader-fitri", utm: "organic" }
+    ];
+
+    const WA_FOLLOWUP_STEPS = [
+      { step: "Step 1", delay: "H+1 (24 jam)", trigger: "Belum tonton BOS Video #1", msg: "Assalamualaikum Kak {nama}, yuk luangkan 8 menit tonton Video BOS SR12 #1 di portal." },
+      { step: "Step 2", delay: "H+3 (72 jam)", trigger: "Sudah daftar, belum konsultasi", msg: "Halo Kak {nama}, ada pertanyaan soal skema Marketer tanpa modal atau Reseller? Balas pesan ini ya." },
+      { step: "Step 3", delay: "H+7 (168 jam)", trigger: "Cooldown aktif · Non-STOP", msg: "Slot akad batch minggu ini masih terbuka. Ketik STOP kapan saja jika tidak ingin info lanjutan." }
     ];
 
     const TG_OUTBOX = [
-      { code: "ORD-1042", event: "order.created", chat: "Grup Operasional SR12", time: "14:22 WIB", status: "sent" },
-      { code: "ORD-1041", event: "order.confirmed", chat: "Grup Operasional SR12", time: "13:50 WIB", status: "sent" },
-      { code: "ORD-1038", event: "order.created", chat: "Grup Operasional SR12", time: "11:08 WIB", status: "failed" }
+      { code: "ORD-20261130-0042", event: "order.confirmed", chat: "Grup Operasional SR12", time: "14:35 WIB", status: "sent", lease: "mutex#0042" },
+      { code: "ORD-20261130-0043", event: "order.created", chat: "Grup Operasional SR12", time: "17:40 WIB", status: "sent", lease: "mutex#0043" },
+      { code: "ORD-20261126-0039", event: "order.shipped", chat: "Grup Operasional SR12", time: "11:08 WIB", status: "failed", lease: "retry-due" }
     ];
 
     const state = {
       lang: "id",
       mode: "active",
+      accountStatus: "active",
+      adminRole: "admin",
       view: "beranda",
       tierId: "RESELLER",
       catFilter: "Semua",
       pillarFilter: "Semua",
+      lmsSearch: "",
       showAllLessons: false,
       cart: { "gmk-600": 2, "deo-spy": 2 },
+      katalogTab: "catalog",
+      perkembanganTab: "all",
+      portalTab: "all",
+      simTierId: "AGEN",
+      simSkuId: "gmk-600",
+      simQty: 20,
+      attributionMode: "first_touch",
+      authTab: "wa",
+      waChallengeCode: "LOGIN 4829",
+      turnstilePassed: true,
+      waLinked: true,
       waRules: { keywordAuto: true, followupH1: true, inboundAuth: true },
-      leadFilter: "all"
+      waTestInput: "LOGIN 4829",
+      waTestOutput: null,
+      leadFilter: "all",
+      piiRevealed: {},
+      piiAuditCount: 2,
+      csvImported: false,
+      tgLinked: true,
+      tgChallenge: "LINK-784219",
+      tgReconcileMsg: "Idle · Jadwal rekonsiliasi 15 menit aktif",
+      tgPendingConfirm: {}
     };
 
     const qs = (s, r) => (r || document).querySelector(s);
@@ -1212,13 +1536,56 @@
     const rp = (n) => "Rp" + Math.round(n).toLocaleString("id-ID");
     const getTier = (id) => TIERS.find((t) => t.id === (id || state.tierId)) || TIERS[1];
 
+    function evaluatePricing(cartMap, memberTierId) {
+      const startTier = getTier(memberTierId);
+      const startIdx = TIER_DESC_ORDER.indexOf(startTier.id);
+      const trace = [];
+      const entries = Object.entries(cartMap).filter(([, q]) => q > 0);
+      const retailSum = entries.reduce((sum, [id, q]) => {
+        const p = PRODUCTS.find((x) => x.id === id);
+        return sum + (p ? p.price * q : 0);
+      }, 0);
+
+      let effectiveTier = startTier;
+      for (let i = Math.max(0, startIdx); i < TIER_DESC_ORDER.length; i++) {
+        const candidate = getTier(TIER_DESC_ORDER[i]);
+        const netCandidate = entries.reduce((sum, [id, q]) => {
+          const p = PRODUCTS.find((x) => x.id === id);
+          if (!p) return sum;
+          const unitNet = Math.round((p.price * (100 - candidate.disc)) / 100);
+          return sum + unitNet * q;
+        }, 0);
+        const passed = netCandidate >= candidate.minRoNet;
+        trace.push({ tier: candidate, netCandidate, passed });
+        effectiveTier = candidate;
+        if (passed) break;
+      }
+
+      const rows = entries.map(([id, q]) => {
+        const p = PRODUCTS.find((x) => x.id === id);
+        const unitNet = Math.round((p.price * (100 - effectiveTier.disc)) / 100);
+        return { p, q, unitNet, retailLine: p.price * q, netLine: unitNet * q };
+      });
+      const netSum = rows.reduce((a, r) => a + r.netLine, 0);
+      return {
+        memberTier: startTier,
+        effectiveTier,
+        steppedDown: effectiveTier.id !== startTier.id,
+        retailSum,
+        netSum,
+        saved: retailSum - netSum,
+        rows,
+        trace
+      };
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const el = qs("#toast");
       el.textContent = msg;
       el.hidden = false;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.hidden = true; }, 3000);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
     }
 
     function openModal(title, desc, body) {
@@ -1237,74 +1604,185 @@
       </svg>`;
     }
 
+    function renderSuspendedNotice(en) {
+      if (state.accountStatus !== "suspended") return "";
+      return `
+        <div class="alert-banner is-rose">
+          <div>
+            <strong>${en ? "Account Suspended (/akun-ditangguhkan)" : "Akun Ditangguhkan (/akun-ditangguhkan)"}</strong> —
+            ${en
+              ? "When memberProfiles.accountStatus = 'suspended' or user.banned = true, all page, server action, and /api/files/private/* guards block access."
+              : "Saat accountStatus = 'suspended' atau user.banned = true, seluruh guard halaman, server action, dan /api/files/private/* otomatis memblokir akses."}
+          </div>
+          <button type="button" class="btn btn-navy btn-sm" data-set-status="active">${en ? "Restore Simulation to Active" : "Pulihkan Simulasi ke Active"}</button>
+        </div>`;
+    }
+
     function renderSidebar() {
       const t = I18N[state.lang];
+      const en = state.lang === "en";
       const cartQty = Object.values(state.cart).reduce((a, b) => a + b, 0);
-      const navItems = [
+      const unreadMail = MAILBOX_ITEMS.filter((m) => !m.read).length;
+
+      const portalItems = [
         { id: "beranda", label: t.navHome, icon: `<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v10h12V10"/>` },
-        { id: "katalog", label: t.navCatalog, badge: cartQty > 0 ? String(cartQty) : null, icon: `<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2.4l2.2 11.5h10.2L20 8H6"/>` },
-        { id: "lms", label: t.navLearn, icon: `<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17.5H7.5A2.5 2.5 0 0 0 5 22Z"/><path d="M5 19.5A2.5 2.5 0 0 1 7.5 17H19"/>` },
+        { id: "katalog", label: t.navCatalog, badge: state.mode !== "prospect" && cartQty > 0 ? String(cartQty) : null, icon: `<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2.4l2.2 11.5h10.2L20 8H6"/>` },
+        { id: "perkembangan", label: t.navGrowth, icon: `<path d="M4 19h16"/><path d="M7 15v-4M12 15V7M17 15v-6"/>` }
+      ];
+      const learnItems = [
+        { id: "lms", label: t.navLms, icon: `<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17.5H7.5A2.5 2.5 0 0 0 5 22Z"/><path d="M5 19.5A2.5 2.5 0 0 1 7.5 17H19"/>` },
+        { id: "portal", label: t.navWorkspace, badge: unreadMail > 0 ? String(unreadMail) : null, icon: `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>` }
+      ];
+      const opsItems = [
         { id: "admin", label: t.navAdmin, icon: `<path d="M12 3l7.5 2.8v5.4c0 4.6-3 8-7.5 9.8-4.5-1.8-7.5-5.2-7.5-9.8V5.8Z"/><path d="m9 12 2.2 2.2L15.5 10"/>` }
       ];
 
-      let html = `<p class="nav-section-label">${t.navPortal}</p><div class="nav-list">`;
-      navItems.slice(0, 2).forEach((item) => {
-        html += `<button type="button" class="nav-btn ${state.view === item.id ? "is-active" : ""}" data-view="${item.id}">
-          <span class="nav-btn-left"><svg class="ic" viewBox="0 0 24 24">${item.icon}</svg><span>${item.label}</span></span>
-          ${item.badge ? `<span class="nav-badge">${item.badge}</span>` : ""}
-        </button>`;
-      });
-      html += `</div><p class="nav-section-label">${t.navLearn}</p><div class="nav-list">`;
-      [navItems[2]].forEach((item) => {
-        html += `<button type="button" class="nav-btn ${state.view === item.id ? "is-active" : ""}" data-view="${item.id}">
-          <span class="nav-btn-left"><svg class="ic" viewBox="0 0 24 24">${item.icon}</svg><span>${item.label}</span></span>
-        </button>`;
-      });
-      html += `</div><p class="nav-section-label">${t.navOps}</p><div class="nav-list">`;
-      [navItems[3]].forEach((item) => {
-        html += `<button type="button" class="nav-btn ${state.view === item.id ? "is-active" : ""}" data-view="${item.id}">
-          <span class="nav-btn-left"><svg class="ic" viewBox="0 0 24 24">${item.icon}</svg><span>${item.label}</span></span>
-        </button>`;
-      });
-      html += `</div>`;
-      qs("#sidebar-nav").innerHTML = html;
+      const renderGroup = (label, items) => {
+        let s = `<p class="nav-section-label">${label}</p><div class="nav-list">`;
+        items.forEach((item) => {
+          s += `<button type="button" class="nav-btn ${state.view === item.id ? "is-active" : ""}" data-view="${item.id}">
+            <span class="nav-btn-left"><svg class="ic" viewBox="0 0 24 24">${item.icon}</svg><span>${item.label}</span></span>
+            ${item.badge ? `<span class="nav-badge">${item.badge}</span>` : ""}
+          </button>`;
+        });
+        s += `</div>`;
+        return s;
+      };
+
+      qs("#sidebar-nav").innerHTML = renderGroup(t.navPortal, portalItems) + renderGroup(t.navLearn, learnItems) + renderGroup(t.navOps, opsItems);
 
       const tier = getTier();
       let profHtml = "";
       if (state.mode === "prospect") {
         profHtml = `
           <div class="sidebar-card-head">
-            <span class="sidebar-card-name">Calon Mitra (Pra-Akad)</span>
+            <span class="sidebar-card-name">${en ? "Prospect (pending_akad)" : "Calon Mitra (pending_akad)"}</span>
           </div>
-          <div class="sidebar-card-meta">Tahap pengenalan BOS SR12. Pilih skema saat akad bersama Admin.</div>
-          <span class="pill-verified">Prinsip Syariah · No MLM</span>`;
+          <div class="sidebar-card-meta">${en ? "BOS SR12 intro phase. View-only catalog until official Admin akad." : "Tahap pengenalan BOS SR12. Katalog mode lihat-saja hingga akad resmi Admin."}</div>
+          <span class="pill-verified">${en ? "Status: pending_akad · No MLM" : "Status: pending_akad · Syariah"}</span>`;
       } else if (state.mode === "admin") {
+        const roleLabel = state.adminRole.toUpperCase();
         profHtml = `
           <div class="sidebar-card-head">
-            <span class="sidebar-card-name">Admin Operasional</span>
+            <span class="sidebar-card-name">RBAC: ${roleLabel}</span>
           </div>
-          <div class="sidebar-card-meta">Hub Wilayah 3 Cirebon · WhatsApp CS &amp; Telegram Outbox Aktif</div>
+          <div class="sidebar-card-meta">${en ? "Hub Wilayah 3 Cirebon · Dual Auth + Baileys WA & Telegram Outbox" : "Hub Wilayah 3 Cirebon · Dual Auth + Baileys WA & Telegram Outbox"}</div>
           <span class="pill-verified">AES-256-GCM PII Protected</span>`;
       } else {
         profHtml = `
           <div class="sidebar-card-head">
             <span class="sidebar-card-name">Siti Nurhaliza</span>
           </div>
-          <div class="sidebar-card-meta">Kode KD-0218 · ${tier.name} (${tier.disc}%)<br>Cabang Cirebon · Upline KD-0042</div>
-          <span class="pill-verified">Akad Resmi Aktif</span>`;
+          <div class="sidebar-card-meta">${en ? "Code" : "Kode"} KD-0218 · ${tier.name} (${tier.disc}%)<br>${en ? "Cirebon Branch · Upline KD-0042" : "Cabang Cirebon · Upline KD-0042"}</div>
+          <span class="pill-verified">${state.accountStatus === "suspended" ? "Status: suspended" : (en ? "Status: active · Official Akad" : "Status: active · Akad Resmi")}</span>`;
       }
       qs("#sidebar-profile").innerHTML = profHtml;
+    }
+
+    function renderDualAuthAndStatusCard(en) {
+      return `
+        <div class="card" style="margin-top:14px">
+          <div class="card-head">
+            <div>
+              <h2>${en ? "Dual Auth & 3 Account Statuses" : "Dual Auth & 3 Status Akun Resmi"}</h2>
+              <p style="margin:2px 0 0;font-size:12px;color:var(--muted)">${en ? "Better Auth + Cloudflare Turnstile OR inbound-first WhatsApp LOGIN/CONFIRM (zero paid OTP)." : "Better Auth + Cloudflare Turnstile ATAU WhatsApp inbound-first LOGIN/CONFIRM (tanpa biaya OTP)."}</p>
+            </div>
+            <div class="pill-tabs">
+              <button type="button" class="pill-tab ${state.authTab === "wa" ? "is-active" : ""}" data-auth-tab="wa">${en ? "WhatsApp Inbound" : "WhatsApp Inbound"}</button>
+              <button type="button" class="pill-tab ${state.authTab === "email" ? "is-active" : ""}" data-auth-tab="email">Email + Turnstile</button>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card-soft">
+              ${state.authTab === "wa" ? `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+                  <strong>${en ? "Inbound WhatsApp Challenge (whatsappAuthPlugin)" : "Tantangan WhatsApp Inbound (whatsappAuthPlugin)"}</strong>
+                  <span class="chip chip-teal">Zero Paid OTP</span>
+                </div>
+                <p style="margin:0 0 8px;font-size:12px;color:var(--muted)">${en ? "Endpoints: /whatsapp/challenge, /status, /complete, /verify-password. User sends code to official CS WA:" : "Endpoint: /whatsapp/challenge, /status, /complete, /verify-password. Pengguna kirim kode ke WA CS resmi:"}</p>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px">
+                  <span class="mono-code" style="font-size:14px;font-weight:800">${state.waChallengeCode}</span>
+                  <div style="display:flex;gap:6px">
+                    <button type="button" class="btn btn-quiet btn-sm" id="btn-regen-wa-code">${en ? "New Code" : "Kode Baru"}</button>
+                    <button type="button" class="btn btn-teal btn-sm" id="btn-sim-wa-login">${en ? "Simulate CONFIRM" : "Simulasi CONFIRM"}</button>
+                  </div>
+                </div>
+              ` : `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+                  <strong>${en ? "Email + Password + Turnstile (/masuk & /daftar)" : "Email + Password + Turnstile (/masuk & /daftar)"}</strong>
+                  <span class="chip chip-navy">Better Auth 1.7</span>
+                </div>
+                <p style="margin:0 0 8px;font-size:12px;color:var(--muted)">${en ? "Min 8-char password, fail-closed HTTPS origin check, 15m email activation token, & Admin reset fallback." : "Password min 8 karakter, validasi origin HTTPS fail-closed, token aktivasi 15 menit, & reset manual Admin."}</p>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px">
+                  <span style="font-size:12px;font-weight:700;color:${state.turnstilePassed ? "var(--teal-hover)" : "var(--gold-text)"}">
+                    ${state.turnstilePassed ? (en ? "✓ Cloudflare Turnstile Verified" : "✓ Cloudflare Turnstile Terverifikasi") : (en ? "Turnstile Pending" : "Menunggu Turnstile")}
+                  </span>
+                  <button type="button" class="btn btn-quiet btn-sm" id="btn-toggle-turnstile">${en ? "Toggle Check" : "Uji Turnstile"}</button>
+                </div>
+              `}
+            </div>
+            <div class="card-soft">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+                <strong>${en ? "Simulate Account Status Guard" : "Simulasi Guard 3 Status Akun"}</strong>
+                <span class="chip chip-gold num">${state.accountStatus}</span>
+              </div>
+              <p style="margin:0 0 8px;font-size:12px;color:var(--muted)">${en ? "Account status is separate from RBAC role (admin/leader/cs/member) and tier:" : "Status akun terpisah dari role RBAC (admin/leader/cs/member) dan level kemitraan:"}</p>
+              <div class="pill-tabs">
+                <button type="button" class="pill-tab ${state.accountStatus === "pending_akad" ? "is-active" : ""}" data-set-status="pending_akad">pending_akad</button>
+                <button type="button" class="pill-tab ${state.accountStatus === "active" ? "is-active" : ""}" data-set-status="active">active</button>
+                <button type="button" class="pill-tab ${state.accountStatus === "suspended" ? "is-active" : ""}" data-set-status="suspended">suspended</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function bindDualAuthAndStatusEvents(el, en) {
+      qsa("[data-auth-tab]", el).forEach((b) => b.addEventListener("click", () => {
+        state.authTab = b.dataset.authTab;
+        renderAll();
+      }));
+      const regen = qs("#btn-regen-wa-code", el);
+      if (regen) {
+        regen.addEventListener("click", () => {
+          state.waChallengeCode = (Math.random() > 0.5 ? "LOGIN " : "CONFIRM ") + (1000 + Math.floor(Math.random() * 9000));
+          renderAll();
+          showToast(en ? "New inbound WhatsApp challenge generated." : "Kode tantangan WhatsApp inbound baru dibuat.");
+        });
+      }
+      const simWa = qs("#btn-sim-wa-login", el);
+      if (simWa) {
+        simWa.addEventListener("click", () => {
+          showToast(en ? "Verified via inbound WhatsApp message (" + state.waChallengeCode + ") — session active!" : "Terverifikasi via pesan masuk WhatsApp (" + state.waChallengeCode + ") — sesi aktif!");
+        });
+      }
+      const turn = qs("#btn-toggle-turnstile", el);
+      if (turn) {
+        turn.addEventListener("click", () => {
+          state.turnstilePassed = !state.turnstilePassed;
+          renderAll();
+        });
+      }
+      qsa("[data-set-status]", el).forEach((b) => b.addEventListener("click", () => {
+        const st = b.dataset.setStatus;
+        state.accountStatus = st;
+        if (st === "pending_akad") state.mode = "prospect";
+        else if (st === "active" && state.mode === "prospect") state.mode = "active";
+        renderAll();
+        showToast((en ? "Simulated accountStatus: " : "Simulasi accountStatus: ") + st);
+      }));
     }
 
     function renderBeranda() {
       const el = qs("#view-beranda");
       const en = state.lang === "en";
+      const suspendedBanner = renderSuspendedNotice(en);
 
       if (state.mode === "prospect") {
-        el.innerHTML = `
+        el.innerHTML = suspendedBanner + `
           <div class="hero-lobi">
             <div>
-              <span class="chip chip-teal">${en ? "Sharia Business Incubator · Non-MLM" : "Inkubator Bisnis Syariah · Tanpa MLM"}</span>
+              <span class="chip chip-teal">${en ? "Sharia Business Incubator · Non-MLM · Status: pending_akad" : "Inkubator Bisnis Syariah · Tanpa MLM · Status: pending_akad"}</span>
               <h1>${en ? "Build Your Own Business from Home with" : "Program Inkubator"} <span class="gold-accent">${en ? "SR12 KHALIFA" : "Bisnis dari Rumah SR12 KHALIFA"}</span></h1>
               <p class="page-sub" style="margin-bottom:14px">
                 ${en
@@ -1316,25 +1794,25 @@
                 <button type="button" class="btn btn-teal" id="btn-wa-consult">${en ? "WhatsApp Consultation" : "Konsultasi WhatsApp"}</button>
                 <button type="button" class="btn btn-quiet" id="btn-switch-active">${en ? "Preview Active Partner Mode →" : "Simulasi Akun Mitra Aktif →"}</button>
               </div>
-              <p style="margin:10px 0 0;font-size:12px;color:var(--subtle)">${en ? "No registration fee during introduction · Official akad after Admin consultation" : "Tanpa biaya pendaftaran di tahap pengenalan · Akad resmi dipilih setelah konsultasi Admin"}</p>
+              <p style="margin:10px 0 0;font-size:12px;color:var(--subtle)">${en ? "pending_akad access: Intro LMS, view-only catalog, WIB agenda & prospect mailbox." : "Akses pending_akad: LMS intro, katalog lihat-saja, agenda WIB & mailbox prospek."}</p>
             </div>
             <div class="hero-video-box">
               <div class="hero-video-stage">
                 <button type="button" class="play-circle" id="btn-play-intro" aria-label="Putar video pengenalan">
                   <svg class="ic" viewBox="0 0 24 24" style="width:22px;height:22px;fill:currentColor;stroke:none"><path d="M8 5.5v13l11-6.5Z"/></svg>
                 </button>
-                <span class="chip chip-gold" style="align-self:flex-start;margin-bottom:5px;background:rgba(212,162,74,0.22);color:#FDE68A;border-color:rgba(212,162,74,0.4)">Video Pengenalan · 03:08</span>
-                <strong style="font-family:var(--display);font-size:1rem">Cerita Kami Memulai — Kampus Digital × SR12</strong>
-                <span style="font-size:11.5px;color:#CBD5E1">Perjalanan membangun ekosistem distribusi halal berbasis komunitas</span>
+                <span class="chip chip-gold" style="align-self:flex-start;margin-bottom:5px;background:rgba(212,162,74,0.22);color:#FDE68A;border-color:rgba(212,162,74,0.4)">${en ? "Intro Video · 03:08" : "Video Pengenalan · 03:08"}</span>
+                <strong style="font-family:var(--display);font-size:1rem">${en ? "Our Story — Kampus Digital × SR12" : "Cerita Kami Memulai — Kampus Digital × SR12"}</strong>
+                <span style="font-size:11.5px;color:#CBD5E1">${en ? "Building a community-based halal FMCG distribution ecosystem" : "Perjalanan membangun ekosistem distribusi halal berbasis komunitas"}</span>
               </div>
             </div>
           </div>
 
           <div class="steps-grid">
-            <div class="step-card"><span class="step-num">1</span><div><strong style="font-size:13px">Ikuti Pengenalan</strong><p style="margin:2px 0 0;font-size:11.5px;color:var(--muted)">Tonton 3 video BOS SR12 &amp; pahami model bisnis riil tanpa piramida.</p></div></div>
-            <div class="step-card"><span class="step-num">2</span><div><strong style="font-size:13px">Konsultasi Admin</strong><p style="margin:2px 0 0;font-size:11.5px;color:var(--muted)">Diskusi kesiapan modal &amp; target bersama Admin via WhatsApp.</p></div></div>
-            <div class="step-card"><span class="step-num">3</span><div><strong style="font-size:13px">Akad Kemitraan</strong><p style="margin:2px 0 0;font-size:11.5px;color:var(--muted)">Pilih level resmi (Marketer–Agen); modal 100% berwujud stok produk.</p></div></div>
-            <div class="step-card"><span class="step-num">4</span><div><strong style="font-size:13px">Aktivasi Portal</strong><p style="margin:2px 0 0;font-size:11.5px;color:var(--muted)">Akses penuh katalog diskon tier, SR12 University &amp; Marketing Kit.</p></div></div>
+            <div class="step-card"><span class="step-num">1</span><div><strong style="font-size:13px">${en ? "Join Intro" : "Ikuti Pengenalan"}</strong><p style="margin:2px 0 0;font-size:11.5px;color:var(--muted)">${en ? "Watch 3 BOS SR12 videos & real non-pyramid business model." : "Tonton 3 video BOS SR12 & pahami model bisnis riil tanpa piramida."}</p></div></div>
+            <div class="step-card"><span class="step-num">2</span><div><strong style="font-size:13px">${en ? "Admin Consult" : "Konsultasi Admin"}</strong><p style="margin:2px 0 0;font-size:11.5px;color:var(--muted)">${en ? "Discuss capital readiness & monthly targets via WhatsApp." : "Diskusi kesiapan modal & target bersama Admin via WhatsApp."}</p></div></div>
+            <div class="step-card"><span class="step-num">3</span><div><strong style="font-size:13px">${en ? "Partnership Akad" : "Akad Kemitraan"}</strong><p style="margin:2px 0 0;font-size:11.5px;color:var(--muted)">${en ? "Select official tier (Marketer–Agen); 100% capital in real stock." : "Pilih level resmi (Marketer–Agen); modal 100% berwujud stok produk."}</p></div></div>
+            <div class="step-card"><span class="step-num">4</span><div><strong style="font-size:13px">${en ? "Portal Activation" : "Aktivasi Portal"}</strong><p style="margin:2px 0 0;font-size:11.5px;color:var(--muted)">${en ? "Unlock tier discount catalog, SR12 University & Marketing Kit." : "Akses penuh katalog diskon tier, SR12 University & Marketing Kit."}</p></div></div>
           </div>
 
           <div class="card">
@@ -1344,52 +1822,54 @@
             </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Level</th><th>Diskon</th><th>Modal Awal (Akad)</th><th>Minimal RO</th><th>Target Omzet / Bln</th><th>Aktivasi</th></tr></thead>
+                <thead><tr><th>Level</th><th>${en ? "Discount" : "Diskon"}</th><th>${en ? "Initial Capital" : "Modal Awal (Akad)"}</th><th>${en ? "Min RO (Net)" : "Minimal RO"}</th><th>${en ? "Monthly Target" : "Target Omzet / Bln"}</th><th>${en ? "Activation" : "Aktivasi"}</th></tr></thead>
                 <tbody>
                   ${TIERS.map((t) => `<tr class="${t.selectable ? "" : "is-muted"}">
                     <td><strong>${t.name}</strong></td>
                     <td class="num"><span class="chip chip-teal">${t.disc}%</span></td>
-                    <td class="num">${t.modalLabel}</td>
-                    <td class="num">${t.roLabel}</td>
+                    <td class="num">${en ? t.modalLabelEn : t.modalLabel}</td>
+                    <td class="num">${en ? t.roLabelEn : t.roLabel}</td>
                     <td class="num">${rp(t.target)}</td>
-                    <td>${t.selectable ? "Dapat dipilih saat akad" : "Jalur prestasi omzet"}</td>
+                    <td>${t.selectable ? (en ? "Selectable at akad" : "Dapat dipilih saat akad") : (en ? "Achievement-only (non-selectable)" : "Jalur prestasi (non-selectable)")}</td>
                   </tr>`).join("")}
                 </tbody>
               </table>
             </div>
-          </div>`;
+          </div>
+          ${renderDualAuthAndStatusCard(en)}`;
 
         qs("#btn-wa-consult").addEventListener("click", () => {
           openModal(
-            "Draf Konsultasi WhatsApp Admin",
-            "Pada platform produksi, tombol ini membuka WhatsApp Admin Fitri dengan pesan terstruktur.",
+            en ? "Admin WhatsApp Consultation Draft" : "Draf Konsultasi WhatsApp Admin",
+            en ? "In production, this opens Admin WhatsApp with a structured message." : "Pada platform produksi, tombol ini membuka WhatsApp Admin dengan pesan terstruktur.",
             "Assalamualaikum Admin Kampus Digital,\nSaya sudah mempelajari pengenalan BOS SR12 KHALIFA di portal dan ingin konsultasi akad kemitraan.\n\nNama: Calon Mitra\nKota: Cirebon\nSkema diminati: Reseller (20%)"
           );
         });
-        qs("#btn-switch-active").addEventListener("click", () => setMode("active"));
-        qs("#btn-play-intro").addEventListener("click", () => showToast("Pemutar video BOS SR12 siap — lihat 3 modul pengenalan di SR12 University."));
+        qs("#btn-switch-active").addEventListener("click", () => {
+          state.accountStatus = "active";
+          setMode("active");
+        });
+        qs("#btn-play-intro").addEventListener("click", () => showToast(en ? "BOS SR12 video player ready — see 3 intro modules in SR12 University." : "Pemutar video BOS SR12 siap — lihat 3 modul pengenalan di SR12 University."));
         qsa("[data-goto-view]", el).forEach((b) => b.addEventListener("click", () => setView(b.dataset.gotoView)));
+        bindDualAuthAndStatusEvents(el, en);
         return;
       }
 
       const tier = getTier();
       const doneLessons = LMS_LESSONS.filter((l) => l.done).length;
-      const cartSubtotal = Object.entries(state.cart).reduce((sum, [id, q]) => {
-        const p = PRODUCTS.find((x) => x.id === id);
-        return sum + (p ? p.price * q : 0);
-      }, 0);
-      const cartMargin = Math.round(cartSubtotal * (tier.disc / 100));
+      const pricing = evaluatePricing(state.cart, state.tierId);
+      const cartMargin = pricing.saved;
 
-      el.innerHTML = `
+      el.innerHTML = suspendedBanner + `
         <div class="page-head">
           <div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px">
-              <span class="chip chip-teal">${tier.name} · Diskon ${tier.disc}%</span>
-              <span class="chip chip-navy num">Kode KD-0218</span>
+              <span class="chip chip-teal">${tier.name} · ${en ? "Discount" : "Diskon"} ${tier.disc}%</span>
+              <span class="chip chip-navy num">${en ? "Code" : "Kode"} KD-0218</span>
               <span class="chip chip-gold">Wilayah 3 Cirebon</span>
             </div>
             <h1>${en ? "Welcome back, Siti Nurhaliza" : "Selamat datang kembali, Siti Nurhaliza"}</h1>
-            <p class="page-sub">${en ? "Dual-mode partner workspace: wholesale tier ordering, SR12 University LMS, referral network, and transparent margin tracking." : "Ringkasan operasional mitra aktif: order diskon kemitraan otomatis, progres SR12 University, dan catatan jaringan resmi."}</p>
+            <p class="page-sub">${en ? "Dual-mode partner workspace: wholesale step-down ordering, SR12 University LMS, referral network, and transparent margin tracking." : "Ringkasan operasional mitra aktif: order step-down otomatis, progres SR12 University, dan catatan jaringan non-MLM."}</p>
           </div>
           <div class="head-actions">
             <button type="button" class="btn btn-gold" data-goto-view="katalog">${en ? "Create Order" : "Buat Order Baru"}</button>
@@ -1400,24 +1880,24 @@
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-top"><span>Level &amp; Diskon</span><span class="chip chip-teal" style="padding:1px 7px">${tier.disc}%</span></div>
+            <div class="kpi-top"><span>${en ? "Tier & Discount" : "Level & Diskon"}</span><span class="chip chip-teal" style="padding:1px 7px">${tier.disc}%</span></div>
             <div class="kpi-val">${tier.name}</div>
-            <div class="kpi-note num">Min RO: ${tier.roLabel}</div>
+            <div class="kpi-note num">Min RO: ${en ? tier.roLabelEn : tier.roLabel}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-top"><span>Pesanan Berjalan</span></div>
-            <div class="kpi-val num">2 Pesanan</div>
-            <div class="kpi-note">ORD-1042 Dikonfirmasi · ORD-1039 Dikirim</div>
+            <div class="kpi-top"><span>${en ? "Active Orders (WIB)" : "Pesanan Berjalan (WIB)"}</span></div>
+            <div class="kpi-val num">${ORDERS.filter((o) => o.statusKey !== "done" && o.statusKey !== "cancelled").length} ${en ? "Orders" : "Pesanan"}</div>
+            <div class="kpi-note">ORD-20261130-0042 · Confirmed</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-top"><span>SR12 University</span></div>
-            <div class="kpi-val num">${doneLessons} / ${LMS_LESSONS.length} Modul</div>
-            <div class="kpi-note">${Math.round((doneLessons / LMS_LESSONS.length) * 100)}% kurikulum inti selesai</div>
+            <div class="kpi-val num">${doneLessons} / ${LMS_LESSONS.length} ${en ? "Modules" : "Modul"}</div>
+            <div class="kpi-note">${Math.round((doneLessons / LMS_LESSONS.length) * 100)}% ${en ? "core curriculum done" : "kurikulum inti selesai"}</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span>Jaringan Langsung</span></div>
-            <div class="kpi-val num">3 Mitra</div>
-            <div class="kpi-note">Upline: Pendamping Fitri (KD-0042)</div>
+          <div class="kpi-card" style="cursor:pointer" data-goto-view="perkembangan">
+            <div class="kpi-top"><span>${en ? "Direct Network" : "Jaringan Langsung"}</span><span class="chip chip-navy" style="padding:1px 7px">Non-MLM</span></div>
+            <div class="kpi-val num">${DIRECT_NETWORK.length} ${en ? "Partners" : "Mitra"}</div>
+            <div class="kpi-note">${en ? "Upline: Pendamping Fitri (KD-0042)" : "Upline: Pendamping Fitri (KD-0042)"}</div>
           </div>
         </div>
 
@@ -1425,15 +1905,18 @@
           <div class="card">
             <div class="card-head">
               <h2>${en ? "Recent Orders & Margin Transparency" : "Riwayat Pesanan & Transparansi Laba"}</h2>
-              <button type="button" class="btn btn-quiet btn-sm" data-goto-view="katalog">Order Katalog →</button>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn btn-quiet btn-sm" data-goto-view="perkembangan">${en ? "Margin Sim →" : "Simulasi Laba →"}</button>
+                <button type="button" class="btn btn-quiet btn-sm" data-goto-view="katalog">${en ? "Catalog →" : "Order Katalog →"}</button>
+              </div>
             </div>
             <div>
-              ${ORDERS.map((o) => `
+              ${ORDERS.slice(0, 3).map((o) => `
                 <div class="row-item">
                   <div>
-                    <div style="display:flex;align-items:center;gap:8px">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                       <strong class="num">${o.code}</strong>
-                      <span class="chip ${o.chip}">${o.status}</span>
+                      <span class="chip ${o.statusKey === "done" ? "chip-navy" : "chip-teal"}">${o.statusKey}</span>
                     </div>
                     <div style="font-size:12px;color:var(--muted);margin-top:2px">${o.date} · ${o.items}</div>
                   </div>
@@ -1443,14 +1926,14 @@
             </div>
             <div class="card-soft margin-split">
               <div>
-                <span style="font-size:11.5px;color:var(--subtle);font-weight:600">Potensi Margin Keranjang Aktif</span>
+                <span style="font-size:11.5px;color:var(--subtle);font-weight:600">${en ? "Active Cart Potential Margin" : "Potensi Margin Keranjang Aktif"}</span>
                 <div class="font-display num" style="font-size:1.12rem;font-weight:800;color:var(--teal-hover);margin-top:2px">${rp(cartMargin)}</div>
-                <span style="font-size:11.5px;color:var(--muted)">Selisih harga eceran vs diskon ${tier.disc}%</span>
+                <span style="font-size:11.5px;color:var(--muted)">${en ? `Retail vs ${pricing.effectiveTier.name} (${pricing.effectiveTier.disc}%)` : `Selisih eceran vs ${pricing.effectiveTier.name} (${pricing.effectiveTier.disc}%)`}</span>
               </div>
               <div>
-                <span style="font-size:11.5px;color:var(--subtle);font-weight:600">Laba Kotor Aktual</span>
-                <div class="font-display" style="font-size:1.02rem;font-weight:700;color:var(--subtle);margin-top:2px">Belum dicatat</div>
-                <span style="font-size:11.5px;color:var(--muted)">Nilai order bukan laba; menunggu catatan penjualan aktual</span>
+                <span style="font-size:11.5px;color:var(--subtle);font-weight:600">${en ? "Actual Gross Profit" : "Laba Kotor Aktual"}</span>
+                <div class="font-display" style="font-size:1.02rem;font-weight:700;color:var(--subtle);margin-top:2px">${en ? "Not available (Belum tersedia)" : "Belum tersedia"}</div>
+                <span style="font-size:11.5px;color:var(--muted)">${en ? "Order value ≠ profit; resale price not tracked" : "Nilai order bukan laba; harga jual ulang belum dicatat"}</span>
               </div>
             </div>
           </div>
@@ -1458,17 +1941,17 @@
           <div style="display:flex;flex-direction:column;gap:14px">
             <div class="card">
               <div class="card-head">
-                <h2>${en ? "Partnership Tier Matrix" : "Skema Kemitraan Resmi (Jan 2026)"}</h2>
-                <span class="chip chip-teal">Aktif: ${tier.name}</span>
+                <h2>${en ? "Partnership Tier Matrix (Jan 2026)" : "Skema Kemitraan Resmi (Jan 2026)"}</h2>
+                <span class="chip chip-teal">${en ? "Active" : "Aktif"}: ${tier.name}</span>
               </div>
               <div class="table-wrap">
                 <table>
-                  <thead><tr><th>Level</th><th>Diskon</th><th>Minimal RO</th></tr></thead>
+                  <thead><tr><th>Level</th><th>${en ? "Disc" : "Diskon"}</th><th>Minimal RO</th></tr></thead>
                   <tbody>
                     ${TIERS.map((t) => `<tr class="${t.id === state.tierId ? "is-highlight" : ""}">
                       <td><strong>${t.name}</strong>${t.id === state.tierId ? " ✓" : ""}</td>
                       <td class="num"><span class="chip chip-teal">${t.disc}%</span></td>
-                      <td class="num">${t.minRoNet === 0 ? "Tanpa minimal" : rp(t.minRoNet)}</td>
+                      <td class="num">${en ? t.roLabelEn : t.roLabel}</td>
                     </tr>`).join("")}
                   </tbody>
                 </table>
@@ -1476,146 +1959,253 @@
             </div>
 
             <div class="card" style="background:var(--navy);color:#F8FAFC;border-color:var(--navy-line)">
-              <span class="chip chip-gold" style="background:rgba(212,162,74,0.2);color:#FCD34D;border-color:rgba(212,162,74,0.38)">Lanjutkan Belajar · SR12 University</span>
+              <span class="chip chip-gold" style="background:rgba(212,162,74,0.2);color:#FCD34D;border-color:rgba(212,162,74,0.38)">${en ? "Continue Learning · SR12 University" : "Lanjutkan Belajar · SR12 University"}</span>
               <h3 style="margin-top:9px;font-size:1.04rem;color:#FFFFFF">17 Teknik Closing Praktis &amp; Penanganan Keberatan</h3>
-              <p style="margin:5px 0 11px;font-size:12px;color:#CBD5E1">Rekaman Zoom · 42 menit · Akses materi sama untuk seluruh level mitra aktif.</p>
-              <button type="button" class="btn btn-gold btn-sm" data-goto-view="lms">Buka Materi LMS →</button>
+              <p style="margin:5px 0 11px;font-size:12px;color:#CBD5E1">${en ? "Zoom Recording (Passcode included) · 42 mins · Identical LMS access for all active tiers." : "Rekaman Zoom (+ Passcode) · 42 menit · Akses materi sama untuk seluruh level mitra aktif."}</p>
+              <button type="button" class="btn btn-gold btn-sm" data-goto-view="lms">${en ? "Open LMS →" : "Buka Materi LMS →"}</button>
             </div>
           </div>
-        </div>`;
+        </div>
+        ${renderDualAuthAndStatusCard(en)}`;
 
       qsa("[data-goto-view]", el).forEach((b) => b.addEventListener("click", () => setView(b.dataset.gotoView)));
-      qs("#btn-view-prospect").addEventListener("click", () => setMode("prospect"));
+      qs("#btn-view-prospect").addEventListener("click", () => {
+        state.accountStatus = "pending_akad";
+        setMode("prospect");
+      });
       qs("#btn-wa-order").addEventListener("click", () => {
         openModal(
-          "Konsultasi WhatsApp Admin",
-          "Terhubung dengan nomor CS resmi Kampus Digital.",
-          "Halo Admin, saya Siti Nurhaliza (Kode KD-0218 · Reseller). Mohon info estimasi pengiriman untuk pesanan ORD-1042."
+          en ? "Admin WhatsApp Consultation" : "Konsultasi WhatsApp Admin",
+          en ? "Connected to official Kampus Digital CS number." : "Terhubung dengan nomor CS resmi Kampus Digital.",
+          "Halo Admin, saya Siti Nurhaliza (Kode KD-0218 · Reseller). Mohon info estimasi pengiriman untuk pesanan ORD-20261130-0042."
         );
       });
+      bindDualAuthAndStatusEvents(el, en);
     }
 
     function renderKatalog() {
       const el = qs("#view-katalog");
+      const en = state.lang === "en";
+      const isProspect = state.mode === "prospect" || state.accountStatus === "pending_akad";
+      const suspendedBanner = renderSuspendedNotice(en);
+
+      if (isProspect) {
+        const cats = ["Semua", "Nutrisi", "Personal Care", "Herbal", "Skincare"];
+        const filtered = state.catFilter === "Semua" ? PRODUCTS : PRODUCTS.filter((p) => p.cat === state.catFilter);
+        el.innerHTML = suspendedBanner + `
+          <div class="page-head">
+            <div>
+              <h1>${en ? "Product Catalog (View-Only Mode)" : "Katalog Produk (Mode Lihat-Saja Pra-Akad)"}</h1>
+              <p class="page-sub">${en ? "Account status pending_akad can browse 151+ BPOM & Halal products at retail price. Tier discounts & cart activate after akad." : "Status pending_akad dapat melihat produk BPOM & Halal pada harga eceran. Diskon tier & keranjang aktif setelah akad."}</p>
+            </div>
+            <button type="button" class="btn btn-gold" id="btn-activate-for-cart">${en ? "Switch to Active Partner Mode →" : "Simulasi Akun Mitra Aktif →"}</button>
+          </div>
+          <div class="alert-banner is-warn">
+            <span><strong>${en ? "pending_akad Gate:" : "Batasan pending_akad:"}</strong> ${en ? "Wholesale pricing, step-down RO cart, and checkout are unlocked after Admin activates your partnership tier." : "Harga grosir, keranjang step-down RO, dan checkout terbuka setelah Admin mengaktifkan level akad Anda."}</span>
+          </div>
+          <div class="toolbar">
+            <div class="pill-tabs">
+              ${cats.map((c) => `<button type="button" class="pill-tab ${state.catFilter === c ? "is-active" : ""}" data-cat="${c}">${c}</button>`).join("")}
+            </div>
+          </div>
+          <div class="product-grid">
+            ${filtered.map((p) => `
+              <article class="product-card">
+                <div>
+                  <div class="product-art">${renderProductSvg(p.color)}</div>
+                  <div style="margin-top:8px">
+                    <span class="product-sku">${p.sku} · ${p.tag}</span>
+                    <h3 class="product-title">${p.name}</h3>
+                    <p style="margin:0 0 8px;font-size:11.5px;color:var(--muted)">${en ? p.descEn : p.desc}</p>
+                  </div>
+                </div>
+                <div class="price-row">
+                  <span class="price-net num">${rp(p.price)}</span>
+                  <span class="chip chip-navy" style="padding:1px 7px">${en ? "Retail Only" : "Harga Eceran"}</span>
+                </div>
+              </article>
+            `).join("")}
+          </div>`;
+        qs("#btn-activate-for-cart").addEventListener("click", () => {
+          state.accountStatus = "active";
+          setMode("active");
+        });
+        qsa("[data-cat]", el).forEach((b) => b.addEventListener("click", () => {
+          state.catFilter = b.dataset.cat;
+          renderKatalog();
+        }));
+        return;
+      }
+
       const tier = getTier();
+      const pricing = evaluatePricing(state.cart, state.tierId);
+      const eff = pricing.effectiveTier;
       const cats = ["Semua", "Nutrisi", "Personal Care", "Herbal", "Skincare"];
       const filtered = state.catFilter === "Semua" ? PRODUCTS : PRODUCTS.filter((p) => p.cat === state.catFilter);
 
-      const cartRows = Object.entries(state.cart)
-        .filter(([, q]) => q > 0)
-        .map(([id, q]) => {
-          const p = PRODUCTS.find((x) => x.id === id);
-          const unitNet = Math.round(p.price * (1 - tier.disc / 100));
-          return { p, q, unitNet, retailLine: p.price * q, netLine: unitNet * q };
-        });
-
-      const retailSum = cartRows.reduce((a, r) => a + r.retailLine, 0);
-      const netSum = cartRows.reduce((a, r) => a + r.netLine, 0);
-      const saved = retailSum - netSum;
-      const meetsRo = tier.minRoNet === 0 || netSum >= tier.minRoNet;
-      const effectiveNet = meetsRo ? netSum : retailSum;
-
-      el.innerHTML = `
+      el.innerHTML = suspendedBanner + `
         <div class="page-head">
           <div>
-            <h1>Katalog Produk &amp; Diskon Tier Otomatis</h1>
-            <p class="page-sub">Harga otomatis menyesuaikan level kemitraan aktif beserta verifikasi ambang Minimal Repeat Order (RO) saat checkout.</p>
+            <h1>${en ? "Wholesale Catalog, Step-Down RO & Orders" : "Katalog Grosir, Step-Down RO & Pelacakan Order"}</h1>
+            <p class="page-sub">${en ? "DB-authoritative evaluatePricing engine steps down tier-by-tier until net subtotal meets Min RO (down to Marketer 15%, Min RO Rp0)." : "Mesin evaluatePricing mengevaluasi minimal Repeat Order (RO) dan menurunkan level bertahap otomatis hingga memenuhi ambang (sampai Marketer 15%, Min RO Rp0)."}</p>
           </div>
           <div class="head-actions">
-            <label for="sim-tier-select" style="font-size:12.5px;font-weight:600;color:var(--muted)">Simulasi Level:</label>
+            <label for="sim-tier-select" style="font-size:12.5px;font-weight:600;color:var(--muted)">${en ? "Account Tier:" : "Level Akun:"}</label>
             <select id="sim-tier-select" style="padding:7px 12px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface);font-weight:600;color:var(--navy)">
-              ${TIERS.filter((t) => t.selectable).map((t) => `<option value="${t.id}" ${t.id === state.tierId ? "selected" : ""}>${t.name} — Diskon ${t.disc}%</option>`).join("")}
+              ${TIERS.map((t) => `<option value="${t.id}" ${t.id === state.tierId ? "selected" : ""}>${t.name} (${t.disc}% · Min RO ${en ? t.roLabelEn : t.roLabel})${t.selectable ? "" : " [Prestasi]"}</option>`).join("")}
             </select>
           </div>
         </div>
 
-        <div class="toolbar">
-          <div class="pill-tabs">
-            ${cats.map((c) => `<button type="button" class="pill-tab ${state.catFilter === c ? "is-active" : ""}" data-cat="${c}">${c}</button>`).join("")}
-          </div>
-          <span class="chip chip-teal">Aktif: ${tier.name} (-${tier.disc}%) · Min RO: ${tier.minRoNet === 0 ? "Tanpa minimal" : rp(tier.minRoNet)}</span>
+        <div class="subtabs">
+          <button type="button" class="subtab-btn ${state.katalogTab === "catalog" ? "is-active" : ""}" data-ktab="catalog">${en ? "Catalog & Step-Down RO Cart" : "Katalog & Keranjang Step-Down RO"}</button>
+          <button type="button" class="subtab-btn ${state.katalogTab === "orders" ? "is-active" : ""}" data-ktab="orders">${en ? `Order Stepper (${ORDERS.length})` : `Pelacakan Order ORD-YYYYMMDD-XXXX (${ORDERS.length})`}</button>
         </div>
 
-        <div class="grid-catalog">
-          <div class="product-grid">
-            ${filtered.map((p) => {
-              const net = Math.round(p.price * (1 - tier.disc / 100));
-              const qty = state.cart[p.id] || 0;
-              return `
-                <article class="product-card">
-                  <div>
-                    <div class="product-art">
-                      ${renderProductSvg(p.color)}
-                      <span class="product-disc-tag num">-${tier.disc}%</span>
-                    </div>
-                    <div style="margin-top:8px">
-                      <span class="product-sku">${p.sku} · ${p.tag}</span>
-                      <h3 class="product-title">${p.name}</h3>
-                      <p style="margin:0 0 8px;font-size:11.5px;color:var(--muted);line-height:1.4">${p.desc}</p>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="price-row" style="margin-bottom:8px">
-                      <span class="price-net num">${rp(net)}</span>
-                      <span class="price-retail num">${rp(p.price)}</span>
-                    </div>
-                    ${qty > 0 ? `
-                      <div class="qty-stepper">
-                        <button type="button" class="qty-btn" data-qty-id="${p.id}" data-delta="-1" aria-label="Kurangi">−</button>
-                        <strong class="num">${qty} pcs</strong>
-                        <button type="button" class="qty-btn" data-qty-id="${p.id}" data-delta="1" aria-label="Tambah">+</button>
-                      </div>
-                    ` : `
-                      <button type="button" class="btn btn-gold btn-sm" style="width:100%" data-add-id="${p.id}">+ Tambah ke Keranjang</button>
-                    `}
-                  </div>
-                </article>`;
-            }).join("")}
+        ${state.katalogTab === "catalog" ? `
+          <div class="toolbar">
+            <div class="pill-tabs">
+              ${cats.map((c) => `<button type="button" class="pill-tab ${state.catFilter === c ? "is-active" : ""}" data-cat="${c}">${c}</button>`).join("")}
+            </div>
+            <span class="chip ${pricing.steppedDown ? "chip-gold" : "chip-teal"}">
+              ${en ? "Account" : "Akun"}: ${tier.name} (${tier.disc}%) → ${en ? "Applied" : "Terpakai"}: ${eff.name} (${eff.disc}%)
+            </span>
           </div>
 
-          <aside class="cart-panel">
-            <div class="card-head">
-              <h2>Ringkasan Keranjang</h2>
-              <span class="chip chip-navy num">${cartRows.reduce((a, r) => a + r.q, 0)} item</span>
-            </div>
-            ${cartRows.length ? `
-              <div>
-                ${cartRows.map((r) => `
-                  <div class="cart-line">
-                    <div style="min-width:0">
-                      <strong style="display:block;font-size:12.5px">${r.p.name}</strong>
-                      <span class="num" style="font-size:11px;color:var(--subtle)">${r.q} × ${rp(r.unitNet)}</span>
+          <div class="grid-catalog">
+            <div class="product-grid">
+              ${filtered.map((p) => {
+                const net = Math.round((p.price * (100 - eff.disc)) / 100);
+                const qty = state.cart[p.id] || 0;
+                return `
+                  <article class="product-card">
+                    <div>
+                      <div class="product-art">
+                        ${renderProductSvg(p.color)}
+                        <span class="product-disc-tag num">-${eff.disc}%</span>
+                      </div>
+                      <div style="margin-top:8px">
+                        <span class="product-sku">${p.sku} · ${p.tag}</span>
+                        <h3 class="product-title">${p.name}</h3>
+                        <p style="margin:0 0 8px;font-size:11.5px;color:var(--muted);line-height:1.4">${en ? p.descEn : p.desc}</p>
+                      </div>
                     </div>
-                    <strong class="num">${rp(r.netLine)}</strong>
-                  </div>
-                `).join("")}
+                    <div>
+                      <div class="price-row" style="margin-bottom:8px">
+                        <span class="price-net num">${rp(net)}</span>
+                        <span class="price-retail num">${rp(p.price)}</span>
+                      </div>
+                      ${qty > 0 ? `
+                        <div class="qty-stepper">
+                          <button type="button" class="qty-btn" data-qty-id="${p.id}" data-delta="-1" aria-label="Kurangi">−</button>
+                          <strong class="num">${qty} pcs</strong>
+                          <button type="button" class="qty-btn" data-qty-id="${p.id}" data-delta="1" aria-label="Tambah">+</button>
+                        </div>
+                      ` : `
+                        <button type="button" class="btn btn-gold btn-sm" style="width:100%" data-add-id="${p.id}">${en ? "+ Add to Cart" : "+ Tambah ke Keranjang"}</button>
+                      `}
+                    </div>
+                  </article>`;
+              }).join("")}
+            </div>
+
+            <aside class="cart-panel">
+              <div class="card-head">
+                <h2>${en ? "Cart & Step-Down Engine" : "Keranjang & Step-Down RO"}</h2>
+                <span class="chip chip-navy num">${pricing.rows.reduce((a, r) => a + r.q, 0)} item</span>
               </div>
-              <div class="ro-banner ${meetsRo ? "ok" : "warn"}">
-                ${meetsRo
-                  ? `<strong>Minimal RO Terpenuhi:</strong> Belanja memenuhi ambang ${tier.name} (${tier.minRoNet === 0 ? "Tanpa minimal" : rp(tier.minRoNet)}). Diskon ${tier.disc}% diterapkan penuh.`
-                  : `<strong>Di Bawah Minimal RO (${rp(tier.minRoNet)}):</strong> Sesuai aturan sistem bisnis, diskon level ditangguhkan otomatis ke harga eceran hingga minimal RO terpenuhi.`}
-              </div>
-              <div style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;padding-top:4px">
-                <div style="display:flex;justify-content:space-between;color:var(--muted)"><span>Subtotal Harga Eceran</span><span class="num">${rp(retailSum)}</span></div>
-                <div style="display:flex;justify-content:space-between;color:var(--teal-hover);font-weight:600"><span>Hemat Diskon ${tier.name} (${meetsRo ? tier.disc : 0}%)</span><span class="num">−${rp(meetsRo ? saved : 0)}</span></div>
-                <div style="display:flex;justify-content:space-between;font-size:15.5px;font-weight:800;color:var(--navy);border-top:1px solid var(--border);padding-top:8px;margin-top:4px">
-                  <span>Total Bayar Mitra</span>
-                  <span class="num">${rp(effectiveNet)}</span>
+              ${pricing.rows.length ? `
+                <div>
+                  ${pricing.rows.map((r) => `
+                    <div class="cart-line">
+                      <div style="min-width:0">
+                        <strong style="display:block;font-size:12.5px">${r.p.name}</strong>
+                        <span class="num" style="font-size:11px;color:var(--subtle)">${r.q} × ${rp(r.unitNet)}</span>
+                      </div>
+                      <strong class="num">${rp(r.netLine)}</strong>
+                    </div>
+                  `).join("")}
                 </div>
-              </div>
-              <button type="button" class="btn btn-teal" style="width:100%;margin-top:12px" id="btn-checkout-wa">Ajukan Order via WhatsApp Admin</button>
-            ` : `
-              <p style="font-size:13px;color:var(--muted);margin:12px 0">Keranjang masih kosong. Tambahkan produk di sebelah kiri untuk simulasi perhitungan diskon otomatis.</p>
-            `}
-          </aside>
-        </div>`;
+                <div class="ro-banner ${pricing.steppedDown ? "warn" : "ok"}">
+                  ${pricing.steppedDown
+                    ? `<strong>Step-Down ${tier.name} (${tier.disc}%) → ${eff.name} (${eff.disc}%):</strong> ${en ? `Net cart subtotal is below ${tier.name} Min RO (${rp(tier.minRoNet)}), so evaluatePricing stepped down sequentially to ${eff.name} (Min RO ${rp(eff.minRoNet)}).` : `Subtotal net di bawah Min RO ${tier.name} (${rp(tier.minRoNet)}), sehingga evaluatePricing turun bertahap ke ${eff.name} (Min RO ${rp(eff.minRoNet)}).`}`
+                    : `<strong>${en ? "Min RO Met:" : "Minimal RO Terpenuhi:"}</strong> ${en ? `Qualifies for ${eff.name} (${eff.disc}%) discount (Min RO ${eff.minRoNet === 0 ? "None" : rp(eff.minRoNet)}).` : `Memenuhi ambang ${eff.name} (${eff.minRoNet === 0 ? "Tanpa minimal" : rp(eff.minRoNet)}). Diskon ${eff.disc}% penuh diterapkan.`}`}
+                </div>
+                <div style="font-size:11px;color:var(--muted);margin-bottom:8px;padding:7px 9px;background:var(--paper);border-radius:8px;border:1px solid var(--border)">
+                  <strong>evaluatePricing() trace:</strong><br>
+                  ${pricing.trace.map((step) => `${step.tier.name} (${step.tier.disc}%): ${rp(step.netCandidate)} ${step.passed ? "✓ ≥" : "✗ <"} ${rp(step.tier.minRoNet)}`).join(" → ")}
+                </div>
+                <div style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;padding-top:4px">
+                  <div style="display:flex;justify-content:space-between;color:var(--muted)"><span>${en ? "Retail Subtotal" : "Subtotal Harga Eceran"}</span><span class="num">${rp(pricing.retailSum)}</span></div>
+                  <div style="display:flex;justify-content:space-between;color:var(--teal-hover);font-weight:600"><span>${en ? `Applied Discount (${eff.name} ${eff.disc}%)` : `Hemat Diskon (${eff.name} ${eff.disc}%)`}</span><span class="num">−${rp(pricing.saved)}</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:15.5px;font-weight:800;color:var(--navy);border-top:1px solid var(--border);padding-top:8px;margin-top:4px">
+                    <span>${en ? "Net Payable" : "Total Bayar Mitra"}</span>
+                    <span class="num">${rp(pricing.netSum)}</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-teal" style="width:100%;margin-top:12px" id="btn-checkout-wa">${en ? "Idempotent Checkout via WA" : "Checkout Idempoten & Kirim WA"}</button>
+              ` : `
+                <p style="font-size:13px;color:var(--muted);margin:12px 0">${en ? "Cart is empty. Add products on the left to test step-down RO pricing." : "Keranjang masih kosong. Tambahkan produk untuk simulasi step-down RO."}</p>
+              `}
+            </aside>
+          </div>
+        ` : `
+          <div class="alert-banner is-teal">
+            <div>
+              <strong>${en ? "Idempotent Checkout & Manual Settlement:" : "Checkout Idempoten & Penyelesaian Manual:"}</strong>
+              ${en ? "Uses PostgreSQL FOR UPDATE cart lock + monotonic order_code_seq (ORD-YYYYMMDD-XXXX). No payment gateway or courier API — settles via WA & Admin/CS/Telegram." : "Menggunakan kunci keranjang FOR UPDATE + sequence monotonik ORD-YYYYMMDD-XXXX. Tanpa payment gateway/kurir otomatis — konfirmasi via WA & Admin/CS/Telegram."}
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            ${ORDERS.map((o) => {
+              const currIdx = ORDER_STATUS_STEPS.findIndex((s) => s.key === o.statusKey);
+              return `
+                <div class="card">
+                  <div class="card-head">
+                    <div>
+                      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+                        <strong class="num" style="font-size:1.05rem">${o.code}</strong>
+                        <span class="chip ${o.statusKey === "done" ? "chip-navy" : o.statusKey === "cancelled" ? "chip-rose" : "chip-teal"}">${o.statusKey}</span>
+                        <span class="chip chip-gold">${o.tierApplied}</span>
+                      </div>
+                      <div style="font-size:12px;color:var(--muted);margin-top:3px">${o.date} · ${o.items}</div>
+                    </div>
+                    <div style="text-align:right">
+                      <div class="num" style="font-size:1.1rem;font-weight:800;color:var(--navy)">${rp(o.net)}</div>
+                      <div style="font-size:11px;color:var(--teal-hover)">${en ? "Potential margin snapshot:" : "Snapshot potensi margin:"} ${rp(o.potentialProfit)}</div>
+                    </div>
+                  </div>
+                  <div class="order-stepper">
+                    ${ORDER_STATUS_STEPS.map((st, idx) => {
+                      let cls = "";
+                      if (o.statusKey === "cancelled") cls = idx === 0 ? "is-cancelled" : "";
+                      else if (idx < currIdx) cls = "is-done";
+                      else if (idx === currIdx) cls = "is-current";
+                      return `<div class="order-step-node ${cls}">${idx + 1}. ${en ? st.en : st.id}</div>`;
+                    }).join("")}
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;font-size:11.5px;color:var(--muted)">
+                    <span><strong>Snapshot:</strong> ${o.attribution} · <strong>Audit:</strong> ${o.history.join(" → ")}</span>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                      <button type="button" class="btn btn-quiet btn-sm" data-wa-order="${o.code}">${en ? "Prefilled wa.me" : "Draf wa.me"}</button>
+                      ${currIdx >= 0 && currIdx < ORDER_STATUS_STEPS.length - 1 ? `<button type="button" class="btn btn-teal btn-sm" data-advance-order="${o.code}">${en ? "Advance Status →" : "Naikkan Status →"}</button>` : ""}
+                    </div>
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+        `}`;
 
       qs("#sim-tier-select").addEventListener("change", (e) => {
         state.tierId = e.target.value;
         renderSidebar();
         renderKatalog();
-        showToast("Tier simulasi diubah ke " + getTier().name + " (" + getTier().disc + "%).");
+        showToast((en ? "Simulated tier changed to " : "Tier simulasi diubah ke ") + getTier().name + " (" + getTier().disc + "%).");
       });
+      qsa("[data-ktab]", el).forEach((b) => b.addEventListener("click", () => {
+        state.katalogTab = b.dataset.ktab;
+        renderKatalog();
+      }));
       qsa("[data-cat]", el).forEach((b) => b.addEventListener("click", () => {
         state.catFilter = b.dataset.cat;
         renderKatalog();
@@ -1636,32 +2226,288 @@
       const chk = qs("#btn-checkout-wa");
       if (chk) {
         chk.addEventListener("click", () => {
-          const lines = cartRows.map((r) => `- ${r.p.name} (${r.q}x) = ${rp(r.netLine)}`).join("\n");
+          const nextNum = 44 + ORDERS.length - 4;
+          const newCode = "ORD-20261201-00" + nextNum;
+          const itemsStr = pricing.rows.map((r) => `${r.p.name} × ${r.q}`).join(", ");
+          ORDERS.unshift({
+            code: newCode,
+            date: "01 Des 2026 · Baru saja (WIB)",
+            items: itemsStr,
+            retail: pricing.retailSum,
+            net: pricing.netSum,
+            tierApplied: `${eff.name.toUpperCase()} (${eff.disc}%)`,
+            potentialProfit: pricing.saved,
+            attribution: `${state.attributionMode} · KD-0042`,
+            statusKey: "pending_wa",
+            adminNote: "Order baru dari simulasi checkout idempoten.",
+            history: ["pending_wa (Baru saja WIB)"]
+          });
+          const lines = pricing.rows.map((r) => `- ${r.p.name} (${r.q}x) = ${rp(r.netLine)}`).join("\n");
+          const msgText = `Assalamualaikum Admin SR12 KHALIFA,\nPengajuan Order ${newCode}:\nNama: Siti Nurhaliza (KD-0218)\nTier Terpakai: ${eff.name} (${eff.disc}%)\n\n${lines}\n\nTotal Net Mitra: ${rp(pricing.netSum)}\nAtribusi: ${state.attributionMode} (KD-0042)`;
+          state.katalogTab = "orders";
+          renderSidebar();
+          renderKatalog();
           openModal(
-            "Draf Checkout WhatsApp Otomatis",
-            "Format pesan order yang dikirim ke Admin beserta kode mitra & snapshot atribusi jaringan.",
-            `Assalamualaikum Admin SR12 KHALIFA,\nPengajuan Order Mitra Aktif:\nNama: Siti Nurhaliza (KD-0218 · ${tier.name})\n\n${lines}\n\nTotal Net Mitra: ${rp(effectiveNet)}\nStatus RO: ${meetsRo ? "Memenuhi Minimal RO" : "Penyesuaian di bawah Minimal RO"}`
+            en ? `Order ${newCode} Created + wa.me Draft` : `Order ${newCode} Dibuat + Draf wa.me`,
+            en ? "Idempotent snapshot saved to order_status_history and operational_events outbox." : "Snapshot harga & atribusi tersimpan idempoten; siap lanjut ke https://wa.me/62812xxxx?text=...",
+            msgText
           );
+        });
+      }
+      qsa("[data-wa-order]", el).forEach((b) => b.addEventListener("click", () => {
+        const o = ORDERS.find((x) => x.code === b.dataset.waOrder);
+        if (!o) return;
+        openModal(
+          `wa.me Checkout (${o.code})`,
+          en ? "Prefilled WhatsApp summary generated by OrderWaActions." : "Ringkasan pesan WhatsApp otomatis dari OrderWaActions (/pesanan/[code]).",
+          `Assalamualaikum Admin SR12 KHALIFA,\nKonfirmasi Order ${o.code}\nItem: ${o.items}\nTier: ${o.tierApplied}\nTotal Net: ${rp(o.net)}\nStatus: ${o.statusKey}`
+        );
+      }));
+      qsa("[data-advance-order]", el).forEach((b) => b.addEventListener("click", () => {
+        const o = ORDERS.find((x) => x.code === b.dataset.advanceOrder);
+        if (!o) return;
+        const idx = ORDER_STATUS_STEPS.findIndex((s) => s.key === o.statusKey);
+        if (idx >= 0 && idx < ORDER_STATUS_STEPS.length - 1) {
+          const next = ORDER_STATUS_STEPS[idx + 1].key;
+          o.statusKey = next;
+          o.history.push(`${next} (Simulasi)`);
+          renderKatalog();
+          showToast(`${o.code} → ${next}`);
+        }
+      }));
+    }
+
+    function renderPerkembangan() {
+      const el = qs("#view-perkembangan");
+      const en = state.lang === "en";
+      const isProspect = state.mode === "prospect" || state.accountStatus === "pending_akad";
+      const suspendedBanner = renderSuspendedNotice(en);
+
+      if (isProspect) {
+        el.innerHTML = suspendedBanner + `
+          <div class="page-head">
+            <div>
+              <h1>${en ? "Growth & Referral Network (/perkembangan & /jaringan)" : "Perkembangan & Jaringan (/perkembangan & /jaringan)"}</h1>
+              <p class="page-sub">${en ? "Available after official partnership akad (status: active)." : "Tersedia setelah akad kemitraan resmi diaktifkan Admin (status: active)."}</p>
+            </div>
+            <button type="button" class="btn btn-gold" id="btn-unlock-growth">${en ? "Preview Active Partner Mode →" : "Simulasi Akun Mitra Aktif →"}</button>
+          </div>
+          <div class="alert-banner is-warn">
+            <span><strong>pending_akad:</strong> ${en ? "Gross Profit Simulator, WIB monthly summaries, and KD-XXXX referral network unlock once your account becomes active." : "Simulator Margin, rekap WIB bulanan, dan jaringan kode KD-XXXX aktif setelah status berubah menjadi active."}</span>
+          </div>`;
+        qs("#btn-unlock-growth").addEventListener("click", () => {
+          state.accountStatus = "active";
+          setMode("active");
+        });
+        return;
+      }
+
+      const simTier = getTier(state.simTierId);
+      const simSku = PRODUCTS.find((x) => x.id === state.simSkuId) || PRODUCTS[0];
+      const simQty = Math.max(1, Math.min(999, Number(state.simQty) || 1));
+      const unitNet = Math.round((simSku.price * (100 - simTier.disc)) / 100);
+      const retailTotal = simSku.price * simQty;
+      const netTotal = unitNet * simQty;
+      const potMargin = retailTotal - netTotal;
+      const meetsSimRo = simTier.minRoNet === 0 || netTotal >= simTier.minRoNet;
+
+      const paidWib = ORDERS.filter((o) => ["paid", "shipped", "done"].includes(o.statusKey)).reduce((s, o) => s + o.net, 0);
+      const pendingWib = ORDERS.filter((o) => ["pending_wa", "confirmed"].includes(o.statusKey)).reduce((s, o) => s + o.net, 0);
+
+      el.innerHTML = suspendedBanner + `
+        <div class="page-head">
+          <div>
+            <h1>${en ? "Business Growth, Margin Simulator & Network" : "Perkembangan Bisnis, Simulator Margin & Jaringan"}</h1>
+            <p class="page-sub">${en ? "Combines /perkembangan (WIB revenue separation + GrossProfitSimulator) and /jaringan (KD-XXXX HMAC-SHA256 tracking, non-MLM)." : "Gabungan modul /perkembangan (rekap WIB + GrossProfitSimulator) dan /jaringan (atribusi HMAC-SHA256 KD-XXXX, non-MLM syariah)."}</p>
+          </div>
+          <div class="subtabs" style="margin-bottom:0">
+            <button type="button" class="subtab-btn ${state.perkembanganTab === "all" ? "is-active" : ""}" data-ptab="all">${en ? "All" : "Semua"}</button>
+            <button type="button" class="subtab-btn ${state.perkembanganTab === "margin" ? "is-active" : ""}" data-ptab="margin">/perkembangan</button>
+            <button type="button" class="subtab-btn ${state.perkembanganTab === "jaringan" ? "is-active" : ""}" data-ptab="jaringan">/jaringan</button>
+          </div>
+        </div>
+
+        ${state.perkembanganTab !== "jaringan" ? `
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top"><span>${en ? "WIB Paid / Shipped / Done" : "Order Lunas / Dikirim (WIB)"}</span><span class="chip chip-teal" style="padding:1px 7px">Nov 2026</span></div>
+              <div class="kpi-val num">${rp(paidWib)}</div>
+              <div class="kpi-note">${en ? "getMemberPeriodSummary (Asia/Jakarta)" : "Rekap periode Asia/Jakarta (paid/shipped/done)"}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>${en ? "WIB Pending WA / Confirmed" : "Order Pending WA / Confirmed"}</span><span class="chip chip-gold" style="padding:1px 7px">Pending</span></div>
+              <div class="kpi-val num">${rp(pendingWib)}</div>
+              <div class="kpi-note">${en ? "Separated strictly from settled orders" : "Dipisahkan tegas dari omzet lunas"}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>${en ? "Actual Gross Profit" : "Laba Kotor Aktual"}</span></div>
+              <div class="kpi-val" style="color:var(--muted)">${en ? "Belum tersedia" : "Belum tersedia"}</div>
+              <div class="kpi-note">${en ? "Explicit notice: order value ≠ realized profit" : "Nilai order bukan laba; tanpa pencatatan jual ulang"}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>${en ? "Monthly Tier Target" : "Target Omzet Bulanan"}</span></div>
+              <div class="kpi-val num">${rp(getTier().target)}</div>
+              <div class="kpi-note">${en ? "Active tier:" : "Tier aktif:"} ${getTier().name} (${getTier().disc}%)</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-head">
+              <div>
+                <h2>${en ? "Interactive Gross Profit Simulator (/perkembangan)" : "Simulator Margin Kotor Interaktif (/perkembangan)"}</h2>
+                <p style="margin:2px 0 0;font-size:12px;color:var(--muted)">${en ? "Illustrates potential price-difference margin (retail − wholesale tier price) before operational expenses." : "Ilustrasi potensi selisih harga (eceran − harga grosir level) sebelum biaya operasional."}</p>
+              </div>
+              <span class="chip chip-navy">GrossProfitSimulator</span>
+            </div>
+            <div class="form-grid-3" style="margin-bottom:14px">
+              <div>
+                <label class="field-label" for="sim-profit-tier">${en ? "Select Tier" : "Pilih Tier Kemitraan"}</label>
+                <select id="sim-profit-tier" class="field-select">
+                  ${TIERS.map((t) => `<option value="${t.id}" ${t.id === simTier.id ? "selected" : ""}>${t.name} (${t.disc}%)</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="sim-profit-sku">${en ? "Select Product SKU" : "Pilih Produk SKU"}</label>
+                <select id="sim-profit-sku" class="field-select">
+                  ${PRODUCTS.map((p) => `<option value="${p.id}" ${p.id === simSku.id ? "selected" : ""}>${p.name} (${rp(p.price)})</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="sim-profit-qty">${en ? "Quantity (1–999 pcs)" : "Jumlah Qty (1–999 pcs)"}</label>
+                <input id="sim-profit-qty" class="field-input num" type="number" min="1" max="999" value="${simQty}" />
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="card-soft">
+                <div style="font-size:11.5px;color:var(--subtle);font-weight:700">${en ? "Retail Value (100%)" : "Nilai Jual Eceran (100%)"}</div>
+                <div class="kpi-val num">${rp(retailTotal)}</div>
+                <div class="kpi-note num">${simQty} × ${rp(simSku.price)}</div>
+              </div>
+              <div class="card-soft">
+                <div style="font-size:11.5px;color:var(--subtle);font-weight:700">${en ? `Wholesale Net (${simTier.name})` : `Modal Grosir (${simTier.name})`}</div>
+                <div class="kpi-val num">${rp(netTotal)}</div>
+                <div class="kpi-note">${meetsSimRo ? `<span style="color:var(--teal-hover)">✓ ${en ? "Meets Min RO" : "Memenuhi Min RO"} (${rp(simTier.minRoNet)})</span>` : `<span style="color:var(--gold-text)">⚠ ${en ? "Below Min RO" : "Di bawah Min RO"} (${rp(simTier.minRoNet)})</span>`}</div>
+              </div>
+              <div class="card-soft" style="border-color:var(--teal-line);background:var(--teal-soft)">
+                <div style="font-size:11.5px;color:var(--teal-hover);font-weight:700">${en ? "Potential Gross Margin" : "Potensi Margin Kotor"}</div>
+                <div class="kpi-val num" style="color:var(--teal-hover)">${rp(potMargin)}</div>
+                <div class="kpi-note">${simTier.disc}% ${en ? "price spread · Actual: Belum tersedia" : "selisih harga · Aktual: Belum tersedia"}</div>
+              </div>
+            </div>
+          </div>
+        ` : ""}
+
+        ${state.perkembanganTab !== "margin" ? `
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>${en ? "Network & Referral Attribution (/jaringan)" : "Jaringan & Atribusi Referral (/jaringan)"}</h2>
+                <p style="margin:2px 0 0;font-size:12px;color:var(--muted)">${en ? "Privacy-safe direct downline tracking with HMAC-SHA256 HttpOnly cookie (30-day TTL)." : "Pelacakan jaringan langsung yang menjaga privasi dengan cookie HttpOnly HMAC-SHA256 (TTL 30 hari)."}</p>
+              </div>
+              <span class="chip chip-gold">${en ? "Non-MLM Sharia" : "Non-MLM Syariah"}</span>
+            </div>
+
+            <div class="alert-banner is-navy" style="margin-bottom:14px">
+              <div>
+                <strong style="color:var(--gold)">${en ? "Relasi jaringan ≠ komisi otomatis (Non-MLM Syariah):" : "Relasi jaringan ≠ komisi otomatis (Non-MLM Syariah):"}</strong>
+                ${en ? "Network links are strictly for mentoring & order attribution snapshots; there is no automatic multi-level commission payout engine." : "Relasi jaringan hanya untuk pendampingan & snapshot atribusi order — tidak ada mesin komisi bertingkat otomatis."}
+              </div>
+            </div>
+
+            <div class="grid-12" style="margin-bottom:14px">
+              <div class="card-soft">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+                  <strong>${en ? "Your Referral Code & Cookie Attribution" : "Kode Referral & Simulasi Cookie Atribusi"}</strong>
+                  <span class="mono-code" style="font-weight:800">KD-0218</span>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+                  <span class="mono-code">https://sr12inkubatorbisnis.com/?ref=KD-0218</span>
+                  <button type="button" class="btn btn-quiet btn-sm" id="btn-copy-ref">${en ? "Copy Link" : "Salin Link"}</button>
+                </div>
+                <div style="font-size:12px;color:var(--muted);margin-bottom:8px">
+                  <strong>${en ? "Signed Cookie:" : "Cookie Terenkripsi:"}</strong> <span class="mono-code">digicubes_referral</span> (HMAC-SHA256 · 30d TTL · HttpOnly)<br>
+                  <strong>${en ? "Your Inviter (referredByUserId):" : "Pengajak Anda (referredByUserId):"}</strong> Pendamping Fitri (<span class="mono-code">KD-0042</span>)
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span style="font-size:12px;font-weight:700">${en ? "Attribution Mode:" : "Mode Atribusi:"}</span>
+                  <button type="button" class="pill-tab ${state.attributionMode === "first_touch" ? "is-active" : ""}" data-attr="first_touch">first_touch</button>
+                  <button type="button" class="pill-tab ${state.attributionMode === "last_touch" ? "is-active" : ""}" data-attr="last_touch">last_touch</button>
+                </div>
+              </div>
+
+              <div class="card-soft">
+                <strong>${en ? "Privacy-Safe Direct Downline (getDirectNetworkSummary)" : "Daftar Jaringan Langsung Aman Privasi"}</strong>
+                <p style="margin:4px 0 8px;font-size:11.5px;color:var(--muted)">${en ? "Displays minimal fields only (no WhatsApp numbers, order totals, or commission columns)." : "Hanya menampilkan field minimal (tanpa nomor WA, nilai belanja, maupun kolom komisi)."}</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>${en ? "Name" : "Nama"}</th><th>${en ? "Code" : "Kode"}</th><th>Status</th><th>Tier</th><th>${en ? "Joined" : "Gabung"}</th></tr></thead>
+                    <tbody>
+                      ${DIRECT_NETWORK.map((d) => `
+                        <tr>
+                          <td><strong>${d.name}</strong></td>
+                          <td class="num"><span class="mono-code">${d.code}</span></td>
+                          <td><span class="chip ${d.status === "active" ? "chip-teal" : "chip-gold"}">${d.status}</span></td>
+                          <td>${d.tier}</td>
+                          <td class="num">${d.joined}</td>
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : ""}`;
+
+      qsa("[data-ptab]", el).forEach((b) => b.addEventListener("click", () => {
+        state.perkembanganTab = b.dataset.ptab;
+        renderPerkembangan();
+      }));
+      const pTier = qs("#sim-profit-tier", el);
+      const pSku = qs("#sim-profit-sku", el);
+      const pQty = qs("#sim-profit-qty", el);
+      if (pTier) pTier.addEventListener("change", (e) => { state.simTierId = e.target.value; renderPerkembangan(); });
+      if (pSku) pSku.addEventListener("change", (e) => { state.simSkuId = e.target.value; renderPerkembangan(); });
+      if (pQty) pQty.addEventListener("change", (e) => { state.simQty = e.target.value; renderPerkembangan(); });
+      qsa("[data-attr]", el).forEach((b) => b.addEventListener("click", () => {
+        state.attributionMode = b.dataset.attr;
+        renderPerkembangan();
+        showToast((en ? "Referral attribution mode set to " : "Mode atribusi referral diubah ke ") + state.attributionMode);
+      }));
+      const copyRef = qs("#btn-copy-ref", el);
+      if (copyRef) {
+        copyRef.addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText("https://sr12inkubatorbisnis.com/?ref=KD-0218"); } catch (e) {}
+          showToast(en ? "Referral link KD-0218 copied." : "Link referral KD-0218 disalin.");
         });
       }
     }
 
     function renderLms() {
       const el = qs("#view-lms");
+      const en = state.lang === "en";
+      const isProspect = state.mode === "prospect" || state.accountStatus === "pending_akad";
+      const suspendedBanner = renderSuspendedNotice(en);
+
       const pillars = ["Semua", "Fondasi Bisnis", "Penjualan & WA", "Digital Marketing", "Product Knowledge"];
-      const filtered = state.pillarFilter === "Semua" ? LMS_LESSONS : LMS_LESSONS.filter((l) => l.pillar === state.pillarFilter);
+      const searchLower = state.lmsSearch.trim().toLowerCase();
+      const filtered = LMS_LESSONS.filter((l) => {
+        const matchPillar = state.pillarFilter === "Semua" || l.pillar === state.pillarFilter;
+        const matchSearch = !searchLower || [l.title, l.speaker, l.team, l.formatLabel].some((f) => f.toLowerCase().includes(searchLower));
+        return matchPillar && matchSearch;
+      });
       const doneCount = LMS_LESSONS.filter((l) => l.done).length;
       const pct = Math.round((doneCount / LMS_LESSONS.length) * 100);
 
-      el.innerHTML = `
+      el.innerHTML = suspendedBanner + `
         <div class="page-head">
           <div>
             <h1>SR12 University &amp; Marketing Kit</h1>
-            <p class="page-sub">Kurikulum seragam untuk seluruh mitra aktif: 3 video BOS SR12, 45 modul bahan ajar bisnis, rekaman Zoom, dan aset promosi resmi.</p>
+            <p class="page-sub">${en ? "Equal curriculum for all active tiers: 4 lesson formats (YouTube, Zoom + passcode, Private PDF, Markdown doc), speaker/team search, & private /api/files/private/[id] assets." : "Kurikulum seragam untuk seluruh mitra aktif: 4 format materi (YouTube, Zoom + passcode, PDF privat, Markdown doc), filter pembicara/tim distributor, & aset privat."}</p>
           </div>
           <div class="lms-progress-box">
             <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
-              <span>Progres Belajar Anda</span>
+              <span>${en ? "Learning Progress" : "Progres Belajar Anda"}</span>
               <span class="num" style="color:var(--teal-hover)">${doneCount}/${LMS_LESSONS.length} (${pct}%)</span>
             </div>
             <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
@@ -1670,21 +2516,21 @@
 
         <div class="card" style="margin-bottom:14px">
           <div class="card-head">
-            <h2>Materi Pengenalan BOS SR12 (Wajib Pra-Akad)</h2>
-            <span class="chip chip-gold">3 Video Pengenalan Resmi</span>
+            <h2>${en ? "BOS SR12 Intro Modules (Open for pending_akad)" : "Materi Pengenalan BOS SR12 (Terbuka Pra-Akad)"}</h2>
+            <span class="chip chip-gold">${en ? "3 Official YouTube Videos" : "3 Video YouTube Resmi"}</span>
           </div>
           <div class="grid-3">
             ${BOS_VIDEOS.map((v) => `
               <div class="card-soft" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px">
                 <div>
                   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-                    <span class="chip chip-navy num">Video ${v.no} · ${v.dur}</span>
-                    <span class="chip chip-teal">Selesai</span>
+                    <span class="chip chip-navy num">YouTube · ${v.no} · ${v.dur}</span>
+                    <span class="chip chip-teal">${en ? "Done" : "Selesai"}</span>
                   </div>
                   <h3 style="font-size:13.5px;line-height:1.3;margin-bottom:4px">${v.title}</h3>
                   <p style="margin:0;font-size:11.5px;color:var(--muted);line-height:1.4">${v.desc}</p>
                 </div>
-                <button type="button" class="btn btn-gold btn-sm" data-play-vid="${v.title}">▶ Putar Video Materi</button>
+                <button type="button" class="btn btn-gold btn-sm" data-play-vid="${v.title}">▶ ${en ? "Play Intro Video" : "Putar Video Materi"}</button>
               </div>
             `).join("")}
           </div>
@@ -1693,50 +2539,86 @@
         <div class="grid-12">
           <div class="card">
             <div class="card-head">
-              <h2>Kurikulum &amp; E-Modul Bisnis (4 Pilar)</h2>
-              <span class="chip chip-navy">45 Modul Drive Terkurasi</span>
+              <h2>${en ? "4-Format Curriculum & Speaker Search" : "Kurikulum 4 Format & Pencarian Pembicara"}</h2>
+              <span class="chip chip-navy">${en ? "45 Curated Modules" : "45 Modul Terkurasi"}</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+              <input id="lms-search-input" class="field-input" style="flex:1;min-width:200px" type="search" placeholder="${en ? "Search title, speaker (e.g. Mentor Fitri), or distributor team..." : "Cari judul, pembicara (mis. Mentor Fitri), atau tim distributor..."}" value="${state.lmsSearch.replace(/"/g, "&quot;")}" />
             </div>
             <div class="pill-tabs" style="margin-bottom:10px">
               ${pillars.map((p) => `<button type="button" class="pill-tab ${state.pillarFilter === p ? "is-active" : ""}" data-pillar="${p}">${p}</button>`).join("")}
             </div>
             <div style="display:flex;flex-direction:column;gap:7px">
-              ${(state.showAllLessons ? filtered : filtered.slice(0, 4)).map((l) => `
-                <label class="lesson-item ${l.done ? "is-done" : ""}">
-                  <div style="display:flex;align-items:center;gap:10px;min-width:0">
-                    <input type="checkbox" class="lesson-check" data-lesson-id="${l.id}" ${l.done ? "checked" : ""} />
-                    <div style="min-width:0">
-                      <strong style="display:block;font-size:13px;color:var(--navy)">${l.title}</strong>
-                      <span style="font-size:11.5px;color:var(--subtle)">${l.pillar} · ${l.type} · ${l.dur}</span>
+              ${(state.showAllLessons ? filtered : filtered.slice(0, 5)).map((l) => {
+                const locked = isProspect && l.access === "member";
+                return `
+                  <div class="lesson-item ${l.done ? "is-done" : ""}" style="${locked ? "opacity:0.7" : ""}">
+                    <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+                      <input type="checkbox" class="lesson-check" data-lesson-id="${l.id}" ${l.done ? "checked" : ""} ${locked ? "disabled" : ""} />
+                      <div style="min-width:0">
+                        <strong style="display:block;font-size:13px;color:var(--navy)">${l.title}</strong>
+                        <span style="font-size:11.5px;color:var(--subtle)">${l.pillar} · <strong>${l.formatLabel}</strong> · ${l.speaker} (${l.team}) · ${l.dur}</span>
+                        ${l.format === "external_video" && !locked ? `<div style="margin-top:3px;font-size:11px;color:var(--teal-hover)">Passcode Zoom: <span class="mono-code">${l.passcode}</span></div>` : ""}
+                        ${l.format === "pdf" && !locked ? `<div style="margin-top:3px;font-size:11px;color:var(--muted)">Endpoint: <span class="mono-code">${l.fileEndpoint}</span></div>` : ""}
+                      </div>
                     </div>
-                  </div>
-                  <span class="chip ${l.done ? "chip-teal" : "chip-gold"}">${l.done ? "Selesai" : "Pelajari"}</span>
-                </label>
-              `).join("")}
+                    <div style="display:flex;align-items:center;gap:6px">
+                      ${locked
+                        ? `<span class="chip chip-gold">${en ? "Active Only" : "Khusus Active"}</span>`
+                        : `<button type="button" class="btn btn-quiet btn-sm" data-open-lesson="${l.id}">${en ? "Open" : "Buka"}</button>`}
+                    </div>
+                  </div>`;
+              }).join("")}
             </div>
-            ${filtered.length > 4 ? `<button type="button" class="btn btn-quiet btn-sm" style="margin-top:9px" id="btn-toggle-lessons">${state.showAllLessons ? "Ringkas daftar modul" : `Tampilkan semua ${filtered.length} modul →`}</button>` : ""}
+            ${filtered.length > 5 ? `<button type="button" class="btn btn-quiet btn-sm" style="margin-top:9px" id="btn-toggle-lessons">${state.showAllLessons ? (en ? "Collapse list" : "Ringkas daftar modul") : (en ? `Show all ${filtered.length} modules →` : `Tampilkan semua ${filtered.length} modul →`)}</button>` : ""}
           </div>
 
           <div class="card">
             <div class="card-head">
-              <h2>Marketing Kit Siap Pakai</h2>
-              <span class="chip chip-teal">Khusus Mitra Aktif</span>
+              <h2>${en ? "Marketing Kit (/kit)" : "Marketing Kit (/kit)"}</h2>
+              <span class="chip chip-teal">${en ? "Active Partners Only" : "Khusus Mitra Aktif"}</span>
             </div>
-            <p style="margin:0 0 9px;font-size:12px;color:var(--muted)">Aset promosi resmi yang didistribusikan aman melalui endpoint privat platform.</p>
-            <div style="display:flex;flex-direction:column;gap:8px">
+            <p style="margin:0 0 9px;font-size:12px;color:var(--muted)">${en ? "Admin-published private PDFs via /api/files/private/[id] (X-Accel-Redirect, blocked for pending_akad & CS) + curated external sources." : "PDF privat Admin via /api/files/private/[id] (diblokir untuk pending_akad & CS) + tautan sumber resmi terkurasi."}</p>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
               ${MARKETING_KITS.map((k) => `
                 <div class="card-soft" style="padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px">
-                  <div>
+                  <div style="min-width:0">
                     <strong style="display:block;font-size:12.5px">${k.title}</strong>
                     <span style="font-size:11px;color:var(--muted)">${k.meta}</span>
-                    <div style="margin-top:4px"><span class="chip chip-navy">${k.badge}</span></div>
+                    <div style="margin-top:4px"><span class="mono-code">${k.badge}</span></div>
                   </div>
-                  <button type="button" class="btn btn-quiet btn-sm" data-kit="${k.title}">Unduh</button>
+                  <button type="button" class="btn btn-quiet btn-sm" data-kit="${k.title}" ${isProspect ? "disabled" : ""}>${isProspect ? (en ? "Locked" : "Terkunci") : (en ? "Download" : "Unduh")}</button>
                 </div>
               `).join("")}
             </div>
+            <strong style="display:block;font-size:12px;margin-bottom:6px">${en ? "Curated External Kit Sources (MARKETING_KIT_SOURCES):" : "Sumber Eksternal Terkurasi (MARKETING_KIT_SOURCES):"}</strong>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              ${CURATED_KIT_SOURCES.map((s) => `
+                <div class="row-item" style="padding:6px 0">
+                  <div>
+                    <strong style="font-size:12px">${s.name}</strong>
+                    <div style="font-size:11px;color:var(--muted)">${s.desc}</div>
+                  </div>
+                  <span class="chip chip-navy">Drive</span>
+                </div>
+              `).join("")}
+            </div>
+            <div class="ro-banner warn" style="margin-bottom:0">${en ? "Empty category slots display an honest placeholder notice until Admin uploads new PDFs." : "Slot kategori kosong menampilkan info status jujur hingga Admin mengunggah PDF baru."}</div>
           </div>
         </div>`;
 
+      const searchInp = qs("#lms-search-input", el);
+      if (searchInp) {
+        searchInp.addEventListener("input", (e) => {
+          state.lmsSearch = e.target.value;
+          renderLms();
+          const newInp = qs("#lms-search-input");
+          if (newInp) {
+            newInp.focus();
+            newInp.setSelectionRange(newInp.value.length, newInp.value.length);
+          }
+        });
+      }
       const toggleLessonsBtn = qs("#btn-toggle-lessons", el);
       if (toggleLessonsBtn) {
         toggleLessonsBtn.addEventListener("click", () => {
@@ -1744,7 +2626,6 @@
           renderLms();
         });
       }
-
       qsa("[data-pillar]", el).forEach((b) => b.addEventListener("click", () => {
         state.pillarFilter = b.dataset.pillar;
         renderLms();
@@ -1753,137 +2634,513 @@
         const item = LMS_LESSONS.find((x) => x.id === cb.dataset.lessonId);
         if (item) item.done = cb.checked;
         renderLms();
-        showToast(item.done ? "Progres materi ditandai selesai." : "Penanda selesai dibatalkan.");
+        showToast(item && item.done ? (en ? "Lesson marked completed." : "Progres materi ditandai selesai.") : (en ? "Completion unchecked." : "Penanda selesai dibatalkan."));
       }));
-      qsa("[data-play-vid]", el).forEach((b) => b.addEventListener("click", () => showToast("Memutar pratinjau: " + b.dataset.playVid)));
-      qsa("[data-kit]", el).forEach((b) => b.addEventListener("click", () => showToast("Pratinjau unduhan aman: " + b.dataset.kit)));
+      qsa("[data-open-lesson]", el).forEach((b) => b.addEventListener("click", () => {
+        const l = LMS_LESSONS.find((x) => x.id === b.dataset.openLesson);
+        if (!l) return;
+        let detail = `Format: ${l.formatLabel}\nPembicara: ${l.speaker} (${l.team})\nDurasi: ${l.dur}`;
+        if (l.format === "external_video") detail += `\nZoom URL: ${l.zoomUrl}\nPasscode: ${l.passcode}`;
+        if (l.format === "pdf") detail += `\nPrivate File Guard: ${l.fileEndpoint} (DB-authorized, blocked for CS & pending_akad)`;
+        if (l.format === "doc") detail += `\nTipe: Markdown Document — dirender langsung di lesson-viewer.tsx`;
+        if (l.format === "youtube") detail += `\nEmbed: YouTube Player + auto-record last_opened_at`;
+        openModal(l.title, en ? "LMS Lesson Viewer Simulation" : "Pratinjau Penampil Materi LMS", detail);
+      }));
+      qsa("[data-play-vid]", el).forEach((b) => b.addEventListener("click", () => showToast((en ? "Playing preview: " : "Memutar pratinjau: ") + b.dataset.playVid)));
+      qsa("[data-kit]", el).forEach((b) => b.addEventListener("click", () => showToast((en ? "Authorized download /api/files/private/: " : "Unduhan aman /api/files/private/: ") + b.dataset.kit)));
+    }
+
+    function renderPortal() {
+      const el = qs("#view-portal");
+      const en = state.lang === "en";
+      const isProspect = state.mode === "prospect" || state.accountStatus === "pending_akad";
+      const suspendedBanner = renderSuspendedNotice(en);
+      const tier = getTier();
+
+      const visibleMail = MAILBOX_ITEMS.filter((m) => m.audience === "all" || (isProspect ? m.audience === "prospects" : m.audience === "active_members"));
+
+      el.innerHTML = suspendedBanner + `
+        <div class="page-head">
+          <div>
+            <h1>${en ? "Agenda, Mailbox, Knowledge, Profile & Support" : "Agenda, Mailbox, Konten, Profil & Dukungan"}</h1>
+            <p class="page-sub">${en ? "Complete member workspace modules: Digital Card, WA linking, AES-256-GCM PII status, WIB agenda, audience mailbox, gated articles, and honest Rancangan roadmap." : "Modul lengkap portal mitra: Kartu Digital, tautan login WA, status KTP/KK AES-256-GCM, agenda WIB, mailbox terfilter audiens, artikel akses bertingkat, & dukungan Rancangan."}</p>
+          </div>
+          <div class="subtabs" style="margin-bottom:0">
+            <button type="button" class="subtab-btn ${state.portalTab === "all" ? "is-active" : ""}" data-wtab="all">${en ? "All Modules" : "Semua Modul"}</button>
+            <button type="button" class="subtab-btn ${state.portalTab === "profil" ? "is-active" : ""}" data-wtab="profil">/profil</button>
+            <button type="button" class="subtab-btn ${state.portalTab === "agenda" ? "is-active" : ""}" data-wtab="agenda">/agenda &amp; /mailbox</button>
+            <button type="button" class="subtab-btn ${state.portalTab === "konten" ? "is-active" : ""}" data-wtab="konten">/konten &amp; /dukungan</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px">
+          ${state.portalTab === "all" || state.portalTab === "profil" ? `
+            <div class="card">
+              <div class="card-head">
+                <h2>${en ? "Digital Card & Security (/profil)" : "Kartu Digital & Keamanan (/profil)"}</h2>
+                <span class="chip chip-teal">${isProspect ? "pending_akad" : "active"}</span>
+              </div>
+              <div class="digital-card" style="margin-bottom:12px">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+                  <div>
+                    <div style="font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.08em">Kampus Digital × SR12 KHALIFA</div>
+                    <strong style="font-size:1.15rem;display:block;margin-top:2px">${isProspect ? "Calon Mitra (Pra-Akad)" : "Siti Nurhaliza"}</strong>
+                    <span style="font-size:12px;color:#CBD5E1">${isProspect ? "Pra-Akad · Cirebon" : `${tier.name} (${tier.disc}%) · Wilayah 3 Cirebon`}</span>
+                  </div>
+                  <div class="digital-card-code">${isProspect ? "PRA-AKAD" : "KD-0218"}</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div class="toggle-row">
+                  <div>
+                    <strong style="font-size:12.5px">${en ? "WhatsApp Login Linking (WhatsAppLink)" : "Tautan Login WhatsApp (WhatsAppLink)"}</strong>
+                    <div style="font-size:11px;color:var(--muted)">${state.waLinked ? (en ? "Linked to 0812-****-7741 via inbound LINK verification" : "Tertaut ke 0812-****-7741 via verifikasi inbound LINK") : (en ? "Not linked yet — link for passwordless WA login" : "Belum tertaut — tautkan untuk login WA tanpa OTP berbayar")}</div>
+                  </div>
+                  <button type="button" class="btn btn-quiet btn-sm" id="btn-toggle-wa-link">${state.waLinked ? (en ? "Linked ✓" : "Tertaut ✓") : (en ? "Link WA" : "Tautkan WA")}</button>
+                </div>
+                <div class="card-soft">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                    <strong style="font-size:12.5px">${en ? "Encrypted KTP & KK (AES-256-GCM)" : "Status KTP & KK Terenkripsi (AES-256-GCM)"}</strong>
+                    <span class="chip chip-navy">pii_access_logs</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--muted);margin-top:5px">
+                    KTP: <span class="mono-code">3209••••••••0004</span> · KK: <span class="mono-code">3209••••••••0019</span><br>
+                    ${en ? "Encrypted per-user (ktpNumberEnc / kkNumberEnc); only Admin can decrypt with mandatory audit trail." : "Terenkripsi per-pengguna; hanya Admin yang dapat mendekripsi dengan audit log wajib."}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.portalTab === "all" || state.portalTab === "agenda" ? `
+            <div class="card">
+              <div class="card-head">
+                <h2>${en ? "Schedule Agenda (/agenda · WIB)" : "Agenda Kegiatan (/agenda · WIB)"}</h2>
+                <span class="chip chip-navy">Asia/Jakarta (WIB)</span>
+              </div>
+              <div>
+                ${AGENDA_ITEMS.map((ag) => `
+                  <div class="row-item">
+                    <div>
+                      <strong style="font-size:13px">${ag.title}</strong>
+                      <div style="font-size:11.5px;color:var(--teal-hover);font-weight:600;margin-top:2px">${ag.time}</div>
+                      <div style="font-size:11.5px;color:var(--muted)">${ag.loc}</div>
+                    </div>
+                    <span class="chip chip-gold">${ag.tag}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+
+        <div class="grid-2">
+          ${state.portalTab === "all" || state.portalTab === "agenda" ? `
+            <div class="card">
+              <div class="card-head">
+                <h2>${en ? "Audience-Filtered Mailbox (/mailbox)" : "Mailbox Pengumuman (/mailbox)"}</h2>
+                <span class="chip chip-teal">${isProspect ? "all + prospects" : "all + active_members"}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                ${visibleMail.map((m) => `
+                  <div class="card-soft" style="border-color:${m.read ? "var(--border)" : "var(--gold-line)"}">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                      <div>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                          <strong style="font-size:13px">${m.title}</strong>
+                          <span class="chip ${m.read ? "chip-navy" : "chip-gold"}">${m.read ? (en ? "Read" : "Dibaca") : (en ? "Unread" : "Baru")}</span>
+                        </div>
+                        <div style="font-size:11px;color:var(--subtle);margin-top:2px">${m.date} · ${m.audienceLabel}</div>
+                        <p style="margin:5px 0 0;font-size:12px;color:var(--muted)">${m.body}</p>
+                      </div>
+                      <button type="button" class="btn btn-quiet btn-sm" data-toggle-mail="${m.id}">${m.read ? (en ? "Mark Unread" : "Tandai Baru") : (en ? "Mark Read" : "Tandai Dibaca")}</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          ${state.portalTab === "all" || state.portalTab === "konten" ? `
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="card">
+                <div class="card-head">
+                  <h2>${en ? "Knowledge Articles (/konten)" : "Artikel Pengetahuan (/konten)"}</h2>
+                  <span class="chip chip-navy">public / registered / member</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  ${KNOWLEDGE_ARTICLES.map((art) => {
+                    const locked = isProspect && art.access === "member";
+                    return `
+                      <div class="row-item">
+                        <div style="min-width:0">
+                          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                            <span class="mono-code">${art.access}</span>
+                            <span style="font-size:11px;color:var(--subtle)">${art.readMin} min read</span>
+                          </div>
+                          <strong style="display:block;font-size:12.5px;margin-top:3px">${art.title}</strong>
+                          <span style="font-size:11.5px;color:var(--muted)">${art.excerpt}</span>
+                        </div>
+                        <button type="button" class="btn btn-quiet btn-sm" data-read-art="${art.id}" ${locked ? "disabled" : ""}>${locked ? (en ? "Active Only" : "Khusus Active") : (en ? "Read" : "Baca")}</button>
+                      </div>`;
+                  }).join("")}
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2>${en ? "Support & Honest Roadmap (/dukungan)" : "Dukungan & Roadmap Jujur (/dukungan)"}</h2>
+                  <button type="button" class="btn btn-teal btn-sm" id="btn-dukungan-wa">${en ? "WA Support" : "Hubungi WA CS"}</button>
+                </div>
+                <div class="grid-2">
+                  <div class="card-soft">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+                      <strong style="font-size:12.5px">${en ? "Challenge & Achievement" : "Challenge & Reward"}</strong>
+                      <span class="chip chip-gold">Rancangan</span>
+                    </div>
+                    <p style="margin:0;font-size:11.5px;color:var(--muted)">${en ? "Explicitly labeled 'Rancangan' — no fabricated backend payout or challenge calculation yet." : "Berlabel jujur 'Rancangan' — belum ada kalkulasi poin/payout otomatis di backend."}</p>
+                  </div>
+                  <div class="card-soft">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+                      <strong style="font-size:12.5px">${en ? "Affiliate Program" : "Program Affiliate"}</strong>
+                      <span class="chip chip-gold">Rancangan</span>
+                    </div>
+                    <p style="margin:0;font-size:11.5px;color:var(--muted)">${en ? "Explicitly labeled 'Rancangan' — referral network is tracking-only, non-MLM." : "Berlabel jujur 'Rancangan' — pelacakan jaringan saat ini non-komisi otomatis."}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ` : ""}
+        </div>`;
+
+      qsa("[data-wtab]", el).forEach((b) => b.addEventListener("click", () => {
+        state.portalTab = b.dataset.wtab;
+        renderPortal();
+      }));
+      const waLinkBtn = qs("#btn-toggle-wa-link", el);
+      if (waLinkBtn) {
+        waLinkBtn.addEventListener("click", () => {
+          state.waLinked = !state.waLinked;
+          renderPortal();
+          showToast(state.waLinked ? (en ? "WhatsApp login linked via LINK challenge." : "Login WhatsApp ditautkan via tantangan LINK.") : (en ? "WhatsApp link removed in simulation." : "Tautan WhatsApp dilepas pada simulasi."));
+        });
+      }
+      qsa("[data-toggle-mail]", el).forEach((b) => b.addEventListener("click", () => {
+        const m = MAILBOX_ITEMS.find((x) => x.id === b.dataset.toggleMail);
+        if (m) {
+          m.read = !m.read;
+          renderSidebar();
+          renderPortal();
+        }
+      }));
+      qsa("[data-read-art]", el).forEach((b) => b.addEventListener("click", () => {
+        const art = KNOWLEDGE_ARTICLES.find((x) => x.id === b.dataset.readArt);
+        if (art) openModal(art.title, `Access Level: ${art.access} · ${art.readMin} min read`, art.excerpt + "\n\n(Konten Markdown lengkap dirender dari database pada /konten/[slug] dengan filter non-archived & published).");
+      }));
+      const dukWa = qs("#btn-dukungan-wa", el);
+      if (dukWa) {
+        dukWa.addEventListener("click", () => {
+          openModal(
+            en ? "Prefilled Support WhatsApp" : "Draf WhatsApp Dukungan",
+            "SupportWhatsAppFab / /dukungan CTA",
+            "Assalamualaikum Admin Support Kampus Digital,\nSaya butuh bantuan terkait akun portal SR12 KHALIFA (Kode: KD-0218)."
+          );
+        });
+      }
     }
 
     function renderAdmin() {
       const el = qs("#view-admin");
-      const filteredLeads = state.leadFilter === "all" ? LEADS : LEADS.filter((l) => l.status === state.leadFilter);
-      const pendingCount = LEADS.filter((l) => l.status === "pending" || l.status === "review").length;
+      const en = state.lang === "en";
+      const role = state.adminRole;
+      const isAdmin = role === "admin";
+      const isLeader = role === "leader";
+      const isCs = role === "cs";
+      const isMember = role === "member";
+
+      const scopedLeads = isLeader ? LEADS.filter((l) => l.leaderId === "leader-fitri") : LEADS;
+      const filteredLeads = state.leadFilter === "all" ? scopedLeads : scopedLeads.filter((l) => l.status === state.leadFilter);
+      const pendingCount = scopedLeads.filter((l) => l.status === "pending" || l.status === "review").length;
 
       el.innerHTML = `
         <div class="page-head">
           <div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px">
-              <span class="chip chip-gold">ROLE: ADMIN OPERASIONAL</span>
-              <span class="chip chip-teal">WhatsApp CS: Terhubung</span>
+              <span class="chip chip-gold">RBAC ROLE: ${role.toUpperCase()}</span>
+              <span class="chip chip-teal">Baileys WA: Online (lock 7342001)</span>
               <span class="chip chip-teal">Telegram Bot: @sr12khalifa_bot</span>
             </div>
-            <h1>Panel Admin, Leads &amp; Otomasi WA / Telegram</h1>
-            <p class="page-sub">Pusat kendali pipeline prospek, aktivasi akad &amp; PII terenkripsi AES-256-GCM, aturan WhatsApp CS (Baileys), serta outbox pengiriman Telegram.</p>
+            <h1>${en ? "Admin Ops, 4-Role RBAC & WA/TG Automation" : "Panel Admin, RBAC 4 Peran & Otomasi WA / Telegram"}</h1>
+            <p class="page-sub">${en ? "Switch RBAC role below to test real permission boundaries: team-scoped Leader, least-privilege CS, or full Admin with AES-256-GCM PII audit." : "Ganti role RBAC di bawah untuk menguji batasan izin asli: Leader terbatas tim, CS least-privilege tanpa PII/profit/referrer, atau Admin penuh."}</p>
+          </div>
+          <div class="subtabs" style="margin-bottom:0">
+            <button type="button" class="subtab-btn ${role === "admin" ? "is-active" : ""}" data-rbac-role="admin">Admin</button>
+            <button type="button" class="subtab-btn ${role === "leader" ? "is-active" : ""}" data-rbac-role="leader">Leader (Team-Scoped)</button>
+            <button type="button" class="subtab-btn ${role === "cs" ? "is-active" : ""}" data-rbac-role="cs">CS (Least-Privilege)</button>
+            <button type="button" class="subtab-btn ${role === "member" ? "is-active" : ""}" data-rbac-role="member">Member</button>
           </div>
         </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-top"><span>Prospek Pending Akad</span></div>
-            <div class="kpi-val num">${pendingCount} Calon Mitra</div>
-            <div class="kpi-note">Menunggu verifikasi &amp; penetapan level</div>
+        ${isMember ? `
+          <div class="alert-banner is-rose">
+            <div><strong>RBAC Guard (member):</strong> ${en ? "Standard member role cannot access /admin/* routes. Switch back to Admin/Leader/CS or open Active Partner mode." : "Role member diblokir dari seluruh rute /admin/*. Pilih Admin/Leader/CS di atas atau buka portal Mitra Aktif."}</div>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-back-member-portal">${en ? "Open Member Dashboard →" : "Buka Beranda Mitra →"}</button>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span>Mitra Aktif Berakad</span></div>
-            <div class="kpi-val num">128 Mitra</div>
-            <div class="kpi-note">Kode anggota otomatis KD-XXXX</div>
+        ` : ""}
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head">
+            <h2>${en ? "4-Role RBAC Permission Matrix" : "Matriks Izin RBAC 4 Peran (authorization.ts)"}</h2>
+            <span class="chip chip-navy">${en ? "Active Sim:" : "Simulasi:"} ${role.toUpperCase()}</span>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span>WhatsApp CS Worker</span><span class="chip chip-teal" style="padding:1px 7px">Online</span></div>
-            <div class="kpi-val">Baileys Session</div>
-            <div class="kpi-note">Detak terakhir 12 detik lalu · Autoresponder aktif</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span>Outbox Telegram</span></div>
-            <div class="kpi-val num">${TG_OUTBOX.filter((x) => x.status === "sent").length} / ${TG_OUTBOX.length} Terkirim</div>
-            <div class="kpi-note">${TG_OUTBOX.some((x) => x.status === "failed") ? "1 event gagal siap retry manual" : "Seluruh antrean terkirim"}</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Role</th><th>${en ? "Allowed Routes" : "Rute Diizinkan"}</th><th>PII KTP/KK</th><th>${en ? "Profit & Referrer" : "Profit & Referrer"}</th><th>${en ? "Private Kit & WA/TG" : "File Privat & WA/TG"}</th></tr></thead>
+              <tbody>
+                <tr class="${isAdmin ? "is-highlight" : ""}"><td><strong>Admin</strong></td><td>Semua <code>/admin/*</code></td><td>Decrypt + <code>pii_access_logs</code></td><td>Lihat penuh + <code>adminNote</code></td><td>Full CRUD + Baileys + TG</td></tr>
+                <tr class="${isLeader ? "is-highlight" : ""}"><td><strong>Leader</strong></td><td><code>/admin</code>, <code>/leads</code>, <code>/pengguna</code> (tim), <code>/kemitraan</code></td><td>Diblokir (Masked)</td><td>Diblokir</td><td>Diblokir</td></tr>
+                <tr class="${isCs ? "is-highlight" : ""}"><td><strong>CS</strong></td><td>Hanya <code>/admin/operasional</code> &amp; <code>/notifikasi</code></td><td>Diblokir</td><td>Diredaksi (tanpa profit/diskon/referrer)</td><td>Diblokir dari <code>/api/files/private/*</code></td></tr>
+                <tr class="${isMember ? "is-highlight" : ""}"><td><strong>Member</strong></td><td>Portal Mitra sesuai status (<code>pending_akad</code>/<code>active</code>)</td><td>Input milik sendiri</td><td>Milik sendiri</td><td><code>/api/files/private/*</code> hanya <code>active</code></td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div class="grid-12">
-          <div class="card">
-            <div class="card-head">
-              <h2>Pipeline Prospek &amp; Aktivasi Akad</h2>
-              <div class="pill-tabs">
-                <button type="button" class="pill-tab ${state.leadFilter === "all" ? "is-active" : ""}" data-lfilter="all">Semua</button>
-                <button type="button" class="pill-tab ${state.leadFilter === "pending" ? "is-active" : ""}" data-lfilter="pending">Siap Akad</button>
-                <button type="button" class="pill-tab ${state.leadFilter === "active" ? "is-active" : ""}" data-lfilter="active">Aktif</button>
-              </div>
+        ${!isMember ? `
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top"><span>${en ? "Pending Leads" : "Prospek Pending Akad"}</span></div>
+              <div class="kpi-val num">${pendingCount} ${en ? "Leads" : "Calon Mitra"}</div>
+              <div class="kpi-note">${isLeader ? "Team-scoped: leaderId = Fitri" : isCs ? "CS tidak mengelola leads" : "Menunggu verifikasi & akad"}</div>
             </div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Calon Mitra</th><th>WhatsApp &amp; PII</th><th>Skema</th><th>Status / Aksi</th></tr></thead>
-                <tbody>
-                  ${filteredLeads.map((l) => `
-                    <tr>
-                      <td><strong>${l.name}</strong><div style="font-size:11px;color:var(--subtle)">${l.city}</div></td>
-                      <td><span class="num">${l.wa}</span><div style="font-size:11px;color:var(--teal-hover)">${l.ktp}</div></td>
-                      <td><span class="chip chip-navy">${getTier(l.tier).name} (${getTier(l.tier).disc}%)</span></td>
-                      <td>
-                        ${l.status === "active"
-                          ? `<span class="chip chip-teal num">Aktif · ${l.code}</span>`
-                          : `<button type="button" class="btn btn-gold btn-sm" data-activate="${l.id}">Aktivasi Akad</button>`}
-                      </td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>${en ? "PII Audit Log" : "Audit Dekripsi PII"}</span><span class="chip chip-navy" style="padding:1px 7px">AES-256-GCM</span></div>
+              <div class="kpi-val num">${state.piiAuditCount} ${en ? "Logs" : "Catatan"}</div>
+              <div class="kpi-note">${isAdmin ? "pii_access_logs aktif saat reveal" : "Hanya Admin dapat dekripsi"}</div>
             </div>
-            <p style="margin:10px 0 0;font-size:11.5px;color:var(--subtle)">Aturan resmi Januari 2026: Jenjang Distributor (50%) dikecualikan dari form aktivasi dan hanya dicapai lewat jalur prestasi omzet.</p>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>WhatsApp CS Worker</span><span class="chip chip-teal" style="padding:1px 7px">Online</span></div>
+              <div class="kpi-val">Baileys Session</div>
+              <div class="kpi-note">pg_advisory_lock 7342001 · 4s throttle</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Outbox Telegram</span></div>
+              <div class="kpi-val num">${TG_OUTBOX.filter((x) => x.status === "sent").length} / ${TG_OUTBOX.length} ${en ? "Sent" : "Terkirim"}</div>
+              <div class="kpi-note">${state.tgReconcileMsg}</div>
+            </div>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:14px">
-            <div class="card">
-              <div class="card-head">
-                <h2>Otomasi WhatsApp CS (Baileys)</h2>
-                <span class="chip chip-teal">Terhubung</span>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:7px">
-                <div class="toggle-row">
-                  <div><strong style="font-size:12.5px">Autoresponder Kata Kunci</strong><div style="font-size:11px;color:var(--subtle)">Balas otomatis info HARGA, DAFTAR, AKAD</div></div>
-                  <button type="button" class="switch" role="switch" aria-checked="${state.waRules.keywordAuto}" data-wa-rule="keywordAuto"></button>
+          <div class="grid-12" style="margin-bottom:16px">
+            ${isCs ? `
+              <div class="card">
+                <div class="card-head">
+                  <h2>${en ? "CS Operational Orders (/admin/operasional)" : "Operasional Pesanan CS (/admin/operasional)"}</h2>
+                  <span class="chip chip-gold">Least-Privilege Redacted</span>
                 </div>
-                <div class="toggle-row">
-                  <div><strong style="font-size:12.5px">Follow-Up Prospek H+1 Berizin</strong><div style="font-size:11px;color:var(--subtle)">Pengingat tonton video pengenalan BOS SR12</div></div>
-                  <button type="button" class="switch" role="switch" aria-checked="${state.waRules.followupH1}" data-wa-rule="followupH1"></button>
-                </div>
-                <div class="toggle-row">
-                  <div><strong style="font-size:12.5px">Verifikasi Login via Inbound WA</strong><div style="font-size:11px;color:var(--subtle)">Tantangan kode sesi aman tanpa OTP berbayar</div></div>
-                  <button type="button" class="switch" role="switch" aria-checked="${state.waRules.inboundAuth}" data-wa-rule="inboundAuth"></button>
+                <p style="margin:0 0 10px;font-size:12px;color:var(--muted)">${en ? "CS can update order fulfilment status only. Referrer, discount, potentialProfit, internal adminNote, and private files are stripped server-side." : "CS hanya memproses status pengiriman pesanan. Referrer, diskon, potentialProfit, catatan internal Admin, dan file privat disembunyikan."}</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Kode Order</th><th>Item</th><th>Status</th><th>Referrer / Profit</th><th>Catatan Admin</th></tr></thead>
+                    <tbody>
+                      ${ORDERS.map((o) => `
+                        <tr>
+                          <td class="num"><strong>${o.code}</strong></td>
+                          <td>${o.items}</td>
+                          <td><span class="chip chip-teal">${o.statusKey}</span></td>
+                          <td><span class="chip chip-rose">Redacted (CS)</span></td>
+                          <td><span class="chip chip-rose">Hidden</span></td>
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
                 </div>
               </div>
-            </div>
-
-            <div class="card">
-              <div class="card-head">
-                <h2>Monitor Delivery Telegram</h2>
-                <span class="chip chip-navy">Transactional Outbox</span>
-              </div>
-              <div>
-                ${TG_OUTBOX.map((item) => `
-                  <div class="row-item">
-                    <div>
-                      <strong class="num">${item.code}</strong> <span style="font-size:11.5px;color:var(--subtle)">· ${item.event}</span>
-                      <div style="font-size:11px;color:var(--muted)">${item.chat} · ${item.time}</div>
-                    </div>
-                    ${item.status === "sent"
-                      ? `<span class="chip chip-teal">Terkirim</span>`
-                      : `<button type="button" class="btn btn-quiet btn-sm" style="border-color:rgba(180,35,24,0.35);color:var(--rose)" data-retry-tg="${item.code}">Retry Gagal</button>`}
+            ` : `
+              <div class="card">
+                <div class="card-head">
+                  <h2>${en ? "Leads & Akad Activation" : "Pipeline Prospek & Aktivasi Akad"} ${isLeader ? "(Team-Scoped)" : ""}</h2>
+                  <div class="pill-tabs">
+                    <button type="button" class="pill-tab ${state.leadFilter === "all" ? "is-active" : ""}" data-lfilter="all">${en ? "All" : "Semua"}</button>
+                    <button type="button" class="pill-tab ${state.leadFilter === "pending" ? "is-active" : ""}" data-lfilter="pending">${en ? "Pending" : "Siap Akad"}</button>
+                    <button type="button" class="pill-tab ${state.leadFilter === "active" ? "is-active" : ""}" data-lfilter="active">${en ? "Active" : "Aktif"}</button>
                   </div>
-                `).join("")}
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>${en ? "Prospect" : "Calon Mitra"}</th><th>KTP / KK (AES-256-GCM)</th><th>${en ? "Tier" : "Skema"}</th><th>${en ? "Status / Action" : "Status / Aksi"}</th></tr></thead>
+                    <tbody>
+                      ${filteredLeads.map((l) => {
+                        const revealed = Boolean(state.piiRevealed[l.id]) && isAdmin;
+                        return `
+                          <tr>
+                            <td><strong>${l.name}</strong><div style="font-size:11px;color:var(--subtle)">${l.city} · ${l.pipeline} · ${l.utm}</div></td>
+                            <td>
+                              <span class="mono-code">${revealed ? l.ktpPlain : l.ktpMasked}</span>
+                              <div style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                                <span style="font-size:11px;color:var(--teal-hover)">${l.piiStatus}</span>
+                                ${isAdmin ? `<button type="button" class="btn btn-quiet btn-sm" style="padding:2px 7px;font-size:10.5px" data-reveal-pii="${l.id}">${revealed ? "Mask" : "Reveal PII"}</button>` : `<span class="chip chip-navy" style="padding:1px 6px;font-size:10px">Leader Masked</span>`}
+                              </div>
+                            </td>
+                            <td><span class="chip chip-navy">${getTier(l.tier).name} (${getTier(l.tier).disc}%)</span></td>
+                            <td>
+                              ${l.status === "active"
+                                ? `<span class="chip chip-teal num">Aktif · ${l.code}</span>`
+                                : isAdmin
+                                  ? `<button type="button" class="btn btn-gold btn-sm" data-activate="${l.id}">${en ? "Activate Akad" : "Aktivasi Akad"}</button>`
+                                  : `<span class="chip chip-gold">Admin Only</span>`}
+                            </td>
+                          </tr>`;
+                      }).join("")}
+                    </tbody>
+                  </table>
+                </div>
+                <p style="margin:10px 0 0;font-size:11.5px;color:var(--subtle)">${en ? "Jan 2026 rule: Distributor (50%) is achievement-only and excluded from activation form. Role updates by Admin atomically wipe sessions & revoke Telegram links." : "Aturan Jan 2026: Distributor (50%) dikecualikan dari form aktivasi (jalur prestasi). Ubah role oleh Admin otomatis hapus sesi & cabut link Telegram."}</p>
+              </div>
+            `}
+
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="card">
+                <div class="card-head">
+                  <h2>${en ? "Baileys WA Priority Chain & Tester" : "Rantai Prioritas Baileys WA & Uji Pesan"}</h2>
+                  <span class="chip chip-teal">${isAdmin ? "Editable" : "Read-Only"}</span>
+                </div>
+                <div class="chain-list">
+                  <span class="chain-pill">1. STOP</span><span class="chain-arrow">›</span>
+                  <span class="chain-pill">2. LOGIN / CONFIRM</span><span class="chain-arrow">›</span>
+                  <span class="chain-pill">3. SETUJU INFO</span><span class="chain-arrow">›</span>
+                  <span class="chain-pill">4. 5m Keyword Cooldown</span><span class="chain-arrow">›</span>
+                  <span class="chain-pill">5. CS Handoff</span>
+                </div>
+                <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+                  <input id="wa-test-input" class="field-input" style="flex:1;min-width:160px" value="${state.waTestInput}" placeholder="STOP / LOGIN 4829 / SETUJU INFO / HARGA" />
+                  <button type="button" class="btn btn-navy btn-sm" id="btn-test-wa-chain">${en ? "Test Inbound" : "Uji Inbound"}</button>
+                </div>
+                ${state.waTestOutput ? `<div class="ro-banner ok" style="margin:0 0 10px">${state.waTestOutput}</div>` : ""}
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <div class="toggle-row">
+                    <div><strong style="font-size:12px">Autoresponder (5m cooldown)</strong><div style="font-size:11px;color:var(--subtle)">HARGA, DAFTAR, AKAD</div></div>
+                    <button type="button" class="switch" role="switch" aria-checked="${state.waRules.keywordAuto}" data-wa-rule="keywordAuto" ${!isAdmin ? "disabled" : ""}></button>
+                  </div>
+                  <div class="toggle-row">
+                    <div><strong style="font-size:12px">Follow-Up Steps (1–720h)</strong><div style="font-size:11px;color:var(--subtle)">${WA_FOLLOWUP_STEPS.map((s) => s.delay).join(" · ")}</div></div>
+                    <button type="button" class="switch" role="switch" aria-checked="${state.waRules.followupH1}" data-wa-rule="followupH1" ${!isAdmin ? "disabled" : ""}></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2>${en ? "Telegram Linking, 15m Reconcile & 2-Click" : "Telegram Linking, Rekonsiliasi 15m & 2-Klik"}</h2>
+                  <button type="button" class="btn btn-quiet btn-sm" id="btn-tg-reconcile">${en ? "Run 15m Reconcile" : "Uji Reconcile 15m"}</button>
+                </div>
+                <div class="card-soft" style="margin-bottom:10px;font-size:12px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                    <span><strong>2-Step Staff Linking:</strong> <span class="mono-code">${state.tgChallenge}</span> (10m TTL · max 5 attempts)</span>
+                    <span class="chip ${state.tgLinked ? "chip-teal" : "chip-gold"}">${state.tgLinked ? "Linked (ID: 8824109)" : "Pending"}</span>
+                  </div>
+                </div>
+                <div>
+                  ${TG_OUTBOX.map((item) => {
+                    const pending = state.tgPendingConfirm[item.code];
+                    return `
+                      <div class="row-item">
+                        <div>
+                          <strong class="num">${item.code}</strong> <span style="font-size:11.5px;color:var(--subtle)">· ${item.event}</span>
+                          <div style="font-size:11px;color:var(--muted)">${item.chat} · ${item.time} · ${item.lease}</div>
+                        </div>
+                        <div style="display:flex;gap:5px;flex-wrap:wrap">
+                          ${item.status === "sent"
+                            ? `<span class="chip chip-teal">Sent</span>`
+                            : `<button type="button" class="btn btn-quiet btn-sm" style="border-color:rgba(180,35,24,0.35);color:var(--rose)" data-retry-tg="${item.code}">Retry</button>`}
+                          <button type="button" class="btn ${pending && pending.action === "paid" ? "btn-gold" : "btn-quiet"} btn-sm" data-tg-cb="${item.code}" data-cb-action="paid">
+                            ${pending && pending.action === "paid" ? (en ? "Confirm Paid? (2/2)" : "Konfirmasi Paid? (2/2)") : "Inline: Paid"}
+                          </button>
+                          <button type="button" class="btn ${pending && pending.action === "cancelled" ? "btn-navy" : "btn-quiet"} btn-sm" data-tg-cb="${item.code}" data-cb-action="cancelled">
+                            ${pending && pending.action === "cancelled" ? (en ? "Confirm Cancel? (2/2)" : "Konfirmasi Batal? (2/2)") : "Cancel"}
+                          </button>
+                        </div>
+                      </div>`;
+                  }).join("")}
+                </div>
               </div>
             </div>
           </div>
-        </div>`;
+
+          <div class="grid-12">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>${en ? "SR12 University CSV Bulk Importer (2024–2026 Zoom CSVs)" : "CSV Bulk Importer SR12 University (CSV Zoom 2024–2026)"}</h2>
+                  <p style="margin:2px 0 0;font-size:12px;color:var(--muted)">${en ? "Parses 2024/2025/2026 Zoom CSVs, groups by month, deduplicates titles, and imports Zoom URL, passcode, speaker & team." : "Mengurai CSV Zoom 2024/2025/2026, mengelompokkan per bulan, deduplikasi judul, serta menyimpan URL Zoom, passcode, pembicara & tim."}</p>
+                </div>
+                <button type="button" class="btn btn-gold btn-sm" id="btn-sim-csv" ${!isAdmin ? "disabled" : ""}>${state.csvImported ? (en ? "✓ 3 Rows Imported" : "✓ 3 Baris Diimpor") : (en ? "Simulate 2024–2026 CSV Import" : "Simulasi Impor CSV 2024–2026")}</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>${en ? "Year / Month" : "Tahun / Bulan"}</th><th>${en ? "Zoom Lesson Title" : "Judul Materi Zoom"}</th><th>Speaker &amp; Team</th><th>Passcode</th><th>Result</th></tr></thead>
+                  <tbody>
+                    ${CSV_IMPORT_SAMPLES.map((r) => `
+                      <tr>
+                        <td class="num">${r.year} · ${r.month}</td>
+                        <td><strong>${r.title}</strong></td>
+                        <td>${r.speaker} (${r.team})</td>
+                        <td><span class="mono-code">${r.passcode}</span></td>
+                        <td><span class="chip ${state.csvImported ? "chip-teal" : "chip-navy"}">${state.csvImported ? "Imported ✓" : r.status}</span></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>${en ? "Explicit Platform Scope Boundaries" : "Batasan Lingkup Sistem (Scope Boundaries)"}</h2>
+                <span class="chip chip-navy">Production Truth</span>
+              </div>
+              <div class="scope-grid">
+                <div class="card-soft">
+                  <strong style="font-size:12px">${en ? "No Payment Gateway" : "Tanpa Payment Gateway"}</strong>
+                  <p style="margin:4px 0 0;font-size:11px;color:var(--muted)">${en ? "Orders settle offline via transfer + WA/Admin/CS/TG verification." : "Pembayaran transfer manual diverifikasi WA, Admin/CS & Telegram."}</p>
+                </div>
+                <div class="card-soft">
+                  <strong style="font-size:12px">${en ? "No Automated Shipping" : "Tanpa Kurir Otomatis"}</strong>
+                  <p style="margin:4px 0 0;font-size:11px;color:var(--muted)">${en ? "No live courier API; resi & delivery coordinated by CS." : "Tanpa integrasi ongkir/kurir API otomatis; resi diinfokan CS."}</p>
+                </div>
+                <div class="card-soft">
+                  <strong style="font-size:12px">${en ? "No POS / ERP" : "Tanpa POS / ERP"}</strong>
+                  <p style="margin:4px 0 0;font-size:11px;color:var(--muted)">${en ? "Actual gross profit: Belum tersedia · Challenge/Affiliate: Rancangan." : "Laba kotor aktual: Belum tersedia · Challenge/Affiliate: Rancangan."}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : ""}`;
+
+      qsa("[data-rbac-role]", el).forEach((b) => b.addEventListener("click", () => {
+        state.adminRole = b.dataset.rbacRole;
+        renderSidebar();
+        renderAdmin();
+        showToast("RBAC Role: " + state.adminRole.toUpperCase());
+      }));
+      const backMember = qs("#btn-back-member-portal", el);
+      if (backMember) backMember.addEventListener("click", () => setMode("active"));
 
       qsa("[data-lfilter]", el).forEach((b) => b.addEventListener("click", () => {
         state.leadFilter = b.dataset.lfilter;
         renderAdmin();
       }));
+      qsa("[data-reveal-pii]", el).forEach((b) => b.addEventListener("click", () => {
+        const id = b.dataset.revealPii;
+        state.piiRevealed[id] = !state.piiRevealed[id];
+        if (state.piiRevealed[id]) state.piiAuditCount += 1;
+        renderAdmin();
+        showToast(state.piiRevealed[id] ? "PII didekripsi & dicatat ke pii_access_logs." : "PII kembali dimasking.");
+      }));
       qsa("[data-activate]", el).forEach((b) => b.addEventListener("click", () => {
         const lead = LEADS.find((x) => x.id === b.dataset.activate);
         if (lead) {
           lead.status = "active";
+          lead.pipeline = "akad_done";
           lead.code = "KD-021" + (9 + Math.floor(Math.random() * 80));
           renderAdmin();
           showToast(lead.name + " diaktifkan dengan kode " + lead.code + ".");
@@ -1895,15 +3152,65 @@
         renderAdmin();
         showToast("Aturan WhatsApp CS diperbarui.");
       }));
+      const waTestBtn = qs("#btn-test-wa-chain", el);
+      if (waTestBtn) {
+        waTestBtn.addEventListener("click", () => {
+          const inp = (qs("#wa-test-input", el)?.value || "").trim();
+          state.waTestInput = inp;
+          const upper = inp.toUpperCase();
+          if (upper === "STOP") state.waTestOutput = "Priority 1 (STOP): Opt-out dicatat ke whatsapp_consent_events & follow-up dihentikan.";
+          else if (upper.startsWith("LOGIN") || upper.startsWith("CONFIRM")) state.waTestOutput = "Priority 2 (LOGIN/CONFIRM): Tantangan WhatsApp Auth diverifikasi tanpa OTP berbayar.";
+          else if (upper.includes("SETUJU INFO")) state.waTestOutput = "Priority 3 (SETUJU INFO): Izin follow-up H+1..H+7 diaktifkan di whatsapp_contacts.";
+          else if (["HARGA", "DAFTAR", "AKAD"].some((kw) => upper.includes(kw))) state.waTestOutput = "Priority 4 (5m Keyword Cooldown): Autoresponder mengirim balasan template & set cooldown 5 menit.";
+          else state.waTestOutput = "Priority 5 (CS Handoff): Pesan diteruskan ke antrean CS tanpa auto-reply berulang.";
+          renderAdmin();
+        });
+      }
       qsa("[data-retry-tg]", el).forEach((b) => b.addEventListener("click", () => {
         const ev = TG_OUTBOX.find((x) => x.code === b.dataset.retryTg);
         if (ev) {
           ev.status = "sent";
           ev.time = "Baru saja";
+          ev.lease = "mutex-ok";
           renderAdmin();
           showToast("Outbox " + ev.code + " berhasil dikirim ulang ke Telegram.");
         }
       }));
+      qsa("[data-tg-cb]", el).forEach((b) => b.addEventListener("click", () => {
+        const code = b.dataset.tgCb;
+        const action = b.dataset.cbAction;
+        const existing = state.tgPendingConfirm[code];
+        if (!existing || existing.action !== action) {
+          state.tgPendingConfirm[code] = { action, ts: Date.now() };
+          renderAdmin();
+          showToast(`Klik sekali lagi dalam 2 menit untuk konfirmasi ${action.toUpperCase()} (${code}).`);
+        } else {
+          delete state.tgPendingConfirm[code];
+          const ord = ORDERS.find((x) => x.code === code);
+          if (ord) {
+            ord.statusKey = action;
+            ord.history.push(`${action} via Telegram 2-click`);
+          }
+          renderAdmin();
+          showToast(`Telegram callback ${action.toUpperCase()} dieksekusi untuk ${code}!`);
+        }
+      }));
+      const recBtn = qs("#btn-tg-reconcile", el);
+      if (recBtn) {
+        recBtn.addEventListener("click", () => {
+          state.tgReconcileMsg = "Reconcile OK · " + TG_OUTBOX.length + " pesan sinkron";
+          renderAdmin();
+          showToast("Rekonsiliasi periodik 15 menit Telegram selesai.");
+        });
+      }
+      const csvBtn = qs("#btn-sim-csv", el);
+      if (csvBtn) {
+        csvBtn.addEventListener("click", () => {
+          state.csvImported = true;
+          renderAdmin();
+          showToast("3 materi Zoom CSV (2024–2026) berhasil diurai & dideduplikasi.");
+        });
+      }
     }
 
     function renderAll() {
@@ -1912,6 +3219,10 @@
         const key = el.dataset.i18n;
         if (t[key]) el.textContent = t[key];
       });
+      qs("#modal-close").textContent = t.modalClose;
+      qs("#modal-copy").textContent = t.modalCopy;
+      qs("#modal-wa-sim").textContent = t.modalWaSim;
+
       qsa("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
       qsa("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
 
@@ -1919,7 +3230,9 @@
       qsa("#main-content > section").forEach((s) => { s.hidden = s.id !== "view-" + state.view; });
       if (state.view === "beranda") renderBeranda();
       if (state.view === "katalog") renderKatalog();
+      if (state.view === "perkembangan") renderPerkembangan();
       if (state.view === "lms") renderLms();
+      if (state.view === "portal") renderPortal();
       if (state.view === "admin") renderAdmin();
     }
 
@@ -1934,9 +3247,11 @@
 
     function setMode(mode) {
       state.mode = mode;
+      if (mode === "prospect") state.accountStatus = "pending_akad";
+      else if (mode === "active" && state.accountStatus === "pending_akad") state.accountStatus = "active";
       if (mode === "admin") state.view = "admin";
       else if (state.view === "admin") state.view = "beranda";
-      else if (mode === "prospect") state.view = "beranda";
+      else if (mode === "prospect" && state.view === "perkembangan") state.view = "beranda";
       renderAll();
     }
 
@@ -1957,19 +3272,22 @@
     qs("#modal-copy").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(qs("#modal-body").textContent);
-        showToast("Draf pesan WhatsApp disalin ke papan klip.");
+        showToast(state.lang === "en" ? "WhatsApp draft copied to clipboard." : "Draf pesan WhatsApp disalin ke papan klip.");
       } catch (err) {
-        showToast("Salin manual teks draf di dalam kotak.");
+        showToast(state.lang === "en" ? "Copy the draft text manually." : "Salin manual teks draf di dalam kotak.");
       }
     });
     qs("#modal-wa-sim").addEventListener("click", () => {
       qs("#modal-backdrop").hidden = true;
-      showToast("Simulasi: WhatsApp Admin dibuka dengan draf order terisi.");
+      showToast(state.lang === "en" ? "Simulation: Admin WhatsApp opened with prefilled draft." : "Simulasi: WhatsApp Admin dibuka dengan draf terisi.");
     });
 
     const params = new URLSearchParams(window.location.search);
     if (params.get("lang") === "en") state.lang = "en";
-    if (params.get("mode")) state.mode = params.get("mode");
+    if (params.get("mode")) {
+      state.mode = params.get("mode");
+      if (state.mode === "prospect") state.accountStatus = "pending_akad";
+    }
     if (params.get("view")) state.view = params.get("view");
     if (params.get("capture") === "1") document.body.classList.add("capture-clean");
 

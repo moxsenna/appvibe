@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_umkm_production_batch_list" model="ir.ui.view">
+        <field name="name">umkm.production.batch.list</field>
+        <field name="model">umkm.production.batch</field>
+        <field name="arch" type="xml">
+            <list string="Batch Produksi &amp; QC" decoration-success="qc_status == 'passed'" decoration-danger="qc_status == 'rejected'" decoration-warning="qc_status == 'qc_pending'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="responsible_id"/>
+                <field name="qty_planned"/>
+                <field name="qty_actual"/>
+                <field name="qc_status" widget="badge" decoration-success="qc_status == 'passed'" decoration-danger="qc_status == 'rejected'" decoration-warning="qc_status == 'qc_pending'" decoration-info="qc_status == 'in_progress'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_umkm_production_batch_kanban" model="ir.ui.view">
+        <field name="name">umkm.production.batch.kanban</field>
+        <field name="model">umkm.production.batch</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="qc_status">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="qty_planned"/>
+                <field name="qty_actual"/>
+                <field name="qc_status"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <strong><field name="name"/></strong>
+                                <span class="badge text-bg-secondary"><field name="date"/></span>
+                            </div>
+                            <div class="o_kanban_record_body mt-1">
+                                <div><field name="product_id"/></div>
+                                <div class="text-muted">
+                                    Target: <field name="qty_planned"/> | Aktual: <field name="qty_actual"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_umkm_production_batch_form" model="ir.ui.view">
+        <field name="name">umkm.production.batch.form</field>
+        <field name="model">umkm.production.batch</field>
+        <field name="arch" type="xml">
+            <form string="Batch Produksi &amp; QC">
+                <header>
+                    <button name="action_start" string="Mulai Produksi" type="object" class="oe_highlight" invisible="qc_status != 'draft'"/>
+                    <button name="action_qc_pending" string="Ajukan QC" type="object" class="oe_highlight" invisible="qc_status != 'in_progress'"/>
+                    <button name="action_pass_qc" string="Lolos QC" type="object" class="btn-success" invisible="qc_status != 'qc_pending'"/>
+                    <button name="action_reject_qc" string="Tolak / Karantina" type="object" class="btn-danger" invisible="qc_status != 'qc_pending'"/>
+                    <button name="action_reset_draft" string="Reset ke Draft" type="object" invisible="qc_status == 'draft'"/>
+                    <field name="qc_status" widget="statusbar" statusbar_visible="draft,in_progress,qc_pending,passed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="product_id"/>
+                            <field name="date"/>
+                            <field name="responsible_id"/>
+                        </group>
+                        <group>
+                            <field name="qty_planned"/>
+                            <field name="qty_actual"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="qc_notes_page" string="Catatan QC &amp; Organoleptik">
+                            <field name="qc_notes" placeholder="Catat hasil uji aroma, warna sangrai, kadar air, atau kerenyahan..."/>
+                        </page>
+                        <page name="production_orders" string="Manufacturing Orders">
+                            <field name="production_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="product_qty"/>
+                                    <field name="umkm_roast_profile"/>
+                                    <field name="umkm_shrinkage_pct"/>
+                                    <field name="umkm_qc_status"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_umkm_production_batch_search" model="ir.ui.view">
+        <field name="name">umkm.production.batch.search</field>
+        <field name="model">umkm.production.batch</field>
+        <field name="arch" type="xml">
+            <search string="Cari Batch Produksi">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="responsible_id"/>
+                <filter name="filter_qc_pending" string="Menunggu QC" domain="[('qc_status', '=', 'qc_pending')]"/>
+                <filter name="filter_passed" string="Lolos QC" domain="[('qc_status', '=', 'passed')]"/>
+                <filter name="filter_rejected" string="Ditolak" domain="[('qc_status', '=', 'rejected')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_status" string="Status QC" context="{'group_by': 'qc_status'}"/>
+                    <filter name="group_product" string="Produk Jadi" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_date" string="Tanggal Produksi" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_umkm_production_batch" model="ir.actions.act_window">
+        <field name="name">Batch Produksi &amp; QC</field>
+        <field name="res_model">umkm.production.batch</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+</odoo>

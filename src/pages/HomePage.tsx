@@ -1,23 +1,19 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { PageShell } from "@/components/layout/PageShell";
+import { ChaosToSystemChapter } from "@/components/home/ChaosToSystemChapter";
 import { HomeHero } from "@/components/home/HomeHero";
-import { TwoWorlds } from "@/components/home/TwoWorlds";
-import { FeaturedWork } from "@/components/home/FeaturedWork";
-import { ProjectDeepDive } from "@/components/home/ProjectDeepDive";
-import { Capabilities } from "@/components/home/Capabilities";
-import { IndustriesPreview } from "@/components/home/IndustriesPreview";
-import { HomeProcess } from "@/components/home/HomeProcess";
-import { StudioTrust } from "@/components/home/StudioTrust";
-import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
-import { FAQSection } from "@/components/sections/FAQSection";
-import { usePageMeta } from "@/i18n/use-page-meta";
-import { useLang } from "@/i18n/use-lang";
+import { StudioChapters } from "@/components/home/StudioChapters";
+import { StudioInstrument } from "@/components/home/StudioInstrument";
 import { faqItems } from "@/data/faq";
+import { useLang } from "@/i18n/use-lang";
+import { usePageMeta } from "@/i18n/use-page-meta";
 import { clearPageJsonLd, faqPageJsonLd, setPageJsonLd } from "@/lib/json-ld";
+import { ScrollTrigger, ensureMotionPlugins } from "@/lib/motion";
 
 export function HomePage() {
   usePageMeta("home", "home");
   const { lang } = useLang();
+  const [activeAccent, setActiveAccent] = useState("#7FB3BC");
 
   useEffect(() => {
     setPageJsonLd(
@@ -31,18 +27,23 @@ export function HomePage() {
     return () => clearPageJsonLd();
   }, [lang]);
 
+  useEffect(() => {
+    ensureMotionPlugins();
+    const rafId = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ScrollTrigger.refresh();
+    };
+  }, [lang]);
+
   return (
-    <PageShell>
-      <HomeHero />
-      <TwoWorlds />
-      <FeaturedWork />
-      <ProjectDeepDive />
-      <Capabilities />
-      <IndustriesPreview />
-      <HomeProcess />
-      <StudioTrust />
-      <FAQSection />
-      <ConsultationCTA location="home_final" />
+    <PageShell headerTheme="dark" showMobileConsultation={false}>
+      <HomeHero activeAccent={activeAccent} />
+      <ChaosToSystemChapter />
+      <StudioInstrument lang={lang} onAccentChange={setActiveAccent} />
+      <StudioChapters />
     </PageShell>
   );
 }

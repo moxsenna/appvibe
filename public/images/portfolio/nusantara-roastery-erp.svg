@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1410"/>
+      <stop offset="55%" stop-color="#2A1D16"/>
+      <stop offset="100%" stop-color="#14181F"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+
+  <!-- Top bar -->
+  <rect x="88" y="68" width="1424" height="864" rx="14" fill="#171A21" stroke="#363B47" stroke-width="2"/>
+  <rect x="88" y="68" width="1424" height="58" rx="14" fill="#212530"/>
+  <rect x="88" y="112" width="1424" height="14" fill="#212530"/>
+  <circle cx="122" cy="97" r="7" fill="#E06C75"/>
+  <circle cx="146" cy="97" r="7" fill="#E5C07B"/>
+  <circle cx="170" cy="97" r="7" fill="#98C379"/>
+  <text x="208" y="102" font-family="Consolas, monospace" font-size="16" fill="#C49A6C" letter-spacing="2">UMKM ERP · MODUL PRODUKSI &amp; PAJAK · CV NUSANTARA ROASTERY &amp; ARTISAN BAKERY</text>
+  <rect x="1330" y="82" width="154" height="30" rx="6" fill="#D97706" fill-opacity="0.2" stroke="#D97706" stroke-opacity="0.6"/>
+  <text x="1407" y="102" font-family="Consolas, monospace" font-size="13" fill="#FBBF24" text-anchor="middle">PP 55/2022 · 0.5%</text>
+
+  <!-- Sidebar -->
+  <rect x="88" y="126" width="260" height="806" fill="#13161C"/>
+  <text x="118" y="172" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#8B949E" letter-spacing="2">MODUL UMKM ERP</text>
+  <rect x="108" y="192" width="220" height="44" rx="8" fill="#D97706" fill-opacity="0.18" stroke="#D97706" stroke-opacity="0.5"/>
+  <text x="128" y="219" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#FDE68A">Pajak &amp; Omzet (0.5%)</text>
+  <text x="128" y="272" font-family="Arial, sans-serif" font-size="15" fill="#9CA3AF">Batch Produksi &amp; QC</text>
+  <text x="128" y="318" font-family="Arial, sans-serif" font-size="15" fill="#9CA3AF">Katalog 8 SKU &amp; BOM</text>
+  <text x="128" y="364" font-family="Arial, sans-serif" font-size="15" fill="#9CA3AF">Order B2B &amp; B2C</text>
+  <text x="128" y="410" font-family="Arial, sans-serif" font-size="15" fill="#9CA3AF">Gudang (3 Lokasi)</text>
+  <text x="128" y="456" font-family="Arial, sans-serif" font-size="15" fill="#9CA3AF">Legalitas &amp; NIB/Halal</text>
+
+  <rect x="112" y="760" width="212" height="140" rx="10" fill="#1D222C" stroke="#2D3340"/>
+  <text x="130" y="792" font-family="Consolas, monospace" font-size="12" fill="#9CA3AF">NIB: 1248000918273</text>
+  <text x="130" y="818" font-family="Consolas, monospace" font-size="12" fill="#9CA3AF">NPWP: 91.482.731.8-652</text>
+  <text x="130" y="844" font-family="Consolas, monospace" font-size="12" fill="#34D399">HALAL MUI · P-IRT</text>
+  <text x="130" y="874" font-family="Consolas, monospace" font-size="12" fill="#FBBF24">10 Karyawan · 5 Dept</text>
+
+  <!-- Main Dashboard -->
+  <text x="388" y="182" font-family="Georgia, serif" font-size="30" fill="#F9FAFB">Ringkasan Operasional, Margin &amp; PPh Final 0,5%</text>
+  <text x="388" y="212" font-family="Arial, sans-serif" font-size="15" fill="#9CA3AF">Periode 2026-11 · Kopi Sangrai &amp; Artisan Bakery · Kota Malang</text>
+
+  <!-- KPI Cards -->
+  <rect x="388" y="242" width="255" height="126" rx="10" fill="#1F2430" stroke="#2F3747"/>
+  <text x="412" y="276" font-family="Consolas, monospace" font-size="13" fill="#9CA3AF">OMZET BRUTO (B2B+B2C)</text>
+  <text x="412" y="320" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF">Rp 4.202.000</text>
+  <text x="412" y="348" font-family="Arial, sans-serif" font-size="13" fill="#34D399">B2B Kafe + B2C Retail</text>
+
+  <rect x="663" y="242" width="255" height="126" rx="10" fill="#1F2430" stroke="#2F3747"/>
+  <text x="687" y="276" font-family="Consolas, monospace" font-size="13" fill="#9CA3AF">ESTIMASI HPP (8 BOM)</text>
+  <text x="687" y="320" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF">Rp 2.492.000</text>
+  <text x="687" y="348" font-family="Arial, sans-serif" font-size="13" fill="#C49A6C">Susut Sangrai ~19%</text>
+
+  <rect x="938" y="242" width="255" height="126" rx="10" fill="#1F2430" stroke="#2F3747"/>
+  <text x="962" y="276" font-family="Consolas, monospace" font-size="13" fill="#9CA3AF">LABA KOTOR (MARGIN)</text>
+  <text x="962" y="320" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#34D399">Rp 1.710.000</text>
+  <text x="962" y="348" font-family="Arial, sans-serif" font-size="13" fill="#9CA3AF">Margin Rata-rata 40.7%</text>
+
+  <rect x="1213" y="242" width="260" height="126" rx="10" fill="#2A1F14" stroke="#D97706" stroke-opacity="0.7"/>
+  <text x="1237" y="276" font-family="Consolas, monospace" font-size="13" fill="#FBBF24">PPH FINAL 0,5% (PP 55)</text>
+  <text x="1237" y="320" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#FDE68A">Rp 21.010</text>
+  <text x="1237" y="348" font-family="Arial, sans-serif" font-size="13" fill="#FBBF24">Otomatis · Siap Setor NTPN</text>
+
+  <!-- Batch QC Table -->
+  <rect x="388" y="396" width="1085" height="240" rx="10" fill="#1B1F29" stroke="#2F3747"/>
+  <text x="414" y="432" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#F9FAFB">Batch Produksi &amp; Quality Control (umkm.production.batch)</text>
+  <line x1="414" y1="450" x2="1446" y2="450" stroke="#2F3747"/>
+  <text x="414" y="482" font-family="Consolas, monospace" font-size="14" fill="#FDE68A">BATCH/2026/0001</text>
+  <text x="580" y="482" font-family="Arial, sans-serif" font-size="14" fill="#E5E7EB">Kopi Sangrai Arabika Arjuno 250g (40/40 pcs)</text>
+  <rect x="1280" y="463" width="150" height="28" rx="14" fill="#065F46"/>
+  <text x="1355" y="482" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#6EE7B7" text-anchor="middle">LOLOS QC</text>
+
+  <line x1="414" y1="504" x2="1446" y2="504" stroke="#262B36"/>
+  <text x="414" y="538" font-family="Consolas, monospace" font-size="14" fill="#FDE68A">BATCH/2026/0002</text>
+  <text x="580" y="538" font-family="Arial, sans-serif" font-size="14" fill="#E5E7EB">Artisan Dark Choco Cookies 150g (48/50 pcs)</text>
+  <rect x="1280" y="519" width="150" height="28" rx="14" fill="#78350F"/>
+  <text x="1355" y="538" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FCD34D" text-anchor="middle">MENUNGGU QC</text>
+
+  <line x1="414" y1="560" x2="1446" y2="560" stroke="#262B36"/>
+  <text x="414" y="594" font-family="Consolas, monospace" font-size="14" fill="#FDE68A">BATCH/2026/0003</text>
+  <text x="580" y="594" font-family="Arial, sans-serif" font-size="14" fill="#E5E7EB">Kopi House Blend Nusantara 1kg (25 pcs target)</text>
+  <rect x="1280" y="575" width="150" height="28" rx="14" fill="#1E3A8A"/>
+  <text x="1355" y="594" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#93C5FD" text-anchor="middle">PROSES ROASTING</text>
+
+  <!-- Bottom BOM & Tech Stack strip -->
+  <rect x="388" y="662" width="1085" height="238" rx="10" fill="#1B1F29" stroke="#2F3747"/>
+  <text x="414" y="698" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#F9FAFB">Struktur SKU &amp; BOM Manufaktur (12 Bahan Baku → 8 Produk Jadi)</text>
+  <rect x="414" y="724" width="320" height="148" rx="8" fill="#13161C" stroke="#2D3340"/>
+  <text x="434" y="756" font-family="Consolas, monospace" font-size="14" fill="#FBBF24">FG-KOP-ARJ250</text>
+  <text x="434" y="784" font-family="Arial, sans-serif" font-size="14" fill="#D1D5DB">Arabika Arjuno 250g</text>
+  <text x="434" y="814" font-family="Consolas, monospace" font-size="13" fill="#9CA3AF">HPP Rp 43.000 · Jual Rp 75.000</text>
+  <text x="434" y="844" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#34D399">Margin 42,7%</text>
+
+  <rect x="756" y="724" width="320" height="148" rx="8" fill="#13161C" stroke="#2D3340"/>
+  <text x="776" y="756" font-family="Consolas, monospace" font-size="14" fill="#FBBF24">FG-KUE-AREN150</text>
+  <text x="776" y="784" font-family="Arial, sans-serif" font-size="14" fill="#D1D5DB">Palm Sugar Butter Cookies</text>
+  <text x="776" y="814" font-family="Consolas, monospace" font-size="13" fill="#9CA3AF">HPP Rp 19.000 · Jual Rp 38.000</text>
+  <text x="776" y="844" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#34D399">Margin 50,0%</text>
+
+  <rect x="1098" y="724" width="348" height="148" rx="8" fill="#13161C" stroke="#2D3340"/>
+  <text x="1118" y="756" font-family="Consolas, monospace" font-size="14" fill="#FBBF24">FG-BND-HAMP</text>
+  <text x="1118" y="784" font-family="Arial, sans-serif" font-size="14" fill="#D1D5DB">Paket Hampers Kopi &amp; Cookies</text>
+  <text x="1118" y="814" font-family="Consolas, monospace" font-size="13" fill="#9CA3AF">HPP Rp 69.000 · Jual Rp 125.000</text>
+  <text x="1118" y="844" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#34D399">Margin 44,8% · Multi-level BOM</text>
+</svg>

@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T12:55:04.713Z",
+  "title": "Design System: AppVibe Studio Homepage",
+  "extensions": {
+    "colorMeta": {
+      "petrol": {
+        "role": "primary",
+        "displayName": "Dense Petrol",
+        "tonalRamp": [
+          "oklch(15% 0.014 185)",
+          "oklch(25% 0.029 185)",
+          "oklch(36% 0.041 185)",
+          "oklch(47% 0.047 185)",
+          "oklch(58% 0.047 185)",
+          "oklch(70% 0.040 185)",
+          "oklch(83% 0.029 185)",
+          "oklch(95% 0.014 185)"
+        ]
+      },
+      "optical-mint": {
+        "role": "primary",
+        "displayName": "Optical Mint",
+        "tonalRamp": [
+          "oklch(15% 0.018 177)",
+          "oklch(25% 0.037 177)",
+          "oklch(36% 0.052 177)",
+          "oklch(47% 0.060 177)",
+          "oklch(58% 0.060 177)",
+          "oklch(70% 0.052 177)",
+          "oklch(83% 0.037 177)",
+          "oklch(95% 0.018 177)"
+        ]
+      },
+      "headline-teal": {
+        "role": "secondary",
+        "displayName": "Headline Teal",
+        "tonalRamp": [
+          "oklch(15% 0.021 177)",
+          "oklch(25% 0.043 177)",
+          "oklch(36% 0.061 177)",
+          "oklch(47% 0.070 177)",
+          "oklch(58% 0.070 177)",
+          "oklch(70% 0.060 177)",
+          "oklch(83% 0.043 177)",
+          "oklch(95% 0.021 177)"
+        ]
+      },
+      "focus-teal": {
+        "role": "secondary",
+        "displayName": "Focus Teal",
+        "tonalRamp": [
+          "oklch(15% 0.024 179)",
+          "oklch(25% 0.050 179)",
+          "oklch(36% 0.070 179)",
+          "oklch(47% 0.080 179)",
+          "oklch(58% 0.080 179)",
+          "oklch(70% 0.069 179)",
+          "oklch(83% 0.049 179)",
+          "oklch(95% 0.024 179)"
+        ]
+      },
+      "hero-paper": {
+        "role": "neutral",
+        "displayName": "Daylight Paper",
+        "tonalRamp": [
+          "oklch(15% 0.003 157)",
+          "oklch(25% 0.007 157)",
+          "oklch(36% 0.010 157)",
+          "oklch(47% 0.011 157)",
+          "oklch(58% 0.011 157)",
+          "oklch(70% 0.009 157)",
+          "oklch(83% 0.007 157)",
+          "oklch(95% 0.003 157)"
+        ]
+      },
+      "chapter-paper": {
+        "role": "neutral",
+        "displayName": "Mint Paper",
+        "tonalRamp": [
+          "oklch(15% 0.007 173)",
+          "oklch(25% 0.014 173)",
+          "oklch(36% 0.019 173)",
+          "oklch(47% 0.022 173)",
+          "oklch(58% 0.022 173)",
+          "oklch(70% 0.019 173)",
+          "oklch(83% 0.013 173)",
+          "oklch(95% 0.007 173)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(25% 0.000 0)",
+          "oklch(36% 0.000 0)",
+          "oklch(47% 0.000 0)",
+          "oklch(58% 0.000 0)",
+          "oklch(70% 0.000 0)",
+          "oklch(83% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "hero-copy": {
+        "role": "neutral",
+        "displayName": "Hero Copy",
+        "tonalRamp": [
+          "oklch(15% 0.010 179)",
+          "oklch(25% 0.020 179)",
+          "oklch(36% 0.029 179)",
+          "oklch(47% 0.033 179)",
+          "oklch(58% 0.033 179)",
+          "oklch(70% 0.028 179)",
+          "oklch(83% 0.020 179)",
+          "oklch(95% 0.010 179)"
+        ]
+      },
+      "chapter-copy": {
+        "role": "neutral",
+        "displayName": "Chapter Copy",
+        "tonalRamp": [
+          "oklch(15% 0.013 182)",
+          "oklch(25% 0.028 182)",
+          "oklch(36% 0.039 182)",
+          "oklch(47% 0.045 182)",
+          "oklch(58% 0.045 182)",
+          "oklch(70% 0.039 182)",
+          "oklch(83% 0.027 182)",
+          "oklch(95% 0.013 182)"
+        ]
+      },
+      "deck-secondary": {
+        "role": "neutral",
+        "displayName": "Deck Secondary",
+        "tonalRamp": [
+          "oklch(15% 0.010 176)",
+          "oklch(25% 0.020 176)",
+          "oklch(36% 0.029 176)",
+          "oklch(47% 0.033 176)",
+          "oklch(58% 0.033 176)",
+          "oklch(70% 0.028 176)",
+          "oklch(83% 0.020 176)",
+          "oklch(95% 0.010 176)"
+        ]
+      },
+      "chapter-rule": {
+        "role": "neutral",
+        "displayName": "Chapter Rule",
+        "tonalRamp": [
+          "oklch(15% 0.012 176)",
+          "oklch(25% 0.024 176)",
+          "oklch(36% 0.034 176)",
+          "oklch(47% 0.039 176)",
+          "oklch(58% 0.039 176)",
+          "oklch(70% 0.034 176)",
+          "oklch(83% 0.024 176)",
+          "oklch(95% 0.012 176)"
+        ]
+      },
+      "consult-hover": {
+        "role": "secondary",
+        "displayName": "Consult Hover",
+        "tonalRamp": [
+          "oklch(15% 0.018 176)",
+          "oklch(25% 0.038 176)",
+          "oklch(36% 0.053 176)",
+          "oklch(47% 0.061 176)",
+          "oklch(58% 0.061 176)",
+          "oklch(70% 0.052 176)",
+          "oklch(83% 0.037 176)",
+          "oklch(95% 0.018 176)"
+        ]
+      },
+      "closing-hover": {
+        "role": "secondary",
+        "displayName": "Closing Hover",
+        "tonalRamp": [
+          "oklch(15% 0.015 197)",
+          "oklch(25% 0.030 197)",
+          "oklch(36% 0.043 197)",
+          "oklch(47% 0.049 197)",
+          "oklch(58% 0.049 197)",
+          "oklch(70% 0.042 197)",
+          "oklch(83% 0.030 197)",
+          "oklch(95% 0.015 197)"
+        ]
+      },
+      "selector-hover": {
+        "role": "secondary",
+        "displayName": "Selector Hover",
+        "tonalRamp": [
+          "oklch(15% 0.015 177)",
+          "oklch(25% 0.030 177)",
+          "oklch(36% 0.043 177)",
+          "oklch(47% 0.049 177)",
+          "oklch(58% 0.049 177)",
+          "oklch(70% 0.042 177)",
+          "oklch(83% 0.030 177)",
+          "oklch(95% 0.015 177)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Hero Display",
+        "purpose": "Main title; same local family for the numbered stage index."
+      },
+      "headline": {
+        "displayName": "Chapter Headline",
+        "purpose": "Work introduction and basis of the related chapter-heading variants."
+      },
+      "title": {
+        "displayName": "Project Title",
+        "purpose": "Studio showcase titles; client title has its own scale."
+      },
+      "body": {
+        "displayName": "Chapter Body",
+        "purpose": "Work, Capabilities and Process introductions."
+      },
+      "action": {
+        "displayName": "Hero Action",
+        "purpose": "Consultation, in-page jump and desk launch."
+      },
+      "selector": {
+        "displayName": "Project Selector",
+        "purpose": "Localized demo control labels."
+      },
+      "chapter-link": {
+        "displayName": "Chapter Link",
+        "purpose": "Project demo and case-study actions."
+      },
+      "closing-action": {
+        "displayName": "Closing Action",
+        "purpose": "WhatsApp consultation in the mint closing band."
+      }
+    },
+    "shadows": [
+      {
+        "name": "back-plane-cast",
+        "value": "0 1.4rem 2.4rem #06151382",
+        "purpose": "Structural shadow beneath the tilted base plane."
+      },
+      {
+        "name": "optical-orbit-rings",
+        "value": "0 0 0 2rem #baf6e815, 0 0 0 4rem #baf6e80d",
+        "purpose": "Translucent rings around the stage orbit, not card elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-state",
+        "value": ".2s ease",
+        "purpose": "Hero and desk visual state transitions."
+      },
+      {
+        "name": "plane-tilt",
+        "value": ".27s cubic-bezier(.2,.85,.3,1)",
+        "purpose": "Mouse tilt on hover-capable input with no reduced-motion preference."
+      },
+      {
+        "name": "stage-parallax",
+        "value": "linear both; animation-timeline: view(); animation-range: exit 0% exit 80%",
+        "purpose": "At min-width 54rem with view timeline support and no reduced-motion preference: translateY(3rem) scale(.94) on exit."
+      },
+      {
+        "name": "plate-image",
+        "value": "380ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Saturation and contrast response to link hover or focus on hover-capable devices with no reduced-motion preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "hero-intro-stack (max)",
+        "value": "57rem"
+      },
+      {
+        "name": "chapter-splits-stack (max) / parallax (min)",
+        "value": "54rem"
+      },
+      {
+        "name": "contact-sheet-stack (max)",
+        "value": "40rem"
+      },
+      {
+        "name": "compact-desk (max)",
+        "value": "38rem"
+      },
+      {
+        "name": "container-sm (min)",
+        "value": "640px"
+      },
+      {
+        "name": "container-lg (min)",
+        "value": "1024px"
+      },
+      {
+        "name": "container-wide (min)",
+        "value": "1440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hero Consultation",
+      "kind": "button",
+      "refersTo": "hero-consult",
+      "description": "Primary WhatsApp action on daylight paper.",
+      "html": "<a class=\"ds-hero-consult\" href=\"#consultation\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L3 21Z\"/></svg> Free consultation <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10M7 17 17 7\"/></svg></a>",
+      "css": ".ds-hero-consult{display:inline-flex;gap:.55rem;align-items:center;justify-content:center;min-height:44px;font-weight:700;font-size:.85rem;font-family:'Public Sans', 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;background:var(--studio-ink,#102b2e);color:#fff;border-radius:5px;padding:0 .8rem;text-decoration:none;transition:background .2s ease}.ds-hero-consult:hover{background:#23594f}.ds-hero-consult:focus-visible{outline:2px solid #4b7f88;outline-offset:2px;}"
+    },
+    {
+      "name": "Explore Demos",
+      "kind": "button",
+      "refersTo": "hero-jump",
+      "description": "Underlined companion action that jumps to the desk.",
+      "html": "<a class=\"ds-hero-jump\" href=\"#studio-instrument\">Explore demos <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14m-7-7 7 7 7-7\"/></svg></a>",
+      "css": ".ds-hero-jump{display:inline-flex;gap:.55rem;align-items:center;justify-content:center;min-height:44px;font-weight:700;font-size:.85rem;font-family:'Public Sans', 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;color:var(--studio-ink,#102b2e);text-decoration:underline;text-underline-offset:.27em;text-decoration-color:#8ba69e}.ds-hero-jump:hover{text-decoration-color:currentColor}.ds-hero-jump:focus-visible{outline:2px solid #4b7f88;outline-offset:2px;}"
+    },
+    {
+      "name": "Demo Selector",
+      "kind": "button",
+      "refersTo": "demo-selector",
+      "description": "Shows selected and unselected button states; the live group updates the desk caption.",
+      "html": "<div class=\"ds-selector-deck\" role=\"group\" aria-label=\"Select a demo project\"><button class=\"ds-selector\" type=\"button\" aria-pressed=\"true\"><span aria-hidden=\"true\">01</span> Website</button><button class=\"ds-selector\" type=\"button\" aria-pressed=\"false\"><span aria-hidden=\"true\">02</span> Partner portal</button></div>",
+      "css": ".ds-selector-deck{display:flex;gap:.35rem;padding:.65rem .8rem;background:var(--studio-ink,#102b2e);border-radius:15px}.ds-selector{font-family:'Public Sans', 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;min-height:44px;padding:0 .8rem;border:1px solid transparent;border-radius:5px;background:transparent;color:#edf9f5;font-size:.82rem;font-weight:700;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease}.ds-selector:hover{border-color:#82aba1}.ds-selector[aria-pressed=true]{color:#102b2e;background:var(--studio-mint,#baf6e8)}.ds-selector:focus-visible{outline:2px solid var(--studio-mint,#baf6e8);outline-offset:3px;}.ds-selector span{opacity:.78;margin-right:.22rem;font-size:.7em;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Open Demo",
+      "kind": "button",
+      "refersTo": "demo-open",
+      "description": "Mint launch action on the petrol deck.",
+      "html": "<div class=\"ds-demo-deck\"><a class=\"ds-demo-open\" href=\"#demo\">Open demo <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10M7 17 17 7\"/></svg></a></div>",
+      "css": ".ds-demo-deck{background:var(--studio-ink,#102b2e);padding:.8rem}.ds-demo-open{display:inline-flex;gap:.55rem;align-items:center;justify-content:center;min-height:44px;font-weight:700;font-size:.85rem;font-family:'Public Sans', 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;color:#102b2e;background:var(--studio-mint,#baf6e8);border-radius:5px;padding:0 .9rem;text-decoration:none;transition:background .2s ease}.ds-demo-open:hover{background:#fff}.ds-demo-open:focus-visible{outline:2px solid var(--studio-mint,#baf6e8);outline-offset:3px;}"
+    },
+    {
+      "name": "Project Plate",
+      "kind": "card",
+      "refersTo": "project-frame",
+      "description": "Flat optical-mint frame with registration corners; preview uses the checked-in portfolio thumbnail.",
+      "html": "<figure class=\"ds-project-frame\"><img src=\"/images/portfolio/company-profile.webp\" width=\"1600\" height=\"1000\" alt=\"Screenshot of Pratama Karya Konsultan\"></figure>",
+      "css": ".ds-project-frame{position:relative;isolation:isolate;overflow:hidden;margin:0;padding:clamp(.5rem,1.3vw,1rem);background:var(--chapter-glass,#baf6e8)}.ds-project-frame::before,.ds-project-frame::after{position:absolute;z-index:-1;inset:4px;border:1px solid #1a7065;content:\"\";pointer-events:none}.ds-project-frame::before{clip-path:polygon(0 0,1.25rem 0,1.25rem 1.25rem,0 1.25rem)}.ds-project-frame::after{clip-path:polygon(calc(100% - 1.25rem) calc(100% - 1.25rem),100% calc(100% - 1.25rem),100% 100%,calc(100% - 1.25rem) 100%)}.ds-project-frame img{display:block;width:100%;height:auto}"
+    },
+    {
+      "name": "Chapter Link",
+      "kind": "custom",
+      "refersTo": "chapter-link",
+      "description": "Underlined project action on a light chapter.",
+      "html": "<a class=\"ds-chapter-link\" href=\"#demo\">Open demo <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10M7 17 17 7\"/></svg></a>",
+      "css": ".ds-chapter-link{font-family:'Public Sans', 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--chapter-petrol,#102b2e);font-size:.9rem;font-weight:650;line-height:1.25;text-decoration:underline;text-underline-offset:.24em}.ds-chapter-link svg{flex:none}.ds-chapter-link:focus-visible{outline:2px solid #1a7065;outline-offset:4px;}"
+    },
+    {
+      "name": "Process Row",
+      "kind": "custom",
+      "refersTo": "process-row",
+      "description": "Ordered steps with a compact tabular number and fine rules.",
+      "html": "<ol class=\"ds-process-list\"><li class=\"ds-process-row\"><span aria-hidden=\"true\" class=\"ds-process-number\">01</span><div><h3>Discovery</h3><p>Understand the business and its goals.</p></div></li></ol>",
+      "css": ".ds-process-list{font-family:'Public Sans', 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;list-style:none;margin:0;padding:0;background:var(--chapter-paper,#edf9f5);color:var(--chapter-petrol,#102b2e)}.ds-process-row{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.5rem;padding-block:.9rem;border-top:1px solid var(--chapter-line,#a6c7bf)}.ds-process-row:last-child{border-bottom:1px solid var(--chapter-line,#a6c7bf)}.ds-process-number{color:var(--chapter-copy,#365c59);font-size:.83rem;font-variant-numeric:tabular-nums;font-weight:700;line-height:1.8}.ds-process-row h3{margin:0 0 .2rem;font-size:1.05rem;font-weight:650}.ds-process-row p{margin:0;color:var(--chapter-copy,#365c59);font-size:.92rem;line-height:1.55}"
+    },
+    {
+      "name": "Closing Consultation",
+      "kind": "button",
+      "refersTo": "closing-consult",
+      "description": "Square petrol action in the final mint consultation band.",
+      "html": "<div class=\"ds-closing-band\"><a class=\"ds-closing-consult\" href=\"#consultation\">Tell us what you need <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10M7 17 17 7\"/></svg></a></div>",
+      "css": ".ds-closing-band{background:var(--chapter-glass,#baf6e8);padding:1rem}.ds-closing-consult{font-family:'Public Sans', 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:3rem;padding:0 1.5rem;background:var(--chapter-petrol,#102b2e);color:#fff;border-radius:0;font-size:1rem;font-weight:600;text-decoration:none;transition:all .2s cubic-bezier(.4,0,.2,1)}.ds-closing-consult:hover{background:#225052}.ds-closing-consult:focus-visible{outline:2px solid #1a7065;outline-offset:4px;box-shadow:0 0 0 2px #fff,0 0 0 4px #4b7f88}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Studio Instrument",
+    "overview": "An optical contact-sheet lightbox for showing work that runs. Near-white paper and oversized technical type lead into a dense petrol desk. Cyan-mint backlight, layered glass planes and registration marks frame project imagery without recoloring it.\n\nScope: Indonesian (`/`) and English (`/en/`) homepages, which share one implementation. The shared header, footer and supporting sections keep their incumbent foundations, with homepage-only chapter overrides where implemented. This is not a redesign specification for portfolio, demos, services or any other route.",
+    "keyCharacteristics": [
+      "Technical editorial type on daylight paper.",
+      "Optical depth concentrated in the interactive project stage.",
+      "Squared screenshot plates and fine rules below the fold.",
+      "Clear separation of production client work and studio showcases."
+    ],
+    "rules": [
+      {
+        "name": "The Optical Accent Rule",
+        "body": "Use mint for selection, stage affordances, project framing and the closing consultation band; let paper and petrol carry the reading surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stage-Only Depth Rule",
+        "body": "Keep transforms, perspective and cast shadow inside the desk; chapter hierarchy comes from ink, paper, spacing and rules.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do Keep the demo desk operable in both languages, with visible keyboard focus, pressed state and a separate launch link.",
+      "Do Give project screenshots room to retain their own visual identity.",
+      "Do Label Digicubes × SR12 KHALIFA as client work and studio showcases as demos with sample data."
+    ],
+    "donts": [
+      "Don't Copy perspective, parallax or cast shadows into the editorial chapters.",
+      "Don't Relabel studio showcases as production clients or carry homepage tokens into other routes by default."
+    ]
+  }
+}

@@ -1,55 +1,133 @@
+import { ArrowRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { KineticText } from "@/components/motion/KineticText";
+import { ParallaxFrame } from "@/components/motion/ParallaxFrame";
+import { TextScramble } from "@/components/motion/TextScramble";
 import { Container } from "@/components/ui/Container";
-import { routes } from "@/lib/routes";
-import { useLang } from "@/i18n/use-lang";
 import { homeTrust } from "@/data/home";
 import { pick } from "@/i18n/localized";
-import { Reveal } from "@/components/ui/Reveal";
+import { useLang } from "@/i18n/use-lang";
+import { routes } from "@/lib/routes";
+import { playUiClick } from "@/lib/sound";
 
 export function StudioTrust() {
   const { lang } = useLang();
+  const isId = lang === "id";
+
+  const credentials = isId
+    ? [
+        { value: "6+ Thn", label: "Pengalaman digital marketing & konversi" },
+        { value: "Miliaran Rp", label: "Omzet klien yang telah dibantu tumbuh" },
+        { value: "1-on-1", label: "Diskusi langsung bersama founder & developer" },
+      ]
+    : [
+        { value: "6+ Yrs", label: "Digital marketing & conversion experience" },
+        { value: "IDR Billions", label: "Client revenue supported across sectors" },
+        { value: "1-on-1", label: "Direct collaboration with founder & builder" },
+      ];
+
+  const guarantees = isId
+    ? [
+        "Langsung dengan founder",
+        "Source code 100% milik Anda",
+        "Garansi bug 30 hari",
+      ]
+    : [
+        "Direct founder collaboration",
+        "100% source code ownership",
+        "30-day bug warranty",
+      ];
 
   return (
-    <section className="border-t border-av-border bg-av-surface">
-      <Container className="py-14 lg:py-20">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <Reveal y={32}>
-              <img
-                src="/images/about/founder.webp"
-                alt="Bima Putra Sena"
-                width={800}
-                height={1000}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/5] w-full max-w-[280px] rounded-[4px] border border-av-border object-cover"
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                }}
-              />
-            </Reveal>
+    <section
+      className="border-t border-[#102B2E]/14 bg-white text-[#102B2E]"
+      aria-labelledby="studio-trust-title"
+    >
+      <Container className="py-20 lg:py-28">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <div className="relative mx-auto max-w-[380px] rounded-[2px] border border-[#102B2E]/22 bg-[#061113] p-2.5 shadow-[0_32px_72px_-34px_rgba(6,17,19,0.55)] lg:mx-0">
+              <span className="arch-bracket arch-bracket--tl text-mint-rim/70" aria-hidden="true" />
+              <span className="arch-bracket arch-bracket--tr text-mint-rim/70" aria-hidden="true" />
+              <span className="arch-bracket arch-bracket--bl text-mint-rim/70" aria-hidden="true" />
+              <span className="arch-bracket arch-bracket--br text-mint-rim/70" aria-hidden="true" />
+
+              <ParallaxFrame intensity={6} scale={1.07} className="aspect-[4/5] w-full rounded-[2px]">
+                <img
+                  src="/images/about/founder.webp"
+                  alt="Bima Putra Sena"
+                  width={800}
+                  height={1000}
+                  fetchPriority="low"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                />
+              </ParallaxFrame>
+
+              <div className="mt-2.5 flex items-center justify-between border-t border-mint-rim/18 px-1.5 pt-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A8C9C3]">
+                <span className="text-mint-glow">BIMA PUTRA SENA</span>
+                <span>FOUNDER // ENGINEER</span>
+              </div>
+            </div>
           </div>
-          <Reveal delay={120} className="lg:col-span-8">
-          <div>
-            <p className="av-eyebrow text-av-signal">
-              {pick(homeTrust.eyebrow, lang)}
+
+          <div className="lg:col-span-7">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#1A7065]">
+              <TextScramble text={pick(homeTrust.eyebrow, lang)} trigger="inview" />
             </p>
-            <h2 className="mt-3 max-w-[22ch] font-display text-display-md font-normal leading-tight tracking-tight text-av-ink">
-              {pick(homeTrust.title, lang)}
+            <h2
+              id="studio-trust-title"
+              className="mt-2 max-w-[20ch] py-0.5 font-onest text-[clamp(2rem,4vw,3.45rem)] font-bold leading-[1.09] tracking-[-0.035em] text-[#102B2E]"
+            >
+              <KineticText as="span" splitBy="words" triggerStart="top bottom" className="block">
+                {pick(homeTrust.title, lang)}
+              </KineticText>
             </h2>
-            <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-av-text">
+            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[#365C59]">
               {pick(homeTrust.body, lang)}
             </p>
+
+            <div className="mt-8 grid border-y border-[#102B2E]/16 sm:grid-cols-3 sm:divide-x sm:divide-[#102B2E]/14">
+              {credentials.map((item, idx) => (
+                <div
+                  key={item.value}
+                  className="border-t border-[#102B2E]/12 py-5 first:border-t-0 sm:border-t-0 sm:px-5 sm:first:pl-0 sm:last:pr-0"
+                >
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#1A7065]">
+                    0{idx + 1}
+                  </span>
+                  <p className="mt-1.5 font-onest text-[clamp(1.45rem,2.3vw,1.95rem)] font-bold tracking-tight text-[#102B2E]">
+                    {item.value}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#365C59]">
+                    {item.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-b border-[#102B2E]/12 pb-6 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#102B2E]">
+              {guarantees.map((badge) => (
+                <span key={badge} className="inline-flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#1A7065]" aria-hidden="true" />
+                  {badge}
+                </span>
+              ))}
+            </div>
+
             <Link
               to={routes.about(lang)}
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-[15px] font-medium text-av-ink transition-colors hover:text-av-signal"
+              data-cursor="view"
+              onClick={() => playUiClick()}
+              className="mt-7 inline-flex min-h-[44px] items-center gap-2 border-b border-[#102B2E] pb-0.5 text-[15px] font-bold text-[#102B2E] transition-colors hover:border-[#1A7065] hover:text-[#1A7065]"
             >
               {pick(homeTrust.link, lang)}
-              <ArrowRight className="h-4 w-4" aria-hidden />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          </Reveal>
         </div>
       </Container>
     </section>

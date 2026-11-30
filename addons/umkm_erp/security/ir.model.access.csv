@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_umkm_production_batch_sales,umkm.production.batch.sales,model_umkm_production_batch,group_umkm_staff_sales_warehouse,1,0,0,0
+access_umkm_production_batch_production,umkm.production.batch.production,model_umkm_production_batch,group_umkm_staff_production,1,1,1,0
+access_umkm_production_batch_manager,umkm.production.batch.manager,model_umkm_production_batch,group_umkm_manager,1,1,1,1
+access_umkm_tax_summary_sales,umkm.tax.summary.sales,model_umkm_tax_summary,group_umkm_staff_sales_warehouse,1,0,0,0
+access_umkm_tax_summary_production,umkm.tax.summary.production,model_umkm_tax_summary,group_umkm_staff_production,1,0,0,0
+access_umkm_tax_summary_manager,umkm.tax.summary.manager,model_umkm_tax_summary,group_umkm_manager,1,1,1,1

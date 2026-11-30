@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sample Batch Produksi & QC UMKM -->
+        <record id="batch_umkm_01" model="umkm.production.batch">
+            <field name="date">2026-11-15</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="responsible_id" ref="emp_003"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_fg_kop_arj250'))]"/>
+            <field name="qty_planned">40.0</field>
+            <field name="qty_actual">40.0</field>
+            <field name="qc_status">passed</field>
+            <field name="qc_notes">Medium roast profile konsisten, kadar air green bean 11.2%, aroma floral &amp; citrus lolos uji organoleptik oleh Staf QC (EMP-004).</field>
+        </record>
+
+        <record id="batch_umkm_02" model="umkm.production.batch">
+            <field name="date">2026-11-18</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="responsible_id" ref="emp_006"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_fg_kue_choc150'))]"/>
+            <field name="qty_planned">50.0</field>
+            <field name="qty_actual">48.0</field>
+            <field name="qc_status">qc_pending</field>
+            <field name="qc_notes">Menunggu pengecekan kerenyahan dan bobot bersih 150g per kemasan oleh Dewi Lestari (EMP-004).</field>
+        </record>
+
+        <record id="batch_umkm_03" model="umkm.production.batch">
+            <field name="date">2026-11-20</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="responsible_id" ref="emp_003"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_fg_kop_hsb1000'))]"/>
+            <field name="qty_planned">25.0</field>
+            <field name="qty_actual">0.0</field>
+            <field name="qc_status">in_progress</field>
+            <field name="qc_notes">Proses sangrai House Blend 60/40 untuk pesanan B2B Kafe.</field>
+        </record>
+
+        <!-- Sample Sales Orders (1 B2B + 1 B2C) -->
+        <record id="so_umkm_b2b_01" model="sale.order">
+            <field name="partner_id" ref="partner_cust_001"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="date_order">2026-11-16 09:00:00</field>
+            <field name="umkm_sales_channel">b2b_cafe</field>
+        </record>
+
+        <record id="so_umkm_b2b_01_line_1" model="sale.order.line">
+            <field name="order_id" ref="so_umkm_b2b_01"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_fg_kop_hsb1000'))]"/>
+            <field name="product_uom_qty">10.0</field>
+            <field name="price_unit">210000.0</field>
+        </record>
+
+        <record id="so_umkm_b2b_01_line_2" model="sale.order.line">
+            <field name="order_id" ref="so_umkm_b2b_01"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_fg_kop_arj1000'))]"/>
+            <field name="product_uom_qty">5.0</field>
+            <field name="price_unit">260000.0</field>
+        </record>
+
+        <record id="so_umkm_b2c_01" model="sale.order">
+            <field name="partner_id" ref="partner_cust_006"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="date_order">2026-11-18 14:30:00</field>
+            <field name="umkm_sales_channel">b2c_retail</field>
+        </record>
+
+        <record id="so_umkm_b2c_01_line_1" model="sale.order.line">
+            <field name="order_id" ref="so_umkm_b2c_01"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_fg_kop_arj250'))]"/>
+            <field name="product_uom_qty">4.0</field>
+            <field name="price_unit">75000.0</field>
+        </record>
+
+        <record id="so_umkm_b2c_01_line_2" model="sale.order.line">
+            <field name="order_id" ref="so_umkm_b2c_01"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_fg_kue_choc150'))]"/>
+            <field name="product_uom_qty">6.0</field>
+            <field name="price_unit">42000.0</field>
+        </record>
+
+        <record id="so_umkm_b2c_01_line_3" model="sale.order.line">
+            <field name="order_id" ref="so_umkm_b2c_01"/>
+            <field name="product_id" search="[('product_tmpl_id', '=', ref('umkm_erp.prod_fg_bnd_hamp'))]"/>
+            <field name="product_uom_qty">2.0</field>
+            <field name="price_unit">125000.0</field>
+        </record>
+
+        <!-- Konfirmasi kedua Sales Order agar masuk ke omzet & ringkasan pajak -->
+        <function model="sale.order" name="action_confirm" eval="[ref('so_umkm_b2b_01')]"/>
+        <function model="sale.order" name="action_confirm" eval="[ref('so_umkm_b2c_01')]"/>
+
+        <!-- Sample Ringkasan Pajak & Omzet Bulanan -->
+        <record id="tax_summary_2026_11" model="umkm.tax.summary">
+            <field name="name">2026-11</field>
+            <field name="date_start">2026-11-01</field>
+            <field name="date_end">2026-11-30</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="state">confirmed</field>
+        </record>
+
+        <function model="umkm.tax.summary" name="action_recompute" eval="[ref('tax_summary_2026_11')]"/>
+    </data>
+</odoo>

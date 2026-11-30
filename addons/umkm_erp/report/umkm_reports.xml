@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_umkm_batch" model="ir.actions.report">
+        <field name="name">Kartu Batch Produksi &amp; QC</field>
+        <field name="model">umkm.production.batch</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">umkm_erp.report_umkm_batch_document</field>
+        <field name="report_file">umkm_erp.report_umkm_batch_document</field>
+        <field name="print_report_name">'Kartu_Batch_%s' % (object.name or 'Draft').replace('/', '_')</field>
+        <field name="binding_model_id" ref="model_umkm_production_batch"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_umkm_tax_summary" model="ir.actions.report">
+        <field name="name">Laporan Ringkasan Omzet &amp; PPh Final UMKM</field>
+        <field name="model">umkm.tax.summary</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">umkm_erp.report_umkm_tax_document</field>
+        <field name="report_file">umkm_erp.report_umkm_tax_document</field>
+        <field name="print_report_name">'PPh_Final_UMKM_%s' % (object.name or 'Periode').replace('/', '_')</field>
+        <field name="binding_model_id" ref="model_umkm_tax_summary"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

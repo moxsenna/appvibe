@@ -1,7 +1,16 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowUpRight, Layers, ShieldCheck } from "lucide-react";
 import type { PortfolioItem } from "@/types/portfolio";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { KineticText } from "@/components/motion/KineticText";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { InteractivePlate } from "@/components/portfolio/InteractivePlate";
+import {
+  AmbientHorizonLayer,
+  ShaderSpotlightMedia,
+} from "@/components/portfolio/ShaderSpotlightMedia";
 import { routes } from "@/lib/routes";
 import { trackEvent } from "@/lib/analytics";
 import { useLang } from "@/i18n/use-lang";
@@ -14,6 +23,9 @@ type CaseStudyHeroProps = {
 
 export function CaseStudyHero({ item }: CaseStudyHeroProps) {
   const { lang, dict } = useLang();
+  const [stageHovered, setStageHovered] = useState(false);
+
+  const isClient = item.slug === "digicubes-sr12";
   const demoPath = item.demoPath.startsWith("http")
     ? item.demoPath
     : routes.demoDetail(lang, item.slug);
@@ -32,35 +44,54 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
   ];
 
   return (
-    <section className="border-b border-av-border">
-      <Container className="pb-10 pt-12 sm:pt-16 lg:pb-14">
-        <div className="anim-rise ad-1">
-          <ProjectStatus slug={item.slug} lang={lang} />
+    <section
+      data-surface="obsidian"
+      className="relative overflow-x-clip border-b border-mint-glow/15 bg-obsidian bg-obsidian-radial text-[#F1F9F7]"
+    >
+      <div
+        aria-hidden="true"
+        className="bg-arch-grid pointer-events-none absolute inset-0 opacity-80"
+      />
+      <AmbientHorizonLayer intensity={0.55} />
+
+      <Container className="relative z-10 pb-12 pt-10 sm:pt-12 lg:pb-16">
+        <div className="flex flex-wrap items-center gap-3">
+          <ProjectStatus slug={item.slug} lang={lang} dark />
+          {isClient && (
+            <span className="inline-flex items-center gap-1.5 rounded border border-mint-glow/35 bg-mint-glow/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-mint-glow">
+              <ShieldCheck className="h-3 w-3 text-mint-rim" aria-hidden />
+              sr12inkubatorbisnis.com
+            </span>
+          )}
         </div>
+
         <h1
-          className="mt-4 max-w-[20ch] font-display text-display-lg font-normal tracking-tight text-av-ink anim-rise ad-2"
+          className="mt-4 max-w-[20ch] font-onest text-display-lg font-bold tracking-[-0.035em] text-[#F1F9F7]"
           style={{ viewTransitionName: `portfolio-title-${item.slug}` }}
         >
-          {pick(item.title, lang)}
+          <KineticText as="span" immediate>
+            {pick(item.title, lang)}
+          </KineticText>
         </h1>
-        <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-av-text sm:text-xl anim-rise ad-3">
+
+        <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-[#C4DBD7] sm:text-xl">
           {pick(item.summary, lang)}
         </p>
 
-        <dl className="mt-8 grid gap-px overflow-hidden rounded border border-av-border bg-av-border sm:grid-cols-3 anim-rise ad-4">
+        <dl className="mt-8 grid gap-px overflow-hidden rounded-xl border border-mint-glow/20 bg-mint-glow/15 sm:grid-cols-3">
           {facts.map((fact) => (
-            <div key={fact.label} className="bg-av-canvas px-5 py-4">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-av-muted">
+            <div key={fact.label} className="bg-petrol-deep/90 px-5 py-4">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#8EB8B0]">
                 {fact.label}
               </dt>
-              <dd className="mt-1.5 text-sm font-medium leading-relaxed text-av-ink">
+              <dd className="mt-1.5 text-sm font-medium leading-relaxed text-[#F1F9F7]">
                 {fact.value}
               </dd>
             </div>
           ))}
           {hasDedicatedDemo ? (
-            <div className="bg-av-ink px-5 py-4">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-av-dark-muted">
+            <div className="bg-obsidian/95 px-5 py-4">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#8EB8B0]">
                 Live demo
               </dt>
               <dd className="mt-1.5">
@@ -69,6 +100,7 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
                     href={demoPath}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-cursor="demo"
                     onClick={() =>
                       trackEvent("demo_open", {
                         slug: item.slug,
@@ -76,13 +108,15 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
                         deferred: false,
                       })
                     }
-                    className="text-sm font-medium text-white underline decoration-av-signal-on-dark decoration-2 underline-offset-4 transition-colors hover:text-av-signal-on-dark"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-mint-glow underline decoration-mint-rim/60 decoration-2 underline-offset-4 transition-colors hover:text-mint-rim"
                   >
-                    {dict.common.cta.openDemo} <span aria-hidden>↗</span>
+                    {dict.common.cta.openDemo}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden />
                   </a>
                 ) : (
                   <Link
                     to={demoPath}
+                    data-cursor="demo"
                     onClick={() =>
                       trackEvent("demo_open", {
                         slug: item.slug,
@@ -90,19 +124,21 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
                         deferred: false,
                       })
                     }
-                    className="text-sm font-medium text-white underline decoration-av-signal-on-dark decoration-2 underline-offset-4 transition-colors hover:text-av-signal-on-dark"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-mint-glow underline decoration-mint-rim/60 decoration-2 underline-offset-4 transition-colors hover:text-mint-rim"
                   >
-                    {dict.common.cta.openDemo} <span aria-hidden>↗</span>
+                    {dict.common.cta.openDemo}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden />
                   </Link>
                 )}
               </dd>
             </div>
           ) : (
-            <div className="bg-av-canvas px-5 py-4">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-av-muted">
-                {lang === "id" ? "Format" : "Format"}
+            <div className="bg-petrol-deep/90 px-5 py-4">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#8EB8B0]">
+                Format
               </dt>
-              <dd className="mt-1.5 text-sm font-medium text-av-ink">
+              <dd className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium text-[#F1F9F7]">
+                <Layers className="h-3.5 w-3.5 text-mint-rim" aria-hidden />
                 {lang === "id" ? "Studi Kasus Lengkap" : "Full Case Study"}
               </dd>
             </div>
@@ -110,37 +146,65 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
         </dl>
 
         <figure
-          className="mt-10 overflow-hidden rounded-[4px] border border-av-border bg-av-surface anim-scale-in ad-5"
+          className="mt-10"
           style={{ viewTransitionName: `portfolio-cover-${item.slug}` }}
         >
-          <img
-            src={item.thumbnail}
-            alt={pick(item.title, lang)}
-            loading="eager"
-            decoding="async"
-            className="aspect-[16/8] w-full object-cover object-top"
-          />
-          <figcaption className="border-t border-av-border-soft px-4 py-3 text-xs leading-relaxed text-av-muted">
-            {pick(item.niche, lang)}
-          </figcaption>
+          <InteractivePlate
+            maxTilt={1.8}
+            liftY={-2}
+            cursor={hasDedicatedDemo ? "demo" : "view"}
+            onHoverChange={setStageHovered}
+            className="rounded-xl border border-mint-glow/20 bg-petrol-deep shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)]"
+          >
+            <div className="flex items-center justify-between border-b border-mint-glow/15 bg-obsidian/90 px-4 py-2.5">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                <span className="h-2.5 w-2.5 rounded-full bg-mint-rim/60" />
+              </div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8EB8B0]">
+                {item.slug} · {pick(item.categoryLabel, lang)}
+              </span>
+              <span className="font-mono text-[10px] text-mint-glow">
+                {hasDedicatedDemo ? "INTERACTIVE" : "CASE STUDY"}
+              </span>
+            </div>
+
+            <ShaderSpotlightMedia
+              src={item.thumbnail}
+              alt={pick(item.title, lang)}
+              isHovered={stageHovered}
+              accentColor={isClient ? "#BAF6E8" : "#5EEAD4"}
+              className="aspect-[16/8]"
+            />
+
+            <figcaption className="relative z-20 border-t border-mint-glow/15 bg-obsidian/85 px-4 py-3 text-xs leading-relaxed text-[#A8C9C3]">
+              {pick(item.niche, lang)}
+            </figcaption>
+          </InteractivePlate>
         </figure>
 
         {hasDedicatedDemo && (
-          <div className="mt-8 anim-rise ad-6">
-            <Button
-              href={demoPath}
-              viewTransition={!hasExternalDemo}
-              size="lg"
-              onClick={() =>
-                trackEvent("demo_open", {
-                  slug: item.slug,
-                  location: "case_study_hero_button",
-                  deferred: false,
-                })
-              }
-            >
-              {dict.common.cta.openDemo} <span aria-hidden>↗</span>
-            </Button>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <MagneticButton>
+              <Button
+                href={demoPath}
+                viewTransition={!hasExternalDemo}
+                size="lg"
+                data-cursor="demo"
+                className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+                onClick={() =>
+                  trackEvent("demo_open", {
+                    slug: item.slug,
+                    location: "case_study_hero_button",
+                    deferred: false,
+                  })
+                }
+              >
+                {dict.common.cta.openDemo}
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Button>
+            </MagneticButton>
           </div>
         )}
       </Container>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Pastikan mata uang IDR aktif -->
+        <record id="base.IDR" model="res.currency">
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Profil Perusahaan Utama: CV Nusantara Roastery & Artisan Bakery -->
+        <record id="base.main_company" model="res.company">
+            <field name="name">CV Nusantara Roastery &amp; Artisan Bakery</field>
+            <field name="street">Jl. Soekarno-Hatta No. 142, Kel. Jatimulyo, Kec. Lowokwaru</field>
+            <field name="city">Kota Malang</field>
+            <field name="zip">65141</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="phone">+62 341-555-0192</field>
+            <field name="email">halo@nusantararoastery.co.id</field>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="umkm_nib">1248000918273</field>
+            <field name="umkm_npwp">91.482.731.8-652.000</field>
+            <field name="umkm_halal_cert">ID35110001928371223</field>
+            <field name="umkm_tax_regime">pp55_final</field>
+            <field name="umkm_pph_final_rate">0.5</field>
+        </record>
+
+        <!-- Sub-Lokasi Gudang UMKM -->
+        <record id="loc_umkm_bahan_baku" model="stock.location">
+            <field name="name">Bahan-Baku</field>
+            <field name="usage">internal</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="loc_umkm_barang_jadi" model="stock.location">
+            <field name="name">Barang-Jadi</field>
+            <field name="usage">internal</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="loc_umkm_karantina_qc" model="stock.location">
+            <field name="name">Karantina-QC</field>
+            <field name="usage">internal</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+    </data>
+</odoo>

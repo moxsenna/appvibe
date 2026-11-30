@@ -1,3 +1,15 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "ibm plex mono",
+        "createdAt": "2026-11-30T15:16:20.365Z",
+        "reason": "Swarm blueprint #4 and tailwind.config.ts standardize IBM Plex Mono for telemetry and tabular indices; DESIGN.md is pre-blueprint"
+      }
+    ]
+  }
 }

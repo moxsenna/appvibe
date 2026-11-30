@@ -1,5 +1,6 @@
 import type { PortfolioItem } from "@/types/portfolio";
 import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
 import { useLang } from "@/i18n/use-lang";
 import { pick } from "@/i18n/localized";
 import type { Lang } from "@/i18n/types";
@@ -33,36 +34,54 @@ type CaseStudyProblemSolutionProps = {
   item: PortfolioItem;
 };
 
-export function CaseStudyProblemSolution({ item }: CaseStudyProblemSolutionProps) {
+export function CaseStudyProblemSolution({
+  item,
+}: CaseStudyProblemSolutionProps) {
   const { lang } = useLang();
   const t = copy[lang];
 
   return (
-    <section>
-      <Container className="py-12 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
-            <p className="font-mono text-xs text-av-muted">01</p>
-            <h2 className="mt-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-av-muted">
-              {t.problemTitle}
-            </h2>
-            <p className="mt-4 max-w-[56ch] font-display text-2xl font-normal leading-snug tracking-tight text-av-ink">
-              {pick(item.businessProblem, lang)}
-            </p>
-          </div>
-          <div className="lg:col-span-5">
-            <p className="font-mono text-xs text-av-muted">02</p>
-            <h2 className="mt-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-av-muted">
-              {t.solutionTitle}
-            </h2>
-            <p className="mt-4 max-w-[52ch] border-l-2 border-av-signal pl-4 text-[15px] leading-relaxed text-av-text">
-              {pick(item.solution, lang)}
-            </p>
-            <p className="mt-6 max-w-[52ch] text-sm leading-relaxed text-av-secondary">
-              <span className="font-medium text-av-ink">{t.techNoteLabel}</span>
-              {t.techNoteBody}
-            </p>
-          </div>
+    <section className="bg-av-surface">
+      <Container className="py-14 lg:py-20">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="lg:col-span-7">
+            <div className="h-full rounded-xl border border-av-border bg-editorial-paper/60 p-6 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded bg-obsidian font-mono text-xs font-semibold text-mint-glow">
+                  01
+                </span>
+                <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-petrol">
+                  {t.problemTitle}
+                </h2>
+              </div>
+              <p className="mt-5 max-w-[56ch] font-onest text-xl font-semibold leading-snug tracking-tight text-av-ink sm:text-2xl">
+                {pick(item.businessProblem, lang)}
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={100} className="lg:col-span-5">
+            <div className="flex h-full flex-col justify-between rounded-xl border border-av-border bg-av-canvas p-6 sm:p-8">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded border border-petrol/25 bg-av-surface font-mono text-xs font-semibold text-petrol">
+                    02
+                  </span>
+                  <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-av-signal">
+                    {t.solutionTitle}
+                  </h2>
+                </div>
+                <p className="mt-5 border-l-2 border-av-signal pl-4 text-[15px] leading-relaxed text-av-text">
+                  {pick(item.solution, lang)}
+                </p>
+              </div>
+              <p className="mt-6 border-t border-av-border pt-4 text-sm leading-relaxed text-av-secondary">
+                <span className="font-semibold text-av-ink">
+                  {t.techNoteLabel}
+                </span>
+                {t.techNoteBody}
+              </p>
+            </div>
+          </Reveal>
         </div>
       </Container>
     </section>

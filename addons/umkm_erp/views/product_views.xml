@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_umkm" model="ir.ui.view">
+        <field name="name">product.template.form.umkm</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='general_information']/group" position="inside">
+                <group name="umkm_info" string="Informasi UMKM &amp; HPP">
+                    <field name="umkm_sku"/>
+                    <field name="umkm_category_type"/>
+                    <field name="umkm_hpp_target"/>
+                    <field name="umkm_margin_pct" readonly="1"/>
+                    <field name="umkm_shelf_life_days"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_umkm_product_template_list" model="ir.ui.view">
+        <field name="name">product.template.list.umkm</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list string="Katalog Produk &amp; HPP UMKM">
+                <field name="umkm_sku"/>
+                <field name="name"/>
+                <field name="umkm_category_type"/>
+                <field name="uom_id"/>
+                <field name="umkm_hpp_target"/>
+                <field name="list_price"/>
+                <field name="umkm_margin_pct" string="Margin (%)"/>
+                <field name="umkm_shelf_life_days" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_umkm_product_catalog" model="ir.actions.act_window">
+        <field name="name">Katalog Produk &amp; HPP</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_umkm_product_template_list"/>
+    </record>
+</odoo>
