@@ -20,6 +20,7 @@ import { StudioTrust } from "@/components/home/StudioTrust";
 import { KineticText } from "@/components/motion/KineticText";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { ParallaxFrame } from "@/components/motion/ParallaxFrame";
+import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import { TextScramble } from "@/components/motion/TextScramble";
 import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
 import { FAQSection } from "@/components/sections/FAQSection";
@@ -107,6 +108,14 @@ const studioPlates: WorkPlate[] = [
     detail: {
       id: "8 Bill of Materials, alur batch QC, margin order B2B/B2C, dan rekap PPh Final UMKM 0,5% siap cetak PDF.",
       en: "8 Bills of Materials, QC batch workflows, B2B/B2C order margins, and automated 0.5% PPh Final reporting with PDF export.",
+    },
+  },
+  {
+    slug: "suryabeku-erp",
+    name: "SuryaBeku Enterprise ERP",
+    detail: {
+      id: "Sistem ERP penuh 8 divisi: 7 multi-level BOM pendingin surya, QC sel LiFePO4, telemetri IoT cold-chain, payroll BPJS/PPh 21 TER, dan rekap PPh Final 0,5% / PKP.",
+      en: "Full 8-division ERP system: 7 solar cold-chain multi-level BOMs, LiFePO4 QC, IoT telemetry alerts, BPJS/PPh 21 TER payroll, and PPh Final 0.5% / PKP tax reporting.",
     },
   },
 ];
@@ -388,13 +397,13 @@ function SystemTopologyDiagram({
   isId: boolean;
 }) {
   return (
-    <div className="mt-5 rounded-[2px] border border-mint-rim/20 bg-[#050E10] p-3.5">
+    <div className="mt-5 rounded-[2px] border border-mint-rim/22 bg-[#0D1116] p-3.5">
       <div className="mb-2 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em]">
         <span className="inline-flex items-center gap-1.5 text-mint-rim">
           <Layers size={12} aria-hidden="true" />
           {isId ? "TOPOLOGI SISTEM LIVE" : "LIVE SYSTEM TOPOLOGY"}
         </span>
-        <span className="text-[#8EB6AE]">
+        <span className="text-[#94A8B3]">
           {activeNodes.length}/5 {isId ? "NODE AKTIF" : "ACTIVE NODES"}
         </span>
       </div>
@@ -419,7 +428,7 @@ function SystemTopologyDiagram({
             <path
               d="M 20 0 L 0 0 0 20"
               fill="none"
-              stroke="rgba(94, 234, 212, 0.06)"
+              stroke="rgba(127, 179, 188, 0.08)"
               strokeWidth="1"
             />
           </pattern>
@@ -436,8 +445,8 @@ function SystemTopologyDiagram({
                 fill="none"
                 stroke={
                   isActive
-                    ? "rgba(94, 234, 212, 0.28)"
-                    : "rgba(94, 234, 212, 0.1)"
+                    ? "rgba(127, 179, 188, 0.36)"
+                    : "rgba(127, 179, 188, 0.14)"
                 }
                 strokeWidth={isActive ? 1.5 : 1}
               />
@@ -445,13 +454,13 @@ function SystemTopologyDiagram({
                 <path
                   d={edge.d}
                   fill="none"
-                  stroke="#BAF6E8"
+                  stroke="#93C4CD"
                   strokeWidth="1.5"
                   className={canAnimate ? "topology-edge--active" : undefined}
                 />
               )}
               {isActive && canAnimate && (
-                <circle r="2.75" fill="#BAF6E8">
+                <circle r="2.75" fill="#B8DDE4">
                   <animateMotion
                     dur={edge.dur}
                     repeatCount="indefinite"
@@ -473,11 +482,11 @@ function SystemTopologyDiagram({
                 width={node.w}
                 height={32}
                 rx={2}
-                fill={isActive ? "#0D272B" : "#071417"}
+                fill={isActive ? "#1F3F47" : "#131A22"}
                 stroke={
                   isActive
-                    ? "#BAF6E8"
-                    : "rgba(94, 234, 212, 0.18)"
+                    ? "#93C4CD"
+                    : "rgba(127, 179, 188, 0.24)"
                 }
                 strokeWidth={isActive ? 1.25 : 1}
               />
@@ -485,12 +494,12 @@ function SystemTopologyDiagram({
                 cx={node.x + 11}
                 cy={node.y + 16}
                 r={2.5}
-                fill={isActive ? "#5EEAD4" : "rgba(148, 188, 180, 0.35)"}
+                fill={isActive ? "#93C4CD" : "#7F97A3"}
               />
               <text
                 x={node.x + 20}
                 y={node.y + 19.5}
-                fill={isActive ? "#F1F9F7" : "rgba(168, 201, 195, 0.55)"}
+                fill={isActive ? "#F6F7F8" : "#94A8B3"}
                 fontSize="9.5"
                 fontWeight={isActive ? "600" : "500"}
                 fontFamily="IBM Plex Mono, ui-monospace, monospace"
@@ -616,18 +625,19 @@ function ClientSpotlight() {
 
   return (
     <section
+      data-surface="obsidian"
       className="studio-spotlight bg-arch-grid"
       aria-labelledby="studio-spotlight-heading"
     >
       <Container>
-        <div className="mb-8 flex flex-col gap-4 border-b border-mint-rim/16 pb-6 md:flex-row md:items-end md:justify-between">
+        <div className="mb-8 flex flex-col gap-4 border-b border-mint-rim/18 pb-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-rim">
               <TextScramble text={pick(homeDeepDiveNote.eyebrow, lang)} trigger="inview" />
             </p>
             <h2
               id="studio-spotlight-heading"
-              className="mt-2 py-0.5 font-onest text-[clamp(2rem,4.2vw,3.8rem)] font-bold leading-[1.09] tracking-[-0.035em] text-[#F1F9F7]"
+              className="mt-2 py-0.5 font-onest text-[clamp(2rem,4.2vw,3.8rem)] font-bold leading-[1.09] tracking-[-0.035em] text-[#F6F7F8]"
             >
               <KineticText as="span" splitBy="words" triggerStart="top bottom" className="block">
                 {isId
@@ -637,9 +647,9 @@ function ClientSpotlight() {
             </h2>
           </div>
 
-          <div className="inline-flex w-fit items-center gap-2.5 rounded-[2px] border border-mint-rim/35 bg-[#061113]/90 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-mint-glow">
+          <div className="inline-flex w-fit items-center gap-2.5 rounded-[2px] border border-mint-rim/35 bg-[#0D1116]/90 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-mint-glow">
             <span
-              className="h-2 w-2 rotate-45 bg-mint-glow shadow-[0_0_10px_#BAF6E8] animate-pulse motion-reduce:animate-none"
+              className="h-2 w-2 rotate-45 bg-mint-glow shadow-[0_0_10px_#93C4CD] animate-pulse motion-reduce:animate-none"
               aria-hidden="true"
             />
             {isId ? "PROYEK KLIEN PRODUKSI" : "PRODUCTION CLIENT PROJECT"}
@@ -660,9 +670,9 @@ function ClientSpotlight() {
               <div
                 onPointerEnter={() => setVisualHovered(true)}
                 onPointerLeave={() => setVisualHovered(false)}
-                className="overflow-hidden rounded-[2px] border border-mint-rim/28 bg-[#061113]"
+                className="overflow-hidden rounded-[2px] border border-mint-rim/28 bg-[#0D1116]"
               >
-                <div className="flex items-center justify-between border-b border-mint-rim/18 bg-[#061113] px-4 py-2.5 font-mono text-[11px] text-[#A8C9C3]">
+                <div className="flex items-center justify-between border-b border-mint-rim/18 bg-[#0D1116] px-4 py-2.5 font-mono text-[11px] text-[#94A8B3]">
                   <TextScramble
                     text="sr12inkubatorbisnis.com // LIVE"
                     trigger="inview"
@@ -696,7 +706,7 @@ function ClientSpotlight() {
                           : `${pick(activeWorkflow.tab, lang)} simulation — Digicubes × SR12`
                       }
                       isHovered={visualHovered}
-                      accentColor="#BAF6E8"
+                      accentColor="#93C4CD"
                       distortionScale={1.08}
                       className="h-full w-full"
                     />
@@ -746,7 +756,7 @@ function ClientSpotlight() {
                   {clientPlate.name}
                 </h3>
 
-                <p className="mt-4 text-[15px] leading-relaxed text-[#CDE5DF]">
+                <p className="mt-4 text-[15px] leading-relaxed text-[#CBD5DC]">
                   {pick(clientPlate.detail, lang)}
                 </p>
 
@@ -755,20 +765,20 @@ function ClientSpotlight() {
                   role="tabpanel"
                   aria-labelledby={`sr12-tab-${activeWorkflow.step}`}
                   aria-live="polite"
-                  className="mt-5 rounded-[2px] border border-mint-rim/26 bg-[#061113]/90 p-4"
+                  className="mt-5 rounded-[2px] border border-mint-rim/26 bg-[#0D1116]/90 p-4"
                 >
                   <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-mint-glow">
                     <span className="h-1.5 w-1.5 rotate-45 bg-mint-glow" aria-hidden="true" />
                     {pick(activeWorkflow.tab, lang)}
                   </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#B2D3CC]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#CBD5DC]">
                     {pick(activeWorkflow.caption, lang)}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {pick(activeWorkflow.highlights, lang).map((tag) => (
                       <span
                         key={tag}
-                        className="inline-flex items-center rounded-[2px] border border-mint-rim/20 bg-[#0B1E22] px-2 py-0.5 font-mono text-[10px] text-[#D2ECE6]"
+                        className="inline-flex items-center rounded-[2px] border border-mint-rim/22 bg-[#131A22] px-2 py-0.5 font-mono text-[10px] text-[#E3F3F6]"
                       >
                         {tag}
                       </span>
@@ -776,7 +786,7 @@ function ClientSpotlight() {
                   </div>
                 </div>
 
-                <ul className="mt-5 grid grid-cols-1 border-y border-mint-rim/16 sm:grid-cols-2">
+                <ul className="mt-5 grid grid-cols-1 border-y border-mint-rim/18 sm:grid-cols-2">
                   {(isId
                     ? [
                         "Dual Auth: Email + WA challenge",
@@ -802,9 +812,9 @@ function ClientSpotlight() {
                     <li
                       key={metric}
                       className={cn(
-                        "flex items-start gap-2 py-2.5 font-mono text-[11px] leading-snug text-[#BCE0D8]",
-                        idx % 2 === 0 ? "sm:pr-3" : "sm:border-l sm:border-mint-rim/14 sm:pl-3",
-                        idx > 0 && "border-t border-mint-rim/14",
+                        "flex items-start gap-2 py-2.5 font-mono text-[11px] leading-snug text-[#CBD5DC]",
+                        idx % 2 === 0 ? "sm:pr-3" : "sm:border-l sm:border-mint-rim/16 sm:pl-3",
+                        idx > 0 && "border-t border-mint-rim/16",
                         idx < 2 && "sm:border-t-0",
                       )}
                     >
@@ -827,7 +837,7 @@ function ClientSpotlight() {
                         slug: client.slug,
                       });
                     }}
-                    className="inline-flex min-h-[46px] items-center gap-2 rounded-[2px] bg-mint-glow px-5 py-2.5 text-sm font-bold text-[#061113] transition-colors hover:bg-white"
+                    className="inline-flex min-h-[46px] items-center gap-2 rounded-[2px] bg-mint-glow px-5 py-2.5 text-sm font-bold text-[#0D1116] transition-colors hover:bg-white"
                   >
                     {isId ? "Buka Simulasi" : "Open Simulation"}
                     <ArrowUpRight size={16} aria-hidden="true" />
@@ -838,7 +848,7 @@ function ClientSpotlight() {
                   to={routes.portfolioDetail(lang, client.slug)}
                   data-cursor="view"
                   onClick={() => playUiClick()}
-                  className="inline-flex min-h-[44px] items-center gap-2 border-b border-mint-rim/40 pb-0.5 text-sm font-semibold text-[#E5F7F2] transition-colors hover:border-mint-glow hover:text-mint-glow"
+                  className="inline-flex min-h-[44px] items-center gap-2 border-b border-mint-rim/45 pb-0.5 text-sm font-semibold text-[#F6F7F8] transition-colors hover:border-mint-glow hover:text-mint-glow"
                 >
                   {isId ? "Baca Studi Kasus" : dict.common.cta.viewCaseStudy}
                   <ArrowRight size={15} aria-hidden="true" />
@@ -855,6 +865,7 @@ function ClientSpotlight() {
 function SelectedWork() {
   const { lang, dict } = useLang();
   const { canAnimate } = useMotionCapabilities();
+  const { scrollTo } = useSmoothScroll();
   const isId = lang === "id";
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -862,6 +873,7 @@ function SelectedWork() {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
 
   const platesWithItems = useMemo(
     () =>
@@ -938,7 +950,8 @@ function SelectedWork() {
                 closestIdx = i;
               }
 
-              const rotY = -norm * 9.5;
+              const clampedNorm = Math.max(-1, Math.min(1, norm));
+              const rotY = -clampedNorm * 7.5;
               const scale = 1 - absNorm * 0.085;
               const opacity = 1 - Math.min(0.28, absNorm * 0.24);
               const watermarkX = -norm * 54;
@@ -991,6 +1004,8 @@ function SelectedWork() {
             },
           });
 
+          scrollTriggerRef.current = tl.scrollTrigger ?? null;
+
           tl.to(
             trackEl,
             {
@@ -1001,6 +1016,7 @@ function SelectedWork() {
           );
 
           return () => {
+            scrollTriggerRef.current = null;
             ScrollTrigger.removeEventListener("refresh", onRefresh);
             if (progressBarRef.current) {
               progressBarRef.current.style.transform = "scaleX(0)";
@@ -1033,14 +1049,45 @@ function SelectedWork() {
 
   const activePlate = platesWithItems[activeIndex] ?? platesWithItems[0];
 
+  const jumpToPlate = (idx: number) => {
+    playUiClick();
+    const viewportEl = viewportRef.current;
+    const trackEl = trackRef.current;
+    const st = scrollTriggerRef.current;
+    const slotEls = trackEl
+      ? Array.from(trackEl.querySelectorAll<HTMLElement>("[data-gallery-slot]"))
+      : [];
+    const targetSlot = slotEls[idx];
+    if (!targetSlot) return;
+
+    if (st && viewportEl && trackEl) {
+      const viewportW = Math.max(1, viewportEl.clientWidth);
+      const distance = Math.max(0, trackEl.scrollWidth - viewportW);
+      let progress = 0;
+      if (distance > 0) {
+        const ideal =
+          (targetSlot.offsetLeft + targetSlot.offsetWidth * 0.5 - viewportW * 0.5) /
+          distance;
+        progress = Math.max(0, Math.min(1, ideal));
+      }
+      const targetY = st.start + (st.end - st.start) * progress;
+      scrollTo(targetY, { duration: 0.75 });
+      return;
+    }
+
+    targetSlot.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    setActiveIndex(idx);
+  };
+
   return (
     <section
       id="karya"
+      data-surface="obsidian"
       className="studio-gallery scroll-mt-20"
       aria-labelledby="studio-work-title"
     >
       <Container>
-        <div className="mb-8 flex flex-col gap-4 border-b border-mint-rim/16 pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-8 flex flex-col gap-4 border-b border-mint-rim/18 pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-rim">
               <TextScramble
@@ -1054,7 +1101,7 @@ function SelectedWork() {
             </p>
             <h2
               id="studio-work-title"
-              className="mt-2 py-0.5 font-onest text-[clamp(2.2rem,4.8vw,4.5rem)] font-bold leading-[1.09] tracking-[-0.038em] text-[#F1F9F7]"
+              className="mt-2 py-0.5 font-onest text-[clamp(2.2rem,4.8vw,4.5rem)] font-bold leading-[1.09] tracking-[-0.038em] text-[#F6F7F8]"
             >
               <KineticText as="span" splitBy="words" triggerStart="top bottom" className="block">
                 {isId ? "Lihat cara kerjanya." : "See how it works."}
@@ -1062,25 +1109,25 @@ function SelectedWork() {
             </h2>
           </div>
 
-          <p className="max-w-[44ch] text-sm leading-relaxed text-[#A8C9C3] sm:text-base">
+          <p className="max-w-[44ch] text-sm leading-relaxed text-[#CBD5DC] sm:text-base">
             {isId
-              ? "Lima demo studio interaktif dengan data contoh untuk melihat alur, desain, dan struktur sebelum mulai membangun."
-              : "Five interactive studio demos built with sample data so you can explore flows, design, and structure before committing."}
+              ? "Enam demo studio interaktif dengan data contoh untuk melihat alur, desain, dan struktur sebelum mulai membangun."
+              : "Six interactive studio demos built with sample data so you can explore flows, design, and structure before committing."}
           </p>
         </div>
       </Container>
 
       <div ref={pinSectionRef} className="py-1">
         <Container>
-          <div className="mb-3 hidden items-center justify-between gap-6 border-y border-mint-rim/18 py-3 lg:flex">
-            <div className="flex items-center gap-3 font-mono text-xs tabular-nums">
+          <div className="mb-3 hidden items-center justify-between gap-4 border-y border-mint-rim/18 py-3 lg:flex">
+            <div className="flex min-w-0 items-center gap-3 font-mono text-xs tabular-nums">
               <span className="font-semibold text-mint-glow">
                 0{activeIndex + 1}
               </span>
-              <span className="text-[#56746e]">/</span>
-              <span className="text-[#8EB6AE]">0{platesWithItems.length}</span>
+              <span className="text-[#7F97A3]">/</span>
+              <span className="text-[#94A8B3]">0{platesWithItems.length}</span>
               {activePlate && (
-                <span className="ml-3 border-l border-mint-rim/20 pl-3 text-[#E5F7F2]">
+                <span className="ml-3 truncate border-l border-mint-rim/20 pl-3 text-[#F6F7F8]">
                   {activePlate.plate.name}
                   <span className="ml-2.5 text-[10px] uppercase tracking-[0.12em] text-mint-rim">
                     // {pick(activePlate.item.categoryLabel, lang)}
@@ -1089,14 +1136,45 @@ function SelectedWork() {
               )}
             </div>
 
-            <div className="flex items-center gap-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8EB6AE]">
-                {isId ? "GULIR UNTUK EKSPLORASI" : "SCROLL TO EXPLORE"}
+            <div className="flex shrink-0 items-center gap-4">
+              <div
+                className="relative z-10 flex items-center gap-1.5"
+                role="group"
+                aria-label={isId ? "Pilih proyek studio" : "Select studio project"}
+              >
+                {platesWithItems.map(({ plate, item }, idx) => {
+                  const idxLabel = `0${idx + 1}`;
+                  const isSelected = activeIndex === idx;
+                  return (
+                    <button
+                      key={item.slug}
+                      type="button"
+                      data-gallery-pill={idx}
+                      aria-pressed={isSelected}
+                      aria-label={`${idxLabel} — ${plate.name}`}
+                      title={plate.name}
+                      onMouseEnter={() => playUiHover()}
+                      onClick={() => jumpToPlate(idx)}
+                      className={cn(
+                        "inline-flex min-h-[34px] min-w-[38px] items-center justify-center rounded-[2px] border px-2 font-mono text-[11px] tabular-nums tracking-[0.08em] transition-colors",
+                        isSelected
+                          ? "border-mint-glow bg-mint-glow font-bold text-[#0D1116] shadow-[0_0_12px_rgba(147,196,205,0.3)]"
+                          : "border-mint-rim/28 bg-[#131A22] text-[#CBD5DC] hover:border-mint-rim hover:text-white",
+                      )}
+                    >
+                      {idxLabel}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-[#94A8B3] xl:inline">
+                {isId ? "GULIR / PILIH" : "SCROLL OR JUMP"}
               </span>
-              <div className="relative h-[2px] w-72 overflow-hidden bg-mint-rim/15">
+              <div className="relative h-[2px] w-40 overflow-hidden bg-mint-rim/18 xl:w-52">
                 <div
                   ref={progressBarRef}
-                  className="h-full w-full origin-left bg-gradient-to-r from-mint-rim via-mint-glow to-mint-rim shadow-[0_0_12px_rgba(186,246,232,0.75)]"
+                  className="h-full w-full origin-left bg-gradient-to-r from-mint-rim via-mint-glow to-mint-rim shadow-[0_0_12px_rgba(147,196,205,0.65)]"
                   style={{ transform: "scaleX(0)" }}
                 />
               </div>
@@ -1166,7 +1244,7 @@ function SelectedWork() {
                             <span className="text-mint-glow tabular-nums">
                               {idxLabel} · {pick(item.categoryLabel, lang)}
                             </span>
-                            <span className="rounded-[2px] border border-mint-rim/25 bg-[#061113]/90 px-2.5 py-0.5 text-[10px] text-[#A8C9C3]">
+                            <span className="rounded-[2px] border border-mint-rim/25 bg-[#0D1116]/90 px-2.5 py-0.5 text-[10px] text-[#CBD5DC]">
                               {isId ? "Demo Studio" : "Studio Demo"}
                             </span>
                           </div>
@@ -1178,12 +1256,12 @@ function SelectedWork() {
                             {plate.name}
                           </h3>
 
-                          <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-[#B6D7D0]">
+                          <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-[#CBD5DC]">
                             {pick(plate.detail, lang)}
                           </p>
                         </div>
 
-                        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-mint-rim/16 pt-4">
+                        <div className="studio-gallery__actions mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-mint-rim/18 pt-4">
                           <Link
                             to={routes.demoDetail(lang, item.slug)}
                             aria-describedby={titleId}
@@ -1195,7 +1273,7 @@ function SelectedWork() {
                                 slug: item.slug,
                               });
                             }}
-                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-mint-rim/30 bg-[#0B1E22] px-4 py-2 text-sm font-semibold text-mint-glow transition-colors hover:border-mint-glow hover:bg-mint-glow hover:text-[#061113]"
+                            className="relative z-[6] inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-mint-rim/35 bg-[#131A22] px-4 py-2 text-sm font-semibold text-mint-glow transition-colors hover:border-mint-glow hover:bg-mint-glow hover:text-[#0D1116]"
                           >
                             {dict.common.cta.openDemo}
                             <ArrowUpRight size={15} aria-hidden="true" />
@@ -1206,7 +1284,7 @@ function SelectedWork() {
                             aria-describedby={titleId}
                             data-cursor="view"
                             onClick={() => playUiClick()}
-                            className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-mint-rim/30 pb-0.5 text-sm font-medium text-[#CBE6DF] transition-colors hover:border-mint-glow hover:text-mint-glow"
+                            className="relative z-[6] inline-flex min-h-[44px] items-center gap-1.5 border-b border-mint-rim/35 pb-0.5 text-sm font-medium text-[#CBD5DC] transition-colors hover:border-mint-glow hover:text-mint-glow"
                           >
                             {dict.common.cta.viewCaseStudy}
                             <ArrowRight size={15} aria-hidden="true" />
@@ -1223,8 +1301,8 @@ function SelectedWork() {
       </div>
 
       <Container>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-mint-rim/16 pt-6">
-          <p className="font-mono text-xs text-[#9CC0B9]">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-mint-rim/18 pt-6">
+          <p className="font-mono text-xs text-[#94A8B3]">
             {isId
               ? `Total ${portfolioItems.length} proyek & simulasi interaktif tersedia di etalase lengkap.`
               : `${portfolioItems.length} interactive builds & case studies available in the full archive.`}
@@ -1237,7 +1315,7 @@ function SelectedWork() {
               playUiClick();
               trackEvent("portfolio_view", { location: "home_featured_all" });
             }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-mint-rim/35 bg-[#0B1E22] px-5 py-2.5 text-sm font-semibold text-mint-glow transition-colors hover:border-mint-glow hover:bg-mint-glow hover:text-[#061113]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-mint-rim/35 bg-[#131A22] px-5 py-2.5 text-sm font-semibold text-mint-glow transition-colors hover:border-mint-glow hover:bg-mint-glow hover:text-[#0D1116]"
           >
             {isId
               ? `Lihat semua ${portfolioItems.length} proyek`
@@ -1288,20 +1366,20 @@ function StudioCapabilities() {
       aria-labelledby="studio-capabilities-title"
     >
       <Container>
-        <div className="flex flex-col gap-6 border-b border-[#102B2E]/14 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-6 border-b border-[#1F3F47]/14 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#1A7065]">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-teal-ink">
               <TextScramble text={pick(homeCapabilitiesHeader.eyebrow, lang)} trigger="inview" />
             </p>
             <h2
               id="studio-capabilities-title"
-              className="mt-2 py-1 font-onest text-[clamp(2.2rem,4.5vw,4.15rem)] font-bold leading-[1.09] tracking-[-0.036em] text-[#102B2E]"
+              className="mt-2 py-1 font-onest text-[clamp(2.2rem,4.5vw,4.15rem)] font-bold leading-[1.09] tracking-[-0.036em] text-[#12161B]"
             >
               <KineticText as="span" splitBy="words" triggerStart="top bottom" className="block">
                 {isId ? "Yang bisa kami bangun." : "What we can build."}
               </KineticText>
             </h2>
-            <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-[#365C59]">
+            <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-[#3A3F45]">
               {pick(homeCapabilitiesHeader.title, lang)}{" "}
               {pick(homeCapabilitiesHeader.desc, lang)}
             </p>
@@ -1323,7 +1401,12 @@ function StudioCapabilities() {
                 onMouseEnter={() => playUiHover()}
                 onClick={() => handleWorldSwitch(idx)}
               >
-                <span className="mr-2 font-mono text-xs opacity-75">
+                <span
+                  className={cn(
+                    "mr-2 font-mono text-xs",
+                    worldIdx === idx ? "text-[#93C4CD]" : "text-[#2F5F68]",
+                  )}
+                >
                   {world.index}
                 </span>
                 {pick(world.title, lang)}
@@ -1334,15 +1417,15 @@ function StudioCapabilities() {
 
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <div className="mb-5 rounded-[2px] border border-[#102B2E]/18 bg-white px-4 py-3.5 text-sm leading-relaxed text-[#365C59]">
-              <strong className="mr-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-[#1A7065]">
-                <span className="h-1.5 w-1.5 rotate-45 bg-[#1A7065]" aria-hidden="true" />
+            <div className="mb-5 rounded-[2px] border border-[#1F3F47]/18 bg-white px-4 py-3.5 text-sm leading-relaxed text-[#3A3F45]">
+              <strong className="mr-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-[#2F5F68]">
+                <span className="h-1.5 w-1.5 rotate-45 bg-[#2F5F68]" aria-hidden="true" />
                 {pick(activeGroup.group, lang)}:
               </strong>
               {pick(activeWorld.body, lang)}
             </div>
 
-            <div className="bg-white/75">
+            <div className="bg-white/80">
               {activeGroup.items.map((cap, idx) => {
                 const isActive = idx === capIdx;
                 return (
@@ -1365,17 +1448,17 @@ function StudioCapabilities() {
                           className={cn(
                             "mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] font-mono text-xs font-semibold tabular-nums transition-colors",
                             isActive
-                              ? "bg-[#102B2E] text-[#BAF6E8]"
-                              : "border border-[#102B2E]/16 bg-white text-[#1A7065]",
+                              ? "bg-[#1F3F47] text-[#F6F7F8]"
+                              : "border border-[#1F3F47]/20 bg-white text-[#2F5F68]",
                           )}
                         >
                           {cap.index}
                         </span>
                         <div>
-                          <span className="block font-onest text-base font-bold text-[#102B2E]">
+                          <span className="block font-onest text-base font-bold text-[#12161B]">
                             {pick(cap.name, lang)}
                           </span>
-                          <span className="mt-1 block text-sm leading-relaxed text-[#365C59]">
+                          <span className="mt-1 block text-sm leading-relaxed text-[#3A3F45]">
                             {pick(cap.desc, lang)}
                           </span>
                         </div>
@@ -1385,8 +1468,8 @@ function StudioCapabilities() {
                         className={cn(
                           "mt-1 h-4 w-4 shrink-0 transition-transform",
                           isActive
-                            ? "translate-x-1 text-[#102B2E]"
-                            : "text-[#8BA69E]",
+                            ? "translate-x-1 text-[#12161B]"
+                            : "text-[#4B5057]",
                         )}
                         aria-hidden="true"
                       />
@@ -1399,11 +1482,12 @@ function StudioCapabilities() {
 
           <aside
             id="capability-architecture-panel"
+            data-surface="obsidian"
             role="tabpanel"
             aria-live="polite"
             className="lg:sticky lg:top-24 lg:col-span-5"
           >
-            <div className="relative rounded-[2px] border border-[#5EEAD4]/28 bg-[#061113] p-6 text-[#F1F9F7] shadow-[0_28px_72px_-30px_rgba(6,17,19,0.75)] sm:p-7">
+            <div className="relative rounded-[2px] border border-[#7FB3BC]/28 bg-[#131A22] p-6 text-[#F6F7F8] shadow-[0_28px_72px_-30px_rgba(13,17,22,0.75)] sm:p-7">
               <span className="arch-bracket arch-bracket--tl text-mint-rim/70" aria-hidden="true" />
               <span className="arch-bracket arch-bracket--tr text-mint-rim/70" aria-hidden="true" />
               <span className="arch-bracket arch-bracket--bl text-mint-rim/70" aria-hidden="true" />
@@ -1418,7 +1502,7 @@ function StudioCapabilities() {
                     duration={340}
                   />
                 </span>
-                <span className="text-[#94BCB4]">
+                <span className="text-[#94A8B3]">
                   {pick(activeGroup.group, lang)}
                 </span>
               </div>
@@ -1426,7 +1510,7 @@ function StudioCapabilities() {
               <h3 className="mt-5 font-onest text-2xl font-bold leading-snug text-white">
                 {pick(activeCap.name, lang)}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#BBDAD3]">
+              <p className="mt-2 text-sm leading-relaxed text-[#CBD5DC]">
                 {pick(blueprint.impact, lang)}
               </p>
 
@@ -1437,19 +1521,19 @@ function StudioCapabilities() {
                 isId={isId}
               />
 
-              <div className="mt-4 grid grid-cols-3 border border-mint-rim/16 bg-[#081A1D]">
+              <div className="mt-4 grid grid-cols-3 border border-mint-rim/18 bg-[#0D1116]">
                 {pick(blueprint.nodes, lang).map((node, nodeIdx) => (
                   <div
                     key={node}
                     className={cn(
                       "px-2.5 py-2.5 text-center",
-                      nodeIdx > 0 && "border-l border-mint-rim/14",
+                      nodeIdx > 0 && "border-l border-mint-rim/16",
                     )}
                   >
                     <span className="block font-mono text-[10px] text-mint-rim">
                       0{nodeIdx + 1}
                     </span>
-                    <span className="mt-1 block text-[11px] font-medium leading-tight text-[#E3F5F0]">
+                    <span className="mt-1 block text-[11px] font-medium leading-tight text-[#E3F3F6]">
                       {node}
                     </span>
                   </div>
@@ -1457,15 +1541,15 @@ function StudioCapabilities() {
               </div>
 
               {mappedService && (
-                <div className="mt-5 border-t border-mint-rim/16 pt-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#94BCB4]">
+                <div className="mt-5 border-t border-mint-rim/18 pt-4">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#94A8B3]">
                     {isId ? "DELIVERABLE UTAMA" : "KEY DELIVERABLES"}
                   </p>
                   <ul className="mt-2.5 space-y-2">
                     {pick(mappedService.deliverables, lang).map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2 text-xs leading-relaxed text-[#D8EFEA]"
+                        className="flex items-start gap-2 text-xs leading-relaxed text-[#CBD5DC]"
                       >
                         <Check
                           className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mint-rim"
@@ -1478,12 +1562,12 @@ function StudioCapabilities() {
                 </div>
               )}
 
-              <div className="mt-6 border-t border-mint-rim/16 pt-5">
+              <div className="mt-6 border-t border-mint-rim/18 pt-5">
                 <Link
                   to={`${routes.services(lang)}#${activeCap.anchor}`}
                   data-cursor="view"
                   onClick={() => playUiClick()}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-mint-glow px-4 py-2.5 text-sm font-bold text-[#061113] transition-colors hover:bg-white"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-mint-glow px-4 py-2.5 text-sm font-bold text-[#0D1116] transition-colors hover:bg-white"
                 >
                   {isId
                     ? "Pelajari Detail Layanan"
@@ -1562,24 +1646,24 @@ function StudioProcess() {
       <Container>
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <header className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#1A7065]">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-teal-ink">
               <TextScramble text={pick(homeProcessHeader.eyebrow, lang)} trigger="inview" />
             </p>
             <h2
               id="studio-process-title"
-              className="mt-2 py-0.5 font-onest text-[clamp(2.2rem,4.3vw,3.9rem)] font-bold leading-[1.09] tracking-[-0.036em] text-[#102B2E]"
+              className="mt-2 py-0.5 font-onest text-[clamp(2.2rem,4.3vw,3.9rem)] font-bold leading-[1.09] tracking-[-0.036em] text-[#12161B]"
             >
               <KineticText as="span" splitBy="words" triggerStart="top bottom" className="block">
                 {isId ? "Dari diskusi sampai rilis." : "From first call to launch."}
               </KineticText>
             </h2>
-            <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-[#365C59]">
+            <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-[#3A3F45]">
               {pick(homeProcessHeader.desc, lang)}
             </p>
 
-            <div className="relative mt-8 flex items-center gap-5 rounded-[2px] border border-[#102B2E]/18 bg-[#F4FAF8] p-5">
-              <span className="arch-bracket arch-bracket--tl text-[#1A7065]/55" aria-hidden="true" />
-              <span className="arch-bracket arch-bracket--br text-[#1A7065]/55" aria-hidden="true" />
+            <div className="relative mt-8 flex items-center gap-5 rounded-[2px] border border-[#1F3F47]/18 bg-[#F6F7F8] p-5">
+              <span className="arch-bracket arch-bracket--tl text-[#2F5F68]/60" aria-hidden="true" />
+              <span className="arch-bracket arch-bracket--br text-[#2F5F68]/60" aria-hidden="true" />
 
               <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
                 <svg
@@ -1592,7 +1676,7 @@ function StudioProcess() {
                     cy="60"
                     r={GAUGE_RADIUS}
                     fill="none"
-                    stroke="rgba(16, 43, 46, 0.14)"
+                    stroke="rgba(31, 63, 71, 0.14)"
                     strokeWidth="5"
                   />
                   <circle
@@ -1601,7 +1685,7 @@ function StudioProcess() {
                     cy="60"
                     r={GAUGE_RADIUS}
                     fill="none"
-                    stroke="#1A7065"
+                    stroke="#2F5F68"
                     strokeWidth="5"
                     strokeLinecap="butt"
                     strokeDasharray={GAUGE_CIRCUMFERENCE}
@@ -1613,23 +1697,23 @@ function StudioProcess() {
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center font-mono tabular-nums">
-                  <span className="font-onest text-xl font-bold text-[#102B2E]">
+                  <span className="font-onest text-xl font-bold text-[#12161B]">
                     0{activeStep + 1}
                   </span>
-                  <span className="text-[10px] text-[#365C59]">
+                  <span className="text-[10px] text-[#3A3F45]">
                     / 0{processSteps.length}
                   </span>
                 </div>
               </div>
 
               <div className="min-w-0">
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#1A7065]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#2F5F68]">
                   {isId ? "TAHAP AKTIF" : "ACTIVE STAGE"} // 0{activeStep + 1}
                 </span>
-                <p className="mt-1 font-onest text-lg font-bold text-[#102B2E]">
+                <p className="mt-1 font-onest text-lg font-bold text-[#12161B]">
                   {pick(currentStep.title, lang)}
                 </p>
-                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#365C59]">
+                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#3A3F45]">
                   {pick(currentStep.description, lang)}
                 </p>
               </div>
@@ -1638,12 +1722,12 @@ function StudioProcess() {
 
           <div className="relative pl-7 sm:pl-10 lg:col-span-7">
             <div
-              className="absolute bottom-2 left-2 top-2 w-[2px] bg-[#102B2E]/12 sm:left-3"
+              className="absolute bottom-2 left-2 top-2 w-[2px] bg-[#1F3F47]/14 sm:left-3"
               aria-hidden="true"
             >
               <div
                 ref={railFillRef}
-                className="relative h-full w-full origin-top bg-gradient-to-b from-[#102B2E] via-[#1A7065] to-[#5EEAD4] shadow-[0_0_12px_rgba(94,234,212,0.55)]"
+                className="relative h-full w-full origin-top bg-gradient-to-b from-[#1F3F47] via-[#2F5F68] to-[#7FB3BC] shadow-[0_0_12px_rgba(127,179,188,0.55)]"
                 style={{ transform: canAnimate ? "scaleY(0.12)" : "scaleY(1)" }}
               />
             </div>
@@ -1663,10 +1747,10 @@ function StudioProcess() {
                       className={cn(
                         "absolute -left-[22px] top-7 h-2.5 w-2.5 rotate-45 border transition-all duration-300 sm:-left-[30px]",
                         isCurrent
-                          ? "scale-110 border-[#102B2E] bg-[#5EEAD4] shadow-[0_0_12px_rgba(94,234,212,0.9)]"
+                          ? "scale-110 border-[#1F3F47] bg-[#7FB3BC] shadow-[0_0_12px_rgba(127,179,188,0.85)]"
                           : isActive
-                            ? "border-[#1A7065] bg-[#1A7065]"
-                            : "border-[#102B2E]/30 bg-white",
+                            ? "border-[#2F5F68] bg-[#2F5F68]"
+                            : "border-[#1F3F47]/35 bg-white",
                       )}
                     />
 
@@ -1675,19 +1759,19 @@ function StudioProcess() {
                         className={cn(
                           "mt-0.5 font-mono text-sm font-bold tracking-[0.06em] tabular-nums transition-colors",
                           isCurrent
-                            ? "text-[#102B2E]"
+                            ? "text-[#12161B]"
                             : isActive
-                              ? "text-[#1A7065]"
-                              : "text-[#8BA69E]",
+                              ? "text-[#2F5F68]"
+                              : "text-[#4B5057]",
                         )}
                       >
                         {String(step.step).padStart(2, "0")}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-onest text-xl font-bold tracking-tight text-[#102B2E]">
+                        <h3 className="font-onest text-xl font-bold tracking-tight text-[#12161B]">
                           {pick(step.title, lang)}
                         </h3>
-                        <p className="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-[#365C59] sm:text-[15px]">
+                        <p className="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-[#3A3F45] sm:text-[15px]">
                           {pick(step.description, lang)}
                         </p>
                       </div>

@@ -29,7 +29,10 @@ export function CaseStudyCTA({ item }: CaseStudyCTAProps) {
       : undefined;
 
   return (
-    <section className="relative overflow-x-clip border-t border-mint-glow/20 bg-obsidian bg-obsidian-radial text-[#F1F9F7]">
+    <section
+      data-surface="obsidian"
+      className="relative overflow-x-clip border-t border-mint-rim/20 bg-obsidian bg-obsidian-radial text-[#F6F7F8]"
+    >
       <div
         aria-hidden="true"
         className="bg-arch-grid pointer-events-none absolute inset-0 opacity-80"
@@ -44,13 +47,13 @@ export function CaseStudyCTA({ item }: CaseStudyCTAProps) {
           </p>
           <KineticText
             as="h2"
-            className="mt-3 max-w-[24ch] font-onest text-display-md font-bold tracking-tight text-[#F1F9F7]"
+            className="mt-3 max-w-[24ch] font-onest text-display-md font-bold tracking-tight text-[#F6F7F8]"
           >
             {lang === "id"
               ? "Ingin sistem seperti ini untuk bisnis Anda?"
               : "Want a system like this for your business?"}
           </KineticText>
-          <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[#C4DBD7]">
+          <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[#CBD5DC]">
             {lang === "id"
               ? "Ceritakan kebutuhan bisnis Anda — kami bantu rekomendasikan struktur dan fitur yang paling cocok untuk tahap bisnis Anda saat ini."
               : "Tell us about your business — we'll recommend the structure and features that fit where you stand today."}
@@ -59,9 +62,10 @@ export function CaseStudyCTA({ item }: CaseStudyCTAProps) {
             <MagneticButton>
               <Button
                 href={whatsappUrl}
+                surface="dark"
                 size="lg"
                 data-cursor="cta"
-                className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+                className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-[#B8DDE4]"
                 onClick={() =>
                   trackEvent("cta_whatsapp_click", {
                     location: "case_study_cta",
@@ -88,7 +92,7 @@ export function CaseStudyCTA({ item }: CaseStudyCTAProps) {
                       deferred: false,
                     })
                   }
-                  className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-mint-glow/50 pb-0.5 text-[15px] font-medium text-mint-glow transition-colors hover:border-mint-rim hover:text-mint-rim"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-mint-glow/50 pb-0.5 text-[15px] font-medium text-mint-glow transition-colors hover:border-[#B8DDE4] hover:text-[#B8DDE4]"
                 >
                   {dict.common.cta.openDemo}
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -104,7 +108,7 @@ export function CaseStudyCTA({ item }: CaseStudyCTAProps) {
                       deferred: false,
                     })
                   }
-                  className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-mint-glow/50 pb-0.5 text-[15px] font-medium text-mint-glow transition-colors hover:border-mint-rim hover:text-mint-rim"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-mint-glow/50 pb-0.5 text-[15px] font-medium text-mint-glow transition-colors hover:border-[#B8DDE4] hover:text-[#B8DDE4]"
                 >
                   {dict.common.cta.openDemo}
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -112,11 +116,11 @@ export function CaseStudyCTA({ item }: CaseStudyCTAProps) {
               ))}
           </div>
 
-          <div className="mt-12 flex flex-col gap-3 border-t border-mint-glow/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-12 flex flex-col gap-3 border-t border-mint-rim/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <Link
               to={routes.portfolio(lang)}
               data-cursor="view"
-              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#A8C9C3] transition-colors hover:text-mint-glow"
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#CBD5DC] transition-colors hover:text-mint-glow"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden />
               {lang === "id" ? "Kembali ke Karya" : "Back to Work"}
@@ -125,7 +129,7 @@ export function CaseStudyCTA({ item }: CaseStudyCTAProps) {
               <Link
                 to={routes.portfolioDetail(lang, next.slug)}
                 data-cursor="view"
-                className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#F1F9F7] transition-colors hover:text-mint-glow"
+                className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#F6F7F8] transition-colors hover:text-mint-glow"
               >
                 <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-mint-rim">
                   {lang === "id" ? "Berikutnya" : "Next"}

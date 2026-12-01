@@ -179,7 +179,7 @@ function CellValue({
           "inline-flex h-6 w-6 items-center justify-center rounded-full",
           highlight
             ? "bg-mint-glow/20 text-mint-glow"
-            : "bg-editorial-paper text-av-signal",
+            : "bg-editorial-paper text-teal-ink",
         )}
       >
         <Check className="h-3.5 w-3.5" aria-label="Included" />
@@ -191,7 +191,7 @@ function CellValue({
       <Minus
         className={cn(
           "mx-auto h-4 w-4",
-          highlight ? "text-[#8EB8B0]/50" : "text-av-muted/60",
+          highlight ? "text-[#94A8B3]" : "text-av-secondary/70",
         )}
         aria-label="Not included"
       />
@@ -280,12 +280,13 @@ export function ServicesPricing() {
               <InteractivePlate
                 key={tier.id}
                 data-pricing-card=""
+                data-surface={isFeatured ? "obsidian" : "light"}
                 accent={isFeatured ? "mint" : "petrol"}
                 maxTilt={3.2}
                 className={cn(
                   "flex h-full flex-col rounded-xl border p-6 shadow-card sm:p-7",
                   isFeatured
-                    ? "border-mint-glow/40 bg-obsidian text-[#F1F9F7] shadow-[0_24px_60px_-24px_rgba(6,17,19,0.7)]"
+                    ? "border-mint-rim/40 bg-obsidian text-[#F6F7F8] shadow-[0_24px_60px_-24px_rgba(13,17,22,0.7)]"
                     : "border-av-border bg-av-surface text-av-ink",
                 )}
               >
@@ -294,7 +295,7 @@ export function ServicesPricing() {
                     <h3
                       className={cn(
                         "font-onest text-base font-bold",
-                        isFeatured ? "text-[#F1F9F7]" : "text-av-ink",
+                        isFeatured ? "text-[#F6F7F8]" : "text-av-ink",
                       )}
                     >
                       {tier.name}
@@ -317,7 +318,7 @@ export function ServicesPricing() {
                   <p
                     className={cn(
                       "mt-1 text-sm",
-                      isFeatured ? "text-[#C4DBD7]" : "text-av-secondary",
+                      isFeatured ? "text-[#CBD5DC]" : "text-av-secondary",
                     )}
                   >
                     {tier.note}
@@ -325,7 +326,7 @@ export function ServicesPricing() {
                   <p
                     className={cn(
                       "mt-2 font-mono text-[11px] uppercase tracking-[0.1em]",
-                      isFeatured ? "text-mint-rim" : "text-av-signal",
+                      isFeatured ? "text-mint-rim" : "text-teal-ink",
                     )}
                   >
                     {tier.timeline}
@@ -335,7 +336,7 @@ export function ServicesPricing() {
                     className={cn(
                       "mt-5 flex-1 space-y-2.5 border-t pt-5 text-sm",
                       isFeatured
-                        ? "border-mint-glow/15 text-[#D0E4E0]"
+                        ? "border-mint-rim/15 text-[#CBD5DC]"
                         : "border-av-border-soft text-av-secondary",
                     )}
                   >
@@ -344,7 +345,7 @@ export function ServicesPricing() {
                         <Check
                           className={cn(
                             "mt-0.5 h-4 w-4 shrink-0",
-                            isFeatured ? "text-mint-glow" : "text-av-signal",
+                            isFeatured ? "text-mint-glow" : "text-teal-ink",
                           )}
                           aria-hidden
                         />
@@ -357,12 +358,13 @@ export function ServicesPricing() {
                     <Button
                       href={waUrl}
                       variant={isFeatured ? "primary" : "secondary"}
+                      surface={isFeatured ? "dark" : "light"}
                       size="md"
                       data-cursor="cta"
                       className={cn(
                         "w-full",
                         isFeatured
-                          ? "border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+                          ? "border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-[#B8DDE4]"
                           : "border-av-border hover:border-petrol",
                       )}
                       onClick={() =>
@@ -386,7 +388,7 @@ export function ServicesPricing() {
         <div className="mt-10 rounded-xl border border-av-border bg-av-surface p-5 shadow-card sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-av-signal">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-ink">
                 {lang === "id"
                   ? "Perbandingan Scope & Deliverable"
                   : "Scope & Deliverable Comparison"}
@@ -417,7 +419,7 @@ export function ServicesPricing() {
             <div className="mt-5 overflow-x-auto">
               <table className="w-full min-w-[560px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-av-border text-xs font-semibold uppercase tracking-wider text-av-muted">
+                  <tr className="border-b border-av-border text-xs font-semibold uppercase tracking-wider text-av-secondary">
                     <th className="py-3 pr-4">
                       {lang === "id" ? "Komponen" : "Deliverable"}
                     </th>

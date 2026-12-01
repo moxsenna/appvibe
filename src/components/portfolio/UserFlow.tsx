@@ -76,7 +76,7 @@ export function UserFlow({ item }: UserFlowProps) {
             >
               <span
                 aria-hidden
-                className="absolute -left-[17px] top-0 flex h-8 w-8 items-center justify-center rounded-md border border-mint-glow/40 bg-obsidian font-mono text-xs font-semibold text-mint-glow shadow-sm"
+                className="absolute -left-[17px] top-0 flex h-8 w-8 items-center justify-center rounded-md border border-mint-rim/40 bg-obsidian font-mono text-xs font-semibold text-mint-glow shadow-sm"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>

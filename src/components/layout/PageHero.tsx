@@ -47,7 +47,7 @@ export function PageHero({
       className={cn(
         "relative overflow-x-clip border-b",
         isObsidian
-          ? "border-mint-glow/15 bg-obsidian-radial text-[#F1F9F7]"
+          ? "border-mint-rim/15 bg-obsidian-radial text-[#F6F7F8]"
           : "border-av-border bg-av-canvas text-av-ink",
         className,
       )}
@@ -64,7 +64,7 @@ export function PageHero({
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-28 h-[360px] w-[520px] rounded-full bg-mint-glow/[0.11] blur-[110px]"
+            className="pointer-events-none absolute -right-24 -top-28 h-[360px] w-[520px] rounded-full bg-mint-glow/[0.10] blur-[110px]"
           />
           <div
             aria-hidden="true"
@@ -79,7 +79,7 @@ export function PageHero({
             className={cn(
               "mb-5",
               isObsidian &&
-                "[&_a]:text-[#A8C9C3] [&_a:hover]:text-mint-glow [&_span[aria-current='page']]:text-[#F1F9F7] [&_span[aria-hidden]]:text-mint-glow/40",
+                "[&_a]:text-[#CBD5DC] [&_a:hover]:text-mint-glow [&_span[aria-current='page']]:text-[#F6F7F8] [&_span[aria-hidden]]:text-[#94A8B3]",
             )}
           >
             <Breadcrumbs items={breadcrumbs} />
@@ -98,7 +98,7 @@ export function PageHero({
               <p
                 className={cn(
                   "inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em]",
-                  isObsidian ? "text-mint-glow" : "text-av-signal",
+                  isObsidian ? "text-mint-glow" : "text-teal-ink",
                 )}
               >
                 <span
@@ -106,8 +106,8 @@ export function PageHero({
                   className={cn(
                     "h-1.5 w-1.5 rounded-full",
                     isObsidian
-                      ? "bg-mint-rim shadow-[0_0_10px_rgba(94,234,212,0.85)]"
-                      : "bg-av-signal",
+                      ? "bg-mint-rim shadow-[0_0_10px_rgba(127,179,188,0.85)]"
+                      : "bg-teal-ink",
                   )}
                 />
                 {eyebrow}
@@ -121,7 +121,7 @@ export function PageHero({
               className={`${cn(
                 "mt-4 [text-wrap:balance]",
                 isObsidian
-                  ? "font-onest font-bold tracking-[-0.03em] text-[#F1F9F7]"
+                  ? "font-onest font-bold tracking-[-0.03em] text-[#F6F7F8]"
                   : "font-display font-normal tracking-tight text-av-ink",
               )} text-display-lg`}
             >
@@ -131,7 +131,7 @@ export function PageHero({
             <p
               className={cn(
                 "mt-5 max-w-[62ch] text-base leading-relaxed sm:text-lg",
-                isObsidian ? "text-[#A8C9C3]" : "text-av-text",
+                isObsidian ? "text-[#CBD5DC]" : "text-av-text",
               )}
             >
               {description}

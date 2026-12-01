@@ -1,0 +1,269 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "project",
+  "sales_order",
+  "delivery_note",
+  "customer",
+  "site_location",
+  "col_break_1",
+  "lead_engineer",
+  "commissioning_date",
+  "serial_no",
+  "solar_voc_v",
+  "pull_down_time_min",
+  "target_temp_c",
+  "achieved_temp_c",
+  "iot_online_verified",
+  "customer_pic_name",
+  "sign_off_status",
+  "sec_break_items",
+  "checklist_items",
+  "notes",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "FCC-.YYYY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Seri Dokumen",
+   "no_copy": 1,
+   "options": "FCC-.YYYY.-.####",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Proyek Instalasi",
+   "options": "Project"
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order"
+  },
+  {
+   "fieldname": "delivery_note",
+   "fieldtype": "Link",
+   "label": "Surat Jalan (DN)",
+   "options": "Delivery Note"
+  },
+  {
+   "fetch_from": "project.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Pelanggan",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "site_location",
+   "fieldtype": "Data",
+   "label": "Lokasi Pemasangan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "SB-EMP-015",
+   "fieldname": "lead_engineer",
+   "fieldtype": "Link",
+   "label": "Engineer Lapangan",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "commissioning_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal Commissioning",
+   "reqd": 1
+  },
+  {
+   "fieldname": "serial_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Serial No Unit Utama",
+   "options": "Serial No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "solar_voc_v",
+   "fieldtype": "Float",
+   "label": "Tegangan Open-Circuit PV (Voc)",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pull_down_time_min",
+   "fieldtype": "Int",
+   "label": "Waktu Pull-Down (Menit)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "target_temp_c",
+   "fieldtype": "Float",
+   "label": "Target Suhu (\u00b0C)",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "achieved_temp_c",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Suhu Tercapai (\u00b0C)",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "iot_online_verified",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Telemetri IoT Terverifikasi"
+  },
+  {
+   "fieldname": "customer_pic_name",
+   "fieldtype": "Data",
+   "label": "Nama PIC Pelanggan",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "sign_off_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status Serah Terima",
+   "options": "Draft\nSubmitted for Sign-off\nAccepted\nRevision Needed",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sec_break_items",
+   "fieldtype": "Section Break",
+   "label": "Daftar Poin Pemeriksaan"
+  },
+  {
+   "fieldname": "checklist_items",
+   "fieldtype": "Table",
+   "label": "Item Commissioning",
+   "options": "Field Commissioning Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "label": "Catatan Lapangan"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Field Commissioning Checklist",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SuryaBeku ERP",
+ "name": "Field Commissioning Checklist",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Projects User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Maintenance User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Field IoT Engineer SBRN",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

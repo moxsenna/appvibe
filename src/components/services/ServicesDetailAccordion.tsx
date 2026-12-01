@@ -71,7 +71,7 @@ export function ServicesDetailAccordion() {
     >
       <Container className="py-14 lg:py-20">
         <div className="max-w-3xl">
-          <p className="av-eyebrow text-av-signal">
+          <p className="av-eyebrow text-teal-ink">
             {dict.pages.services.detail.eyebrow}
           </p>
           <KineticText
@@ -116,7 +116,7 @@ export function ServicesDetailAccordion() {
                       "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md font-mono text-xs font-semibold transition-colors",
                       isActive
                         ? "bg-obsidian text-mint-glow"
-                        : "border border-av-border bg-av-canvas text-av-muted",
+                        : "border border-av-border bg-av-canvas text-av-secondary",
                     )}
                   >
                     {String(index + 1).padStart(2, "0")}
@@ -207,7 +207,7 @@ function DetailColumn({ title, items }: { title: string; items: string[] }) {
             className="flex items-start gap-2 text-sm leading-relaxed text-av-secondary"
           >
             <Check
-              className="mt-0.5 h-4 w-4 shrink-0 text-av-signal"
+              className="mt-0.5 h-4 w-4 shrink-0 text-teal-ink"
               aria-hidden
             />
             <span>{item}</span>

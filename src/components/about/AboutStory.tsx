@@ -124,7 +124,10 @@ export function AboutStory() {
       id="story"
       className="scroll-mt-20 border-t border-av-border bg-av-surface"
     >
-      <div className="border-b border-mint-glow/15 bg-petrol-deep py-10 text-[#F1F9F7]">
+      <div
+        data-surface="obsidian"
+        className="border-b border-mint-rim/15 bg-petrol-deep py-10 text-[#F6F7F8]"
+      >
         <Container>
           <div
             ref={statsRef}
@@ -133,7 +136,7 @@ export function AboutStory() {
             {STATS.map((stat) => (
               <div
                 key={stat.label.en}
-                className="rounded-xl border border-mint-glow/20 bg-obsidian/80 p-5"
+                className="rounded-xl border border-mint-rim/20 bg-obsidian/80 p-5"
               >
                 <p
                   data-counter=""
@@ -144,7 +147,7 @@ export function AboutStory() {
                 >
                   {`${stat.prefix}${stat.target}${stat.suffix[lang]}`}
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#A8C9C3]">
+                <p className="mt-2 text-xs leading-relaxed text-[#CBD5DC]">
                   {stat.label[lang]}
                 </p>
               </div>
@@ -155,7 +158,7 @@ export function AboutStory() {
 
       <Container className="py-14 lg:py-20">
         <div className="mx-auto max-w-4xl">
-          <p className="av-eyebrow text-av-signal">
+          <p className="av-eyebrow text-teal-ink">
             {lang === "id" ? "Pendekatan Kami" : "Our Story"}
           </p>
           <KineticText
@@ -179,7 +182,7 @@ export function AboutStory() {
                 className="h-full w-full object-cover"
               />
             </ParallaxFrame>
-            <figcaption className="border-t border-av-border-soft px-5 py-3.5 text-xs leading-relaxed text-av-muted">
+            <figcaption className="border-t border-av-border-soft px-5 py-3.5 text-xs leading-relaxed text-av-secondary">
               {lang === "id"
                 ? "AppVibe Studio — berfokus pada perancangan antarmuka, arsitektur web yang mengarah ke aksi, dan alur inquiry digital yang terpadu."
                 : "AppVibe Studio — focused on interface craftsmanship, conversion-clear web architecture, and unified digital inquiry workflows."}

@@ -77,15 +77,16 @@ export function DecisionHelper() {
     cn(
       "min-h-[48px] rounded-lg border px-4 py-2.5 text-left text-sm font-medium transition-all duration-200",
       active
-        ? "border-mint-glow bg-mint-glow text-obsidian shadow-[0_0_24px_-8px_rgba(186,246,232,0.55)]"
-        : "border-mint-glow/20 bg-petrol-deep/80 text-[#D0E4E0] hover:border-mint-glow/55 hover:bg-petrol hover:text-white",
+        ? "border-mint-glow bg-mint-glow text-obsidian shadow-[0_0_24px_-8px_rgba(147,196,205,0.45)]"
+        : "border-mint-rim/25 bg-petrol-deep/85 text-[#CBD5DC] hover:border-mint-glow/60 hover:bg-petrol hover:text-[#F6F7F8]",
     );
 
   return (
     <section
       id="panduan"
+      data-surface="obsidian"
       aria-label={lang === "id" ? "Panduan pilih layanan" : "Service guide"}
-      className="relative scroll-mt-20 overflow-x-clip border-t border-mint-glow/20 bg-obsidian bg-obsidian-radial text-[#F1F9F7]"
+      className="relative scroll-mt-20 overflow-x-clip border-t border-mint-rim/20 bg-obsidian bg-obsidian-radial text-[#F6F7F8]"
     >
       <div
         aria-hidden="true"
@@ -100,13 +101,13 @@ export function DecisionHelper() {
           </p>
           <KineticText
             as="h2"
-            className="mt-3 font-onest text-display-md font-bold tracking-tight text-[#F1F9F7]"
+            className="mt-3 font-onest text-display-md font-bold tracking-tight text-[#F6F7F8]"
           >
             {lang === "id"
               ? "Bingung mulai dari mana?"
               : "Not sure where to start?"}
           </KineticText>
-          <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-[#C4DBD7]">
+          <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-[#CBD5DC]">
             {lang === "id"
               ? "Jawab 2 pertanyaan — kami tunjukkan layanan yang paling pas beserta tombol WhatsApp yang sudah terisi."
               : "Answer 2 questions — we point you to the best-fit service with a prefilled WhatsApp button."}
@@ -157,8 +158,8 @@ export function DecisionHelper() {
           className={cn(
             "mt-8 max-w-4xl rounded-xl border p-6 transition-colors duration-300",
             ready
-              ? "border-mint-glow/45 bg-petrol-deep/90 shadow-[0_20px_50px_-25px_rgba(94,234,212,0.3)]"
-              : "border-mint-glow/15 bg-petrol-deep/55",
+              ? "border-mint-glow/45 bg-petrol-deep/90 shadow-[0_20px_50px_-25px_rgba(127,179,188,0.28)]"
+              : "border-mint-rim/20 bg-petrol-deep/60",
           )}
         >
           <div key={`${need ?? "none"}-${budget ?? "none"}`} className="anim-fade">
@@ -171,19 +172,20 @@ export function DecisionHelper() {
                       ? "Rekomendasi untuk Anda"
                       : "Recommended for you"}
                   </p>
-                  <p className="mt-2 font-onest text-lg font-bold text-[#F1F9F7]">
+                  <p className="mt-2 font-onest text-lg font-bold text-[#F6F7F8]">
                     {recommendation[need][lang]}
                   </p>
-                  <p className="mt-1 font-mono text-xs text-[#A8C9C3]">
+                  <p className="mt-1 font-mono text-xs text-[#CBD5DC]">
                     {needLabel} · {budgetLabel}
                   </p>
                 </div>
                 <MagneticButton>
                   <Button
                     href={waUrl}
+                    surface="dark"
                     size="lg"
                     data-cursor="cta"
-                    className="shrink-0 border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+                    className="shrink-0 border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-[#B8DDE4]"
                     onClick={() =>
                       trackEvent("cta_whatsapp_click", {
                         location: "decision_helper",
@@ -201,7 +203,7 @@ export function DecisionHelper() {
                 </MagneticButton>
               </div>
             ) : (
-              <p className="text-sm text-[#A8C9C3]">
+              <p className="text-sm text-[#CBD5DC]">
                 {lang === "id"
                   ? "Pilih 1 kebutuhan dan 1 kisaran budget di atas untuk melihat rekomendasi."
                   : "Pick 1 need and 1 budget range above to see the recommendation."}

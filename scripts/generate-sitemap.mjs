@@ -62,6 +62,7 @@ const portfolioSlugs = [
   "fwk-leather",
   "digicubes-sr12",
   "nusantara-roastery-erp",
+  "suryabeku-erp",
 ];
 
 const demoAppPaths = portfolioSlugs.map((slug) => [

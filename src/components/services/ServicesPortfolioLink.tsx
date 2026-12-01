@@ -12,18 +12,22 @@ import { ProjectStatus } from "@/components/home/work-ui";
 
 export function ServicesPortfolioLink() {
   const { lang } = useLang();
-  const featuredSlugs = ["digicubes-sr12", "nusantara-roastery-erp"];
+  const featuredSlugs = [
+    "digicubes-sr12",
+    "suryabeku-erp",
+    "nusantara-roastery-erp",
+  ];
   const featured = featuredSlugs
     .map((s) => portfolioItems.find((p) => p.slug === s))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
   const itemsToShow =
-    featured.length >= 2 ? featured : portfolioItems.slice(0, 2);
+    featured.length >= 3 ? featured : portfolioItems.slice(0, 3);
 
   return (
     <section className="border-t border-av-border bg-av-surface">
       <Container className="py-14 lg:py-20">
         <div className="max-w-3xl">
-          <p className="av-eyebrow text-av-signal">
+          <p className="av-eyebrow text-teal-ink">
             {lang === "id" ? "Karya terkait" : "Related work"}
           </p>
           <KineticText
@@ -41,17 +45,20 @@ export function ServicesPortfolioLink() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
           {itemsToShow.map((item) => {
             const casePath = routes.portfolioDetail(lang, item.slug);
             const demoPath = item.demoPath.startsWith("http")
               ? item.demoPath
               : routes.demoDetail(lang, item.slug);
+            const isErp =
+              item.slug === "nusantara-roastery-erp" ||
+              item.slug === "suryabeku-erp";
             return (
               <InteractivePlate
                 key={item.id}
                 as="article"
-                accent={item.slug === "nusantara-roastery-erp" ? "amber" : "mint"}
+                accent={isErp ? "amber" : "mint"}
                 className="flex flex-col rounded-xl border border-av-border bg-av-canvas shadow-card"
               >
                 <Link
@@ -87,7 +94,7 @@ export function ServicesPortfolioLink() {
                           location: "services_portfolio_link",
                         })
                       }
-                      className="inline-flex min-h-[38px] items-center gap-1 text-petrol transition-colors hover:text-av-signal"
+                      className="inline-flex min-h-[38px] items-center gap-1 text-petrol transition-colors hover:text-teal-ink"
                     >
                       {lang === "id" ? "Buka Demo" : "Open Demo"}
                       <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -101,7 +108,7 @@ export function ServicesPortfolioLink() {
                           location: "services_portfolio_link",
                         })
                       }
-                      className="inline-flex min-h-[38px] items-center gap-1 text-av-ink transition-colors hover:text-av-signal"
+                      className="inline-flex min-h-[38px] items-center gap-1 text-av-ink transition-colors hover:text-teal-ink"
                     >
                       {lang === "id" ? "Studi Kasus" : "Case study"}
                       <ArrowRight className="h-4 w-4" aria-hidden />
@@ -117,7 +124,7 @@ export function ServicesPortfolioLink() {
           <Link
             to={routes.portfolio(lang)}
             data-cursor="view"
-            className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-petrol transition-colors hover:text-av-signal"
+            className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-petrol transition-colors hover:text-teal-ink"
           >
             {lang === "id"
               ? `Semua ${portfolioItems.length} Karya`

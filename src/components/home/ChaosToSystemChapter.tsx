@@ -220,19 +220,27 @@ export function ChaosToSystemChapter() {
             });
           });
 
-          gsap.set(chaosLayers, { opacity: 1, y: 0 });
-          gsap.set(systemLayers, { opacity: 0, y: 10 });
+          gsap.set(chaosLayers, {
+            autoAlpha: 1,
+            y: 0,
+            clipPath: "inset(0% 0% 0% 0%)",
+          });
+          gsap.set(systemLayers, {
+            autoAlpha: 0,
+            y: 10,
+            clipPath: "inset(100% 0% 0% 0%)",
+          });
           gsap.set(chaosBorders, { opacity: 1 });
           gsap.set(systemBorders, { opacity: 0 });
-          gsap.set(circuitPaths, { strokeDashoffset: 100, opacity: 0.18 });
-          gsap.set(alignRails, { opacity: 0.16 });
-          gsap.set(pulseDots, { scale: 0.5, opacity: 0.25 });
+          gsap.set(circuitPaths, { strokeDashoffset: 100, opacity: 0.25 });
+          gsap.set(alignRails, { opacity: 0.22 });
+          gsap.set(pulseDots, { scale: 0.6, opacity: 0.55 });
 
           if (coreHubRef.current) {
-            gsap.set(coreHubRef.current, { scale: 0.72, opacity: 0.28 });
+            gsap.set(coreHubRef.current, { scale: 0.88, opacity: 1 });
           }
           if (ctaStripRef.current) {
-            gsap.set(ctaStripRef.current, { opacity: 0.35, y: 6 });
+            gsap.set(ctaStripRef.current, { opacity: 1, y: 0 });
           }
 
           const tl = gsap.timeline({
@@ -303,24 +311,37 @@ export function ChaosToSystemChapter() {
 
           tl.to(
             chaosBorders,
-            { opacity: 0, duration: 0.2, ease: "power1.out" },
+            { opacity: 0, duration: 0.14, ease: "power1.out" },
             0.38,
           );
           tl.to(
             systemBorders,
-            { opacity: 1, duration: 0.24, ease: "power2.out" },
-            0.48,
+            { opacity: 1, duration: 0.16, ease: "power2.out" },
+            0.42,
           );
 
+          // Scanline clipPath handoff avoids any low-opacity dead zone across Phase 2 (35%-75%)
           tl.to(
             chaosLayers,
-            { opacity: 0, y: -8, duration: 0.16, ease: "power1.out" },
-            0.38,
+            {
+              clipPath: "inset(0% 0% 100% 0%)",
+              y: -8,
+              duration: 0.08,
+              ease: "none",
+            },
+            0.37,
           );
+          tl.set(chaosLayers, { autoAlpha: 0 }, 0.45);
+          tl.set(systemLayers, { autoAlpha: 1 }, 0.43);
           tl.to(
             systemLayers,
-            { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" },
-            0.52,
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              y: 0,
+              duration: 0.07,
+              ease: "none",
+            },
+            0.43,
           );
 
           tl.to(
@@ -355,14 +376,6 @@ export function ChaosToSystemChapter() {
             { scale: 1, opacity: 1, duration: 0.18, stagger: 0.03, ease: "power2.out" },
             0.75,
           );
-
-          if (ctaStripRef.current) {
-            tl.to(
-              ctaStripRef.current,
-              { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" },
-              0.76,
-            );
-          }
 
           // Hold settled unified state through 1.0
           tl.to({}, { duration: 0.06 }, 0.94);
@@ -426,7 +439,7 @@ export function ChaosToSystemChapter() {
                   >
                     <span className="studio-chaos__phase-dot" aria-hidden="true" />
                     <span>{phaseMeta.code}</span>
-                    <span className="opacity-65">/</span>
+                    <span aria-hidden="true">/</span>
                     <span>{phaseMeta.label}</span>
                   </span>
                 </div>

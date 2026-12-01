@@ -1,0 +1,251 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "fiscal_year",
+  "month",
+  "tax_regime",
+  "col_break_1",
+  "gross_revenue_idr",
+  "taxable_ppn_idr",
+  "ppn_output_idr",
+  "ppn_input_idr",
+  "pph_final_05_idr",
+  "pph_21_idr",
+  "pph_23_idr",
+  "total_tax_payable_idr",
+  "sec_break_pay",
+  "ntpn_number",
+  "payment_date",
+  "payment_entry",
+  "status",
+  "notes",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "TAX-SBRN-.YYYY.-.MM.-.##",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Seri Dokumen",
+   "no_copy": 1,
+   "options": "TAX-SBRN-.YYYY.-.MM.-.##",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "default": "PT SuryaBeku Rekayasa Nusantara",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Perusahaan",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "2026",
+   "fieldname": "fiscal_year",
+   "fieldtype": "Link",
+   "label": "Tahun Fiskal",
+   "options": "Fiscal Year",
+   "reqd": 1
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Bulan Pajak",
+   "options": "01-Januari\n02-Februari\n03-Maret\n04-April\n05-Mei\n06-Juni\n07-Juli\n08-Agustus\n09-September\n10-Oktober\n11-November\n12-Desember",
+   "reqd": 1
+  },
+  {
+   "default": "PP 55/2022 Final 0.5% (Non-PKP)",
+   "fieldname": "tax_regime",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Rezim Pajak Aktif",
+   "options": "PP 55/2022 Final 0.5% (Non-PKP)\nPKP PPN 11% + PPh Badan\nPKP Transisi PMK 131/2024",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "gross_revenue_idr",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Omzet Bruto (IDR)",
+   "options": "Company:company:default_currency",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "taxable_ppn_idr",
+   "fieldtype": "Currency",
+   "label": "DPP PPN (IDR)",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "ppn_output_idr",
+   "fieldtype": "Currency",
+   "label": "PPN Keluaran (IDR)",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "ppn_input_idr",
+   "fieldtype": "Currency",
+   "label": "PPN Masukan (IDR)",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "pph_final_05_idr",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "PPh Final UMKM 0,5% (IDR)",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "pph_21_idr",
+   "fieldtype": "Currency",
+   "label": "Total PPh 21 TER Karyawan (IDR)",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "pph_23_idr",
+   "fieldtype": "Currency",
+   "label": "PPh 23 Jasa Dipotong/Disetor (IDR)",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_tax_payable_idr",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Pajak Terutang Bulan Ini (IDR)",
+   "options": "Company:company:default_currency",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "sec_break_pay",
+   "fieldtype": "Section Break",
+   "label": "Bukti Penyetoran & NTPN"
+  },
+  {
+   "fieldname": "ntpn_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nomor NTPN"
+  },
+  {
+   "fieldname": "payment_date",
+   "fieldtype": "Date",
+   "label": "Tanggal Setor"
+  },
+  {
+   "fieldname": "payment_entry",
+   "fieldtype": "Link",
+   "label": "Referensi Payment Entry",
+   "options": "Payment Entry"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status Pelaporan",
+   "options": "Draft\nCalculated\nPaid & Reported",
+   "reqd": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Catatan Pajak"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "UMKM Tax Monthly Summary",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SuryaBeku ERP",
+ "name": "UMKM Tax Monthly Summary",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Director SBRN"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

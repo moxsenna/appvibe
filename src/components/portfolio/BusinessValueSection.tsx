@@ -42,7 +42,7 @@ export function BusinessValueSection({ item }: BusinessValueSectionProps) {
                     isLastOdd && "sm:col-span-2",
                   )}
                 >
-                  <span className="font-mono text-xs font-semibold text-av-signal">
+                  <span className="font-mono text-xs font-semibold text-teal-ink">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {parsed.lead ? (
@@ -72,7 +72,7 @@ export function BusinessValueSection({ item }: BusinessValueSectionProps) {
                   key={`${index}-${value.slice(0, 32)}`}
                   className="grid gap-1 py-5 sm:grid-cols-[56px_1fr] sm:gap-4"
                 >
-                  <span className="font-mono text-xs font-semibold text-av-signal">
+                  <span className="font-mono text-xs font-semibold text-teal-ink">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {parsed.lead ? (
@@ -144,7 +144,7 @@ export function BusinessValueSection({ item }: BusinessValueSectionProps) {
                       isLastOdd && "sm:col-span-2",
                     )}
                   >
-                    <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-av-signal">
+                    <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-ink">
                       SPEC · {String(index + 1).padStart(2, "0")}
                     </dt>
                     {parsed.lead ? (

@@ -517,6 +517,22 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://appvibe.web.id/portfolio/suryabeku-erp</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/portfolio/suryabeku-erp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/portfolio/suryabeku-erp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/portfolio/suryabeku-erp" />
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://appvibe.web.id/en/portfolio/suryabeku-erp</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/portfolio/suryabeku-erp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/portfolio/suryabeku-erp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/portfolio/suryabeku-erp" />
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://appvibe.web.id/demo/company-profile</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/demo/company-profile" />
     <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/demos/company-profile" />
@@ -853,11 +869,27 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://appvibe.web.id/demo/suryabeku-erp</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/demo/suryabeku-erp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/demos/suryabeku-erp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/demo/suryabeku-erp" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://appvibe.web.id/en/demos/suryabeku-erp</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/demo/suryabeku-erp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/demos/suryabeku-erp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/demo/suryabeku-erp" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://appvibe.web.id/blog/social-proof-landing</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/blog/social-proof-landing" />
     <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/blog/social-proof-landing" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/blog/social-proof-landing" />
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -866,7 +898,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/blog/social-proof-landing" />
     <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/blog/social-proof-landing" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/blog/social-proof-landing" />
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -875,7 +907,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/blog/measure-conversion" />
     <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/blog/measure-conversion" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/blog/measure-conversion" />
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -884,7 +916,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/blog/measure-conversion" />
     <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/blog/measure-conversion" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/blog/measure-conversion" />
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -893,7 +925,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/blog/whatsapp-copy-mistakes" />
     <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/blog/whatsapp-copy-mistakes" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/blog/whatsapp-copy-mistakes" />
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -902,7 +934,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/blog/whatsapp-copy-mistakes" />
     <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/blog/whatsapp-copy-mistakes" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/blog/whatsapp-copy-mistakes" />
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -911,7 +943,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/blog/landing-vs-homepage" />
     <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/blog/landing-vs-homepage" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/blog/landing-vs-homepage" />
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -920,7 +952,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/blog/landing-vs-homepage" />
     <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/blog/landing-vs-homepage" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/blog/landing-vs-homepage" />
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -929,7 +961,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/blog/landing-page-whatsapp-cta" />
     <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/blog/landing-page-whatsapp-cta" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/blog/landing-page-whatsapp-cta" />
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -938,7 +970,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://appvibe.web.id/blog/landing-page-whatsapp-cta" />
     <xhtml:link rel="alternate" hreflang="en" href="https://appvibe.web.id/en/blog/landing-page-whatsapp-cta" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://appvibe.web.id/blog/landing-page-whatsapp-cta" />
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -329,7 +329,7 @@ export function ScreensPreview({ item }: ScreensPreviewProps) {
               className={index === 0 ? "lg:col-span-2" : undefined}
             >
               <figure className="overflow-hidden rounded-xl border border-av-border bg-av-surface shadow-card transition-shadow duration-300 hover:shadow-card-hover">
-                <div className="flex items-center justify-between border-b border-av-border-soft bg-obsidian px-4 py-2 text-[#A8C9C3]">
+                <div className="flex items-center justify-between border-b border-av-border-soft bg-obsidian px-4 py-2 text-[#CBD5DC]">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     <span className="h-2 w-2 rounded-full bg-white/25" />
                     <span className="h-2 w-2 rounded-full bg-white/25" />
@@ -344,7 +344,7 @@ export function ScreensPreview({ item }: ScreensPreviewProps) {
                   {renderScreenContent(item, index, lang)}
                 </div>
                 <figcaption className="grid gap-2 p-5 sm:grid-cols-[44px_1fr] sm:gap-4 sm:p-6">
-                  <span className="font-mono text-xs font-semibold text-av-signal">
+                  <span className="font-mono text-xs font-semibold text-teal-ink">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>

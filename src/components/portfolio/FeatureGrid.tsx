@@ -50,21 +50,24 @@ export function FeatureGrid({ item }: FeatureGridProps) {
         </div>
         {parsedHighlight && (
           <Reveal>
-            <div className="mt-8 rounded-xl border border-petrol/20 bg-obsidian p-6 text-[#F1F9F7] shadow-card sm:p-8">
+            <div
+              data-surface="obsidian"
+              className="mt-8 rounded-xl border border-mint-rim/20 bg-obsidian p-6 text-[#F6F7F8] shadow-card sm:p-8"
+            >
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-mint-glow">
                 {lang === "id" ? "Sorotan Arsitektur" : "Core Highlight"}
               </p>
               {parsedHighlight.lead ? (
                 <div className="mt-2 max-w-[64ch]">
-                  <p className="font-onest text-lg font-semibold leading-snug tracking-tight text-white sm:text-xl lg:text-[1.35rem]">
+                  <p className="font-onest text-lg font-semibold leading-snug tracking-tight text-[#F6F7F8] sm:text-xl lg:text-[1.35rem]">
                     {parsedHighlight.lead}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#CDE5DF] sm:text-base">
+                  <p className="mt-2 text-sm leading-relaxed text-[#CBD5DC] sm:text-base">
                     {parsedHighlight.body}
                   </p>
                 </div>
               ) : (
-                <p className="mt-2 max-w-[64ch] font-onest text-lg font-semibold leading-snug tracking-tight sm:text-xl lg:text-[1.35rem]">
+                <p className="mt-2 max-w-[64ch] font-onest text-lg font-semibold leading-snug tracking-tight text-[#F6F7F8] sm:text-xl lg:text-[1.35rem]">
                   {parsedHighlight.body}
                 </p>
               )}
@@ -84,11 +87,11 @@ export function FeatureGrid({ item }: FeatureGridProps) {
                     isLastOdd && "sm:col-span-2",
                   )}
                 >
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded bg-editorial-paper text-av-signal">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded bg-editorial-paper text-teal-ink">
                     <Check className="h-4 w-4" aria-hidden />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-av-muted">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-av-secondary">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     {parsed.lead ? (

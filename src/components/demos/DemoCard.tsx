@@ -15,14 +15,11 @@ type DemoCardProps = {
   item: DemoItem;
 };
 
-const STATUS_VARIANT: Record<
-  DemoItem["status"],
-  "success" | "warning" | "gray" | "violet"
-> = {
-  live: "success",
-  template: "violet",
-  "coming-soon": "warning",
-  draft: "gray",
+const STATUS_BADGE_CONTRAST: Record<DemoItem["status"], string> = {
+  live: "!border-emerald-200 !bg-emerald-50/95 !text-emerald-900 shadow-sm",
+  template: "!border-av-border !bg-white/95 !text-av-ink shadow-sm",
+  "coming-soon": "!border-amber-200 !bg-amber-50/95 !text-amber-900 shadow-sm",
+  draft: "!border-av-border !bg-av-canvas/95 !text-av-ink shadow-sm",
 };
 
 export function DemoCard({ item }: DemoCardProps) {
@@ -37,7 +34,9 @@ export function DemoCard({ item }: DemoCardProps) {
   const vtTitleName = isTransitioning ? `demo-title-${item.slug}` : undefined;
 
   const isClient = item.slug === "digicubes-sr12";
-  const isErp = item.slug === "nusantara-roastery-erp";
+  const isErp =
+    item.slug === "nusantara-roastery-erp" ||
+    item.slug === "suryabeku-erp";
   const brandName = pick(item.brandName, lang);
   const statusLabel = common.demoStatus?.[item.status] ?? item.status;
 
@@ -47,9 +46,9 @@ export function DemoCard({ item }: DemoCardProps) {
       data-demo-card=""
       accent={isClient ? "mint" : isErp ? "amber" : "petrol"}
       className={cn(
-        "flex h-full flex-col rounded-xl border bg-av-surface shadow-card transition-shadow duration-300 hover:shadow-[0_22px_50px_-24px_rgba(6,17,19,0.28)]",
+        "flex h-full flex-col rounded-xl border bg-av-surface shadow-card transition-shadow duration-300 hover:shadow-[0_22px_50px_-24px_rgba(13,17,22,0.28)]",
         isClient
-          ? "border-petrol/45 ring-1 ring-mint-rim/35"
+          ? "border-petrol/45 ring-1 ring-mint-rim/40"
           : isErp
             ? "border-amber-500/40 ring-1 ring-amber-400/20"
             : "border-av-border hover:border-petrol/45",
@@ -104,13 +103,13 @@ export function DemoCard({ item }: DemoCardProps) {
               Client Project
             </span>
           ) : (
-            <span className="rounded border border-white/20 bg-obsidian/80 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#F1F9F7] backdrop-blur-md">
+            <span className="rounded border border-white/20 bg-obsidian/80 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#F6F7F8] backdrop-blur-md">
               {pick(item.categoryLabel, lang)}
             </span>
           )}
           <Badge
-            variant={STATUS_VARIANT[item.status]}
-            className="border border-white/25 bg-white/95 shadow-sm"
+            variant="gray"
+            className={STATUS_BADGE_CONTRAST[item.status]}
           >
             {statusLabel}
           </Badge>
@@ -132,7 +131,7 @@ export function DemoCard({ item }: DemoCardProps) {
       </Link>
 
       <div className="relative z-20 flex flex-1 flex-col p-5 sm:p-6">
-        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-av-signal">
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-teal-ink">
           {pick(item.niche, lang)}
         </p>
         <h3
@@ -168,7 +167,7 @@ export function DemoCard({ item }: DemoCardProps) {
                 deferred: false,
               })
             }
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-obsidian px-3.5 py-1.5 text-xs font-semibold text-mint-glow transition-colors hover:bg-petrol"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-obsidian px-3.5 py-1.5 text-xs font-semibold text-mint-glow transition-colors hover:bg-petrol hover:text-[#F6F7F8]"
           >
             <Sparkles className="h-3.5 w-3.5 text-mint-rim" aria-hidden />
             {common.cta.openDemo}

@@ -1,0 +1,201 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:IOT-LOG-{YYYY}-{#####}",
+ "creation": "2026-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "serial_no",
+  "item_code",
+  "customer",
+  "device_id",
+  "logged_at",
+  "col_break_1",
+  "chamber_temp_c",
+  "ambient_temp_c",
+  "battery_soc_pct",
+  "solar_watt",
+  "compressor_status",
+  "alert_level",
+  "sec_break_loc",
+  "gps_coords",
+  "linked_issue",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "serial_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Serial No Unit",
+   "options": "Serial No",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "serial_no.item_code",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Kode Produk",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "serial_no.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Pelanggan",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "device_id",
+   "fieldtype": "Data",
+   "label": "IoT Device / IMEI",
+   "reqd": 1
+  },
+  {
+   "default": "Now",
+   "fieldname": "logged_at",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Waktu Pencatatan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "chamber_temp_c",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Suhu Ruang Dingin (\u00b0C)",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ambient_temp_c",
+   "fieldtype": "Float",
+   "label": "Suhu Lingkungan (\u00b0C)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "battery_soc_pct",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Status Baterai SoC (%)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "solar_watt",
+   "fieldtype": "Float",
+   "label": "Daya Panel Surya (W)",
+   "precision": "2"
+  },
+  {
+   "default": "Running",
+   "fieldname": "compressor_status",
+   "fieldtype": "Select",
+   "label": "Status Kompresor",
+   "options": "Running\nIdle\nDefrost\nFault",
+   "reqd": 1
+  },
+  {
+   "default": "Normal",
+   "fieldname": "alert_level",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Level Peringatan",
+   "options": "Normal\nWarning\nCritical",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "sec_break_loc",
+   "fieldtype": "Section Break",
+   "label": "Lokasi & Tindak Lanjut"
+  },
+  {
+   "fieldname": "gps_coords",
+   "fieldtype": "Data",
+   "label": "Koordinat GPS"
+  },
+  {
+   "fieldname": "linked_issue",
+   "fieldtype": "Link",
+   "label": "Tiket Support Terkait",
+   "options": "Issue"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Catatan Telemetri"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 0,
+ "links": [],
+ "modified": "2026-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SuryaBeku ERP",
+ "name": "Cold Chain Telemetry Log",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Maintenance User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Support Team",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Field IoT Engineer SBRN",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

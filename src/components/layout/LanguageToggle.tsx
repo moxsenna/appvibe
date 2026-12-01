@@ -43,7 +43,7 @@ export function LanguageToggle({
 
   const inactiveStyles =
     variant === "onDark"
-      ? "text-av-dark-muted hover:text-white"
+      ? "text-[#CBD5DC] hover:text-white"
       : "text-av-secondary hover:text-av-ink";
 
   return (
@@ -75,7 +75,10 @@ export function LanguageToggle({
               navigate(targetPath);
             }}
             className={cn(
-              "min-h-[32px] rounded-[3px] px-2.5 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-av-signal focus-visible:ring-offset-1",
+              "min-h-[32px] rounded-[3px] px-2.5 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1",
+              variant === "onDark"
+                ? "focus-visible:ring-mint-rim focus-visible:ring-offset-obsidian"
+                : "focus-visible:ring-teal-ink focus-visible:ring-offset-white",
               active ? activeStyles : inactiveStyles,
             )}
           >

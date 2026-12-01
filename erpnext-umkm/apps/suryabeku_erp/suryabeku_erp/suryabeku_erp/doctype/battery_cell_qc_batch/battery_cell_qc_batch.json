@@ -1,0 +1,232 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "purchase_receipt",
+  "item_code",
+  "batch_no",
+  "supplier",
+  "col_break_1",
+  "inspection_date",
+  "inspector",
+  "sample_size",
+  "avg_voltage_v",
+  "avg_internal_resistance_mohm",
+  "grade_result",
+  "qc_status",
+  "sec_break_cells",
+  "cells",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "QC-BATT-.YYYY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Seri Dokumen",
+   "no_copy": 1,
+   "options": "QC-BATT-.YYYY.-.####",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "purchase_receipt",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Dokumen Penerimaan (PR)",
+   "options": "Purchase Receipt"
+  },
+  {
+   "default": "RM-BATT-LFP24100",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Kode Sel Baterai",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Nomor Batch",
+   "options": "Batch",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "purchase_receipt.supplier",
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Pemasok",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "inspection_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Tanggal Inspeksi",
+   "reqd": 1
+  },
+  {
+   "default": "SB-EMP-002",
+   "fieldname": "inspector",
+   "fieldtype": "Link",
+   "label": "Petugas QA/QC",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "sample_size",
+   "fieldtype": "Int",
+   "label": "Jumlah Sampel Diuji",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "avg_voltage_v",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Rata-rata Voltase (V)",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "avg_internal_resistance_mohm",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Rata-rata IR (m\u03a9)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "Grade A (Matched)",
+   "fieldname": "grade_result",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Hasil Grading Sel",
+   "options": "Grade A (Matched)\nGrade B (Re-sort)\nReject",
+   "reqd": 1
+  },
+  {
+   "default": "Pending",
+   "fieldname": "qc_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status QC",
+   "options": "Pending\nPass\nHold\nFail",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sec_break_cells",
+   "fieldtype": "Section Break",
+   "label": "Rincian Pengujian Per Sel"
+  },
+  {
+   "fieldname": "cells",
+   "fieldtype": "Table",
+   "label": "Daftar Pembacaan Sel",
+   "options": "Battery Cell QC Reading",
+   "reqd": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Catatan QA/QC"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Battery Cell QC Batch",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SuryaBeku ERP",
+ "name": "Battery Cell QC Batch",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "QA Inspector SBRN",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

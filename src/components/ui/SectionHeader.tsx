@@ -24,7 +24,7 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   const titleClassName = cn(
     "font-onest text-2xl font-bold leading-tight tracking-[-0.025em] text-av-ink sm:text-3xl lg:text-4xl",
-    "[[data-surface='obsidian']_&]:text-[#F1F9F7]",
+    "[[data-surface='obsidian']_&]:text-[#F6F7F8] [[data-surface='obsidian']_[data-surface='light']_&]:text-av-ink",
     eyebrow && "mt-3",
   );
 
@@ -40,14 +40,14 @@ export function SectionHeader({
         <Reveal y={12}>
           <p
             className={cn(
-              "inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-av-signal",
-              "[[data-surface='obsidian']_&]:text-mint-glow",
+              "inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-teal-ink",
+              "[[data-surface='obsidian']_&]:text-mint-glow [[data-surface='obsidian']_[data-surface='light']_&]:text-teal-ink",
               align === "center" && "justify-center",
             )}
           >
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-av-signal [[data-surface='obsidian']_&]:bg-mint-rim [[data-surface='obsidian']_&]:shadow-[0_0_8px_rgba(94,234,212,0.85)]"
+              className="h-1.5 w-1.5 rounded-full bg-teal-ink [[data-surface='obsidian']_&]:bg-mint-rim [[data-surface='obsidian']_&]:shadow-[0_0_8px_rgba(127,179,188,0.85)] [[data-surface='obsidian']_[data-surface='light']_&]:bg-teal-ink [[data-surface='obsidian']_[data-surface='light']_&]:shadow-none"
             />
             {eyebrow}
           </p>
@@ -72,7 +72,7 @@ export function SectionHeader({
           <p
             className={cn(
               "mt-4 max-w-[65ch] text-base leading-relaxed text-av-text sm:text-lg",
-              "[[data-surface='obsidian']_&]:text-[#A8C9C3]",
+              "[[data-surface='obsidian']_&]:text-[#CBD5DC] [[data-surface='obsidian']_[data-surface='light']_&]:text-av-text",
               align === "center" && "mx-auto",
             )}
           >

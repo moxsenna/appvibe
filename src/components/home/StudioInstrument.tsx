@@ -26,6 +26,7 @@ type SampleSpec = {
   name: string;
   domain: string;
   accent: string;
+  mobileThumbnail: string;
   isClient?: boolean;
   label: { id: string; en: string };
   note: { id: string; en: string };
@@ -38,6 +39,7 @@ const SAMPLES: readonly SampleSpec[] = [
     name: "Banyu Villa",
     domain: "banyuvilla.demo",
     accent: "#7FB3BC",
+    mobileThumbnail: "/images/demo/banyu-villa-mobile.webp",
     label: { id: "Hospitality", en: "Hospitality" },
     note: {
       id: "Cek ketersediaan tarif musiman dan jelajahi koleksi vila butik.",
@@ -53,6 +55,7 @@ const SAMPLES: readonly SampleSpec[] = [
     name: "Digicubes × SR12",
     domain: "sr12inkubatorbisnis.com",
     accent: "#93C4CD",
+    mobileThumbnail: "/images/demo/digicubes-sr12-mobile.webp",
     isClient: true,
     label: { id: "Portal Mitra", en: "Partner Portal" },
     note: {
@@ -79,6 +82,7 @@ const SAMPLES: readonly SampleSpec[] = [
     name: "Natura Skin Clinic",
     domain: "naturaclinic.demo",
     accent: "#6DA5AF",
+    mobileThumbnail: "/images/demo/natura-skin-clinic-mobile.webp",
     label: { id: "Klinik & Booking", en: "Clinic & Booking" },
     note: {
       id: "Pilih perawatan estetika, lihat profil dokter, dan coba alur reservasi.",
@@ -94,6 +98,7 @@ const SAMPLES: readonly SampleSpec[] = [
     name: "Nusantara Roastery ERP",
     domain: "umkm-erp.internal",
     accent: "#A7D3DB",
+    mobileThumbnail: "/images/demo/nusantara-roastery-erp-mobile.webp",
     label: { id: "Custom ERP", en: "Custom ERP" },
     note: {
       id: "8 Bill of Materials, Batch QC, margin B2B/B2C & rekap PPh Final UMKM 0,5%.",
@@ -102,6 +107,22 @@ const SAMPLES: readonly SampleSpec[] = [
     highlights: {
       id: ["8 BOM & Batch QC", "Margin B2B/B2C", "PPh Final 0,5% + PDF"],
       en: ["8 BOMs & Batch QC", "B2B/B2C margins", "0.5% PPh Final PDF"],
+    },
+  },
+  {
+    slug: "suryabeku-erp",
+    name: "PT SuryaBeku ERP",
+    domain: "suryabeku.internal",
+    accent: "#0EA5E9",
+    mobileThumbnail: "/images/demo/suryabeku-erp-mobile.webp",
+    label: { id: "ERP 8 Divisi", en: "8-Div ERP" },
+    note: {
+      id: "Sistem ERP manufaktur pendingin surya: 8 divisi, 7 multi-level BOM, QC baterai LiFePO4, telemetri IoT & pajak UMKM.",
+      en: "Solar cold-chain manufacturing ERP: 8 divisions, 7 multi-level BOMs, LiFePO4 QC, IoT telemetry & SMB tax.",
+    },
+    highlights: {
+      id: ["8 Divisi & Modul Kustom", "7 Multi-Level BOM", "IoT Cold-Chain & QC"],
+      en: ["8 Divisions & Custom Modules", "7 Multi-Level BOMs", "Cold-Chain IoT & QC"],
     },
   },
 ];
@@ -192,6 +213,8 @@ export function StudioInstrument({
   }
 
   const indexLabel = `0${selected + 1}`;
+  const activeImageSrc =
+    deviceView === "mobile" ? sample.mobileThumbnail : project.thumbnail;
   const statusChipText = sample.isClient
     ? isId
       ? "Proyek Klien Produksi"
@@ -222,7 +245,7 @@ export function StudioInstrument({
               />
             </p>
             <h2 id="studio-instrument-title" className="studio-theatre__title">
-              {isId ? "Uji coba 4 demo unggulan." : "Test-drive 4 flagship demos."}
+              {isId ? "Uji coba 5 demo unggulan." : "Test-drive 5 flagship demos."}
             </h2>
           </div>
 
@@ -290,23 +313,22 @@ export function StudioInstrument({
           onPointerMove={move}
           onPointerLeave={reset}
           data-cursor="explore"
-          aria-hidden="true"
         >
           <div className="studio-theatre__stage-inner">
-            <div className="studio-theatre__orbit" />
-            <span className="studio-theatre__mark studio-theatre__mark--tl" />
-            <span className="studio-theatre__mark studio-theatre__mark--tr" />
-            <span className="studio-theatre__index">
+            <div className="studio-theatre__orbit" aria-hidden="true" />
+            <span className="studio-theatre__mark studio-theatre__mark--tl" aria-hidden="true" />
+            <span className="studio-theatre__mark studio-theatre__mark--tr" aria-hidden="true" />
+            <span className="studio-theatre__index" aria-hidden="true">
               {indexLabel}
               <small> / 0{SAMPLES.length}</small>
             </span>
 
             <div className="studio-theatre__planes" data-device={deviceView}>
-              <div className="studio-theatre__plane studio-theatre__plane--base" />
-              <div className="studio-theatre__plane studio-theatre__plane--mid" />
+              <div className="studio-theatre__plane studio-theatre__plane--base" aria-hidden="true" />
+              <div className="studio-theatre__plane studio-theatre__plane--mid" aria-hidden="true" />
               <div className="studio-theatre__screen">
                 {deviceView === "desktop" ? (
-                  <div className="studio-theatre__screenbar">
+                  <div className="studio-theatre__screenbar" aria-hidden="true">
                     <i />
                     <i />
                     <i />
@@ -314,45 +336,64 @@ export function StudioInstrument({
                     <em>{sample.isClient ? "PROD // 16:9" : "DEMO // 16:9"}</em>
                   </div>
                 ) : (
-                  <div className="studio-theatre__mobile-notch">
+                  <div className="studio-theatre__mobile-notch" aria-hidden="true">
                     <span>09:41</span>
                     <div className="studio-theatre__mobile-pill" />
                     <span>5G · {sample.isClient ? "PROD" : "DEMO"}</span>
                   </div>
                 )}
 
-                <div className="studio-theatre__screen-canvas">
-                  <Suspense
-                    fallback={
-                      <img
-                        src={project.thumbnail}
-                        width={1600}
-                        height={1000}
-                        alt=""
-                        fetchPriority={selected === 0 ? "high" : "auto"}
-                        className="block h-full w-full object-cover object-top"
+                <Link
+                  className="studio-theatre__screen-link"
+                  to={routes.demoDetail(lang, project.slug)}
+                  data-cursor="demo"
+                  aria-label={
+                    isId
+                      ? `Buka demo interaktif ${sample.name} (${deviceView === "mobile" ? "Tampilan Mobile" : "Tampilan Desktop"})`
+                      : `Open interactive demo for ${sample.name} (${deviceView === "mobile" ? "Mobile view" : "Desktop view"})`
+                  }
+                  onClick={() => {
+                    playUiClick();
+                    trackEvent("demo_open", {
+                      location: "home_instrument_screen",
+                      slug: project.slug,
+                      device: deviceView,
+                    });
+                  }}
+                >
+                  <div className="studio-theatre__screen-canvas">
+                    <Suspense
+                      fallback={
+                        <img
+                          src={activeImageSrc}
+                          width={deviceView === "mobile" ? 780 : 1600}
+                          height={deviceView === "mobile" ? 1300 : 1000}
+                          alt=""
+                          fetchPriority={selected === 0 ? "high" : "auto"}
+                          className="block h-full w-full object-cover object-top"
+                        />
+                      }
+                    >
+                      <ProjectShaderPlane
+                        imageSrc={activeImageSrc}
+                        title=""
+                        isHovered={stageHovered}
+                        accentColor={sample.accent}
+                        className="h-full w-full"
                       />
-                    }
-                  >
-                    <ProjectShaderPlane
-                      imageSrc={project.thumbnail}
-                      title=""
-                      isHovered={stageHovered}
-                      accentColor={sample.accent}
-                      className="h-full w-full"
-                    />
-                  </Suspense>
-                </div>
+                    </Suspense>
+                  </div>
+                </Link>
 
                 {deviceView === "mobile" && (
-                  <div className="studio-theatre__mobile-bar">
+                  <div className="studio-theatre__mobile-bar" aria-hidden="true">
                     <span />
                   </div>
                 )}
               </div>
             </div>
 
-            <span className="studio-theatre__stamp">
+            <span className="studio-theatre__stamp" aria-hidden="true">
               APPVIBE // {deviceView === "desktop" ? "16:9 STAGE" : "9:15 3D DEVICE"}
             </span>
           </div>

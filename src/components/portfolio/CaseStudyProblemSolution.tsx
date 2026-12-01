@@ -66,11 +66,11 @@ export function CaseStudyProblemSolution({
                   <span className="inline-flex h-7 w-7 items-center justify-center rounded border border-petrol/25 bg-av-surface font-mono text-xs font-semibold text-petrol">
                     02
                   </span>
-                  <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-av-signal">
+                  <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-ink">
                     {t.solutionTitle}
                   </h2>
                 </div>
-                <p className="mt-5 border-l-2 border-av-signal pl-4 text-[15px] leading-relaxed text-av-text">
+                <p className="mt-5 border-l-2 border-teal-ink pl-4 text-[15px] leading-relaxed text-av-text">
                   {pick(item.solution, lang)}
                 </p>
               </div>

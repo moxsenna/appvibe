@@ -261,4 +261,5 @@ export const projectStatusLabel: Record<string, Localized<string>> = {
   "fwk-leather": { id: "Studio Project", en: "Studio Project" },
   "digicubes-sr12": { id: "Client Project", en: "Client Project" },
   "nusantara-roastery-erp": { id: "Studio Project", en: "Studio Project" },
+  "suryabeku-erp": { id: "Studio Project", en: "Studio Project" },
 };

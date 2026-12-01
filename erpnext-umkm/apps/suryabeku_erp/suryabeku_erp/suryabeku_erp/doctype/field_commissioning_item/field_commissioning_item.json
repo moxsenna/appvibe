@@ -1,0 +1,70 @@
+{
+ "actions": [],
+ "creation": "2026-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "check_category",
+  "parameter_name",
+  "standard_value",
+  "measured_value",
+  "passed",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "check_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Kategori Uji",
+   "options": "Struktur & Insulasi\nSolar PV & MPPT\nBaterai & BMS\nSistem Refrigerasi\nIoT & Sensor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "parameter_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Parameter Pengujian",
+   "reqd": 1
+  },
+  {
+   "fieldname": "standard_value",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nilai Standar",
+   "reqd": 1
+  },
+  {
+   "fieldname": "measured_value",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nilai Terukur",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "passed",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Lulus"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Data",
+   "label": "Keterangan"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SuryaBeku ERP",
+ "name": "Field Commissioning Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

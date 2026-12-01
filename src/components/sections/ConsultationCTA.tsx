@@ -35,7 +35,10 @@ export function ConsultationCTA({ location = "home_final" }: { location?: string
       ];
 
   return (
-    <section className="relative overflow-x-clip border-t border-mint-rim/24 bg-obsidian-radial bg-arch-grid text-[#F1F9F7]">
+    <section
+      data-surface="obsidian"
+      className="relative overflow-x-clip border-t border-mint-rim/24 bg-obsidian-radial bg-arch-grid text-[#F6F7F8]"
+    >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <Suspense fallback={null}>
           <AmbientHorizonCanvas intensity={1.15} />
@@ -44,13 +47,13 @@ export function ConsultationCTA({ location = "home_final" }: { location?: string
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(6,17,19,0.78) 0%, rgba(6,17,19,0.34) 48%, rgba(6,17,19,0.88) 100%)",
+              "linear-gradient(180deg, rgba(13,17,22,0.80) 0%, rgba(13,17,22,0.38) 48%, rgba(13,17,22,0.90) 100%)",
           }}
         />
       </div>
 
       <Container className="relative z-10 py-20 lg:py-28">
-        <div className="relative border border-mint-rim/20 bg-[#061113]/55 p-7 backdrop-blur-[2px] sm:p-10 lg:p-12">
+        <div className="relative border border-mint-rim/24 bg-[#131A22]/75 p-7 backdrop-blur-[2px] sm:p-10 lg:p-12">
           <span className="arch-bracket arch-bracket--tl text-mint-rim/70" aria-hidden="true" />
           <span className="arch-bracket arch-bracket--tr text-mint-rim/70" aria-hidden="true" />
           <span className="arch-bracket arch-bracket--bl text-mint-rim/70" aria-hidden="true" />
@@ -64,21 +67,21 @@ export function ConsultationCTA({ location = "home_final" }: { location?: string
               />
             </p>
 
-            <h2 className="mt-3 py-0.5 font-onest text-[clamp(2.15rem,4.6vw,4.15rem)] font-bold leading-[1.08] tracking-[-0.038em] text-[#F1F9F7]">
+            <h2 className="mt-3 py-0.5 font-onest text-[clamp(2.15rem,4.6vw,4.15rem)] font-bold leading-[1.08] tracking-[-0.038em] text-[#F6F7F8]">
               <KineticText as="span" splitBy="words" triggerStart="top bottom" className="block">
                 {pick(homeFinalCta.title, lang)}
               </KineticText>
             </h2>
 
-            <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-[#B4D5CE] sm:text-lg">
+            <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-[#CBD5DC] sm:text-lg">
               {pick(homeFinalCta.body, lang)}
             </p>
 
-            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5 border-y border-mint-rim/18 py-3.5">
+            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5 border-y border-mint-rim/20 py-3.5">
               {proofPoints.map((point) => (
                 <li
                   key={point}
-                  className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#E5F7F2]"
+                  className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#E3F3F6]"
                 >
                   <Check className="h-3.5 w-3.5 shrink-0 text-mint-glow" aria-hidden="true" />
                   {point}
@@ -97,7 +100,7 @@ export function ConsultationCTA({ location = "home_final" }: { location?: string
                     playUiClick();
                     trackEvent("cta_whatsapp_click", { location: `${location}_primary` });
                   }}
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[2px] bg-mint-glow px-6 py-3 text-[15px] font-bold text-[#061113] shadow-[0_14px_40px_-14px_rgba(186,246,232,0.72)] transition-colors hover:bg-white"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[2px] bg-mint-glow px-6 py-3 text-[15px] font-bold text-[#0D1116] shadow-[0_14px_40px_-14px_rgba(147,196,205,0.55)] transition-colors hover:bg-white"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   {pick(homeFinalCta.primary, lang)}

@@ -46,8 +46,8 @@ export function FeatureCard({
             className={cn(
               "flex h-11 w-11 items-center justify-center rounded-md border transition-colors duration-300",
               isObsidian
-                ? "border-mint-glow/20 bg-obsidian/70 text-mint-glow group-hover:border-mint-glow/50 group-hover:bg-mint-glow group-hover:text-obsidian"
-                : "border-av-border bg-editorial-paper text-petrol group-hover:border-av-signal/40 group-hover:bg-petrol group-hover:text-mint-glow [[data-surface='obsidian']_&]:border-mint-glow/20 [[data-surface='obsidian']_&]:bg-obsidian/70 [[data-surface='obsidian']_&]:text-mint-glow [[data-surface='obsidian']_&]:group-hover:bg-mint-glow [[data-surface='obsidian']_&]:group-hover:text-obsidian",
+                ? "border-mint-rim/25 bg-obsidian/75 text-mint-glow group-hover:border-mint-glow/55 group-hover:bg-mint-glow group-hover:text-obsidian"
+                : "border-av-border bg-editorial-paper text-petrol group-hover:border-teal-ink/40 group-hover:bg-petrol group-hover:text-mint-glow [[data-surface='obsidian']_&]:border-mint-rim/25 [[data-surface='obsidian']_&]:bg-obsidian/75 [[data-surface='obsidian']_&]:text-mint-glow [[data-surface='obsidian']_&]:group-hover:bg-mint-glow [[data-surface='obsidian']_&]:group-hover:text-obsidian",
             )}
           >
             <Icon className="h-5 w-5" aria-hidden />
@@ -58,8 +58,8 @@ export function FeatureCard({
             className={cn(
               "font-mono text-[10px] font-medium uppercase tracking-[0.14em]",
               isObsidian
-                ? "text-mint-glow/75"
-                : "text-av-muted [[data-surface='obsidian']_&]:text-mint-glow/75",
+                ? "text-mint-glow"
+                : "text-teal-ink [[data-surface='obsidian']_&]:text-mint-glow",
             )}
           >
             {eyebrow}
@@ -72,8 +72,8 @@ export function FeatureCard({
           className={cn(
             "text-lg font-semibold tracking-tight transition-colors",
             isObsidian
-              ? "text-[#F1F9F7] group-hover:text-mint-glow"
-              : "text-av-ink group-hover:text-petrol [[data-surface='obsidian']_&]:text-[#F1F9F7] [[data-surface='obsidian']_&]:group-hover:text-mint-glow",
+              ? "text-[#F6F7F8] group-hover:text-mint-glow"
+              : "text-av-ink group-hover:text-petrol [[data-surface='obsidian']_&]:text-[#F6F7F8] [[data-surface='obsidian']_&]:group-hover:text-mint-glow",
           )}
         >
           {title}
@@ -82,8 +82,8 @@ export function FeatureCard({
           className={cn(
             "mt-2 text-sm leading-relaxed",
             isObsidian
-              ? "text-[#A8C9C3]"
-              : "text-av-secondary [[data-surface='obsidian']_&]:text-[#A8C9C3]",
+              ? "text-[#CBD5DC]"
+              : "text-av-secondary [[data-surface='obsidian']_&]:text-[#CBD5DC]",
           )}
         >
           {description}

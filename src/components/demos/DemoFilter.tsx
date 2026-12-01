@@ -63,7 +63,7 @@ export function DemoFilter({
                   "rounded px-1.5 py-0.5 font-mono text-[10px] tabular-nums",
                   isActive
                     ? "bg-mint-glow/15 text-mint-glow"
-                    : "bg-av-surface text-av-muted",
+                    : "bg-av-surface text-av-secondary",
                 )}
               >
                 {count}
@@ -83,7 +83,7 @@ export function DemoFilter({
             type="search"
             value={searchQuery}
             placeholder={filterCopy.searchPlaceholder}
-            className="w-full rounded-md border border-av-border bg-editorial-paper/50 py-2.5 pl-10 pr-10 text-sm text-av-ink placeholder:text-av-muted transition-colors focus:border-petrol focus:bg-av-surface focus:outline-none focus:ring-2 focus:ring-mint-glow/70"
+            className="w-full rounded-md border border-av-border bg-editorial-paper/50 py-2.5 pl-10 pr-10 text-sm text-av-ink placeholder:text-av-muted transition-colors focus:border-petrol focus:bg-av-surface focus:outline-none focus:ring-2 focus:ring-mint-rim/55"
             onChange={(e) => onSearchChange(e.target.value)}
             aria-label={filterCopy.searchAriaLabel}
           />
@@ -99,7 +99,7 @@ export function DemoFilter({
           )}
         </div>
         <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-petrol tabular-nums">
-          <Layers className="h-3.5 w-3.5 text-av-signal" aria-hidden />
+          <Layers className="h-3.5 w-3.5 text-teal-ink" aria-hidden />
           {filterCopy.resultCount.replace("{{n}}", String(resultCount))}
         </p>
       </div>
