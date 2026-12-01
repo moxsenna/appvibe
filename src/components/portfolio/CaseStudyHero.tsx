@@ -46,7 +46,7 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
   return (
     <section
       data-surface="obsidian"
-      className="relative overflow-x-clip border-b border-mint-glow/15 bg-obsidian bg-obsidian-radial text-[#F1F9F7]"
+      className="relative overflow-x-clip border-b border-mint-rim/15 bg-obsidian bg-obsidian-radial text-[#F6F7F8]"
     >
       <div
         aria-hidden="true"
@@ -66,7 +66,7 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
         </div>
 
         <h1
-          className="mt-4 max-w-[20ch] font-onest text-display-lg font-bold tracking-[-0.035em] text-[#F1F9F7]"
+          className="mt-4 max-w-[20ch] font-onest text-display-lg font-bold tracking-[-0.035em] text-[#F6F7F8]"
           style={{ viewTransitionName: `portfolio-title-${item.slug}` }}
         >
           <KineticText as="span" immediate>
@@ -74,24 +74,24 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
           </KineticText>
         </h1>
 
-        <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-[#C4DBD7] sm:text-xl">
+        <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-[#CBD5DC] sm:text-xl">
           {pick(item.summary, lang)}
         </p>
 
-        <dl className="mt-8 grid gap-px overflow-hidden rounded-xl border border-mint-glow/20 bg-mint-glow/15 sm:grid-cols-3">
+        <dl className="mt-8 grid gap-px overflow-hidden rounded-xl border border-mint-rim/20 bg-mint-rim/15 sm:grid-cols-3">
           {facts.map((fact) => (
             <div key={fact.label} className="bg-petrol-deep/90 px-5 py-4">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#8EB8B0]">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#94A8B3]">
                 {fact.label}
               </dt>
-              <dd className="mt-1.5 text-sm font-medium leading-relaxed text-[#F1F9F7]">
+              <dd className="mt-1.5 text-sm font-medium leading-relaxed text-[#F6F7F8]">
                 {fact.value}
               </dd>
             </div>
           ))}
           {hasDedicatedDemo ? (
             <div className="bg-obsidian/95 px-5 py-4">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#8EB8B0]">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#94A8B3]">
                 Live demo
               </dt>
               <dd className="mt-1.5">
@@ -108,7 +108,7 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
                         deferred: false,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-mint-glow underline decoration-mint-rim/60 decoration-2 underline-offset-4 transition-colors hover:text-mint-rim"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-mint-glow underline decoration-mint-rim/60 decoration-2 underline-offset-4 transition-colors hover:text-[#B8DDE4]"
                   >
                     {dict.common.cta.openDemo}
                     <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -124,7 +124,7 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
                         deferred: false,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-mint-glow underline decoration-mint-rim/60 decoration-2 underline-offset-4 transition-colors hover:text-mint-rim"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-mint-glow underline decoration-mint-rim/60 decoration-2 underline-offset-4 transition-colors hover:text-[#B8DDE4]"
                   >
                     {dict.common.cta.openDemo}
                     <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -134,10 +134,10 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
             </div>
           ) : (
             <div className="bg-petrol-deep/90 px-5 py-4">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#8EB8B0]">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#94A8B3]">
                 Format
               </dt>
-              <dd className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium text-[#F1F9F7]">
+              <dd className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium text-[#F6F7F8]">
                 <Layers className="h-3.5 w-3.5 text-mint-rim" aria-hidden />
                 {lang === "id" ? "Studi Kasus Lengkap" : "Full Case Study"}
               </dd>
@@ -154,15 +154,15 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
             liftY={-2}
             cursor={hasDedicatedDemo ? "demo" : "view"}
             onHoverChange={setStageHovered}
-            className="rounded-xl border border-mint-glow/20 bg-petrol-deep shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)]"
+            className="rounded-xl border border-mint-rim/20 bg-petrol-deep shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)]"
           >
-            <div className="flex items-center justify-between border-b border-mint-glow/15 bg-obsidian/90 px-4 py-2.5">
+            <div className="flex items-center justify-between border-b border-mint-rim/15 bg-obsidian/90 px-4 py-2.5">
               <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
                 <span className="h-2.5 w-2.5 rounded-full bg-mint-rim/60" />
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8EB8B0]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#94A8B3]">
                 {item.slug} · {pick(item.categoryLabel, lang)}
               </span>
               <span className="font-mono text-[10px] text-mint-glow">
@@ -174,11 +174,11 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
               src={item.thumbnail}
               alt={pick(item.title, lang)}
               isHovered={stageHovered}
-              accentColor={isClient ? "#BAF6E8" : "#5EEAD4"}
+              accentColor={isClient ? "#93C4CD" : "#7FB3BC"}
               className="aspect-[16/8]"
             />
 
-            <figcaption className="relative z-20 border-t border-mint-glow/15 bg-obsidian/85 px-4 py-3 text-xs leading-relaxed text-[#A8C9C3]">
+            <figcaption className="relative z-20 border-t border-mint-rim/15 bg-obsidian/85 px-4 py-3 text-xs leading-relaxed text-[#CBD5DC]">
               {pick(item.niche, lang)}
             </figcaption>
           </InteractivePlate>
@@ -189,10 +189,11 @@ export function CaseStudyHero({ item }: CaseStudyHeroProps) {
             <MagneticButton>
               <Button
                 href={demoPath}
+                surface="dark"
                 viewTransition={!hasExternalDemo}
                 size="lg"
                 data-cursor="demo"
-                className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+                className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-[#B8DDE4]"
                 onClick={() =>
                   trackEvent("demo_open", {
                     slug: item.slug,

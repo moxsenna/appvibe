@@ -13,7 +13,7 @@ export function ServicesProcess() {
     <section className="border-t border-av-border bg-editorial-paper">
       <Container className="py-14 lg:py-20">
         <div className="max-w-3xl">
-          <p className="av-eyebrow text-av-signal">
+          <p className="av-eyebrow text-teal-ink">
             {dict.pages.services.process.eyebrow}
           </p>
           <KineticText

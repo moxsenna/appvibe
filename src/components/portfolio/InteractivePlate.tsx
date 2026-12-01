@@ -22,11 +22,11 @@ export type InteractivePlateProps = {
 } & Omit<ComponentPropsWithoutRef<"div">, "children" | "className">;
 
 const SPECULAR_GLOW: Record<NonNullable<InteractivePlateProps["accent"]>, string> = {
-  mint: "radial-gradient(380px circle at var(--plate-x, 50%) var(--plate-y, 50%), rgba(186, 246, 232, 0.22), rgba(94, 234, 212, 0.08) 42%, transparent 72%)",
+  mint: "radial-gradient(380px circle at var(--plate-x, 50%) var(--plate-y, 50%), rgba(127, 179, 188, 0.22), rgba(147, 196, 205, 0.08) 42%, transparent 72%)",
   amber:
     "radial-gradient(380px circle at var(--plate-x, 50%) var(--plate-y, 50%), rgba(251, 191, 36, 0.18), rgba(217, 119, 6, 0.07) 42%, transparent 72%)",
   petrol:
-    "radial-gradient(380px circle at var(--plate-x, 50%) var(--plate-y, 50%), rgba(75, 127, 136, 0.16), rgba(16, 43, 46, 0.05) 45%, transparent 75%)",
+    "radial-gradient(380px circle at var(--plate-x, 50%) var(--plate-y, 50%), rgba(75, 127, 136, 0.16), rgba(31, 63, 71, 0.06) 45%, transparent 75%)",
 };
 
 /**

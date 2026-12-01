@@ -50,6 +50,11 @@ const UmkmErpDemoPage = lazy(() =>
     default: m.UmkmErpDemoPage,
   })),
 );
+const SuryaBekuErpDemoPage = lazy(() =>
+  import("@/pages/demos/SuryaBekuErpDemoPage").then((m) => ({
+    default: m.SuryaBekuErpDemoPage,
+  })),
+);
 
 const withSuspense = (
   LazyComp: React.LazyExoticComponent<React.ComponentType>,
@@ -70,6 +75,7 @@ const idChildren: RouteObject[] = [
   { path: "demo/klinik", element: withSuspense(KlinikDemoPage) },
   { path: "demo/properti", element: withSuspense(PropertiDemoPage) },
   { path: "demo/nusantara-roastery-erp", element: withSuspense(UmkmErpDemoPage) },
+  { path: "demo/suryabeku-erp", element: withSuspense(SuryaBekuErpDemoPage) },
   { path: "demo/:slug", element: withSuspense(StaticDemoPage) },
   { path: "industri", element: <IndustriesPage /> },
   { path: "tentang", element: <AboutPage /> },
@@ -92,6 +98,7 @@ const enChildren: RouteObject[] = [
   { path: "demos/klinik", element: withSuspense(KlinikDemoPage) },
   { path: "demos/properti", element: withSuspense(PropertiDemoPage) },
   { path: "demos/nusantara-roastery-erp", element: withSuspense(UmkmErpDemoPage) },
+  { path: "demos/suryabeku-erp", element: withSuspense(SuryaBekuErpDemoPage) },
   { path: "demos/:slug", element: withSuspense(StaticDemoPage) },
   { path: "industries", element: <IndustriesPage /> },
   { path: "about", element: <AboutPage /> },

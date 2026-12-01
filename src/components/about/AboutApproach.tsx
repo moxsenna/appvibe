@@ -15,7 +15,7 @@ export function AboutApproach() {
     <section className="border-t border-av-border bg-av-surface">
       <Container className="py-14 lg:py-20">
         <div className="max-w-3xl">
-          <p className="av-eyebrow text-av-signal">{approach.eyebrow}</p>
+          <p className="av-eyebrow text-teal-ink">{approach.eyebrow}</p>
           <KineticText
             as="h2"
             className="mt-3 font-onest text-display-md font-bold tracking-tight text-av-ink"
@@ -30,7 +30,7 @@ export function AboutApproach() {
           {processSteps.map((step, idx) => (
             <Reveal key={step.id} delay={Math.min(idx % 3, 2) * 80}>
               <li className="h-full rounded-xl border border-av-border bg-editorial-paper/60 p-6 transition-colors hover:border-petrol/40">
-                <p className="font-mono text-xs font-semibold text-av-signal">
+                <p className="font-mono text-xs font-semibold text-teal-ink">
                   {String(step.step).padStart(2, "0")}
                 </p>
                 <h3 className="mt-2 font-onest text-base font-bold text-av-ink">

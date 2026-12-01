@@ -50,7 +50,7 @@ export function ContactAlternative() {
     <section className="border-t border-av-border bg-editorial-paper">
       <Container className="py-14 lg:py-20">
         <div className="max-w-3xl">
-          <p className="av-eyebrow text-av-signal">
+          <p className="av-eyebrow text-teal-ink">
             {lang === "id" ? "Alternatif" : "Other ways"}
           </p>
           <KineticText
@@ -94,7 +94,7 @@ export function ContactAlternative() {
                     location: `contact_alternative_${alt.title.toLowerCase()}`,
                   })
                 }
-                className="relative z-20 mt-5 inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-petrol transition-colors hover:text-av-signal"
+                className="relative z-20 mt-5 inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-petrol transition-colors hover:text-teal-ink"
               >
                 {alt.cta}
                 <ArrowRight className="h-4 w-4" aria-hidden />
@@ -111,7 +111,7 @@ export function ContactAlternative() {
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="cta"
-            className="font-semibold text-av-ink underline decoration-av-signal underline-offset-4 hover:text-av-signal"
+            className="font-semibold text-av-ink underline decoration-teal-ink underline-offset-4 hover:text-teal-ink"
             onClick={() =>
               trackEvent("cta_whatsapp_click", {
                 location: "contact_alternative_whatsapp",

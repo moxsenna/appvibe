@@ -60,7 +60,10 @@ export function AboutFounder() {
   const waUrl = buildWhatsAppUrl(getDefaultConsultationMessage(lang));
 
   return (
-    <section className="relative overflow-x-clip border-t border-mint-glow/20 bg-obsidian bg-obsidian-radial text-[#F1F9F7]">
+    <section
+      data-surface="obsidian"
+      className="relative overflow-x-clip border-t border-mint-rim/20 bg-obsidian bg-obsidian-radial text-[#F6F7F8]"
+    >
       <div
         aria-hidden="true"
         className="bg-arch-grid pointer-events-none absolute inset-0 opacity-75"
@@ -71,7 +74,7 @@ export function AboutFounder() {
         <div className="mx-auto max-w-5xl">
           <div className="grid items-start gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-2xl border border-mint-glow/25 bg-petrol-deep p-2 shadow-2xl">
+              <div className="relative overflow-hidden rounded-2xl border border-mint-rim/25 bg-petrol-deep p-2 shadow-2xl">
                 <ParallaxFrame
                   intensity={6}
                   scale={1.08}
@@ -92,12 +95,12 @@ export function AboutFounder() {
                 </ParallaxFrame>
                 <div className="flex items-center justify-between px-3 pb-2 pt-3">
                   <div>
-                    <p className="font-onest text-sm font-bold text-[#F1F9F7]">
+                    <p className="font-onest text-sm font-bold text-[#F6F7F8]">
                       {t.involved}
                     </p>
-                    <p className="text-xs text-[#A8C9C3]">{t.involvedSub}</p>
+                    <p className="text-xs text-[#CBD5DC]">{t.involvedSub}</p>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded border border-mint-glow/25 bg-obsidian/70 px-2.5 py-1 font-mono text-[10px] text-mint-glow">
+                  <span className="inline-flex items-center gap-1 rounded border border-mint-rim/25 bg-obsidian/70 px-2.5 py-1 font-mono text-[10px] text-mint-glow">
                     <MapPin className="h-3 w-3 text-mint-rim" aria-hidden />
                     {LOCATION[lang]}
                   </span>
@@ -111,7 +114,7 @@ export function AboutFounder() {
               </p>
               <KineticText
                 as="h2"
-                className="mt-2 font-onest text-display-md font-bold tracking-tight text-[#F1F9F7]"
+                className="mt-2 font-onest text-display-md font-bold tracking-tight text-[#F6F7F8]"
               >
                 Bima Putra Sena
               </KineticText>
@@ -124,7 +127,7 @@ export function AboutFounder() {
                   (badge) => (
                     <span
                       key={badge}
-                      className="rounded border border-mint-glow/20 bg-petrol-deep/80 px-2.5 py-1 font-mono text-[11px] text-[#C4DBD7]"
+                      className="rounded border border-mint-rim/20 bg-petrol-deep/80 px-2.5 py-1 font-mono text-[11px] text-[#CBD5DC]"
                     >
                       {badge}
                     </span>
@@ -132,7 +135,7 @@ export function AboutFounder() {
                 )}
               </div>
 
-              <div className="mt-6 space-y-4 rounded-xl border border-mint-glow/15 bg-petrol-deep/65 p-6 text-[15px] leading-relaxed text-[#D0E4E0]">
+              <div className="mt-6 space-y-4 rounded-xl border border-mint-rim/15 bg-petrol-deep/65 p-6 text-[15px] leading-relaxed text-[#CBD5DC]">
                 {t.paragraphs.map((p) => (
                   <p key={p.slice(0, 24)}>{p}</p>
                 ))}
@@ -142,9 +145,10 @@ export function AboutFounder() {
                 <MagneticButton>
                   <Button
                     href={waUrl}
+                    surface="dark"
                     size="lg"
                     data-cursor="cta"
-                    className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+                    className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-[#B8DDE4]"
                     onClick={() =>
                       trackEvent("cta_whatsapp_click", {
                         location: "about_founder_cta",
@@ -162,7 +166,7 @@ export function AboutFounder() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="view"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-mint-glow/25 bg-petrol-deep px-4 py-2 text-sm font-medium text-[#F1F9F7] transition-colors hover:border-mint-glow/55 hover:text-mint-glow"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-mint-rim/30 bg-petrol-deep px-4 py-2 text-sm font-medium text-[#F6F7F8] transition-colors hover:border-mint-glow/60 hover:text-mint-glow"
                 >
                   <Linkedin className="h-4 w-4" aria-hidden />
                   {t.linkedin}
@@ -171,7 +175,7 @@ export function AboutFounder() {
                 <a
                   href={`mailto:${EMAIL}`}
                   data-cursor="view"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-mint-glow/25 bg-petrol-deep px-4 py-2 text-sm font-medium text-[#F1F9F7] transition-colors hover:border-mint-glow/55 hover:text-mint-glow"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-mint-rim/30 bg-petrol-deep px-4 py-2 text-sm font-medium text-[#F6F7F8] transition-colors hover:border-mint-glow/60 hover:text-mint-glow"
                 >
                   <Mail className="h-4 w-4" aria-hidden />
                   {EMAIL}

@@ -74,7 +74,7 @@ export function ServicesOverview() {
     <section className="bg-av-surface">
       <Container className="py-14 lg:py-20">
         <div className="max-w-3xl">
-          <p className="av-eyebrow text-av-signal">
+          <p className="av-eyebrow text-teal-ink">
             {dict.pages.services.overview.eyebrow}
           </p>
           <KineticText
@@ -98,7 +98,7 @@ export function ServicesOverview() {
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-petrol">
                   {pick(group.group, lang)}
                 </p>
-                <span className="font-mono text-[11px] text-av-signal">
+                <span className="font-mono text-[11px] text-teal-ink">
                   0{groupIdx + 1}
                 </span>
               </div>
@@ -111,7 +111,7 @@ export function ServicesOverview() {
                       data-cursor="view"
                       className="group -mx-2 grid gap-1.5 rounded-lg px-2 py-4 transition-colors hover:bg-av-surface sm:grid-cols-[44px_1fr_24px] sm:items-baseline sm:gap-4"
                     >
-                      <span className="font-mono text-xs font-semibold text-av-signal">
+                      <span className="font-mono text-xs font-semibold text-teal-ink">
                         {cap.index}
                       </span>
                       <div>

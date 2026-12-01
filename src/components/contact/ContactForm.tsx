@@ -76,8 +76,8 @@ const inputCls = (hasError: boolean, isFilled: boolean) =>
     hasError
       ? "border-red-400 focus:border-red-500 focus:ring-red-500/20"
       : isFilled
-        ? "border-petrol/45 focus:border-petrol focus:ring-mint-glow/55"
-        : "border-av-border focus:border-petrol focus:ring-mint-glow/45",
+        ? "border-petrol/45 focus:border-petrol focus:ring-mint-rim/45"
+        : "border-av-border focus:border-petrol focus:ring-mint-rim/35",
   );
 
 export function ContactForm() {
@@ -133,7 +133,7 @@ export function ContactForm() {
       <Container className="py-14 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <p className="av-eyebrow text-av-signal">
+            <p className="av-eyebrow text-teal-ink">
               {lang === "id" ? "Form Konsultasi" : "Consultation Form"}
             </p>
             <KineticText
@@ -160,7 +160,7 @@ export function ContactForm() {
                   <span className="font-mono font-semibold uppercase tracking-[0.12em] text-petrol">
                     {lang === "id" ? "Kelengkapan brief" : "Brief readiness"}
                   </span>
-                  <span className="font-mono font-semibold text-av-signal tabular-nums">
+                  <span className="font-mono font-semibold text-teal-ink tabular-nums">
                     {filledRequired} / {requiredFields.length}{" "}
                     {lang === "id" ? "wajib" : "required"}
                   </span>
@@ -188,12 +188,12 @@ export function ContactForm() {
                         >
                           {field.label}{" "}
                           {field.required && (
-                            <span className="text-red-500">*</span>
+                            <span className="text-red-700">*</span>
                           )}
                         </label>
                         {isFilled && !hasError && (
                           <Check
-                            className="h-3.5 w-3.5 text-av-signal"
+                            className="h-3.5 w-3.5 text-teal-ink"
                             aria-hidden
                           />
                         )}
@@ -222,7 +222,7 @@ export function ContactForm() {
                         />
                       </div>
                       {errors[field.name] && (
-                        <p className="mt-1 text-xs font-medium text-red-600">
+                        <p className="mt-1 text-xs font-medium text-red-700">
                           {errors[field.name]}
                         </p>
                       )}
@@ -249,7 +249,7 @@ export function ContactForm() {
                         className={inputCls(false, isFilled)}
                       />
                       {field.helper && (
-                        <p className="mt-1 text-xs text-av-muted">
+                        <p className="mt-1 text-xs text-av-secondary">
                           {field.helper}
                         </p>
                       )}
@@ -266,12 +266,12 @@ export function ContactForm() {
                       >
                         {field.label}{" "}
                         {field.required && (
-                          <span className="text-red-500">*</span>
+                          <span className="text-red-700">*</span>
                         )}
                       </label>
                       {isFilled && !hasError && (
                         <Check
-                          className="h-3.5 w-3.5 text-av-signal"
+                          className="h-3.5 w-3.5 text-teal-ink"
                           aria-hidden
                         />
                       )}
@@ -286,12 +286,12 @@ export function ContactForm() {
                       className={inputCls(hasError, isFilled)}
                     />
                     {field.helper && !errors[field.name] && (
-                      <p className="mt-1 text-xs text-av-muted">
+                      <p className="mt-1 text-xs text-av-secondary">
                         {field.helper}
                       </p>
                     )}
                     {errors[field.name] && (
-                      <p className="mt-1 text-xs font-medium text-red-600">
+                      <p className="mt-1 text-xs font-medium text-red-700">
                         {errors[field.name]}
                       </p>
                     )}
@@ -300,12 +300,12 @@ export function ContactForm() {
               })}
 
               <div className="flex flex-col gap-4 border-t border-av-border-soft pt-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="inline-flex items-center gap-1.5 text-xs text-av-muted">
-                  <Shield className="h-3.5 w-3.5 text-av-signal" aria-hidden />{" "}
+                <p className="inline-flex items-center gap-1.5 text-xs text-av-secondary">
+                  <Shield className="h-3.5 w-3.5 text-teal-ink" aria-hidden />{" "}
                   Data hanya digunakan untuk follow-up konsultasi.
                 </p>
                 <MagneticButton>
-                  <Button type="submit" size="lg" data-cursor="cta">
+                  <Button type="submit" surface="light" size="lg" data-cursor="cta">
                     <Send className="h-4 w-4" aria-hidden /> Kirim via WhatsApp
                   </Button>
                 </MagneticButton>
@@ -326,7 +326,10 @@ function ContactInfo() {
   const { lang } = useLang();
   const whatsappUrl = buildWhatsAppUrl(getContactConsultationMessage(lang));
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-mint-glow/20 bg-obsidian p-6 text-[#F1F9F7] shadow-[0_24px_64px_-28px_rgba(6,17,19,0.75)] sm:p-8 lg:sticky lg:top-24">
+    <div
+      data-surface="obsidian"
+      className="relative overflow-hidden rounded-2xl border border-mint-rim/20 bg-obsidian p-6 text-[#F6F7F8] shadow-[0_24px_64px_-28px_rgba(13,17,22,0.75)] sm:p-8 lg:sticky lg:top-24"
+    >
       <div
         aria-hidden="true"
         className="bg-arch-grid pointer-events-none absolute inset-0 opacity-65"
@@ -335,12 +338,12 @@ function ContactInfo() {
         <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-glow">
           {lang === "id" ? "Kontak Langsung" : "Direct Channels"}
         </p>
-        <h2 className="mt-3 font-onest text-xl font-bold tracking-tight text-[#F1F9F7]">
+        <h2 className="mt-3 font-onest text-xl font-bold tracking-tight text-[#F6F7F8]">
           {lang === "id"
             ? "Lebih suka langsung chat?"
             : "Prefer starting a chat directly?"}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#C4DBD7]">
+        <p className="mt-2 text-sm leading-relaxed text-[#CBD5DC]">
           {lang === "id"
             ? "Jika Anda lebih nyaman menghubungi via WhatsApp atau email langsung, berikut adalah channel resmi AppVibe Studio."
             : "If you prefer reaching out via WhatsApp or email directly, here are the official AppVibe Studio channels."}
@@ -375,8 +378,8 @@ function ContactInfo() {
           />
         </div>
 
-        <div className="mt-7 border-t border-mint-glow/15 pt-6">
-          <p className="text-sm text-[#A8C9C3]">
+        <div className="mt-7 border-t border-mint-rim/15 pt-6">
+          <p className="text-sm text-[#CBD5DC]">
             {lang === "id"
               ? "Langsung chat tanpa mengisi form:"
               : "Skip the form and chat directly:"}
@@ -384,9 +387,10 @@ function ContactInfo() {
           <MagneticButton className="mt-3 w-full">
             <Button
               href={whatsappUrl}
+              surface="dark"
               size="md"
               data-cursor="cta"
-              className="w-full border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+              className="w-full border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-[#B8DDE4]"
               onClick={() =>
                 trackEvent("cta_whatsapp_click", {
                   location: "contact_info_button",
@@ -419,14 +423,14 @@ function InfoRow({
 }) {
   const content = (
     <>
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-mint-glow/20 bg-petrol-deep text-mint-glow">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-mint-rim/20 bg-petrol-deep text-mint-glow">
         <Icon className="h-4 w-4" aria-hidden />
       </span>
       <div className="min-w-0">
-        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8EB8B0]">
+        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#94A8B3]">
           {title}
         </p>
-        <p className="mt-0.5 truncate text-sm font-semibold text-[#F1F9F7]">
+        <p className="mt-0.5 truncate text-sm font-semibold text-[#F6F7F8]">
           {body}
         </p>
       </div>
@@ -441,14 +445,14 @@ function InfoRow({
         rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
         onClick={onClick}
         data-cursor="cta"
-        className="flex items-center gap-3.5 rounded-xl border border-mint-glow/15 bg-petrol-deep/65 p-3.5 transition-colors hover:border-mint-glow/45 hover:bg-petrol"
+        className="flex items-center gap-3.5 rounded-xl border border-mint-rim/20 bg-petrol-deep/75 p-3.5 transition-colors hover:border-mint-glow/50 hover:bg-petrol"
       >
         {content}
       </a>
     );
   }
   return (
-    <div className="flex items-center gap-3.5 rounded-xl border border-mint-glow/15 bg-petrol-deep/45 p-3.5">
+    <div className="flex items-center gap-3.5 rounded-xl border border-mint-rim/20 bg-petrol-deep/55 p-3.5">
       {content}
     </div>
   );

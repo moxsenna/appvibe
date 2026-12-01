@@ -73,6 +73,7 @@ export function ProjectStatus({
     "fwk-leather",
     "digicubes-sr12",
     "nusantara-roastery-erp",
+    "suryabeku-erp",
   ].includes(slug);
 
   return (

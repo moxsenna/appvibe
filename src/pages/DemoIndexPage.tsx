@@ -120,8 +120,8 @@ export function DemoIndexPage() {
 
   const heroDescription =
     lang === "id"
-      ? `${interactiveTotal} aplikasi React interaktif (termasuk simulasi UMKM ERP) plus ${templateTotal} website HTML produksi lengkap per industri — dari company profile, klinik, properti, hingga portal kemitraan klien nyata.`
-      : `${interactiveTotal} interactive React apps (including the SMB ERP simulation) plus ${templateTotal} production-style HTML industry websites — from consulting and clinics to property and a live client partner portal.`;
+      ? `${interactiveTotal} aplikasi React interaktif (termasuk simulasi Custom ERP manufaktur & operasional) plus ${templateTotal} website HTML produksi lengkap per industri — dari company profile, klinik, properti, hingga portal kemitraan klien nyata.`
+      : `${interactiveTotal} interactive React apps (including custom manufacturing & operational ERP simulations) plus ${templateTotal} production-style HTML industry websites — from consulting and clinics to property and a live client partner portal.`;
 
   return (
     <PageShell>
@@ -134,9 +134,10 @@ export function DemoIndexPage() {
           <MagneticButton>
             <Button
               href={whatsappUrl}
+              surface="dark"
               size="lg"
               data-cursor="cta"
-              className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+              className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-[#B8DDE4]"
               onClick={() =>
                 trackEvent("cta_whatsapp_click", { location: "demo_index_hero" })
               }
@@ -148,9 +149,10 @@ export function DemoIndexPage() {
           <Button
             href="#demo-list"
             variant="secondary"
+            surface="dark"
             size="lg"
             data-cursor="demo"
-            className="border border-mint-glow/25 bg-petrol-deep text-[#F1F9F7] hover:border-mint-glow/55 hover:bg-petrol"
+            className="border border-mint-rim/30 bg-petrol-deep text-[#F6F7F8] hover:border-mint-glow/60 hover:bg-petrol"
           >
             {common.cta.seeAllDemos}
           </Button>
@@ -161,23 +163,24 @@ export function DemoIndexPage() {
         <Container className="py-8 lg:py-12">
           <AppVibeDemoBanner variant="inline" />
 
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <InteractivePlate
               accent="mint"
               maxTilt={2.5}
               liftY={-3}
-              className="rounded-xl border border-mint-glow/25 bg-obsidian p-5 text-[#F1F9F7]"
+              data-surface="obsidian"
+              className="flex h-full flex-col justify-between rounded-xl border border-mint-rim/25 bg-obsidian p-5 text-[#F6F7F8]"
             >
-              <div className="relative z-20 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div className="relative z-20 flex h-full flex-col justify-between gap-4">
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded border border-mint-glow/35 bg-mint-glow/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-mint-glow">
                     <ShieldCheck className="h-3 w-3 text-mint-rim" aria-hidden />
                     Client Production
                   </span>
-                  <h2 className="mt-2 font-onest text-base font-bold text-[#F1F9F7]">
+                  <h2 className="mt-2 font-onest text-base font-bold text-[#F6F7F8]">
                     Digicubes × SR12 KHALIFA
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#A8C9C3]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#CBD5DC]">
                     {lang === "id"
                       ? "Portal kemitraan, grosir 5 jenjang & LMS produksi nyata (sr12inkubatorbisnis.com)."
                       : "Live production partner portal, 5-tier wholesale & LMS."}
@@ -192,9 +195,48 @@ export function DemoIndexPage() {
                       location: "demo_index_spotlight",
                     })
                   }
-                  className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-md bg-mint-glow px-3.5 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-mint-rim"
+                  className="inline-flex min-h-[40px] w-fit shrink-0 items-center gap-1.5 rounded-md bg-mint-glow px-3.5 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-[#B8DDE4]"
                 >
                   {lang === "id" ? "Buka Simulasi" : "Open Simulation"}
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                </Link>
+              </div>
+            </InteractivePlate>
+
+            <InteractivePlate
+              accent="petrol"
+              maxTilt={2.5}
+              liftY={-3}
+              data-surface="obsidian"
+              className="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-cyan-400/30 bg-obsidian p-5 text-[#F6F7F8] transition-colors hover:border-cyan-400/50"
+            >
+              <div className="relative z-20 flex h-full min-w-0 flex-col justify-between gap-4">
+                <div className="min-w-0">
+                  <span className="inline-flex items-center gap-1.5 rounded border border-cyan-400/35 bg-cyan-400/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-cyan-300">
+                    <Cpu className="h-3 w-3" aria-hidden />
+                    {lang === "id" ? "Custom ERP · 8 Divisi" : "Custom ERP · 8 Divisions"}
+                  </span>
+                  <h2 className="mt-2 font-onest text-base font-bold text-[#F6F7F8]">
+                    PT SuryaBeku Rekayasa Nusantara
+                  </h2>
+                  <p className="mt-1 text-xs leading-relaxed text-[#CBD5DC]">
+                    {lang === "id"
+                      ? "7 BOM manufaktur pendingin surya, QC LiFePO4, IoT Cold-Chain & PPh 0,5% / PKP."
+                      : "7 solar cold-chain BOMs, LiFePO4 QC, IoT telemetry & PP 55/2022 / PKP tax."}
+                  </p>
+                </div>
+                <Link
+                  to={routes.demoDetail(lang, "suryabeku-erp")}
+                  data-cursor="demo"
+                  onClick={() =>
+                    trackEvent("demo_open", {
+                      slug: "suryabeku-erp",
+                      location: "demo_index_erp_spotlight",
+                    })
+                  }
+                  className="inline-flex min-h-[40px] w-fit shrink-0 items-center gap-1.5 rounded-md border border-cyan-400/45 bg-cyan-400/15 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition-colors hover:bg-cyan-400/25"
+                >
+                  {lang === "id" ? "Coba SuryaBeku ERP" : "Try SuryaBeku ERP"}
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                 </Link>
               </div>
@@ -204,18 +246,19 @@ export function DemoIndexPage() {
               accent="amber"
               maxTilt={2.5}
               liftY={-3}
-              className="rounded-xl border border-amber-400/30 bg-obsidian p-5 text-[#F1F9F7]"
+              data-surface="obsidian"
+              className="flex h-full flex-col justify-between rounded-xl border border-amber-400/30 bg-obsidian p-5 text-[#F6F7F8] md:col-span-2 lg:col-span-1"
             >
-              <div className="relative z-20 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div className="relative z-20 flex h-full flex-col justify-between gap-4">
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-amber-300">
                     <Cpu className="h-3 w-3" aria-hidden />
                     Custom UMKM ERP
                   </span>
-                  <h2 className="mt-2 font-onest text-base font-bold text-[#F1F9F7]">
+                  <h2 className="mt-2 font-onest text-base font-bold text-[#F6F7F8]">
                     CV Nusantara Roastery ERP
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#A8C9C3]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#CBD5DC]">
                     {lang === "id"
                       ? "8 BOM manufaktur, batch QC, margin B2B/B2C & PPh Final 0,5% (PP 55/2022)."
                       : "8-BOM manufacturing, batch QC, B2B/B2C margin & 0.5% PPh Final."}
@@ -230,7 +273,7 @@ export function DemoIndexPage() {
                       location: "demo_index_erp_spotlight",
                     })
                   }
-                  className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-md border border-amber-400/45 bg-amber-400/15 px-3.5 py-2 text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-400/25"
+                  className="inline-flex min-h-[40px] w-fit shrink-0 items-center gap-1.5 rounded-md border border-amber-400/45 bg-amber-400/15 px-3.5 py-2 text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-400/25"
                 >
                   {lang === "id" ? "Coba ERP" : "Try ERP"}
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -276,7 +319,7 @@ export function DemoIndexPage() {
                     ? `Aplikasi & Website React Interaktif · ${interactiveItems.length}`
                     : `Interactive React Apps & Websites · ${interactiveItems.length}`}
                 </h3>
-                <span className="font-mono text-[11px] text-av-signal">
+                <span className="font-mono text-[11px] font-medium text-teal-ink">
                   MULTI-VIEW
                 </span>
               </div>
@@ -400,7 +443,10 @@ export function DemoIndexPage() {
         </Container>
       </section>
 
-      <section className="relative overflow-x-clip border-t border-mint-glow/20 bg-obsidian bg-obsidian-radial text-[#F1F9F7]">
+      <section
+        data-surface="obsidian"
+        className="relative overflow-x-clip border-t border-mint-rim/20 bg-obsidian bg-obsidian-radial text-[#F6F7F8]"
+      >
         <div
           aria-hidden="true"
           className="bg-arch-grid pointer-events-none absolute inset-0 opacity-75"
@@ -408,12 +454,12 @@ export function DemoIndexPage() {
         <AmbientHorizonLayer intensity={0.55} />
         <Container className="relative z-10 py-14 lg:py-20">
           <div className="max-w-3xl">
-            <h2 className="font-onest text-display-md font-bold tracking-tight text-[#F1F9F7]">
+            <h2 className="font-onest text-display-md font-bold tracking-tight text-[#F6F7F8]">
               {lang === "id"
                 ? "Sudah menemukan demo yang paling cocok?"
                 : "Found the demo that fits?"}
             </h2>
-            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[#C4DBD7]">
+            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[#CBD5DC]">
               {lang === "id"
                 ? "Ceritakan bisnis Anda — kami bantu rekomendasikan struktur, scope, dan tone yang paling pas untuk tahap bisnis Anda saat ini."
                 : "Tell us about your business — we'll recommend the structure, scope, and tone that fit where you stand today."}
@@ -422,9 +468,10 @@ export function DemoIndexPage() {
               <MagneticButton>
                 <Button
                   href={whatsappUrl}
+                  surface="dark"
                   size="lg"
                   data-cursor="cta"
-                  className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+                  className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-[#B8DDE4]"
                   onClick={() =>
                     trackEvent("cta_whatsapp_click", {
                       location: "demo_index_final_cta",
@@ -439,9 +486,10 @@ export function DemoIndexPage() {
               <Button
                 href="#demo-list"
                 variant="secondary"
+                surface="dark"
                 size="lg"
                 data-cursor="demo"
-                className="border border-mint-glow/25 bg-petrol-deep text-[#F1F9F7] hover:border-mint-glow/55 hover:bg-petrol"
+                className="border border-mint-rim/30 bg-petrol-deep text-[#F6F7F8] hover:border-mint-glow/60 hover:bg-petrol"
               >
                 {lang === "id" ? "Lihat Demo Lagi" : "See demos again"}
               </Button>

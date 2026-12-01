@@ -120,7 +120,6 @@
 
 .studio-hero__telemetry-sep {
   color: #94a8b3;
-  opacity: 0.65;
 }
 
 .studio-hero__telemetry-sub {
@@ -545,6 +544,8 @@
 }
 
 .studio-theatre__deck {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -623,8 +624,7 @@
 }
 
 .studio-theatre__selectors button[aria-pressed="true"] span {
-  color: #0d1116;
-  opacity: 0.82;
+  color: #131a22;
 }
 
 .studio-theatre__device-toggle {
@@ -706,7 +706,7 @@
 }
 
 .studio-theatre__planes[data-device="mobile"] {
-  width: clamp(11.5rem, 16.5vw, 13.75rem);
+  width: clamp(12rem, 17.5vw, 14.5rem);
   transform: rotateX(calc(10deg + var(--tilt-x, 0deg))) rotateY(calc(-14deg + var(--tilt-y, 0deg))) rotateZ(-3deg);
 }
 
@@ -714,7 +714,11 @@
 .studio-theatre__screen {
   grid-area: 1 / 1;
   border-radius: 3px;
-  transition: border-radius 0.35s ease;
+  transition: border-radius 0.35s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.studio-theatre__plane {
+  pointer-events: none;
 }
 
 .studio-theatre__planes[data-device="mobile"] .studio-theatre__plane,
@@ -736,10 +740,33 @@
 }
 
 .studio-theatre__screen {
+  position: relative;
+  z-index: 2;
   overflow: hidden;
   background: #0d1116;
   border: 1px solid rgba(147, 196, 205, 0.72);
   box-shadow: 0 28px 65px -22px rgba(0, 0, 0, 0.9);
+}
+
+.studio-theatre__screen:has(.studio-theatre__screen-link:hover),
+.studio-theatre__screen:has(.studio-theatre__screen-link:focus-visible) {
+  border-color: var(--studio-mint);
+  box-shadow:
+    0 28px 65px -22px rgba(0, 0, 0, 0.9),
+    0 0 32px -8px rgba(147, 196, 205, 0.44);
+}
+
+.studio-theatre__screen-link {
+  display: block;
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.studio-theatre__screen-link:focus-visible {
+  outline: 2px solid var(--studio-mint);
+  outline-offset: -2px;
 }
 
 .studio-theatre__planes[data-device="mobile"] .studio-theatre__screen {
@@ -819,6 +846,8 @@
 }
 
 .studio-theatre__screen-canvas {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 16 / 9;
   width: 100%;
   background: #131a22;
@@ -883,6 +912,8 @@
 }
 
 .studio-theatre__project {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;

@@ -102,7 +102,7 @@ export function Footer({ className }: FooterProps) {
     <footer
       data-surface="obsidian"
       className={cn(
-        "relative overflow-hidden border-t border-mint-glow/15 bg-obsidian text-[#A8C9C3]",
+        "relative overflow-hidden border-t border-mint-rim/20 bg-obsidian text-[#CBD5DC]",
         className,
       )}
     >
@@ -116,15 +116,15 @@ export function Footer({ className }: FooterProps) {
       />
 
       <Container as="div" className="relative z-10 pb-8 pt-14 lg:pt-20">
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-mint-glow/15 pb-5">
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-mint-glow/85">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-mint-rim/15 pb-5">
+          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-mint-glow">
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-mint-rim shadow-[0_0_8px_rgba(94,234,212,0.85)]"
+              className="h-1.5 w-1.5 rounded-full bg-mint-rim shadow-[0_0_8px_rgba(127,179,188,0.85)]"
             />
             APPVIBE STUDIO // SYSTEM ARCHITECTURE & WEB CRAFT
           </p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7D9F99]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A8B3]">
             {lang === "id"
               ? "Senin–Sabtu · 09.00–18.00 WIB · Indonesia"
               : "Mon–Sat · 09:00–18:00 WIB · Indonesia"}
@@ -144,7 +144,7 @@ export function Footer({ className }: FooterProps) {
               />
             </div>
 
-            <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-[#A8C9C3]">
+            <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-[#CBD5DC]">
               {common.footer.description}
             </p>
 
@@ -157,14 +157,14 @@ export function Footer({ className }: FooterProps) {
                 onClick={() =>
                   trackEvent("cta_whatsapp_click", { location: "footer_number" })
                 }
-                className="inline-flex min-h-[32px] w-fit items-center gap-2 font-mono text-[#F1F9F7] transition-colors hover:text-mint-glow"
+                className="inline-flex min-h-[32px] w-fit items-center gap-2 font-mono text-[#F6F7F8] transition-colors hover:text-mint-glow"
               >
                 <MessageCircle className="h-3.5 w-3.5 text-mint-rim" aria-hidden />
                 <span>+62 851-7959-5302</span>
               </a>
               <a
                 href="mailto:bima@appvibe.web.id"
-                className="inline-flex min-h-[32px] w-fit items-center gap-2 font-mono text-[#A8C9C3] transition-colors hover:text-mint-glow"
+                className="inline-flex min-h-[32px] w-fit items-center gap-2 font-mono text-[#CBD5DC] transition-colors hover:text-mint-glow"
               >
                 <Mail className="h-3.5 w-3.5 text-mint-rim" aria-hidden />
                 <span>bima@appvibe.web.id</span>
@@ -181,7 +181,7 @@ export function Footer({ className }: FooterProps) {
                   onClick={() =>
                     trackEvent("cta_whatsapp_click", { location: "footer" })
                   }
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded border border-mint-glow/30 bg-mint-glow/10 px-4 py-2 text-sm font-semibold text-[#F1F9F7] transition-all duration-200 hover:border-mint-glow hover:bg-mint-glow hover:text-obsidian"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded border border-mint-rim/35 bg-mint-glow/15 px-4 py-2 text-sm font-semibold text-[#F6F7F8] transition-all duration-200 hover:border-mint-glow hover:bg-mint-glow hover:text-obsidian"
                 >
                   {common.cta.consultShort}
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -194,7 +194,7 @@ export function Footer({ className }: FooterProps) {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:gap-6">
             {columns.map((col) => (
               <nav key={col.heading} aria-label={col.heading}>
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-glow/75">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-glow">
                   {col.heading}
                 </p>
                 <ul className="mt-4 flex flex-col gap-2.5">
@@ -202,7 +202,7 @@ export function Footer({ className }: FooterProps) {
                     <li key={link.to + link.label}>
                       <Link
                         to={link.to}
-                        className="inline-block text-sm text-[#A8C9C3] transition-colors duration-200 hover:text-[#F1F9F7]"
+                        className="inline-block text-sm text-[#CBD5DC] transition-colors duration-200 hover:text-[#F6F7F8]"
                       >
                         {link.label}
                       </Link>
@@ -216,19 +216,19 @@ export function Footer({ className }: FooterProps) {
 
         <div
           aria-hidden="true"
-          className="mt-12 select-none overflow-hidden border-t border-mint-glow/10 pt-8"
+          className="mt-12 select-none overflow-hidden border-t border-mint-rim/15 pt-8"
         >
           <p className="font-onest text-[clamp(2.1rem,10.2vw,10rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-mint-glow/[0.06] whitespace-nowrap">
             APPVIBE STUDIO
           </p>
         </div>
 
-        <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-mint-glow/15 pt-6 sm:flex-row sm:items-center">
-          <p className="text-xs leading-relaxed text-[#7D9F99]">
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-mint-rim/15 pt-6 sm:flex-row sm:items-center">
+          <p className="text-xs leading-relaxed text-[#94A8B3]">
             © {year} {APP_NAME}. {common.footer.copyright}
           </p>
           <nav aria-label={common.aria.legalNav}>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#7D9F99]">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#94A8B3]">
               {legalLinks.map((link) =>
                 link.external ? (
                   <li key={link.label}>
@@ -236,7 +236,7 @@ export function Footer({ className }: FooterProps) {
                       href={link.to}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="transition-colors hover:text-[#F1F9F7]"
+                      className="transition-colors hover:text-[#F6F7F8]"
                     >
                       {link.label}
                     </a>
@@ -245,7 +245,7 @@ export function Footer({ className }: FooterProps) {
                   <li key={link.label}>
                     <Link
                       to={link.to}
-                      className="transition-colors hover:text-[#F1F9F7]"
+                      className="transition-colors hover:text-[#F6F7F8]"
                     >
                       {link.label}
                     </Link>

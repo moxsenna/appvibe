@@ -1,0 +1,67 @@
+{
+ "actions": [],
+ "creation": "2026-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cell_serial",
+  "voltage_v",
+  "internal_resistance_mohm",
+  "capacity_ah",
+  "pass_fail"
+ ],
+ "fields": [
+  {
+   "fieldname": "cell_serial",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "ID / QR Sel",
+   "reqd": 1
+  },
+  {
+   "fieldname": "voltage_v",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Voltase (V)",
+   "precision": "3",
+   "reqd": 1
+  },
+  {
+   "fieldname": "internal_resistance_mohm",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Internal Resistance (m\u03a9)",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "capacity_ah",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Kapasitas Uji (Ah)",
+   "precision": "2"
+  },
+  {
+   "default": "Pass",
+   "fieldname": "pass_fail",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Hasil Uji",
+   "options": "Pass\nFail",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SuryaBeku ERP",
+ "name": "Battery Cell QC Reading",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -85,7 +85,8 @@ export function DemoDetailPage() {
     <DemoShell brand={brand} whatsappUrl={whatsappUrl} slug={item.slug}>
       <section
         id="top"
-        className="relative overflow-x-clip text-white"
+        data-surface="obsidian"
+        className="relative overflow-x-clip text-[#F6F7F8]"
         style={{
           backgroundColor: item.brandColor,
           viewTransitionName: `demo-cover-${item.slug}`,
@@ -93,31 +94,36 @@ export function DemoDetailPage() {
       >
         <div
           aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-obsidian/75 via-obsidian/55 to-obsidian/70"
+        />
+        <div
+          aria-hidden="true"
           className="bg-arch-grid pointer-events-none absolute inset-0 opacity-65"
         />
         <Container className="relative z-10 py-14 sm:py-16 lg:py-20">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/75">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#D5DFE6]">
                 {brandName} · {item.categoryLabel[lang]} · {statusLabel}
               </p>
               <h1
-                className="mt-4 font-onest text-display-lg font-bold tracking-tight text-white"
+                className="mt-4 font-onest text-display-lg font-bold tracking-tight text-[#F6F7F8]"
                 style={{ viewTransitionName: `demo-title-${item.slug}` }}
               >
                 <KineticText as="span" immediate>
                   {item.title[lang]}
                 </KineticText>
               </h1>
-              <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-white/85 sm:text-lg">
+              <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-[#E6EDF2] sm:text-lg">
                 {item.summary[lang]}
               </p>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <MagneticButton>
                   <Button
                     href={whatsappUrl}
+                    surface="light"
                     size="lg"
-                    className="bg-white text-av-ink hover:bg-av-canvas"
+                    className="bg-[#F6F7F8] text-av-ink hover:bg-white"
                     onClick={() =>
                       trackEvent("cta_whatsapp_click", {
                         location: "demo_detail_hero",
@@ -132,8 +138,9 @@ export function DemoDetailPage() {
                 <Button
                   href={routes.portfolioDetail(lang, item.relatedCaseStudySlug)}
                   variant="secondary"
+                  surface="dark"
                   size="lg"
-                  className="border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10"
+                  className="border-white/40 bg-obsidian/45 text-[#F6F7F8] hover:border-white hover:bg-obsidian/70"
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden />
                   {copy.viewCaseStudy}
@@ -142,8 +149,9 @@ export function DemoDetailPage() {
                   <Button
                     href={routes.demoDetail(lang, item.slug)}
                     variant="secondary"
+                    surface="dark"
                     size="lg"
-                    className="border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10"
+                    className="border-white/40 bg-obsidian/45 text-[#F6F7F8] hover:border-white hover:bg-obsidian/70"
                   >
                     <Sparkles className="h-4 w-4" aria-hidden />
                     {copy.openFullDemo}
@@ -179,7 +187,7 @@ export function DemoDetailPage() {
         <Container className="py-14 lg:py-20">
           <div className="grid gap-8 lg:grid-cols-3 lg:gap-12">
             <div className="lg:col-span-2">
-              <p className="av-eyebrow text-av-signal">
+              <p className="av-eyebrow text-teal-ink">
                 {copy.aboutEyebrow}
               </p>
               <h2 className="mt-3 font-onest text-2xl font-bold tracking-tight text-av-ink sm:text-3xl">
@@ -191,7 +199,7 @@ export function DemoDetailPage() {
               </p>
               {item.status === "live" ? (
                 <div className="mt-6 rounded-xl border border-petrol/20 bg-editorial-paper p-6">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-av-signal">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-ink">
                     {copy.liveEyebrow}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-av-text">
@@ -199,6 +207,7 @@ export function DemoDetailPage() {
                   </p>
                   <Button
                     href={routes.demoDetail(lang, item.slug)}
+                    surface="light"
                     size="md"
                     className="mt-4"
                   >
@@ -213,27 +222,27 @@ export function DemoDetailPage() {
               )}
             </div>
             <aside className="h-fit rounded-xl border border-av-border bg-editorial-paper/60 p-6 lg:sticky lg:top-24">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-av-muted">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-av-secondary">
                 {copy.asideNowEyebrow}
               </p>
               <ul className="mt-4 space-y-3 text-sm text-av-secondary">
                 <li className="flex items-start gap-2">
                   <Sparkles
-                    className="mt-0.5 h-4 w-4 shrink-0 text-av-signal"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-teal-ink"
                     aria-hidden
                   />
                   <span>{fillDemoCopy(copy.asideNowVisual, vars)}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Sparkles
-                    className="mt-0.5 h-4 w-4 shrink-0 text-av-signal"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-teal-ink"
                     aria-hidden
                   />
                   <span>{copy.asideNowCaseStudy}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Sparkles
-                    className="mt-0.5 h-4 w-4 shrink-0 text-av-signal"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-teal-ink"
                     aria-hidden
                   />
                   <span>{copy.asideNowCta}</span>
@@ -241,7 +250,7 @@ export function DemoDetailPage() {
               </ul>
 
               <div className="mt-6 flex flex-col gap-2 border-t border-av-border pt-6">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-av-muted">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-av-secondary">
                   {copy.asideSoonEyebrow}
                 </p>
                 <p className="text-sm text-av-secondary">
@@ -253,23 +262,27 @@ export function DemoDetailPage() {
         </Container>
       </section>
 
-      <section className="border-t border-mint-glow/20 bg-obsidian text-[#F1F9F7]">
+      <section
+        data-surface="obsidian"
+        className="border-t border-mint-rim/20 bg-obsidian text-[#F6F7F8]"
+      >
         <Container className="py-14 lg:py-20">
           <div className="max-w-3xl">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-glow">
               {copy.finalEyebrow}
             </p>
-            <h2 className="mt-3 font-onest text-display-md font-bold tracking-tight text-[#F1F9F7]">
+            <h2 className="mt-3 font-onest text-display-md font-bold tracking-tight text-[#F6F7F8]">
               {fillDemoCopy(copy.finalTitle, vars)}
             </h2>
-            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[#C4DBD7]">
+            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[#CBD5DC]">
               {copy.finalBody}
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
               <Button
                 href={routes.portfolioDetail(lang, item.relatedCaseStudySlug)}
+                surface="dark"
                 size="lg"
-                className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+                className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-[#B8DDE4]"
               >
                 <ExternalLink className="h-4 w-4" aria-hidden />
                 {copy.openCaseStudy}
@@ -277,8 +290,9 @@ export function DemoDetailPage() {
               <Button
                 href={whatsappUrl}
                 variant="secondary"
+                surface="dark"
                 size="lg"
-                className="border border-mint-glow/25 bg-petrol-deep text-[#F1F9F7] hover:border-mint-glow/55 hover:bg-petrol"
+                className="border border-mint-rim/30 bg-petrol-deep text-[#F6F7F8] hover:border-mint-glow/60 hover:bg-petrol"
                 onClick={() =>
                   trackEvent("cta_whatsapp_click", {
                     location: "demo_detail_final_cta",
@@ -292,7 +306,7 @@ export function DemoDetailPage() {
             </div>
             <Link
               to={routes.demo(lang)}
-              className="mt-8 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#A8C9C3] transition-colors hover:text-mint-glow"
+              className="mt-8 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#CBD5DC] transition-colors hover:text-mint-glow"
             >
               <ArrowRight className="h-4 w-4 rotate-180" aria-hidden />
               {copy.backToDemos}

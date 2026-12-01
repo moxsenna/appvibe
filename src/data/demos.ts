@@ -695,4 +695,37 @@ export const demoItems: DemoItem[] = [
     },
     relatedCaseStudySlug: "nusantara-roastery-erp",
   },
+  {
+    id: "demo-suryabeku-erp",
+    slug: "suryabeku-erp",
+    title: {
+      id: "Demo Custom ERP 8 Divisi & Cold-Chain IoT — PT SuryaBeku",
+      en: "8-Division Custom ERP & Cold-Chain IoT Demo — PT SuryaBeku",
+    },
+    category: "dashboard",
+    categoryLabel: { id: "Custom ERP & IoT", en: "Custom ERP & IoT" },
+    niche: {
+      id: "Manufaktur pendingin tenaga surya, cold-chain IoT, proyek B2B/B2G, agribisnis",
+      en: "Solar cold-chain manufacturing, IoT telemetry, B2B/B2G projects, agribusiness",
+    },
+    summary: {
+      id: "Simulasi interaktif Sistem Custom ERP (`SuryaBeku ERP`) untuk 8 divisi & 16 karyawan PT SuryaBeku Rekayasa Nusantara: approval PO & Work Order QC Gate, 7 Multi-Level BOM, 6 Gudang berseri, telemetri IoT dengan simulasi alert otomatis, Field Commissioning, BPJS/PPh 21 TER, serta Pajak PP 55/2022 vs PKP PPN 11%.",
+      en: "Interactive Custom ERP (`SuryaBeku ERP`) simulation across 8 divisions & 16 employees of PT SuryaBeku Rekayasa Nusantara: PO approval & Work Order QC Gate, 7 Multi-Level BOMs, 6 serialized warehouses, IoT telemetry with breach simulation, Field Commissioning, BPJS/PPh 21 TER, and PP 55/2022 vs 11% VAT.",
+    },
+    tagline: {
+      id: "Custom ERP Manufaktur Cold-Chain Surya, Telemetri IoT & Kepatuhan Pajak UMKM",
+      en: "Custom ERP for Solar Cold-Chain Manufacturing, IoT Telemetry & Indonesian Tax Compliance",
+    },
+    brandName: same("PT SuryaBeku Rekayasa Nusantara"),
+    brandColor: "#0B253A",
+    accentColor: "#06B6D4",
+    ctaLabel: { id: "Konsultasi Sistem ERP", en: "Discuss Custom ERP" },
+    status: "live",
+    kind: "interactive",
+    tags: {
+      id: ["Custom ERP", "8 Divisi & Payroll", "7 Multi-Level BOM", "Cold-Chain IoT"],
+      en: ["Custom ERP", "8 Divisions & Payroll", "7 Multi-Level BOMs", "Cold-Chain IoT"],
+    },
+    relatedCaseStudySlug: "suryabeku-erp",
+  },
 ];

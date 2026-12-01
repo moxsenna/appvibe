@@ -48,7 +48,7 @@ export function PortfolioDetailPage() {
     <CaseStudyLayout>
       <div
         data-surface="obsidian"
-        className="bg-obsidian text-[#F1F9F7] [&_a]:text-[#A8C9C3] [&_a:hover]:text-mint-glow [&_span[aria-current='page']]:text-[#F1F9F7] [&_span[aria-hidden]]:text-mint-glow/40"
+        className="bg-obsidian text-[#F6F7F8] [&_a]:text-[#CBD5DC] [&_a:hover]:text-mint-glow [&_span[aria-current='page']]:text-[#F6F7F8] [&_span[aria-hidden]]:text-[#94A8B3]"
       >
         <Container className="pt-6 sm:pt-8">
           <Breadcrumbs

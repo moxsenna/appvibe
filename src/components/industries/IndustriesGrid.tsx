@@ -98,7 +98,7 @@ export function IndustriesGrid({ filter }: IndustriesGridProps) {
             className={cn(
               "flex flex-col justify-between rounded-xl border bg-av-surface p-6 shadow-card transition-all duration-300 sm:p-7",
               isHighlighted
-                ? "border-petrol/60 shadow-[0_20px_48px_-22px_rgba(6,17,19,0.22)]"
+                ? "border-petrol/60 shadow-[0_20px_48px_-22px_rgba(13,17,22,0.22)]"
                 : "border-av-border hover:border-petrol/45",
             )}
           >
@@ -132,15 +132,15 @@ export function IndustriesGrid({ filter }: IndustriesGridProps) {
 
               <div className="mt-5 space-y-3">
                 <div className="rounded-lg border border-av-border-soft bg-av-canvas p-4">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-av-muted">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-av-secondary">
                     {dict.pages.industries.problemLabel}
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-av-secondary">
                     {pick(industry.problem, lang)}
                   </p>
                 </div>
-                <div className="rounded-lg border border-petrol/20 border-l-4 border-l-av-signal bg-editorial-paper/75 p-4">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-av-signal">
+                <div className="rounded-lg border border-petrol/20 border-l-4 border-l-teal-ink bg-editorial-paper/75 p-4">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-teal-ink">
                     {dict.pages.industries.solutionLabel}
                   </p>
                   <p className="mt-1.5 text-[15px] font-medium leading-relaxed text-av-ink">
@@ -166,7 +166,7 @@ export function IndustriesGrid({ filter }: IndustriesGridProps) {
                           portfolio: slug,
                         })
                       }
-                      className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-petrol transition-colors hover:text-av-signal"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-petrol transition-colors hover:text-teal-ink"
                     >
                       {pick(related.title, lang).slice(0, 34)}…
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -186,7 +186,7 @@ export function IndustriesGrid({ filter }: IndustriesGridProps) {
                     industry: industry.id,
                   })
                 }
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md bg-obsidian px-3 py-1.5 text-xs font-semibold text-mint-glow transition-colors hover:bg-petrol"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md bg-obsidian px-3 py-1.5 text-xs font-semibold text-mint-glow transition-colors hover:bg-petrol hover:text-[#F6F7F8]"
               >
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden />
                 {lang === "id" ? "Diskusi" : "Discuss"}

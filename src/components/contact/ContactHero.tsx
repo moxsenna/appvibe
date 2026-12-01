@@ -23,9 +23,10 @@ export function ContactHero() {
         <MagneticButton>
           <Button
             href={whatsappUrl}
+            surface="dark"
             size="lg"
             data-cursor="cta"
-            className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-mint-rim"
+            className="border border-mint-glow/80 bg-mint-glow text-obsidian hover:bg-[#B8DDE4]"
             onClick={() =>
               trackEvent("cta_whatsapp_click", {
                 location: "contact_hero_primary",
@@ -41,9 +42,10 @@ export function ContactHero() {
         <Button
           href="#form-kontak"
           variant="secondary"
+          surface="dark"
           size="lg"
           data-cursor="view"
-          className="border border-mint-glow/25 bg-petrol-deep text-[#F1F9F7] hover:border-mint-glow/55 hover:bg-petrol"
+          className="border border-mint-rim/30 bg-petrol-deep text-[#F6F7F8] hover:border-mint-glow/60 hover:bg-petrol"
         >
           <Send className="h-4 w-4" aria-hidden />
           {lang === "id" ? "Isi Form di Bawah" : "Fill the form below"}

@@ -29,7 +29,7 @@ export function ShaderSpotlightMedia({
   src,
   alt,
   isHovered = false,
-  accentColor = "#BAF6E8",
+  accentColor = "#93C4CD",
   className,
 }: ShaderSpotlightMediaProps) {
   const fallback = (
@@ -66,7 +66,7 @@ export function ShaderSpotlightMedia({
  * Lazy-loaded procedural contour horizon layer for dark Obsidian Petrol bands.
  */
 export function AmbientHorizonLayer({
-  accentColor = "#5EEAD4",
+  accentColor = "#7FB3BC",
   intensity = 0.72,
   className,
 }: {

@@ -41,3 +41,7 @@ terminals/
 audit-*.png
 .playwright-mcp/
 graphify-out/
+
+# Python
+__pycache__/
+*.py[cod]

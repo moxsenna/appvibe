@@ -66,7 +66,7 @@ export function AboutFAQ() {
     <section className="border-t border-av-border bg-editorial-paper">
       <Container className="py-14 lg:py-20">
         <div className="max-w-3xl">
-          <p className="av-eyebrow text-av-signal">
+          <p className="av-eyebrow text-teal-ink">
             {lang === "id" ? "Pertanyaan tentang AppVibe" : "About AppVibe"}
           </p>
           <h2 className="mt-3 font-onest text-2xl font-bold tracking-tight text-av-ink sm:text-3xl">

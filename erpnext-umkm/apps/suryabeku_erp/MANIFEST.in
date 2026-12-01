@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include suryabeku_erp *.css
+recursive-include suryabeku_erp *.csv
+recursive-include suryabeku_erp *.html
+recursive-include suryabeku_erp *.ico
+recursive-include suryabeku_erp *.js
+recursive-include suryabeku_erp *.json
+recursive-include suryabeku_erp *.md
+recursive-include suryabeku_erp *.png
+recursive-include suryabeku_erp *.py
+recursive-include suryabeku_erp *.svg
+recursive-include suryabeku_erp *.txt
+recursive-exclude suryabeku_erp *.pyc

@@ -2712,4 +2712,158 @@ export const portfolioItems: PortfolioItem[] = [
       },
     ],
   },
+  {
+    id: "suryabeku-erp",
+    slug: "suryabeku-erp",
+    title: {
+      id: "Sistem Custom ERP 8 Divisi & Cold-Chain IoT — PT SuryaBeku Rekayasa Nusantara",
+      en: "8-Division Custom ERP & Cold-Chain IoT System — PT SuryaBeku Rekayasa Nusantara",
+    },
+    category: "dashboard",
+    categoryLabel: {
+      id: "Custom ERP & IoT Manufaktur",
+      en: "Custom ERP & IoT Manufacturing",
+    },
+    niche: {
+      id: "Manufaktur sistem pendingin tenaga surya, cold-chain IoT, proyek instalasi B2B/B2G, koperasi & agribisnis",
+      en: "Solar cold-chain manufacturing, IoT telemetry, B2B/B2G installation projects, fishing co-ops & agribusiness",
+    },
+    summary: {
+      id: "Implementasi Sistem Custom ERP terpadu untuk 8 divisi & 16 karyawan PT SuryaBeku Rekayasa Nusantara — mencakup 6 modul entitas kustom (Telemetri IoT, QC Sel LiFePO4, Commissioning Lapangan, Pajak UMKM), 7 Multi-Level BOM, 3 alur persetujuan, 4 laporan analitik, serta kepatuhan PPh Final 0,5% (PP 55/2022) & PKP PPN 11%.",
+      en: "Full 8-division Custom ERP implementation for PT SuryaBeku Rekayasa Nusantara's 16 employees — unifying 6 custom operational modules (IoT Telemetry, LiFePO4 Cell QC, Field Commissioning, SMB Tax), 7 Multi-Level BOMs, 3 approval workflows, 4 analytical reports, and PP 55/2022 0.5% PPh Final / 11% VAT readiness.",
+    },
+    businessProblem: {
+      id: "Sebagai produsen cold box & cold room tenaga surya dengan 8 divisi di Pasuruan/Sidoarjo, proses pengadaan sel LiFePO4 impor, perakitan multi-level BOM, gerbang QC burn-in 24 jam, instalasi proyek B2G, pemantauan suhu IoT di koperasi nelayan, hingga penggajian BPJS/PPh 21 TER dan pelaporan PPh Final 0,5% sebelumnya terpecah di spreadsheet terpisah tanpa jejak Serial No dan Cost Center.",
+      en: "As a solar cold-box and off-grid cold-room manufacturer across 8 divisions in Pasuruan/Sidoarjo, imported LiFePO4 cell procurement, multi-level BOM assembly, 24-hour thermal burn-in QC gates, B2G site installations, field IoT temperature telemetry, BPJS/PPh 21 TER payroll, and 0.5% PPh Final reporting previously ran in disconnected spreadsheets without Serial No or Cost Center traceability.",
+    },
+    solution: {
+      id: "Merancang arsitektur Sistem Custom ERP terpadu (`SuryaBeku ERP`) untuk seluruh 8 divisi: 6 modul entitas kustom, 20 field khusus pada modul inti, 3 alur persetujuan berjenjang, 4 laporan analitik, 8 dashboard divisi, API ingest telemetri IoT (`api/telemetry.py`), serta konfigurasi otomatis COA Indonesia, 6 gudang, dan transaksi end-to-end.",
+      en: "Architected an integrated Custom ERP suite (`SuryaBeku ERP`) across all 8 divisions: 6 custom domain modules, 20 tailored fields on core records, 3 multi-stage approval workflows, 4 analytical reports, 8 division dashboards, an authenticated IoT telemetry ingestion API (`api/telemetry.py`), and automated Indonesian COA, 6-warehouse, and transaction workflows.",
+    },
+    businessValue: {
+      id: [
+        "Visibilitas penuh 8 divisi & 8 Cost Center (`CC-01..CC-08`) untuk 16 karyawan lengkap dengan rincian BPJS Kesehatan/TK & PPh 21 TER (PP 58/2023)",
+        "Kendali mutu berlapis: karantina sel LiFePO4 via `Battery Cell QC Batch` dan penguncian `Work Order QC Gate` sebelum unit masuk `Barang Jadi`",
+        "7 Multi-Level BOM (`SA-BATT-24V100`, `SA-IOT-CTRL01`, `SA-COND-UNIT24` → `FG-CBX-120S`, `FG-CBX-250M`, `FG-CRM-10M3`, `FG-IOT-KIT01`) menghitung HPP presisi dan margin kotor 33,1%–55,1%",
+        "Pelacakan lapangan real-time: `Cold Chain Telemetry Log` otomatis membuat tiket `Issue` saat anomali suhu/baterai dan `Field Commissioning Checklist` menyinkronkan tanggal garansi pada `Serial No`",
+        "Kepatuhan pajak Indonesia terintegrasi via `UMKM Tax Monthly Summary` untuk rezim PP 55/2022 PPh Final 0,5%, kesiapan PKP PPN 11% / PMK 131/2024, PPh 22 B2G, PPh 23, dan pencatatan NTPN",
+      ],
+      en: [
+        "Full visibility across 8 divisions & 8 Cost Centers (`CC-01..CC-08`) for 16 employees including BPJS Kesehatan/TK & PPh 21 TER (PP 58/2023) payroll components",
+        "Multi-layer quality control: LiFePO4 cell quarantine via `Battery Cell QC Batch` and mandatory `Work Order QC Gate` before finished goods release",
+        "7 Multi-Level BOMs (`SA-BATT-24V100`, `SA-IOT-CTRL01`, `SA-COND-UNIT24` → `FG-CBX-120S`, `FG-CBX-250M`, `FG-CRM-10M3`, `FG-IOT-KIT01`) computing exact COGS and 33.1%–55.1% gross margins",
+        "Real-time field traceability: `Cold Chain Telemetry Log` auto-creates `Issue` tickets on temperature/battery alerts and `Field Commissioning Checklist` syncs warranty dates on `Serial No`",
+        "Integrated Indonesian tax compliance via `UMKM Tax Monthly Summary` supporting PP 55/2022 0.5% PPh Final, PKP 11% VAT / PMK 131/2024 transition, PPh 22 B2G, PPh 23, and NTPN logging",
+      ],
+    },
+    features: {
+      id: [
+        "6 Modul Kustom (`Cold Chain Telemetry Log`, `Battery Cell QC Batch` + `Reading`, `Field Commissioning Checklist` + `Item`, dan `UMKM Tax Monthly Summary`)",
+        "20 Field Kustom pada profil perusahaan (NIB, KBLI, batas omzet Rp 4,8 M), katalog item (TKDN %, refrigeran R290), `Sales Order`, `Work Order`, `Serial No`, dan `Maintenance Visit`",
+        "3 Alur Persetujuan resmi: `PO Approval SuryaBeku` (≥ Rp 25 Jt ke Direktur), `Work Order QC Gate`, dan `Field Commissioning Sign-off`",
+        "4 Laporan Analitik: `UMKM Monthly Tax and Margin Summary`, `Cold Chain Telemetry Alerts`, `Manufacturing BOM Cost and WIP`, serta `Field Commissioning and Warranty SLA`",
+        "8 Dashboard divisi berbasis peran & IoT ingestion API (`api/telemetry.py`) berproteksi token/HMAC-SHA256",
+        "Stack Docker Compose produksi terisolasi (`MariaDB 10.6`, `Redis`, `Python ERP Engine`) + seeder idempoten 35 akun COA Indonesia, 17 bahan baku, 7 supplier, dan 7 pelanggan B2B/B2G",
+      ],
+      en: [
+        "6 Custom Modules (`Cold Chain Telemetry Log`, `Battery Cell QC Batch` + `Reading`, `Field Commissioning Checklist` + `Item`, and `UMKM Tax Monthly Summary`)",
+        "20 Tailored Fields across company profile (NIB, KBLI, Rp 4.8B cap), item master (TKDN %, R290 refrigerant), `Sales Order`, `Work Order`, `Serial No`, and `Maintenance Visit`",
+        "3 enterprise approval Workflows: `PO Approval SuryaBeku` (≥ IDR 25M Director sign-off), `Work Order QC Gate`, and `Field Commissioning Sign-off`",
+        "4 Analytical Reports: `UMKM Monthly Tax and Margin Summary`, `Cold Chain Telemetry Alerts`, `Manufacturing BOM Cost and WIP`, and `Field Commissioning and Warranty SLA`",
+        "8 role-based division Dashboards & token/HMAC-SHA256 authenticated IoT ingestion API (`api/telemetry.py`)",
+        "Isolated production Docker Compose stack (`MariaDB 10.6`, `Redis`, `Python ERP Engine`) + idempotent seeders for 35 Indonesian COA accounts, 17 raw materials, 7 suppliers, and 7 B2B/B2G customers",
+      ],
+    },
+    tags: {
+      id: [
+        "Custom ERP",
+        "8 Divisi & Payroll",
+        "Multi-Level BOM",
+        "Cold-Chain IoT",
+        "PP 55/2022 & PKP",
+      ],
+      en: [
+        "Custom ERP",
+        "8 Divisions & Payroll",
+        "Multi-Level BOM",
+        "Cold-Chain IoT",
+        "PP 55/2022 & VAT",
+      ],
+    },
+    thumbnail: "/images/portfolio/suryabeku-erp.svg",
+    demoPath: "/demo/suryabeku-erp",
+    caseStudyPath: "/portfolio/suryabeku-erp",
+    mockDataHighlights: {
+      id: [
+        "Profil Perusahaan: PT SuryaBeku Rekayasa Nusantara (`SBRN`, Pasuruan/Sidoarjo) — 16 karyawan (`SB-EMP-001..016`), gaji bruto Rp 143,3 jt/bln, BPJS perusahaan Rp 14,77 jt/bln",
+        "Master Rantai Pasok: 17 Bahan Baku (`RM-*`), 3 Sub-Assembly (`SA-*`), 4 Produk Jadi berseri (`FG-*` TKDN 38,5%–52%), 3 Layanan, 7 Pemasok lokal/impor (`SUP-001..007`), dan 7 Pelanggan (`CUST-001..007`)",
+        "5 Workstation (`WS-*`), 6 Routing (`RT-*`), 7 Multi-Level BOM, 6 Gudang (termasuk Karantina QC & WIP), serta 35 akun COA Indonesia (IDR)",
+        "Validasi teknis: 50 modul Python terkompilasi, 11 definisi skema JSON valid, 7 unit test statis (`test_static_validation.py`) & 5 test integrasi menyeluruh",
+      ],
+      en: [
+        "Company Profile: PT SuryaBeku Rekayasa Nusantara (`SBRN`, Pasuruan/Sidoarjo) — 16 employees (`SB-EMP-001..016`), IDR 143.3M monthly gross payroll, IDR 14.77M employer BPJS",
+        "Supply Chain Master: 17 Raw Materials (`RM-*`), 3 Sub-Assemblies (`SA-*`), 4 Serialized FGs (`FG-*`, 38.5%–52% TKDN), 3 Services, 7 local/import Suppliers (`SUP-001..007`), and 7 Customers (`CUST-001..007`)",
+        "5 Workstations (`WS-*`), 6 Routings (`RT-*`), 7 Multi-Level BOMs, 6 Warehouses (incl. QC Quarantine & WIP), and 35 Indonesian COA accounts (IDR)",
+        "Engineering verification: 50 Python files compiled, 11 valid JSON schema definitions, 7 static validation tests (`test_static_validation.py`) & 5 end-to-end integration test suites",
+      ],
+    },
+    userFlow: {
+      id: [
+        "Purchasing (`DIV-04`) menerbitkan PO impor sel LiFePO4 ke `SUP-002`; karena nilai ≥ Rp 25 jt, workflow `PO Approval SuryaBeku` meminta persetujuan Direktur (`DIV-01`)",
+        "Gudang (`DIV-05`) menerima barang ke `Komponen Impor & Karantina QC`; QA/QC Lead (`SB-EMP-002`) menguji sampel voltase & internal resistance di `Battery Cell QC Batch` sebelum rilis ke stok utama",
+        "Manufacturing (`DIV-06`) mengeksekusi Work Order Sub-Assembly lalu Produk Jadi melalui `Workstation`; `Work Order QC Gate` mengunci penyelesaian hingga uji suhu -18°C lulus",
+        "Sales (`DIV-07`) mengonversi Opportunity koperasi/B2G menjadi Sales Order & Project; Field Engineer (`DIV-08`) menyelesaikan instalasi lewat `Field Commissioning Checklist` & memantau `Cold Chain Telemetry Log`",
+        "HR (`DIV-02`) dan Finance (`DIV-03`) memproses payroll BPJS/PPh 21 TER, menerbitkan Sales Invoice, serta merekap PPh Final 0,5% atau PPN 11% + NTPN di `UMKM Tax Monthly Summary`",
+      ],
+      en: [
+        "Purchasing (`DIV-04`) raises an imported LiFePO4 PO to `SUP-002`; since total ≥ IDR 25M, `PO Approval SuryaBeku` routes it for Director approval (`DIV-01`)",
+        "Warehouse (`DIV-05`) receives stock into `QC Quarantine`; QA/QC Lead (`SB-EMP-002`) logs cell voltage & IR samples in `Battery Cell QC Batch` before releasing to main stock",
+        "Manufacturing (`DIV-06`) executes Sub-Assembly and Finished-Good Work Orders across `Workstations`; `Work Order QC Gate` blocks completion until the -18°C thermal test passes",
+        "Sales (`DIV-07`) converts co-op/B2G Opportunities into Sales Orders & Projects; Field Engineer (`DIV-08`) completes handover via `Field Commissioning Checklist` & monitors `Cold Chain Telemetry Log`",
+        "HR (`DIV-02`) and Finance (`DIV-03`) process BPJS/PPh 21 TER payroll, post Sales Invoices, and reconcile 0.5% PPh Final or 11% VAT + NTPN in `UMKM Tax Monthly Summary`",
+      ],
+    },
+    screens: [
+      {
+        title: {
+          id: "Panel 8 Divisi & Persetujuan PO / Work Order QC Gate",
+          en: "8-Division Suite, PO Approval & Work Order QC Gate",
+        },
+        description: {
+          id: "Simulasi dashboard peran Direktur, QA/QC, dan Purchasing untuk menyetujui PO ≥ Rp 25 jt, memverifikasi `Battery Cell QC Batch`, dan melepas gerbang QC produksi.",
+          en: "Interactive Director, QA/QC, and Purchasing view to approve ≥ IDR 25M POs, inspect `Battery Cell QC Batch` cell IR/voltage readings, and release production QC gates.",
+        },
+      },
+      {
+        title: {
+          id: "Eksplorasi 7 Multi-Level BOM & HPP Manufaktur",
+          en: "7 Multi-Level BOMs & Manufacturing Cost Explorer",
+        },
+        description: {
+          id: "Kalkulasi hierarki Sub-Assembly (`SA-BATT-24V100`, `SA-IOT-CTRL01`, `SA-COND-UNIT24`) hingga produk jadi `SuryaBox` & `SuryaRoom 10m³` beserta biaya Workstation.",
+          en: "Hierarchical cost rollup from Sub-Assemblies (`SA-BATT-24V100`, `SA-IOT-CTRL01`, `SA-COND-UNIT24`) to `SuryaBox` & `SuryaRoom 10m³` finished goods and Workstation rates.",
+        },
+      },
+      {
+        title: {
+          id: "Telemetri IoT Real-Time & Field Commissioning Checklist",
+          en: "Real-Time IoT Telemetry & Field Commissioning Checklist",
+        },
+        description: {
+          id: "Aliran `Cold Chain Telemetry Log` (suhu ruang, SoC baterai, watt surya) dengan simulasi anomali yang otomatis membuat tiket `Issue`, plus sign-off commissioning lapangan.",
+          en: "`Cold Chain Telemetry Log` stream (chamber temp, battery SoC, solar watts) with live breach simulation that auto-creates an `Issue` ticket, plus field commissioning sign-off.",
+        },
+      },
+      {
+        title: {
+          id: "Pajak UMKM PP 55/2022 vs PKP PPN 11% & Payroll BPJS/PPh 21",
+          en: "PP 55/2022 vs 11% VAT Tax Toggle & BPJS/PPh 21 Payroll",
+        },
+        description: {
+          id: "Simulasi `UMKM Tax Monthly Summary` dengan toggle rezim pajak, pencatatan NTPN, laba rugi per Cost Center, serta daftar 16 karyawan dan potongan BPJS + PPh 21 TER.",
+          en: "`UMKM Tax Monthly Summary` simulator with live tax regime switching, NTPN tracking, Cost Center P&L, and 16-employee BPJS + PPh 21 TER breakdown.",
+        },
+      },
+    ],
+  },
 ];

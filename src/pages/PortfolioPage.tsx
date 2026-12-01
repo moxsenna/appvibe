@@ -46,6 +46,7 @@ const GROUP_SLUGS: Record<Exclude<FilterGroupId, "all">, string[]> = {
     "lakoku",
     "promotor-class",
     "nusantara-roastery-erp",
+    "suryabeku-erp",
   ],
   fnb: ["banyu-villa", "kopi-pagi"],
   education: ["webinar-landing", "kelaspintar-ai"],
@@ -102,7 +103,9 @@ function ShowcaseCard({
   lang: "id" | "en";
 }) {
   const isClient = item.slug === "digicubes-sr12";
-  const isErp = item.slug === "nusantara-roastery-erp";
+  const isErp =
+    item.slug === "nusantara-roastery-erp" ||
+    item.slug === "suryabeku-erp";
   const casePath = routes.portfolioDetail(lang, item.slug);
   const demoPath = getItemDemoPath(item, lang);
   const isExternal = demoPath.startsWith("http");
@@ -123,9 +126,9 @@ function ShowcaseCard({
       data-portfolio-card=""
       accent={isClient ? "mint" : isErp ? "amber" : "petrol"}
       className={cn(
-        "flex h-full flex-col rounded-xl border bg-av-surface shadow-card transition-shadow duration-300 hover:shadow-[0_22px_50px_-24px_rgba(6,17,19,0.28)]",
+        "flex h-full flex-col rounded-xl border bg-av-surface shadow-card transition-shadow duration-300 hover:shadow-[0_22px_50px_-24px_rgba(13,17,22,0.28)]",
         isClient
-          ? "border-petrol/45 ring-1 ring-mint-rim/35"
+          ? "border-petrol/45 ring-1 ring-mint-rim/40"
           : isErp
             ? "border-amber-500/40 ring-1 ring-amber-400/20"
             : "border-av-border hover:border-petrol/45",
@@ -160,13 +163,13 @@ function ShowcaseCard({
                 ? "border border-mint-glow/40 bg-obsidian/90 text-mint-glow"
                 : isErp
                   ? "border border-amber-400/40 bg-obsidian/90 text-amber-300"
-                  : "border border-white/20 bg-obsidian/80 text-[#F1F9F7]",
+                  : "border border-white/20 bg-obsidian/80 text-[#F6F7F8]",
             )}
           >
             {isClient && <span className="h-1.5 w-1.5 rounded-full bg-mint-rim" />}
             {originLabel}
           </span>
-          <span className="rounded border border-white/15 bg-obsidian/75 px-2 py-0.5 font-mono text-[10px] tabular-nums text-[#A8C9C3] backdrop-blur-md">
+          <span className="rounded border border-white/15 bg-obsidian/75 px-2 py-0.5 font-mono text-[10px] tabular-nums text-[#CBD5DC] backdrop-blur-md">
             {String(index + 1).padStart(2, "0")}
           </span>
         </div>
@@ -174,10 +177,10 @@ function ShowcaseCard({
 
       <div className="relative z-20 flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-av-signal">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-teal-ink">
             {pick(item.categoryLabel, lang)}
           </p>
-          <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-av-muted">
+          <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-av-secondary">
             LIVE
           </span>
         </div>
@@ -214,7 +217,7 @@ function ShowcaseCard({
                   location: "portfolio_card",
                 })
               }
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-obsidian px-3 py-1.5 text-xs font-semibold text-mint-glow transition-colors hover:bg-petrol"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-obsidian px-3 py-1.5 text-xs font-semibold text-mint-glow transition-colors hover:bg-petrol hover:text-[#F6F7F8]"
             >
               {openWebsiteLabel}
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -229,7 +232,7 @@ function ShowcaseCard({
                   location: "portfolio_card",
                 })
               }
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-obsidian px-3 py-1.5 text-xs font-semibold text-mint-glow transition-colors hover:bg-petrol"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-obsidian px-3 py-1.5 text-xs font-semibold text-mint-glow transition-colors hover:bg-petrol hover:text-[#F6F7F8]"
             >
               {openWebsiteLabel}
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -263,8 +266,11 @@ export function PortfolioPage() {
     [],
   );
 
-  const erpSpotlight = useMemo(
-    () => portfolioItems.find((p) => p.slug === "nusantara-roastery-erp"),
+  const erpSpotlights = useMemo(
+    () =>
+      (["suryabeku-erp", "nusantara-roastery-erp"] as const)
+        .map((slug) => portfolioItems.find((p) => p.slug === slug))
+        .filter((item): item is PortfolioItem => Boolean(item)),
     [],
   );
 
@@ -310,7 +316,7 @@ export function PortfolioPage() {
     <PageShell headerTheme="dark">
       <section
         data-surface="obsidian"
-        className="relative overflow-x-clip border-b border-mint-glow/15 bg-obsidian bg-obsidian-radial text-[#F1F9F7]"
+        className="relative overflow-x-clip border-b border-mint-rim/15 bg-obsidian bg-obsidian-radial text-[#F6F7F8]"
       >
         <div
           aria-hidden="true"
@@ -326,10 +332,10 @@ export function PortfolioPage() {
                 : "Portfolio & Live Builds"}
             </p>
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
-              <span className="rounded border border-mint-glow/25 bg-petrol-deep/80 px-2.5 py-1 text-mint-glow">
+              <span className="rounded border border-mint-rim/30 bg-petrol-deep/80 px-2.5 py-1 text-mint-glow">
                 {countLabel}
               </span>
-              <span className="rounded border border-white/10 bg-white/5 px-2.5 py-1 text-[#A8C9C3]">
+              <span className="rounded border border-white/10 bg-white/5 px-2.5 py-1 text-[#CBD5DC]">
                 {lang === "id" ? "1 Produksi Klien" : "1 Client Production"}
               </span>
             </div>
@@ -338,20 +344,20 @@ export function PortfolioPage() {
           <KineticText
             as="h1"
             immediate
-            className="mt-5 max-w-[20ch] font-onest text-display-lg font-bold tracking-[-0.035em] text-[#F1F9F7]"
+            className="mt-5 max-w-[20ch] font-onest text-display-lg font-bold tracking-[-0.035em] text-[#F6F7F8]"
           >
             {lang === "id"
               ? `${portfolioItems.length} website bisnis & sistem digital yang bisa Anda coba langsung.`
               : `${portfolioItems.length} live business websites & digital systems you can explore directly.`}
           </KineticText>
 
-          <div className="mt-8 grid gap-6 border-t border-mint-glow/15 pt-7 md:grid-cols-12">
-            <p className="max-w-[60ch] text-base leading-relaxed text-[#D0E4E0] md:col-span-7">
+          <div className="mt-8 grid gap-6 border-t border-mint-rim/15 pt-7 md:grid-cols-12">
+            <p className="max-w-[60ch] text-base leading-relaxed text-[#CBD5DC] md:col-span-7">
               {lang === "id"
                 ? "Setiap entri di bawah dapat dibuka sebagai website interaktif penuh—lengkap dengan navigasi, kalkulator, katalog, dan alur booking—serta studi kasus di balik arsitekturnya."
                 : "Every entry opens as a full interactive website—with real navigation, calculators, catalogs, and booking flows—paired with its architectural case study."}
             </p>
-            <p className="max-w-[52ch] text-sm leading-relaxed text-[#A8C9C3] md:col-span-5">
+            <p className="max-w-[52ch] text-sm leading-relaxed text-[#94A8B3] md:col-span-5">
               {lang === "id"
                 ? "Entri berlabel Client Project adalah platform produksi aktif milik klien nyata, sedangkan Studio Showcase & Custom ERP menampilkan standar sistem siap pakai per industri."
                 : "Client Project entries are live production systems built for real clients, while Studio Showcase & Custom ERP entries demonstrate production-ready flows."}
@@ -360,8 +366,11 @@ export function PortfolioPage() {
         </Container>
       </section>
 
-      {(clientSpotlight || erpSpotlight) && activeGroup === "all" && (
-        <section className="border-b border-av-border bg-petrol-deep text-[#F1F9F7]">
+      {(clientSpotlight || erpSpotlights.length > 0) && activeGroup === "all" && (
+        <section
+          data-surface="obsidian"
+          className="border-b border-mint-rim/15 bg-petrol-deep text-[#F6F7F8]"
+        >
           <Container className="py-10 lg:py-14">
             {clientSpotlight && (
               <InteractivePlate
@@ -370,20 +379,20 @@ export function PortfolioPage() {
                 liftY={-2}
                 accent="mint"
                 onHoverChange={setSpotlightHovered}
-                className="rounded-2xl border border-mint-glow/25 bg-obsidian/90 p-5 shadow-[0_28px_80px_-28px_rgba(0,0,0,0.75)] sm:p-8"
+                className="rounded-2xl border border-mint-rim/25 bg-obsidian/90 p-5 shadow-[0_28px_80px_-28px_rgba(0,0,0,0.75)] sm:p-8"
               >
                 <div className="bg-arch-grid pointer-events-none absolute inset-0 opacity-45" />
                 <div className="relative z-20 grid items-center gap-8 lg:grid-cols-12">
                   <div className="lg:col-span-7">
                     <div
                       data-cursor="demo"
-                      className="overflow-hidden rounded-xl border border-mint-glow/20 bg-petrol-deep shadow-2xl"
+                      className="overflow-hidden rounded-xl border border-mint-rim/20 bg-petrol-deep shadow-2xl"
                     >
                       <ShaderSpotlightMedia
                         src={clientSpotlight.thumbnail}
                         alt={pick(clientSpotlight.title, lang)}
                         isHovered={spotlightHovered}
-                        accentColor="#BAF6E8"
+                        accentColor="#93C4CD"
                       />
                     </div>
                   </div>
@@ -397,20 +406,20 @@ export function PortfolioPage() {
                         ? "Client Project · Produksi Aktif"
                         : "Client Project · Live Production"}
                     </div>
-                    <h2 className="mt-4 font-onest text-2xl font-bold tracking-tight text-[#F1F9F7] sm:text-3xl">
+                    <h2 className="mt-4 font-onest text-2xl font-bold tracking-tight text-[#F6F7F8] sm:text-3xl">
                       {pick(clientSpotlight.title, lang)}
                     </h2>
                     <p className="mt-2 font-mono text-xs uppercase tracking-wider text-mint-rim">
                       {pick(clientSpotlight.niche, lang)}
                     </p>
-                    <p className="mt-3 text-sm leading-relaxed text-[#C4DBD7]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#CBD5DC]">
                       {pick(clientSpotlight.summary, lang)}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {clientSpotlight.tags[lang].slice(0, 4).map((tag) => (
                         <span
                           key={tag}
-                          className="rounded border border-mint-glow/15 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-[#A8C9C3]"
+                          className="rounded border border-mint-rim/20 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-[#CBD5DC]"
                         >
                           {tag}
                         </span>
@@ -427,7 +436,7 @@ export function PortfolioPage() {
                               location: "portfolio_spotlight",
                             })
                           }
-                          className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-mint-glow px-5 py-2.5 text-obsidian transition-colors hover:bg-mint-rim"
+                          className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-mint-glow px-5 py-2.5 text-obsidian transition-colors hover:bg-[#B8DDE4]"
                         >
                           {lang === "id" ? "Buka Website" : "Open Website"}
                           <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -436,7 +445,7 @@ export function PortfolioPage() {
                       <Link
                         to={routes.portfolioDetail(lang, clientSpotlight.slug)}
                         data-cursor="view"
-                        className="inline-flex min-h-[44px] items-center gap-1.5 text-[#F1F9F7] transition-colors hover:text-mint-glow"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 text-[#F6F7F8] transition-colors hover:text-mint-glow"
                       >
                         {lang === "id"
                           ? "Baca Studi Kasus"
@@ -449,73 +458,87 @@ export function PortfolioPage() {
               </InteractivePlate>
             )}
 
-            {erpSpotlight && (
-              <div className="mt-6 rounded-xl border border-amber-400/25 bg-obsidian/70 p-5 sm:p-6">
-                <div className="grid items-center gap-6 lg:grid-cols-12">
-                  <div className="lg:col-span-4">
-                    <Link
-                      to={routes.demoDetail(lang, erpSpotlight.slug)}
-                      data-cursor="demo"
-                      className="block overflow-hidden rounded-lg border border-amber-400/25 bg-[#171A21]"
+            {erpSpotlights.length > 0 && (
+              <div className="mt-6 grid gap-6 lg:grid-cols-2">
+                {erpSpotlights.map((erpItem) => {
+                  const isSuryaBeku = erpItem.slug === "suryabeku-erp";
+                  return (
+                    <div
+                      key={erpItem.id}
+                      className="flex flex-col justify-between overflow-hidden rounded-xl border border-amber-400/25 bg-obsidian/75 p-5 transition-colors hover:border-amber-400/45 sm:p-6"
                     >
-                      <img
-                        src={erpSpotlight.thumbnail}
-                        alt={pick(erpSpotlight.title, lang)}
-                        width={1600}
-                        height={1000}
-                        loading="eager"
-                        decoding="async"
-                        className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
-                      />
-                    </Link>
-                  </div>
-                  <div className="lg:col-span-8">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded border border-amber-400/35 bg-amber-400/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-300">
-                        <Cpu className="h-3.5 w-3.5" aria-hidden />
-                        {lang === "id"
-                          ? "Featured Custom ERP · Simulasi Interaktif"
-                          : "Featured Custom ERP · Interactive Simulation"}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#A8C9C3]">
-                        <Sparkles className="h-3 w-3 text-mint-rim" aria-hidden />
-                        PP 55/2022 · 8 BOM · Batch QC
-                      </span>
+                      <div className="grid items-start gap-5 sm:grid-cols-12">
+                        <div className="sm:col-span-5">
+                          <Link
+                            to={routes.demoDetail(lang, erpItem.slug)}
+                            data-cursor="demo"
+                            className="block overflow-hidden rounded-lg border border-amber-400/25 bg-petrol-deep"
+                          >
+                            <img
+                              src={erpItem.thumbnail}
+                              alt={pick(erpItem.title, lang)}
+                              width={1600}
+                              height={1000}
+                              loading="eager"
+                              decoding="async"
+                              className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                            />
+                          </Link>
+                        </div>
+                        <div className="min-w-0 sm:col-span-7">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded border border-amber-400/35 bg-amber-400/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-300">
+                              <Cpu className="h-3.5 w-3.5" aria-hidden />
+                              {lang === "id"
+                                ? "Featured Custom ERP"
+                                : "Featured Custom ERP"}
+                            </span>
+                            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#CBD5DC]">
+                              <Sparkles className="h-3 w-3 text-mint-rim" aria-hidden />
+                              {isSuryaBeku
+                                ? lang === "id"
+                                  ? "8 Divisi · 7 BOM · IoT & PP 55/2022"
+                                  : "8 Divisions · 7 BOMs · IoT & Tax"
+                                : "PP 55/2022 · 8 BOM · Batch QC"}
+                            </span>
+                          </div>
+                          <h3 className="mt-3 font-onest text-lg font-bold tracking-tight text-[#F6F7F8] sm:text-xl">
+                            {pick(erpItem.title, lang)}
+                          </h3>
+                          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#CBD5DC]">
+                            {pick(erpItem.summary, lang)}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-white/10 pt-4 text-sm font-semibold">
+                        <Link
+                          to={routes.demoDetail(lang, erpItem.slug)}
+                          data-cursor="demo"
+                          onClick={() =>
+                            trackEvent("demo_open", {
+                              slug: erpItem.slug,
+                              location: "portfolio_erp_spotlight",
+                            })
+                          }
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-amber-400/45 bg-amber-400/15 px-4 py-2 text-amber-200 transition-colors hover:bg-amber-400/25"
+                        >
+                          {lang === "id"
+                            ? "Buka Simulasi ERP"
+                            : "Open ERP Simulation"}
+                          <ArrowUpRight className="h-4 w-4" aria-hidden />
+                        </Link>
+                        <Link
+                          to={routes.portfolioDetail(lang, erpItem.slug)}
+                          data-cursor="view"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 text-[#F6F7F8] transition-colors hover:text-mint-glow"
+                        >
+                          {lang === "id" ? "Bedah Arsitektur" : "View Case Study"}
+                          <ArrowRight className="h-4 w-4" aria-hidden />
+                        </Link>
+                      </div>
                     </div>
-                    <h3 className="mt-3 font-onest text-xl font-bold tracking-tight text-[#F1F9F7] sm:text-2xl">
-                      {pick(erpSpotlight.title, lang)}
-                    </h3>
-                    <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-[#C4DBD7]">
-                      {pick(erpSpotlight.summary, lang)}
-                    </p>
-                    <div className="mt-5 flex flex-wrap items-center gap-4 text-sm font-semibold">
-                      <Link
-                        to={routes.demoDetail(lang, erpSpotlight.slug)}
-                        data-cursor="demo"
-                        onClick={() =>
-                          trackEvent("demo_open", {
-                            slug: erpSpotlight.slug,
-                            location: "portfolio_erp_spotlight",
-                          })
-                        }
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-amber-400/45 bg-amber-400/15 px-4 py-2 text-amber-200 transition-colors hover:bg-amber-400/25"
-                      >
-                        {lang === "id"
-                          ? "Buka Simulasi ERP"
-                          : "Open ERP Simulation"}
-                        <ArrowUpRight className="h-4 w-4" aria-hidden />
-                      </Link>
-                      <Link
-                        to={routes.portfolioDetail(lang, erpSpotlight.slug)}
-                        data-cursor="view"
-                        className="inline-flex min-h-[40px] items-center gap-1.5 text-[#F1F9F7] transition-colors hover:text-mint-glow"
-                      >
-                        {lang === "id" ? "Bedah Arsitektur" : "View Case Study"}
-                        <ArrowRight className="h-4 w-4" aria-hidden />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
+                  );
+                })}
               </div>
             )}
           </Container>
@@ -560,7 +583,7 @@ export function PortfolioPage() {
                         "rounded px-1.5 py-0.5 font-mono text-[10px] tabular-nums",
                         isActive
                           ? "bg-mint-glow/15 text-mint-glow"
-                          : "bg-av-canvas text-av-muted",
+                          : "bg-av-canvas text-av-secondary",
                       )}
                     >
                       {count}
@@ -571,7 +594,7 @@ export function PortfolioPage() {
             </div>
 
             <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-petrol">
-              <Layers className="h-3.5 w-3.5 text-av-signal" aria-hidden />
+              <Layers className="h-3.5 w-3.5 text-teal-ink" aria-hidden />
               {lang === "id"
                 ? `Menampilkan ${filteredItems.length} proyek`
                 : `Showing ${filteredItems.length} projects`}
