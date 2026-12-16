@@ -55,6 +55,11 @@ const SuryaBekuErpDemoPage = lazy(() =>
     default: m.SuryaBekuErpDemoPage,
   })),
 );
+const ProgramUmkmPage = lazy(() =>
+  import("@/pages/ProgramUmkmPage").then((m) => ({
+    default: m.ProgramUmkmPage,
+  })),
+);
 
 const withSuspense = (
   LazyComp: React.LazyExoticComponent<React.ComponentType>,
@@ -82,6 +87,7 @@ const idChildren: RouteObject[] = [
   { path: "kontak", element: <ContactPage /> },
   { path: "blog/:slug", element: <BlogPostPage /> },
   { path: "blog", element: <BlogIndexPage /> },
+  { path: "program-umkm", element: withSuspense(ProgramUmkmPage) },
   { path: "uses", element: withSuspense(UsesPage) },
   { path: "privacy", element: <PrivacyPage /> },
   { path: "terms", element: <TermsPage /> },
@@ -105,6 +111,7 @@ const enChildren: RouteObject[] = [
   { path: "contact", element: <ContactPage /> },
   { path: "blog/:slug", element: <BlogPostPage /> },
   { path: "blog", element: <BlogIndexPage /> },
+  { path: "umkm-program", element: withSuspense(ProgramUmkmPage) },
   { path: "uses", element: withSuspense(UsesPage) },
   { path: "privacy", element: <PrivacyPage /> },
   { path: "terms", element: <TermsPage /> },
