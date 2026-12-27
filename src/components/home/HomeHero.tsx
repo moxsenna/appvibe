@@ -1,18 +1,17 @@
-import { Suspense, lazy } from "react";
+import { HeroFounder } from "./HeroFounder";
 import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
 import { KineticText } from "@/components/motion/KineticText";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import { TextScramble } from "@/components/motion/TextScramble";
 import { Container } from "@/components/ui/Container";
+import { portfolioItems } from "@/data/portfolio";
 import { useLang } from "@/i18n/use-lang";
 import { trackEvent } from "@/lib/analytics";
 import { useMotionCapabilities } from "@/lib/motion";
 import { playUiClick, playUiHover } from "@/lib/sound";
 import { buildWhatsAppUrl, getHomeConsultationMessage } from "@/lib/whatsapp";
 import "@/styles/studio-hero.css";
-
-const HeroWebGLCanvas = lazy(() => import("@/components/webgl/HeroWebGLCanvas"));
 
 export interface HomeHeroProps {
   activeAccent?: string;
@@ -27,28 +26,10 @@ export function HomeHero({ activeAccent = "#7FB3BC" }: HomeHeroProps) {
   return (
     <section
       data-surface="obsidian"
-      className="studio-hero bg-obsidian-radial bg-arch-grid"
+      className="studio-hero bg-obsidian-radial"
+      style={{ "--hero-accent": activeAccent } as React.CSSProperties}
       aria-labelledby="studio-title"
     >
-      {/* Full-Bleed Interactive 3D WebGL Stage */}
-      <div className="studio-hero__canvas">
-        <div
-          className="studio-hero__canvas-stage"
-          data-cursor="drag-3d"
-          data-cursor-label={isId ? "GESER 3D · KLIK" : "DRAG 3D · RIPPLE"}
-        >
-          <Suspense fallback={<div className="studio-hero__webgl-fallback" />}>
-            <HeroWebGLCanvas
-              activeAccent={activeAccent}
-              intensity={1.08}
-              interactive
-              className="pointer-events-auto h-full w-full"
-            />
-          </Suspense>
-        </div>
-        <div className="studio-hero__scrim" aria-hidden="true" />
-      </div>
-
       <Container className="studio-hero__inner">
         <div className="studio-hero__editorial">
           <div className="studio-hero__telemetry pointer-events-auto">
@@ -61,7 +42,7 @@ export function HomeHero({ activeAccent = "#7FB3BC" }: HomeHeroProps) {
               /
             </span>
             <TextScramble
-              text={isId ? "21 BUILD INTERAKTIF" : "21 INTERACTIVE BUILDS"}
+              text={isId ? `${portfolioItems.length} PROYEK & DEMO` : `${portfolioItems.length} PROJECTS & DEMOS`}
               trigger="mount"
               className="studio-hero__telemetry-sub"
             />
@@ -72,14 +53,14 @@ export function HomeHero({ activeAccent = "#7FB3BC" }: HomeHeroProps) {
               {isId ? (
                 <>
                   Website &amp; software custom —{" "}
-                  <em className="font-serif-accent italic font-normal text-mint-glow studio-hero__accent-word pr-[0.06em]">
+                  <em className="font-serif-accent italic font-normal text-mint-glow pr-[0.06em]">
                     untuk bisnis yang ingin tumbuh.
                   </em>
                 </>
               ) : (
                 <>
                   Websites &amp; custom software —{" "}
-                  <em className="font-serif-accent italic font-normal text-mint-glow studio-hero__accent-word pr-[0.06em]">
+                  <em className="font-serif-accent italic font-normal text-mint-glow pr-[0.06em]">
                     built around how you grow.
                   </em>
                 </>
@@ -87,6 +68,7 @@ export function HomeHero({ activeAccent = "#7FB3BC" }: HomeHeroProps) {
             </KineticText>
           </h1>
 
+          <HeroFounder />
           <div className="studio-hero__brief pointer-events-auto">
             <p>
               {isId
@@ -128,7 +110,7 @@ export function HomeHero({ activeAccent = "#7FB3BC" }: HomeHeroProps) {
                   });
                 }}
               >
-                {isId ? "Jelajahi 4 demo unggulan" : "Explore 4 flagship demos"}
+                {isId ? "Jelajahi 5 demo unggulan" : "Explore 5 flagship demos"}
                 <ArrowDown size={15} aria-hidden="true" />
               </a>
             </div>

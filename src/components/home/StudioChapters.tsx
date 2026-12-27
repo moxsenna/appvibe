@@ -1,8 +1,7 @@
+import { DeferredCanvas } from "@/components/webgl/DeferredCanvas";
 import {
-  Suspense,
   lazy,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
 } from "react";
@@ -12,15 +11,12 @@ import {
   Check,
   Cpu,
   Layers,
-  ShieldCheck,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { IndustriesPreview } from "@/components/home/IndustriesPreview";
 import { StudioTrust } from "@/components/home/StudioTrust";
 import { KineticText } from "@/components/motion/KineticText";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { ParallaxFrame } from "@/components/motion/ParallaxFrame";
-import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import { TextScramble } from "@/components/motion/TextScramble";
 import { ConsultationCTA } from "@/components/sections/ConsultationCTA";
 import { FAQSection } from "@/components/sections/FAQSection";
@@ -30,10 +26,10 @@ import {
   homeCapabilitiesHeader,
   homeDeepDiveNote,
   homeProcessHeader,
+  homeProcessSteps as processSteps,
   homeWorlds,
 } from "@/data/home";
-import { portfolioItems } from "@/data/portfolio";
-import { processSteps } from "@/data/process";
+import { industries } from "@/data/industries";
 import { services } from "@/data/services";
 import { pick, type Localized } from "@/i18n/localized";
 import { useLang } from "@/i18n/use-lang";
@@ -54,168 +50,47 @@ const ProjectShaderPlane = lazy(
   () => import("@/components/webgl/ProjectShaderPlane"),
 );
 
-type WorkPlate = {
-  slug: string;
-  name: string;
-  detail: Localized<string>;
-};
-
-const clientPlate: WorkPlate = {
-  slug: "digicubes-sr12",
-  name: "Digicubes × SR12 KHALIFA",
-  detail: {
-    id: "Portal produksi non-MLM di sr12inkubatorbisnis.com: Dual Auth Email & WA, 4 peran RBAC, grosir Step-Down 5 tier, /perkembangan & /jaringan, SR12 University LMS, serta worker Baileys WA & Telegram — penyelesaian order offline tanpa payment gateway/POS/ERP.",
-    en: "Live non-MLM production portal at sr12inkubatorbisnis.com: Dual Email & WA auth, 4 RBAC roles, 5-tier Step-Down wholesale, /perkembangan & /jaringan, SR12 University LMS, and Baileys WA & Telegram workers — offline order settlement without payment gateways or POS/ERP.",
-  },
-};
-
-const studioPlates: WorkPlate[] = [
-  {
-    slug: "company-profile",
-    name: "Pratama Karya Konsultan",
-    detail: {
-      id: "Jelajahi layanan konsultan operasional, lihat contoh proyek, lalu hitung estimasi cakupan kerja.",
-      en: "Explore an operations consultancy’s services, browse sample projects, then estimate the scope of an engagement.",
-    },
-  },
-  {
-    slug: "klinik",
-    name: "NaturaCare Clinic",
-    detail: {
-      id: "Bandingkan perawatan dan tarif, pilih tenaga ahli, lalu coba alur booking kunjungan.",
-      en: "Compare treatments and fees, choose a practitioner, then try booking a visit.",
-    },
-  },
-  {
-    slug: "webinar-landing",
-    name: "SkillPath Studio",
-    detail: {
-      id: "Lihat kurikulum, bandingkan pilihan tiket, lalu coba alur pendaftaran webinar.",
-      en: "Review the curriculum, compare ticket options, then try the webinar registration flow.",
-    },
-  },
-  {
-    slug: "properti",
-    name: "GrahaNusa Properti & Karya",
-    detail: {
-      id: "Saring listing, bandingkan spesifikasi unit, lalu simulasikan cicilan KPR.",
-      en: "Filter listings, compare unit specifications, then estimate monthly mortgage payments.",
-    },
-  },
-  {
-    slug: "nusantara-roastery-erp",
-    name: "Nusantara Roastery ERP",
-    detail: {
-      id: "8 Bill of Materials, alur batch QC, margin order B2B/B2C, dan rekap PPh Final UMKM 0,5% siap cetak PDF.",
-      en: "8 Bills of Materials, QC batch workflows, B2B/B2C order margins, and automated 0.5% PPh Final reporting with PDF export.",
-    },
-  },
-  {
-    slug: "suryabeku-erp",
-    name: "SuryaBeku Enterprise ERP",
-    detail: {
-      id: "Sistem ERP penuh 8 divisi: 7 multi-level BOM pendingin surya, QC sel LiFePO4, telemetri IoT cold-chain, payroll BPJS/PPh 21 TER, dan rekap PPh Final 0,5% / PKP.",
-      en: "Full 8-division ERP system: 7 solar cold-chain multi-level BOMs, LiFePO4 QC, IoT telemetry alerts, BPJS/PPh 21 TER payroll, and PPh Final 0.5% / PKP tax reporting.",
-    },
-  },
-];
+const SR12_SLUG = "digicubes-sr12";
 
 const SR12_WORKFLOW_STEPS: readonly {
   step: string;
   tab: Localized<string>;
   caption: Localized<string>;
-  highlights: Localized<readonly string[]>;
   image: string;
 }[] = [
   {
     step: "01",
-    tab: { id: "01 Funnel & Dual Auth", en: "01 Funnel & Dual Auth" },
+    tab: { id: "01 Pendaftaran", en: "01 Sign-up" },
     caption: {
-      id: "Funnel mobile-first (3 video BOS, 8 slide FMCG, skema 5 tier), Dual Auth Email + challenge WA inbound (LOGIN/CONFIRM) + Turnstile, cookie referral HMAC-SHA256, dan 3 status akun (pending_akad, active, suspended).",
-      en: "Mobile-first funnel (3 BOS videos, 8 FMCG slides, 5-tier scheme), Dual Email + inbound WA challenge auth (LOGIN/CONFIRM) + Turnstile, HMAC-SHA256 referral cookie, and 3 account statuses (pending_akad, active, suspended).",
-    },
-    highlights: {
-      id: [
-        "Dual Auth Email & WA",
-        "Cloudflare Turnstile",
-        "Cookie Referral HMAC-SHA256",
-        "3 Status Akun",
-      ],
-      en: [
-        "Dual Email & WA Auth",
-        "Cloudflare Turnstile",
-        "HMAC-SHA256 Referral Cookie",
-        "3 Account Statuses",
-      ],
+      id: "Calon mitra mengenal program lewat video, lalu mendaftar dengan email dan verifikasi WhatsApp. Siapa yang mengajak tercatat otomatis.",
+      en: "Prospective partners learn about the program through videos, then sign up with email and WhatsApp verification. Whoever referred them is recorded automatically.",
     },
     image: "/images/demo/digicubes-sr12-1.webp",
   },
   {
     step: "02",
-    tab: { id: "02 Grosir & Jaringan", en: "02 Wholesale & Network" },
+    tab: { id: "02 Belanja Grosir", en: "02 Wholesale Orders" },
     caption: {
-      id: "Katalog +151 produk BPOM/Halal dengan algoritma Step-Down RO 5 jenjang (15%–50%), checkout snapshot ORD-*, pelacakan order offline 5 tahap, simulator laba kotor /perkembangan, dan pelacakan /jaringan non-MLM.",
-      en: "+151 BPOM/Halal SKUs with 5-tier Step-Down RO pricing (15%–50%), snapshot ORD-* checkout, 5-step offline order tracking, /perkembangan gross-profit simulator, and non-MLM /jaringan tracking.",
-    },
-    highlights: {
-      id: [
-        "5 Tier Step-Down RO",
-        "Checkout Snapshot ORD-*",
-        "/perkembangan Simulator",
-        "/jaringan Non-MLM",
-      ],
-      en: [
-        "5-Tier Step-Down RO",
-        "Snapshot ORD-* Checkout",
-        "/perkembangan Simulator",
-        "Non-MLM /jaringan",
-      ],
+      id: "Diskon grosir 15%–50% dihitung otomatis sesuai tingkat kemitraan dan nilai belanja. Status pesanan bisa dipantau per tahap.",
+      en: "Wholesale discounts of 15%–50% are calculated automatically from partner tier and order value. Orders can be tracked stage by stage.",
     },
     image: "/images/demo/digicubes-sr12-2.webp",
   },
   {
     step: "03",
-    tab: { id: "03 LMS & Kit Privat", en: "03 LMS & Private Kits" },
+    tab: { id: "03 Kelas Mitra", en: "03 Partner Classes" },
     caption: {
-      id: "SR12 University LMS (4 format: YouTube, Zoom + passcode, PDF privat, Markdown), guard PDF /api/files/private/[id], /konten adaptif, /agenda WIB, /mailbox dengan read receipt, /dukungan (label Rancangan), & kartu /profil.",
-      en: "SR12 University LMS (4 formats: YouTube, Zoom + passcode, private PDF, Markdown), /api/files/private/[id] PDF guard, adaptive /konten, WIB /agenda, /mailbox read receipts, /dukungan, & /profil digital card.",
-    },
-    highlights: {
-      id: [
-        "LMS 4 Format + Progres",
-        "PDF Privat /api/files/private",
-        "Konten, Agenda & Mailbox",
-        "Kartu Digital & Link WA",
-      ],
-      en: [
-        "4-Format LMS + Progress",
-        "Private PDF Guard",
-        "Content, Agenda & Mailbox",
-        "Digital Card & WA Link",
-      ],
+      id: "Video, kelas Zoom, dan modul PDF khusus anggota ada di satu tempat, lengkap dengan catatan progres belajar.",
+      en: "Videos, Zoom classes, and members-only PDF modules live in one place, with learning progress saved.",
     },
     image: "/images/demo/digicubes-sr12-3.webp",
   },
   {
     step: "04",
-    tab: { id: "04 RBAC & Bot Worker", en: "04 RBAC & Bot Workers" },
+    tab: { id: "04 Kelola Tim", en: "04 Team Management" },
     caption: {
-      id: "4 peran RBAC (Admin, Leader scoped tim, CS least-privilege, Member), KTP/KK terenkripsi AES-256-GCM + log audit PII, CSV bulk importer Zoom 2024–2026, serta worker Baileys WA & callback inline Telegram.",
-      en: "4 RBAC roles (Admin, team-scoped Leader, least-privilege CS, Member), AES-256-GCM KTP/KK + PII audit logs, 2024–2026 Zoom CSV bulk importer, plus Baileys WA & Telegram inline callback workers.",
-    },
-    highlights: {
-      id: [
-        "4 Peran RBAC + Audit PII",
-        "KTP/KK AES-256-GCM",
-        "CSV Bulk Importer LMS",
-        "Baileys WA & Telegram Bot",
-      ],
-      en: [
-        "4 RBAC Roles + PII Audit",
-        "AES-256-GCM KTP/KK",
-        "LMS CSV Bulk Importer",
-        "Baileys WA & Telegram Bots",
-      ],
+      id: "Admin, leader, CS, dan member punya hak akses masing-masing. Data KTP disimpan terenkripsi, dan notifikasi terkirim lewat WhatsApp dan Telegram.",
+      en: "Admins, leaders, support staff, and members each get their own access rights. ID data is stored encrypted, and notifications go out over WhatsApp and Telegram.",
     },
     image: "/images/demo/digicubes-sr12-4.webp",
   },
@@ -617,7 +492,7 @@ function ClientSpotlight() {
   const isId = lang === "id";
   const [activeTab, setActiveTab] = useState(0);
   const [visualHovered, setVisualHovered] = useState(false);
-  const client = getPortfolioBySlug(clientPlate.slug);
+  const client = getPortfolioBySlug(SR12_SLUG);
 
   if (!client) return null;
 
@@ -683,7 +558,7 @@ function ClientSpotlight() {
                 </div>
 
                 <ParallaxFrame intensity={5} scale={1.06} className="aspect-[16/10] w-full">
-                  <Suspense
+                  <DeferredCanvas
                     fallback={
                       <img
                         src={activeWorkflow.image}
@@ -710,7 +585,7 @@ function ClientSpotlight() {
                       distortionScale={1.08}
                       className="h-full w-full"
                     />
-                  </Suspense>
+                  </DeferredCanvas>
                 </ParallaxFrame>
               </div>
 
@@ -744,7 +619,7 @@ function ClientSpotlight() {
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-mint-rim">
                   <TextScramble
-                    text={`${pick(client.categoryLabel, lang)} // NEXT.JS 15 + DRIZZLE + NEON`}
+                    text={pick(client.categoryLabel, lang)}
                     trigger="inview"
                   />
                 </p>
@@ -753,11 +628,13 @@ function ClientSpotlight() {
                   id="studio-spotlight-title"
                   className="mt-2 font-onest text-[clamp(1.75rem,3vw,2.6rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white"
                 >
-                  {clientPlate.name}
+                  Digicubes × SR12 KHALIFA
                 </h3>
 
                 <p className="mt-4 text-[15px] leading-relaxed text-[#CBD5DC]">
-                  {pick(clientPlate.detail, lang)}
+                  {isId
+                    ? "Portal kemitraan yang aktif di sr12inkubatorbisnis.com. Mitra belanja grosir, belajar, dan memantau jaringannya di satu tempat, sementara tim admin memproses pesanan dari sistem yang sama."
+                    : "A live partner portal at sr12inkubatorbisnis.com. Partners buy wholesale, learn, and follow their network in one place, while the admin team processes orders from the same system."}
                 </p>
 
                 <div
@@ -774,55 +651,7 @@ function ClientSpotlight() {
                   <p className="mt-1.5 text-sm leading-relaxed text-[#CBD5DC]">
                     {pick(activeWorkflow.caption, lang)}
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {pick(activeWorkflow.highlights, lang).map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex items-center rounded-[2px] border border-mint-rim/22 bg-[#131A22] px-2 py-0.5 font-mono text-[10px] text-[#E3F3F6]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
                 </div>
-
-                <ul className="mt-5 grid grid-cols-1 border-y border-mint-rim/18 sm:grid-cols-2">
-                  {(isId
-                    ? [
-                        "Dual Auth: Email + WA challenge",
-                        "4 RBAC (Admin, Leader, CS, Member)",
-                        "Step-Down RO 5 tier (15%–50%)",
-                        "Referral HMAC & /jaringan non-MLM",
-                        "Simulator /perkembangan & offline WA",
-                        "SR12 University + CSV & PDF privat",
-                        "Baileys WA & callback Telegram",
-                        "KTP/KK AES-256-GCM & audit PII",
-                      ]
-                    : [
-                        "Dual Auth: Email + WA challenge",
-                        "4 RBAC (Admin, Leader, CS, Member)",
-                        "5-tier Step-Down RO (15%–50%)",
-                        "HMAC referral & non-MLM /jaringan",
-                        "/perkembangan simulator & offline WA",
-                        "SR12 University + CSV & private PDF",
-                        "Baileys WA & Telegram callbacks",
-                        "AES-256-GCM KTP/KK & PII audit",
-                      ]
-                  ).map((metric, idx) => (
-                    <li
-                      key={metric}
-                      className={cn(
-                        "flex items-start gap-2 py-2.5 font-mono text-[11px] leading-snug text-[#CBD5DC]",
-                        idx % 2 === 0 ? "sm:pr-3" : "sm:border-l sm:border-mint-rim/16 sm:pl-3",
-                        idx > 0 && "border-t border-mint-rim/16",
-                        idx < 2 && "sm:border-t-0",
-                      )}
-                    >
-                      <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mint-rim" aria-hidden="true" />
-                      <span>{metric}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
 
               <div className="flex flex-wrap items-center gap-5 pt-1">
@@ -857,472 +686,6 @@ function ClientSpotlight() {
             </div>
           </div>
         </article>
-      </Container>
-    </section>
-  );
-}
-
-function SelectedWork() {
-  const { lang, dict } = useLang();
-  const { canAnimate } = useMotionCapabilities();
-  const { scrollTo } = useSmoothScroll();
-  const isId = lang === "id";
-
-  const [activeIndex, setActiveIndex] = useState(0);
-  const pinSectionRef = useRef<HTMLDivElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
-  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
-
-  const platesWithItems = useMemo(
-    () =>
-      studioPlates
-        .map((plate) => {
-          const item = getPortfolioBySlug(plate.slug);
-          return item ? { plate, item } : null;
-        })
-        .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry)),
-    [],
-  );
-
-  useLayoutEffect(() => {
-    const pinEl = pinSectionRef.current;
-    const viewportEl = viewportRef.current;
-    const trackEl = trackRef.current;
-    if (!pinEl || !viewportEl || !trackEl || !canAnimate) {
-      setActiveIndex(0);
-      return;
-    }
-
-    ensureMotionPlugins();
-
-    const mm = gsap.matchMedia();
-    const ctx = gsap.context(() => {
-      mm.add(
-        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          const slotEls = Array.from(
-            trackEl.querySelectorAll<HTMLElement>("[data-gallery-slot]"),
-          );
-          const cardEls = Array.from(
-            trackEl.querySelectorAll<HTMLElement>("[data-gallery-card]"),
-          );
-          const watermarkEls = Array.from(
-            trackEl.querySelectorAll<HTMLElement>("[data-gallery-watermark]"),
-          );
-          const parallaxEls = Array.from(
-            trackEl.querySelectorAll<HTMLElement>("[data-gallery-parallax]"),
-          );
-
-          let distance = 0;
-          let viewportW = 1;
-          let slotMetrics: { left: number; width: number }[] = [];
-
-          const measureMetrics = () => {
-            viewportW = Math.max(1, viewportEl.clientWidth);
-            distance = Math.max(0, trackEl.scrollWidth - viewportW);
-            slotMetrics = slotEls.map((slot) => ({
-              left: slot.offsetLeft,
-              width: slot.offsetWidth,
-            }));
-          };
-
-          const applySpatialDepth = (progress: number) => {
-            const trackX = -progress * distance;
-            const centerX = viewportW * 0.5;
-            const span = Math.max(1, viewportW * 0.62);
-
-            let closestIdx = 0;
-            let smallestDist = Number.POSITIVE_INFINITY;
-
-            for (let i = 0; i < cardEls.length; i++) {
-              const metric = slotMetrics[i];
-              if (!metric) continue;
-
-              const slotCenter = metric.left + metric.width * 0.5 + trackX;
-              const rawOffset = slotCenter - centerX;
-              const norm = Math.max(-1.25, Math.min(1.25, rawOffset / span));
-              const absNorm = Math.min(1.15, Math.abs(norm));
-
-              if (Math.abs(rawOffset) < smallestDist) {
-                smallestDist = Math.abs(rawOffset);
-                closestIdx = i;
-              }
-
-              const clampedNorm = Math.max(-1, Math.min(1, norm));
-              const rotY = -clampedNorm * 7.5;
-              const scale = 1 - absNorm * 0.085;
-              const opacity = 1 - Math.min(0.28, absNorm * 0.24);
-              const watermarkX = -norm * 54;
-              const imgParallaxX = norm * 4.5;
-
-              const card = cardEls[i];
-              if (card) {
-                card.style.transform = `perspective(1200px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-                card.style.opacity = opacity.toFixed(3);
-              }
-
-              const watermark = watermarkEls[i];
-              if (watermark) {
-                watermark.style.transform = `translate3d(${watermarkX.toFixed(1)}px, 0, 0)`;
-              }
-
-              const parallax = parallaxEls[i];
-              if (parallax) {
-                parallax.style.transform = `translate3d(${imgParallaxX.toFixed(2)}%, 0, 0)`;
-              }
-            }
-
-            setActiveIndex((prev) => (prev === closestIdx ? prev : closestIdx));
-          };
-
-          measureMetrics();
-          applySpatialDepth(0);
-
-          const onRefresh = () => {
-            measureMetrics();
-          };
-          ScrollTrigger.addEventListener("refresh", onRefresh);
-
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: pinEl,
-              start: "top 72px",
-              end: () => `+=${Math.max(680, distance)}`,
-              pin: true,
-              pinSpacing: true,
-              scrub: 1,
-              invalidateOnRefresh: true,
-              onRefreshInit: measureMetrics,
-              onUpdate: (self) => {
-                if (progressBarRef.current) {
-                  progressBarRef.current.style.transform = `scaleX(${self.progress.toFixed(4)})`;
-                }
-                applySpatialDepth(self.progress);
-              },
-            },
-          });
-
-          scrollTriggerRef.current = tl.scrollTrigger ?? null;
-
-          tl.to(
-            trackEl,
-            {
-              x: () => -Math.max(0, trackEl.scrollWidth - viewportEl.clientWidth),
-              ease: "none",
-            },
-            0,
-          );
-
-          return () => {
-            scrollTriggerRef.current = null;
-            ScrollTrigger.removeEventListener("refresh", onRefresh);
-            if (progressBarRef.current) {
-              progressBarRef.current.style.transform = "scaleX(0)";
-            }
-            for (const card of cardEls) {
-              card.style.transform = "";
-              card.style.opacity = "";
-            }
-            for (const wm of watermarkEls) {
-              wm.style.transform = "";
-            }
-            for (const p of parallaxEls) {
-              p.style.transform = "";
-            }
-          };
-        },
-      );
-    }, pinSectionRef);
-
-    const refreshTimer = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
-
-    return () => {
-      window.clearTimeout(refreshTimer);
-      mm.revert();
-      ctx.revert();
-    };
-  }, [canAnimate, lang, platesWithItems.length]);
-
-  const activePlate = platesWithItems[activeIndex] ?? platesWithItems[0];
-
-  const jumpToPlate = (idx: number) => {
-    playUiClick();
-    const viewportEl = viewportRef.current;
-    const trackEl = trackRef.current;
-    const st = scrollTriggerRef.current;
-    const slotEls = trackEl
-      ? Array.from(trackEl.querySelectorAll<HTMLElement>("[data-gallery-slot]"))
-      : [];
-    const targetSlot = slotEls[idx];
-    if (!targetSlot) return;
-
-    if (st && viewportEl && trackEl) {
-      const viewportW = Math.max(1, viewportEl.clientWidth);
-      const distance = Math.max(0, trackEl.scrollWidth - viewportW);
-      let progress = 0;
-      if (distance > 0) {
-        const ideal =
-          (targetSlot.offsetLeft + targetSlot.offsetWidth * 0.5 - viewportW * 0.5) /
-          distance;
-        progress = Math.max(0, Math.min(1, ideal));
-      }
-      const targetY = st.start + (st.end - st.start) * progress;
-      scrollTo(targetY, { duration: 0.75 });
-      return;
-    }
-
-    targetSlot.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    setActiveIndex(idx);
-  };
-
-  return (
-    <section
-      id="karya"
-      data-surface="obsidian"
-      className="studio-gallery scroll-mt-20"
-      aria-labelledby="studio-work-title"
-    >
-      <Container>
-        <div className="mb-8 flex flex-col gap-4 border-b border-mint-rim/18 pb-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mint-rim">
-              <TextScramble
-                text={
-                  isId
-                    ? "STUDIO SHOWCASE // DATA CONTOH"
-                    : "STUDIO SHOWCASE // SAMPLE DATA"
-                }
-                trigger="inview"
-              />
-            </p>
-            <h2
-              id="studio-work-title"
-              className="mt-2 py-0.5 font-onest text-[clamp(2.2rem,4.8vw,4.5rem)] font-bold leading-[1.09] tracking-[-0.038em] text-[#F6F7F8]"
-            >
-              <KineticText as="span" splitBy="words" triggerStart="top bottom" className="block">
-                {isId ? "Lihat cara kerjanya." : "See how it works."}
-              </KineticText>
-            </h2>
-          </div>
-
-          <p className="max-w-[44ch] text-sm leading-relaxed text-[#CBD5DC] sm:text-base">
-            {isId
-              ? "Enam demo studio interaktif dengan data contoh untuk melihat alur, desain, dan struktur sebelum mulai membangun."
-              : "Six interactive studio demos built with sample data so you can explore flows, design, and structure before committing."}
-          </p>
-        </div>
-      </Container>
-
-      <div ref={pinSectionRef} className="py-1">
-        <Container>
-          <div className="mb-3 hidden items-center justify-between gap-4 border-y border-mint-rim/18 py-3 lg:flex">
-            <div className="flex min-w-0 items-center gap-3 font-mono text-xs tabular-nums">
-              <span className="font-semibold text-mint-glow">
-                0{activeIndex + 1}
-              </span>
-              <span className="text-[#7F97A3]">/</span>
-              <span className="text-[#94A8B3]">0{platesWithItems.length}</span>
-              {activePlate && (
-                <span className="ml-3 truncate border-l border-mint-rim/20 pl-3 text-[#F6F7F8]">
-                  {activePlate.plate.name}
-                  <span className="ml-2.5 text-[10px] uppercase tracking-[0.12em] text-mint-rim">
-                    // {pick(activePlate.item.categoryLabel, lang)}
-                  </span>
-                </span>
-              )}
-            </div>
-
-            <div className="flex shrink-0 items-center gap-4">
-              <div
-                className="relative z-10 flex items-center gap-1.5"
-                role="group"
-                aria-label={isId ? "Pilih proyek studio" : "Select studio project"}
-              >
-                {platesWithItems.map(({ plate, item }, idx) => {
-                  const idxLabel = `0${idx + 1}`;
-                  const isSelected = activeIndex === idx;
-                  return (
-                    <button
-                      key={item.slug}
-                      type="button"
-                      data-gallery-pill={idx}
-                      aria-pressed={isSelected}
-                      aria-label={`${idxLabel} — ${plate.name}`}
-                      title={plate.name}
-                      onMouseEnter={() => playUiHover()}
-                      onClick={() => jumpToPlate(idx)}
-                      className={cn(
-                        "inline-flex min-h-[34px] min-w-[38px] items-center justify-center rounded-[2px] border px-2 font-mono text-[11px] tabular-nums tracking-[0.08em] transition-colors",
-                        isSelected
-                          ? "border-mint-glow bg-mint-glow font-bold text-[#0D1116] shadow-[0_0_12px_rgba(147,196,205,0.3)]"
-                          : "border-mint-rim/28 bg-[#131A22] text-[#CBD5DC] hover:border-mint-rim hover:text-white",
-                      )}
-                    >
-                      {idxLabel}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-[#94A8B3] xl:inline">
-                {isId ? "GULIR / PILIH" : "SCROLL OR JUMP"}
-              </span>
-              <div className="relative h-[2px] w-40 overflow-hidden bg-mint-rim/18 xl:w-52">
-                <div
-                  ref={progressBarRef}
-                  className="h-full w-full origin-left bg-gradient-to-r from-mint-rim via-mint-glow to-mint-rim shadow-[0_0_12px_rgba(147,196,205,0.65)]"
-                  style={{ transform: "scaleX(0)" }}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div ref={viewportRef} className="studio-gallery__viewport">
-            <div ref={trackRef} className="studio-gallery__track">
-              {platesWithItems.map(({ plate, item }, idx) => {
-                const titleId = `studio-project-${item.slug}`;
-                const idxLabel = `0${idx + 1}`;
-                return (
-                  <div
-                    key={item.slug}
-                    data-gallery-slot
-                    className="studio-gallery__plate-slot"
-                  >
-                    <span
-                      data-gallery-watermark
-                      aria-hidden="true"
-                      className="studio-gallery__watermark"
-                    >
-                      {idxLabel}
-                    </span>
-
-                    <article
-                      data-gallery-card
-                      className="studio-gallery__card"
-                      aria-labelledby={titleId}
-                      onMouseEnter={() => playUiHover()}
-                    >
-                      <span className="arch-bracket arch-bracket--tl text-mint-rim/65" aria-hidden="true" />
-                      <span className="arch-bracket arch-bracket--tr text-mint-rim/65" aria-hidden="true" />
-                      <span className="arch-bracket arch-bracket--bl text-mint-rim/65" aria-hidden="true" />
-                      <span className="arch-bracket arch-bracket--br text-mint-rim/65" aria-hidden="true" />
-
-                      <Link
-                        to={routes.demoDetail(lang, item.slug)}
-                        tabIndex={-1}
-                        aria-hidden="true"
-                        data-cursor="demo"
-                        onClick={() => {
-                          playUiClick();
-                          trackEvent("demo_open", {
-                            location: "home_selected_gallery_media",
-                            slug: item.slug,
-                          });
-                        }}
-                        className="studio-gallery__media block"
-                      >
-                        <div data-gallery-parallax className="studio-gallery__parallax">
-                          <img
-                            src={item.thumbnail}
-                            alt=""
-                            width={1600}
-                            height={1000}
-                            loading="lazy"
-                            decoding="async"
-                            className="studio-gallery__img"
-                          />
-                        </div>
-                      </Link>
-
-                      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                        <div>
-                          <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
-                            <span className="text-mint-glow tabular-nums">
-                              {idxLabel} · {pick(item.categoryLabel, lang)}
-                            </span>
-                            <span className="rounded-[2px] border border-mint-rim/25 bg-[#0D1116]/90 px-2.5 py-0.5 text-[10px] text-[#CBD5DC]">
-                              {isId ? "Demo Studio" : "Studio Demo"}
-                            </span>
-                          </div>
-
-                          <h3
-                            id={titleId}
-                            className="mt-3 font-onest text-xl font-bold tracking-tight text-white sm:text-2xl"
-                          >
-                            {plate.name}
-                          </h3>
-
-                          <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-[#CBD5DC]">
-                            {pick(plate.detail, lang)}
-                          </p>
-                        </div>
-
-                        <div className="studio-gallery__actions mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-mint-rim/18 pt-4">
-                          <Link
-                            to={routes.demoDetail(lang, item.slug)}
-                            aria-describedby={titleId}
-                            data-cursor="demo"
-                            onClick={() => {
-                              playUiClick();
-                              trackEvent("demo_open", {
-                                location: "home_selected_gallery",
-                                slug: item.slug,
-                              });
-                            }}
-                            className="relative z-[6] inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-mint-rim/35 bg-[#131A22] px-4 py-2 text-sm font-semibold text-mint-glow transition-colors hover:border-mint-glow hover:bg-mint-glow hover:text-[#0D1116]"
-                          >
-                            {dict.common.cta.openDemo}
-                            <ArrowUpRight size={15} aria-hidden="true" />
-                          </Link>
-
-                          <Link
-                            to={routes.portfolioDetail(lang, item.slug)}
-                            aria-describedby={titleId}
-                            data-cursor="view"
-                            onClick={() => playUiClick()}
-                            className="relative z-[6] inline-flex min-h-[44px] items-center gap-1.5 border-b border-mint-rim/35 pb-0.5 text-sm font-medium text-[#CBD5DC] transition-colors hover:border-mint-glow hover:text-mint-glow"
-                          >
-                            {dict.common.cta.viewCaseStudy}
-                            <ArrowRight size={15} aria-hidden="true" />
-                          </Link>
-                        </div>
-                      </div>
-                    </article>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </Container>
-      </div>
-
-      <Container>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-mint-rim/18 pt-6">
-          <p className="font-mono text-xs text-[#94A8B3]">
-            {isId
-              ? `Total ${portfolioItems.length} proyek & simulasi interaktif tersedia di etalase lengkap.`
-              : `${portfolioItems.length} interactive builds & case studies available in the full archive.`}
-          </p>
-
-          <Link
-            to={routes.portfolio(lang)}
-            data-cursor="view"
-            onClick={() => {
-              playUiClick();
-              trackEvent("portfolio_view", { location: "home_featured_all" });
-            }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-mint-rim/35 bg-[#131A22] px-5 py-2.5 text-sm font-semibold text-mint-glow transition-colors hover:border-mint-glow hover:bg-mint-glow hover:text-[#0D1116]"
-          >
-            {isId
-              ? `Lihat semua ${portfolioItems.length} proyek`
-              : `See all ${portfolioItems.length} projects`}
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
       </Container>
     </section>
   );
@@ -1578,6 +941,24 @@ function StudioCapabilities() {
             </div>
           </aside>
         </div>
+
+        <div className="mt-10 flex flex-col gap-4 border-t border-[#1F3F47]/14 pt-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <p className="max-w-[80ch] text-sm leading-relaxed text-[#3A3F45] sm:text-[15px]">
+            <strong className="font-bold text-[#12161B]">
+              {isId ? "Untuk bisnis seperti: " : "For businesses like: "}
+            </strong>
+            {industries.map((industry) => pick(industry.name, lang)).join(" · ")}
+          </p>
+          <Link
+            to={routes.industries(lang)}
+            data-cursor="view"
+            onClick={() => playUiClick()}
+            className="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 border-b border-[#12161B]/40 text-sm font-bold text-[#12161B] transition-colors hover:border-[#2F5F68] hover:text-[#2F5F68]"
+          >
+            {isId ? "Lihat solusi per industri" : "See solutions by industry"}
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
       </Container>
     </section>
   );
@@ -1615,7 +996,7 @@ function StudioProcess() {
         onUpdate: (self) => {
           const progress = Math.max(0, Math.min(1, self.progress));
           if (arcRef.current) {
-            const offset = GAUGE_CIRCUMFERENCE * (1 - Math.max(1 / 6, progress));
+            const offset = GAUGE_CIRCUMFERENCE * (1 - Math.max(1 / processSteps.length, progress));
             arcRef.current.style.strokeDashoffset = String(offset);
           }
           if (railFillRef.current) {
@@ -1792,10 +1173,8 @@ export function StudioChapters() {
     <div className="studio-chapters">
       <CapabilityTicker />
       <ClientSpotlight />
-      <SelectedWork />
       <StudioCapabilities />
       <StudioProcess />
-      <IndustriesPreview />
       <StudioTrust />
       <FAQSection />
       <ConsultationCTA location="home_final" />

@@ -23,7 +23,7 @@ const valuesByLang = {
     {
       title: "Transparan, tanpa janji palsu",
       description:
-        "Timeline, budget, dan scope dibahas terbuka di awal. Tidak ada klaim yang tidak bisa kami pertanggungjawabkan. Portfolio dan demo adalah contoh simulasi — selalu kami labeli.",
+        "Timeline, budget, dan scope dibahas terbuka di awal. Tidak ada klaim yang tidak bisa kami pertanggungjawabkan. Proyek klien produksi maupun contoh simulasi studio selalu kami bedakan dan labeli secara jujur.",
     },
   ],
   en: [

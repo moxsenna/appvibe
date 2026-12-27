@@ -1,12 +1,16 @@
+import { useContext } from "react";
 import { Container } from "@/components/ui/Container";
+import { LangContext } from "@/i18n/LangContext";
 
 export function RouteLoader() {
+  const lang = useContext(LangContext)?.lang ?? "id";
+
   return (
     <div
       className="py-16 sm:py-20 lg:py-28"
       role="status"
       aria-live="polite"
-      aria-label="Memuat halaman"
+      aria-label={lang === "id" ? "Memuat halaman" : "Loading page"}
     >
       <Container>
         <div className="mx-auto max-w-3xl text-center">
@@ -15,7 +19,7 @@ export function RouteLoader() {
             aria-hidden
           />
           <p className="mt-6 text-sm font-medium text-av-muted">
-            Memuat halaman...
+            {lang === "id" ? "Memuat halaman..." : "Loading page..."}
           </p>
         </div>
       </Container>

@@ -275,7 +275,7 @@ export const pagesEn: PagesDict = {
     meta: {
       title: "About AppVibe Studio — Our Approach and Values",
       description:
-        "Get to know AppVibe Studio: a business-first approach, transparent values, an incremental way of working, and a founder involved in every project.",
+        "Get to know AppVibe Studio: a business-first approach, collaborations with Indonesian brands and institutions, an incremental way of working, and a founder involved in every project.",
     },
   },
 

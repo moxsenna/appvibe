@@ -604,4 +604,44 @@ html.lenis body {
       #0D1116 100%
     );
   }
+
+  @keyframes client-brand-marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes client-brand-marquee-reverse {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .client-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: client-brand-marquee 34s linear infinite;
+    will-change: transform;
+  }
+
+  .client-marquee-track--reverse {
+    animation-name: client-brand-marquee-reverse;
+    animation-duration: 38s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .client-marquee-track,
+    .client-marquee-track--reverse {
+      animation: none;
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: flex-start;
+    }
+  }
 }

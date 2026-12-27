@@ -1,14 +1,22 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Home, ArrowRight } from "lucide-react";
+import { OwnerSpot, type OwnerSpotProps } from "@/components/character/OwnerSpot";
 import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { trackEvent } from "@/lib/analytics";
 import { applyPageMeta } from "@/lib/seo";
 import { routes } from "@/lib/routes";
+import { buildWhatsAppUrl, getDefaultConsultationMessage } from "@/lib/whatsapp";
 import { dictionaries } from "@/i18n/dictionaries";
 import { LangProvider } from "@/i18n/LangProvider";
 import type { Lang } from "@/i18n/types";
+
+/** Seconds Bima spends looking for the missing page before he shows the way back. */
+const SEARCH = 4.2;
+/** Where he looks meanwhile: his right, his left, then the floor. */
+const SEARCH_GAZE = [[-2.4, 1.9], [2.4, 1.9], [0.5, 0.3]] as const;
 
 /**
  * NotFoundPage is the only route mounted outside <LangProvider> (it catches
@@ -34,6 +42,20 @@ export function NotFoundPage() {
 function NotFoundContent({ lang }: { lang: Lang }) {
   const dict = dictionaries[lang];
   const { common } = dict;
+  const homeRef = useRef<HTMLDivElement>(null);
+
+  const direct = useCallback<OwnerSpotProps["direct"]>(({ since, look, aimAt }) => {
+    const button = homeRef.current?.getBoundingClientRect();
+    if (since < SEARCH || !button) {
+      const [x, y] = SEARCH_GAZE[Math.min(2, Math.max(0, Math.floor((since / SEARCH) * 3)))]!;
+      look.set(x, y, 1.7);
+      return { worry: 1 };
+    }
+    const point = aimAt(button.right, button.top + button.height / 2);
+    // finds the button first, then invites the visitor, glancing back now and then
+    if ((since - SEARCH) % 7 < 1.4) look.copy(point);
+    return { smile: 0.8, point };
+  }, []);
 
   useEffect(() => {
     applyPageMeta(
@@ -83,24 +105,38 @@ function NotFoundContent({ lang }: { lang: Lang }) {
   return (
     <PageShell>
       <section className="border-b border-av-border">
-        <Container className="py-14 text-center lg:py-20">
-          <p className="av-eyebrow">
-            {common.notFound.eyebrow}
-          </p>
-          <h1 className="mx-auto mt-4 max-w-2xl font-display text-display-lg font-normal tracking-tight text-av-ink">
-            {common.notFound.title}
-          </h1>
-          <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-av-secondary">
-            {common.notFound.description}
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-            <Button href={routes.home(lang)} size="lg">
-              <Home className="h-5 w-5" aria-hidden />
-              {common.cta.backToHome}
-            </Button>
-            <Button href={routes.contact(lang)} variant="secondary" size="lg">
-              {common.cta.consult}
-            </Button>
+        <Container className="grid items-center gap-6 py-10 text-center lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:py-14 lg:text-left">
+          <OwnerSpot
+            className="relative mx-auto h-56 w-44 lg:order-last lg:h-[27rem] lg:w-full"
+            still="/images/about/owner-worry.webp"
+            direct={direct}
+          />
+          <div>
+            <p className="av-eyebrow">
+              {common.notFound.eyebrow}
+            </p>
+            <h1 className="mx-auto mt-4 max-w-2xl lg:mx-0 font-display text-display-lg font-normal tracking-tight text-av-ink">
+              {common.notFound.title}
+            </h1>
+            <p className="mx-auto mt-4 max-w-md lg:mx-0 text-base leading-relaxed text-av-secondary">
+              {common.notFound.description}
+            </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6 lg:flex-col lg:items-start lg:gap-4">
+              <div ref={homeRef}>
+                <Button href={routes.home(lang)} size="lg">
+                  <Home className="h-5 w-5" aria-hidden />
+                  {common.cta.backToHome}
+                </Button>
+              </div>
+              <Button
+                href={buildWhatsAppUrl(getDefaultConsultationMessage(lang))}
+                variant="secondary"
+                size="lg"
+                onClick={() => trackEvent("cta_whatsapp_click", { location: "not_found" })}
+              >
+                {common.cta.consult}
+              </Button>
+            </div>
           </div>
         </Container>
       </section>

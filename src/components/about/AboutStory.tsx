@@ -49,10 +49,10 @@ const STATS: StatSpec[] = [
   {
     target: portfolioItems.length,
     prefix: "",
-    suffix: { id: " sistem", en: " builds" },
+    suffix: { id: " karya", en: " builds" },
     label: {
-      id: "Website interaktif, ERP & studi kasus aktif",
-      en: "Interactive websites, ERP & live case studies",
+      id: "Demo interaktif, ERP, studi kasus & konsep",
+      en: "Interactive demos, ERP, case studies & concepts",
     },
   },
   {
@@ -176,7 +176,11 @@ export function AboutStory() {
             >
               <img
                 src="/images/about/studio.webp"
-                alt="AppVibe Studio — perancangan antarmuka dan alur inquiry digital"
+                alt={
+                  lang === "id"
+                    ? "AppVibe Studio — perancangan antarmuka dan alur inquiry digital"
+                    : "AppVibe Studio — interface design and digital inquiry workflows"
+                }
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover"

@@ -37,7 +37,7 @@ function getOrCreateAudioContext(): AudioContext | null {
 
 /**
  * Returns whether optional WebAudio UI sound synthesis is active.
- * Muted by default unless the visitor toggles `[SFX]` ON in the navbar.
+ * Muted by default unless the visitor toggles `[SFX]` ON in the footer.
  */
 export function isSoundEnabled(): boolean {
   if (typeof window === "undefined") return false;

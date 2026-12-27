@@ -1,4 +1,6 @@
 ﻿import { cn } from "@/lib/cn";
+import { useLang } from "@/i18n/use-lang";
+import { pick } from "@/i18n/localized";
 
 export type PropertyPreviewVariant =
   | "hero"
@@ -16,120 +18,148 @@ const BRAND_NAME = "GrahaNusa Properti & Karya";
 
 const LISTINGS = [
   {
-    title: "Arunika Residence",
-    category: "Rumah siap huni",
-    type: "Rumah 2 lantai",
-    location: "Bekasi Selatan",
-    price: "Rp 850jt – 1,2M",
+    title: { id: "Arunika Residence", en: "Arunika Residence" },
+    category: { id: "Rumah siap huni", en: "Move-in ready home" },
+    type: { id: "Rumah 2 lantai", en: "2-story house" },
+    location: { id: "Bekasi Selatan", en: "South Bekasi" },
+    price: { id: "Rp 850jt – 1,2M", en: "IDR 850M – 1.2B" },
     landSize: "120 m²",
     buildingSize: "90 m²",
     beds: "3+1",
     baths: "2",
-    status: "Tersedia",
+    status: { id: "Tersedia", en: "Available" },
     statusColor: "bg-emerald-100 text-emerald-700",
-    highlight: "One gate",
+    highlight: { id: "One gate", en: "One gate" },
     gradient: "from-amber-100 to-orange-200",
   },
   {
-    title: "Ruko Nusa Avenue",
-    category: "Interior & komersial",
-    type: "Ruko 3 lantai",
-    location: "Tangerang",
-    price: "Rp 2,5M – 3,8M",
+    title: { id: "Ruko Nusa Avenue", en: "Ruko Nusa Avenue" },
+    category: { id: "Interior & komersial", en: "Interior & commercial" },
+    type: { id: "Ruko 3 lantai", en: "3-story shophouse" },
+    location: { id: "Tangerang", en: "Tangerang" },
+    price: { id: "Rp 2,5M – 3,8M", en: "IDR 2.5B – 3.8B" },
     landSize: "72 m²",
     buildingSize: "144 m²",
     beds: null,
     baths: "3",
-    status: "Tersedia",
+    status: { id: "Tersedia", en: "Available" },
     statusColor: "bg-emerald-100 text-emerald-700",
-    highlight: "Lokasi komersial",
+    highlight: { id: "Lokasi komersial", en: "Commercial hub" },
     gradient: "from-slate-100 to-slate-300",
   },
   {
-    title: "Kavling Bukit Asri",
-    category: "Kavling & lahan",
-    type: "Tanah kavling",
-    location: "Bogor",
-    price: "Rp 450jt – 680jt",
+    title: { id: "Kavling Bukit Asri", en: "Kavling Bukit Asri" },
+    category: { id: "Kavling & lahan", en: "Plots & land" },
+    type: { id: "Tanah kavling", en: "Residential land plot" },
+    location: { id: "Bogor", en: "Bogor" },
+    price: { id: "Rp 450jt – 680jt", en: "IDR 450M – 680M" },
     landSize: "150–200 m²",
     buildingSize: null,
     beds: null,
     baths: null,
-    status: "Pre-order",
+    status: { id: "Pre-order", en: "Pre-order" },
     statusColor: "bg-amber-100 text-amber-700",
-    highlight: "View pegunungan",
+    highlight: { id: "View pegunungan", en: "Mountain view" },
     gradient: "from-green-100 to-emerald-200",
   },
   {
-    title: "Villa Sagara",
-    category: "Rumah siap huni",
-    type: "Villa investasi",
-    location: "Puncak, Bogor",
-    price: "Rp 3,2M – 4,5M",
+    title: { id: "Villa Sagara", en: "Villa Sagara" },
+    category: { id: "Rumah siap huni", en: "Move-in ready home" },
+    type: { id: "Villa investasi", en: "Investment villa" },
+    location: { id: "Puncak, Bogor", en: "Puncak, Bogor" },
+    price: { id: "Rp 3,2M – 4,5M", en: "IDR 3.2B – 4.5B" },
     landSize: "300 m²",
     buildingSize: "180 m²",
     beds: "4",
     baths: "3",
-    status: "Tersedia",
+    status: { id: "Tersedia", en: "Available" },
     statusColor: "bg-emerald-100 text-emerald-700",
-    highlight: "Area wisata",
+    highlight: { id: "Area wisata", en: "Tourism area" },
     gradient: "from-sky-100 to-blue-200",
   },
   {
-    title: "Renovasi Rumah Cendana",
-    category: "Renovasi & bangun",
-    type: "Paket renovasi",
-    location: "Depok",
-    price: "Mulai Rp 150jt",
+    title: { id: "Renovasi Rumah Cendana", en: "Cendana Home Renovation" },
+    category: { id: "Renovasi & bangun", en: "Renovation & build" },
+    type: { id: "Paket renovasi", en: "Renovation package" },
+    location: { id: "Depok", en: "Depok" },
+    price: { id: "Mulai Rp 150jt", en: "From IDR 150M" },
     landSize: "90 m²",
     buildingSize: "70→110 m²",
     beds: "2→3",
     baths: "1→2",
-    status: "Slot proyek",
+    status: { id: "Slot proyek", en: "Project slot" },
     statusColor: "bg-blue-100 text-blue-700",
-    highlight: "Before/after",
+    highlight: { id: "Before/after", en: "Before/after" },
     gradient: "from-rose-100 to-pink-200",
   },
   {
-    title: "Interior Apartemen Senopati",
-    category: "Interior & komersial",
-    type: "Paket interior",
-    location: "Jakarta Selatan",
-    price: "Mulai Rp 85jt",
+    title: {
+      id: "Interior Apartemen Senopati",
+      en: "Senopati Apartment Interior",
+    },
+    category: { id: "Interior & komersial", en: "Interior & commercial" },
+    type: { id: "Paket interior", en: "Interior package" },
+    location: { id: "Jakarta Selatan", en: "South Jakarta" },
+    price: { id: "Mulai Rp 85jt", en: "From IDR 85M" },
     landSize: null,
     buildingSize: "45 m²",
     beds: "1",
     baths: "1",
-    status: "Slot terbatas",
+    status: { id: "Slot terbatas", en: "Limited slots" },
     statusColor: "bg-violet-100 text-violet-700",
-    highlight: "Desain compact",
+    highlight: { id: "Desain compact", en: "Compact design" },
     gradient: "from-violet-100 to-purple-200",
   },
 ];
 
-const TYPE_FILTERS = ["Semua", "Rumah", "Kavling", "Renovasi", "Interior"];
-const LOCATION_FILTERS = ["Semua", "Bekasi", "Tangerang", "Bogor", "Jaksel"];
-const STATUS_FILTERS = ["Semua", "Tersedia", "Pre-order", "Slot terbatas"];
+const TYPE_FILTERS = {
+  id: ["Semua", "Rumah", "Kavling", "Renovasi", "Interior"],
+  en: ["All", "House", "Land Plot", "Renovation", "Interior"],
+};
+const LOCATION_FILTERS = {
+  id: ["Semua", "Bekasi", "Tangerang", "Bogor", "Jaksel"],
+  en: ["All", "Bekasi", "Tangerang", "Bogor", "South Jakarta"],
+};
+const STATUS_FILTERS = {
+  id: ["Semua", "Tersedia", "Pre-order", "Slot terbatas"],
+  en: ["All", "Available", "Pre-order", "Limited slots"],
+};
 
 const SPECS = [
-  { label: "Luas tanah", value: "120 m²" },
-  { label: "Luas bangunan", value: "90 m²" },
-  { label: "Kamar tidur", value: "3 + 1" },
-  { label: "Kamar mandi", value: "2" },
-  { label: "Status", value: "Tersedia" },
-  { label: "Kisaran harga", value: "Rp 850jt – 1,2M" },
+  { label: { id: "Luas tanah", en: "Land area" }, value: { id: "120 m²", en: "120 m²" } },
+  { label: { id: "Luas bangunan", en: "Building area" }, value: { id: "90 m²", en: "90 m²" } },
+  { label: { id: "Kamar tidur", en: "Bedrooms" }, value: { id: "3 + 1", en: "3 + 1" } },
+  { label: { id: "Kamar mandi", en: "Bathrooms" }, value: { id: "2", en: "2" } },
+  { label: { id: "Status", en: "Status" }, value: { id: "Tersedia", en: "Available" } },
+  {
+    label: { id: "Kisaran harga", en: "Price range" },
+    value: { id: "Rp 850jt – 1,2M", en: "IDR 850M – 1.2B" },
+  },
 ];
 
-const NEARBY = ["Tol 15 menit", "Pasar 10 menit", "Sekolah 5 menit"];
+const NEARBY = {
+  id: ["Tol 15 menit", "Pasar 10 menit", "Sekolah 5 menit"],
+  en: ["Toll road 15 min", "Market 10 min", "School 5 min"],
+};
 
-const INQUIRY_FIELDS = [
-  "Nama lengkap",
-  "Nomor WhatsApp",
-  "Unit / proyek pilihan",
-  "Kebutuhan (beli / renovasi / interior)",
-  "Jadwal survei / konsultasi",
-  "Catatan tambahan",
-];
+const INQUIRY_FIELDS = {
+  id: [
+    "Nama lengkap",
+    "Nomor WhatsApp",
+    "Unit / proyek pilihan",
+    "Kebutuhan (beli / renovasi / interior)",
+    "Jadwal survei / konsultasi",
+    "Catatan tambahan",
+  ],
+  en: [
+    "Full name",
+    "WhatsApp number",
+    "Selected unit / project",
+    "Inquiry type (buy / renovate / interior)",
+    "Preferred visit / consultation",
+    "Additional notes",
+  ],
+};
 
 export function PropertyPreview({
   variant,
@@ -147,6 +177,7 @@ export function PropertyPreview({
 }
 
 function HeroPreview() {
+  const { lang } = useLang();
   const featured = LISTINGS[0];
 
   return (
@@ -159,44 +190,62 @@ function HeroPreview() {
           </span>
         </div>
         <div className="flex gap-2">
-          <span className="text-[8px] text-emerald-200">Listing</span>
-          <span className="text-[8px] text-emerald-200">Area</span>
-          <span className="text-[8px] text-emerald-200">Kontak</span>
+          <span className="text-[8px] text-emerald-200">
+            {lang === "id" ? "Listing" : "Listings"}
+          </span>
+          <span className="text-[8px] text-emerald-200">
+            {lang === "id" ? "Area" : "Areas"}
+          </span>
+          <span className="text-[8px] text-emerald-200">
+            {lang === "id" ? "Kontak" : "Contact"}
+          </span>
         </div>
       </div>
       <div className="flex flex-1 flex-col justify-center">
         <p className="text-[8px] font-medium uppercase tracking-wider text-emerald-300">
-          Hunian, Kavling, Renovasi & Interior
+          {lang === "id"
+            ? "Hunian, Kavling, Renovasi & Interior"
+            : "Homes, Land Plots, Renovation & Interior"}
         </p>
         <h3 className="mt-1 text-xs font-bold leading-tight">
-          Temukan hunian dan proyek dengan informasi yang lebih jelas
+          {lang === "id"
+            ? "Temukan hunian dan proyek dengan informasi yang lebih jelas"
+            : "Find homes and property projects with clearer specifications"}
         </h3>
         <p className="mt-1.5 text-[9px] leading-relaxed text-emerald-100/90">
-          Spesifikasi rapi, galeri terstruktur, survei lokasi lebih mudah
-          dijadwalkan — untuk keluarga, investor, dan pemilik rumah.
+          {lang === "id"
+            ? "Spesifikasi rapi, galeri terstruktur, survei lokasi lebih mudah dijadwalkan — untuk keluarga, investor, dan pemilik rumah."
+            : "Structured specs, organized galleries, and effortless site-visit scheduling — for families, investors, and homeowners."}
         </p>
         <div className="mt-2 flex flex-wrap gap-1">
-          {["Spesifikasi tertulis", "Galeri terstruktur", "Konsultasi tidak mengikat"].map(
-            (badge) => (
-              <span
-                key={badge}
-                className="rounded-full bg-white/10 px-2 py-0.5 text-[6px] text-emerald-100"
-              >
-                {badge}
-              </span>
-            ),
-          )}
+          {(lang === "id"
+            ? [
+                "Spesifikasi tertulis",
+                "Galeri terstruktur",
+                "Konsultasi tidak mengikat",
+              ]
+            : ["Written specs", "Structured gallery", "Non-binding consultation"]
+          ).map((badge) => (
+            <span
+              key={badge}
+              className="rounded-full bg-white/10 px-2 py-0.5 text-[6px] text-emerald-100"
+            >
+              {badge}
+            </span>
+          ))}
         </div>
         <div className="mt-2.5 flex gap-2">
           <span className="rounded-md bg-cta-gradient px-2.5 py-1 text-[8px] font-semibold text-white">
-            Jadwalkan Survei Lokasi
+            {lang === "id" ? "Jadwalkan Survei Lokasi" : "Schedule Site Visit"}
           </span>
           <span className="rounded-md border border-white/30 px-2.5 py-1 text-[8px] text-white/90">
-            Lihat Semua Listing
+            {lang === "id" ? "Lihat Semua Listing" : "View All Listings"}
           </span>
         </div>
         <p className="mt-1.5 text-[6px] text-emerald-200/80">
-          Harga kisaran — konfirmasi terbaru via tim kami.
+          {lang === "id"
+            ? "Harga kisaran — konfirmasi terbaru via tim kami."
+            : "Indicative pricing — confirm latest rates with our team."}
         </p>
       </div>
       <div className="mt-1.5 flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 p-2">
@@ -208,14 +257,16 @@ function HeroPreview() {
         />
         <div className="min-w-0 flex-1">
           <p className="text-[7px] font-medium text-emerald-300">
-            {featured.category}
+            {pick(featured.category, lang)}
           </p>
-          <p className="truncate text-[8px] font-semibold">{featured.title}</p>
+          <p className="truncate text-[8px] font-semibold">
+            {pick(featured.title, lang)}
+          </p>
           <p className="text-[7px] text-emerald-200">
-            {featured.type} · {featured.location}
+            {pick(featured.type, lang)} · {pick(featured.location, lang)}
           </p>
           <p className="text-[7px] font-medium text-emerald-300">
-            {featured.price}
+            {pick(featured.price, lang)}
           </p>
         </div>
         <span className="shrink-0 rounded bg-emerald-500/30 px-1.5 py-0.5 text-[6px] text-emerald-100">
@@ -227,22 +278,29 @@ function HeroPreview() {
 }
 
 function ListingPreview() {
+  const { lang } = useLang();
   return (
     <div className="flex h-full flex-col bg-brand-light p-3">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-[9px] font-semibold text-brand-navy">
-            Semua Listing & Proyek
+            {lang === "id"
+              ? "Semua Listing & Proyek"
+              : "All Listings & Projects"}
           </p>
           <p className="text-[7px] text-brand-muted">
-            Bandingkan spesifikasi sebelum menghubungi kami
+            {lang === "id"
+              ? "Bandingkan spesifikasi sebelum menghubungi kami"
+              : "Compare specifications before reaching out"}
           </p>
         </div>
-        <span className="text-[6px] text-brand-muted">6 proyek contoh</span>
+        <span className="text-[6px] text-brand-muted">
+          {lang === "id" ? "6 proyek contoh" : "6 sample projects"}
+        </span>
       </div>
       <div className="mt-1.5 space-y-1">
         <div className="flex flex-wrap gap-1">
-          {TYPE_FILTERS.map((filter, i) => (
+          {TYPE_FILTERS[lang].map((filter, i) => (
             <span
               key={filter}
               className={cn(
@@ -257,7 +315,7 @@ function ListingPreview() {
           ))}
         </div>
         <div className="flex flex-wrap gap-1">
-          {LOCATION_FILTERS.map((filter, i) => (
+          {LOCATION_FILTERS[lang].map((filter, i) => (
             <span
               key={filter}
               className={cn(
@@ -272,7 +330,7 @@ function ListingPreview() {
           ))}
         </div>
         <div className="flex flex-wrap gap-1">
-          {STATUS_FILTERS.map((filter, i) => (
+          {STATUS_FILTERS[lang].map((filter, i) => (
             <span
               key={filter}
               className={cn(
@@ -290,14 +348,14 @@ function ListingPreview() {
       <div className="mt-2 grid flex-1 grid-cols-3 gap-1.5">
         {LISTINGS.map((listing) => (
           <div
-            key={listing.title}
+            key={listing.title.id}
             className="flex flex-col overflow-hidden rounded-lg border border-brand-border bg-white shadow-sm"
           >
             <div
               className={cn("relative h-7 bg-gradient-to-br", listing.gradient)}
             >
               <span className="absolute left-1 top-1 rounded bg-white/90 px-1 py-0.5 text-[4px] font-medium text-brand-navy">
-                {listing.category}
+                {pick(listing.category, lang)}
               </span>
             </div>
             <div className="flex flex-1 flex-col p-1">
@@ -307,38 +365,40 @@ function ListingPreview() {
                   listing.statusColor,
                 )}
               >
-                {listing.status}
+                {pick(listing.status, lang)}
               </span>
               <p className="mt-0.5 text-[5px] font-semibold leading-tight text-brand-navy">
-                {listing.title}
+                {pick(listing.title, lang)}
               </p>
-              <p className="text-[4px] text-brand-muted">{listing.location}</p>
+              <p className="text-[4px] text-brand-muted">
+                {pick(listing.location, lang)}
+              </p>
               <p className="text-[4px] font-medium text-[#2D6A4F]">
-                {listing.price}
+                {pick(listing.price, lang)}
               </p>
               <div className="mt-0.5 flex flex-wrap gap-0.5">
                 {listing.landSize && (
                   <span className="rounded bg-brand-light px-1 text-[3px] text-brand-muted">
-                    LT {listing.landSize}
+                    {lang === "id" ? "LT" : "LA"} {listing.landSize}
                   </span>
                 )}
                 {listing.buildingSize && (
                   <span className="rounded bg-brand-light px-1 text-[3px] text-brand-muted">
-                    LB {listing.buildingSize}
+                    {lang === "id" ? "LB" : "BA"} {listing.buildingSize}
                   </span>
                 )}
                 {listing.beds && (
                   <span className="rounded bg-brand-light px-1 text-[3px] text-brand-muted">
-                    {listing.beds} KT
+                    {listing.beds} {lang === "id" ? "KT" : "BR"}
                   </span>
                 )}
               </div>
               <span className="mt-0.5 w-fit rounded bg-amber-50 px-1 text-[3px] text-amber-700">
-                {listing.highlight}
+                {pick(listing.highlight, lang)}
               </span>
               <div className="mt-auto flex gap-0.5 pt-1">
                 <span className="flex-1 rounded bg-brand-light py-0.5 text-center text-[3px] font-medium text-brand-navy">
-                  Detail
+                  {lang === "id" ? "Detail" : "Details"}
                 </span>
                 <span className="rounded bg-emerald-500 px-1 py-0.5 text-[3px] text-white">
                   WA
@@ -353,47 +413,55 @@ function ListingPreview() {
 }
 
 function DetailPreview() {
+  const { lang } = useLang();
   return (
     <div className="flex h-full flex-col bg-white p-3">
       <div className="flex gap-2">
         <div className="h-16 w-24 shrink-0 rounded-lg bg-gradient-to-br from-amber-100 to-orange-200" />
         <div className="min-w-0 flex-1">
           <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[6px] font-medium text-emerald-700">
-            Tersedia
+            {lang === "id" ? "Tersedia" : "Available"}
           </span>
           <p className="mt-0.5 text-[9px] font-bold text-brand-navy">
             Arunika Residence
           </p>
           <p className="text-[7px] text-brand-muted">
-            Rumah siap huni · Bekasi Selatan
+            {lang === "id"
+              ? "Rumah siap huni · Bekasi Selatan"
+              : "Move-in ready home · South Bekasi"}
           </p>
           <p className="mt-0.5 text-[8px] font-semibold text-[#2D6A4F]">
-            Rp 850jt – 1,2M
+            {lang === "id" ? "Rp 850jt – 1,2M" : "IDR 850M – 1.2B"}
           </p>
           <p className="text-[5px] text-brand-muted">
-            Kisaran harga — konfirmasi via admin
+            {lang === "id"
+              ? "Kisaran harga — konfirmasi via admin"
+              : "Indicative range — confirm via admin"}
           </p>
         </div>
       </div>
       <div className="mt-2 grid grid-cols-3 gap-1">
         {SPECS.map((spec) => (
           <div
-            key={spec.label}
+            key={spec.label.id}
             className="rounded border border-brand-border bg-brand-light p-1.5"
           >
-            <p className="text-[5px] text-brand-muted">{spec.label}</p>
+            <p className="text-[5px] text-brand-muted">
+              {pick(spec.label, lang)}
+            </p>
             <p className="text-[6px] font-semibold text-brand-navy">
-              {spec.value}
+              {pick(spec.value, lang)}
             </p>
           </div>
         ))}
       </div>
       <p className="mt-1.5 text-[6px] leading-relaxed text-brand-muted">
-        Cluster hunian 2 lantai dengan taman komunal dan one gate. Cocok untuk
-        keluarga muda yang butuh hunian siap huni.
+        {lang === "id"
+          ? "Cluster hunian 2 lantai dengan taman komunal dan one gate. Cocok untuk keluarga muda yang butuh hunian siap huni."
+          : "2-story residential cluster with a communal park and one-gate security. Ideal for young families seeking a move-in ready home."}
       </p>
       <div className="mt-1 flex flex-wrap gap-1">
-        {NEARBY.map((item) => (
+        {NEARBY[lang].map((item) => (
           <span
             key={item}
             className="rounded bg-brand-light px-1.5 py-0.5 text-[5px] text-brand-muted"
@@ -404,7 +472,7 @@ function DetailPreview() {
       </div>
       <div className="mt-auto flex gap-1.5 pt-2">
         <span className="flex-1 rounded-md bg-cta-gradient py-1 text-center text-[7px] font-semibold text-white">
-          Jadwalkan Survei Lokasi
+          {lang === "id" ? "Jadwalkan Survei Lokasi" : "Schedule Site Visit"}
         </span>
         <span className="rounded-md bg-emerald-500 px-2 py-1 text-[7px] font-semibold text-white">
           WhatsApp
@@ -415,13 +483,32 @@ function DetailPreview() {
 }
 
 function GalleryPreview() {
+  const { lang } = useLang();
   const photos = [
-    { label: "Eksterior", gradient: "from-amber-100 to-orange-200" },
-    { label: "Ruang tamu", gradient: "from-slate-100 to-slate-200" },
-    { label: "Dapur", gradient: "from-rose-50 to-rose-100" },
-    { label: "Kamar tidur", gradient: "from-sky-50 to-blue-100" },
-    { label: "Taman", gradient: "from-green-100 to-emerald-200" },
-    { label: "Before/after", gradient: "from-rose-100 to-pink-200" },
+    {
+      label: { id: "Eksterior", en: "Exterior" },
+      gradient: "from-amber-100 to-orange-200",
+    },
+    {
+      label: { id: "Ruang tamu", en: "Living room" },
+      gradient: "from-slate-100 to-slate-200",
+    },
+    {
+      label: { id: "Dapur", en: "Kitchen" },
+      gradient: "from-rose-50 to-rose-100",
+    },
+    {
+      label: { id: "Kamar tidur", en: "Bedroom" },
+      gradient: "from-sky-50 to-blue-100",
+    },
+    {
+      label: { id: "Taman", en: "Garden" },
+      gradient: "from-green-100 to-emerald-200",
+    },
+    {
+      label: { id: "Before/after", en: "Before/after" },
+      gradient: "from-rose-100 to-pink-200",
+    },
   ];
 
   return (
@@ -429,18 +516,22 @@ function GalleryPreview() {
       <div className="flex items-center justify-between">
         <div>
           <p className="text-[9px] font-semibold text-brand-navy">
-            Galeri Proyek
+            {lang === "id" ? "Galeri Proyek" : "Project Gallery"}
           </p>
           <p className="text-[7px] text-brand-muted">
-            Arunika Residence — contoh visual
+            {lang === "id"
+              ? "Arunika Residence — contoh visual"
+              : "Arunika Residence — visual sample"}
           </p>
         </div>
-        <span className="text-[6px] text-brand-blue">Lihat semua →</span>
+        <span className="text-[6px] text-brand-blue">
+          {lang === "id" ? "Lihat semua →" : "View all →"}
+        </span>
       </div>
       <div className="mt-2 grid flex-1 grid-cols-3 gap-1.5">
         {photos.map((photo, i) => (
           <div
-            key={photo.label}
+            key={photo.label.id}
             className={cn(
               "relative overflow-hidden rounded-lg",
               i === 0 && "col-span-2 row-span-2",
@@ -454,13 +545,15 @@ function GalleryPreview() {
               )}
             />
             <span className="absolute bottom-1 left-1 rounded bg-black/40 px-1 py-0.5 text-[5px] text-white">
-              {photo.label}
+              {pick(photo.label, lang)}
             </span>
           </div>
         ))}
       </div>
       <p className="mt-1 text-[5px] text-brand-muted">
-        Foto contoh — kondisi aktual dikonfirmasi saat survei.
+        {lang === "id"
+          ? "Foto contoh — kondisi aktual dikonfirmasi saat survei."
+          : "Sample photos — actual condition confirmed during site visit."}
       </p>
       <div className="mt-1 flex justify-center gap-1">
         {[0, 1, 2].map((dot) => (
@@ -478,17 +571,22 @@ function GalleryPreview() {
 }
 
 function InquiryPreview() {
+  const { lang } = useLang();
   return (
     <div className="flex h-full gap-2 bg-brand-light p-3">
       <div className="flex flex-1 flex-col rounded-lg border border-brand-border bg-white p-2">
         <p className="text-[9px] font-semibold text-brand-navy">
-          Form Survei & Konsultasi
+          {lang === "id"
+            ? "Form Survei & Konsultasi"
+            : "Site Visit & Consultation Form"}
         </p>
         <p className="text-[7px] text-brand-muted">
-          Pilih proyek — tim kami konfirmasi jadwal
+          {lang === "id"
+            ? "Pilih proyek — tim kami konfirmasi jadwal"
+            : "Select a project — our team will confirm the schedule"}
         </p>
         <div className="mt-1.5 space-y-1">
-          {INQUIRY_FIELDS.map((field) => (
+          {INQUIRY_FIELDS[lang].map((field) => (
             <div key={field}>
               <p className="text-[5px] text-brand-muted">{field}</p>
               <div className="mt-0.5 h-2.5 rounded border border-brand-border bg-brand-light" />
@@ -496,29 +594,41 @@ function InquiryPreview() {
           ))}
         </div>
         <span className="mt-1.5 rounded-md bg-cta-gradient py-1 text-center text-[7px] font-semibold text-white">
-          Kirim Permintaan Survei
+          {lang === "id"
+            ? "Kirim Permintaan Survei"
+            : "Submit Visit Request"}
         </span>
         <p className="mt-1 text-[5px] leading-tight text-brand-muted">
-          Konsultasi awal tidak mengikat. Informasi hanya untuk follow-up inquiry.
+          {lang === "id"
+            ? "Konsultasi awal tidak mengikat. Informasi hanya untuk follow-up inquiry."
+            : "Initial consultation is non-binding. Details are used only for inquiry follow-up."}
         </p>
       </div>
       <div className="flex w-16 flex-col justify-center gap-1.5">
         <div className="rounded-lg bg-emerald-500 p-1.5 text-center">
           <p className="text-[6px] font-semibold text-white">WhatsApp</p>
-          <p className="text-[5px] text-emerald-100">Jadwalkan survei</p>
+          <p className="text-[5px] text-emerald-100">
+            {lang === "id" ? "Jadwalkan survei" : "Schedule visit"}
+          </p>
         </div>
         <div className="rounded-lg border border-brand-border bg-white p-1.5 text-center">
-          <p className="text-[6px] font-semibold text-brand-navy">Telepon</p>
+          <p className="text-[6px] font-semibold text-brand-navy">
+            {lang === "id" ? "Telepon" : "Phone"}
+          </p>
           <p className="text-[5px] text-brand-muted">Sales office</p>
         </div>
         <div className="rounded border border-dashed border-brand-border bg-white p-1">
           <p className="text-[5px] leading-tight text-brand-muted">
-            <span className="font-semibold text-brand-navy">FAQ:</span> Survei
-            lokasi? Harga berubah? Konsultasi dulu?
+            <span className="font-semibold text-brand-navy">FAQ:</span>{" "}
+            {lang === "id"
+              ? "Survei lokasi? Harga berubah? Konsultasi dulu?"
+              : "Site visit? Price changes? Consult first?"}
           </p>
         </div>
         <p className="text-[4px] text-brand-muted">
-          Data contoh · AppVibe Studio
+          {lang === "id"
+            ? "Data contoh · AppVibe Studio"
+            : "Sample data · AppVibe Studio"}
         </p>
       </div>
     </div>

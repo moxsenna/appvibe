@@ -1,3 +1,4 @@
+import type { ProcessStep } from "@/types/process";
 import type { Localized } from "@/i18n/localized";
 
 export type HomeWorld = {
@@ -202,29 +203,57 @@ export const homeCapabilities: { group: Localized<string>; items: HomeCapability
   },
 ];
 
-export const homeIndustriesHeader = {
-  eyebrow: { id: "Industri", en: "Industries" },
-  title: {
-    id: "Setiap industri punya masalah operasional sendiri.",
-    en: "Every industry has its own operational problems.",
-  },
-  desc: {
-    id: "Pilih yang paling dekat dengan bisnis Anda — lalu bayangkan workflow tersebut dirapikan menjadi sistem.",
-    en: "Pick the closest to your business — then picture that workflow tidied into a system.",
-  },
-};
-
 export const homeProcessHeader = {
   eyebrow: { id: "Proses", en: "Process" },
   title: {
-    id: "Enam langkah yang tenang dan transparan.",
-    en: "Six calm, transparent steps.",
+    id: "Empat langkah yang tenang dan transparan.",
+    en: "Four calm, transparent steps.",
   },
   desc: {
     id: "Tanpa jargon teknis. Anda selalu tahu apa yang terjadi di setiap tahap — dan bisa mulai dari yang paling kecil.",
     en: "No technical jargon. You always know what happens at each stage — and you can start from the smallest piece.",
   },
 };
+
+/** Homepage summary of the full six-step `processSteps` shown on the services and about pages. */
+export const homeProcessSteps: ProcessStep[] = [
+  {
+    id: "discovery",
+    step: 1,
+    title: { id: "Kenali kebutuhan", en: "Discovery" },
+    description: {
+      id: "Kami pahami bisnis, target pelanggan, dan tujuan utama website atau app yang ingin Anda bangun.",
+      en: "We get to know your business, target customers, and the core goals of the website or app you want to build.",
+    },
+  },
+  {
+    id: "struktur-visual",
+    step: 2,
+    title: { id: "Struktur & gaya visual", en: "Structure & visual style" },
+    description: {
+      id: "Kami susun alur halaman dan isinya, lalu tentukan gaya visual yang sesuai dengan posisi bisnis Anda.",
+      en: "We map out page flow and content, then set a visual style that fits how your business is positioned.",
+    },
+  },
+  {
+    id: "build",
+    step: 3,
+    title: { id: "Pengerjaan", en: "Build" },
+    description: {
+      id: "Website atau app dibuat nyaman dipakai di HP maupun laptop, siap ditinjau, dan mudah dikembangkan bertahap.",
+      en: "Your website or app is built to work well on phones and laptops, ready to review and easy to extend in stages.",
+    },
+  },
+  {
+    id: "review-rilis",
+    step: 4,
+    title: { id: "Tinjau & rilis", en: "Review & launch" },
+    description: {
+      id: "Anda meninjau hasilnya, kami rapikan detailnya, lalu website siap dibagikan ke calon pelanggan.",
+      en: "You review the result, we polish the details, and your site is ready to share with prospects.",
+    },
+  },
+];
 
 export const homeTrust = {
   eyebrow: { id: "Studio & founder", en: "Studio & founder" },
@@ -233,8 +262,8 @@ export const homeTrust = {
     en: "Meet Bima Putra Sena.",
   },
   body: {
-    id: "Bima, pendiri AppVibe Studio, punya enam tahun pengalaman di digital marketing dan telah membantu klien meraih omzet miliaran rupiah. Kini ia fokus mengembangkan website dan software. Saat berdiskusi dengannya, Anda bicara langsung dengan orang yang memahami pemasaran sekaligus membangun solusi Anda.",
-    en: "AppVibe Studio founder Bima has six years of digital marketing experience and has helped clients generate billions of rupiah in revenue. Today, he focuses on building websites and software. You’ll work directly with a developer who understands how customers find and choose a business.",
+    id: "Bima Putra Sena, pendiri AppVibe Studio, memadukan enam tahun pengalaman digital marketing dengan pengembangan website dan software. Dari membantu klien meraih omzet miliaran rupiah hingga berkolaborasi dengan berbagai akademi, platform digital, dan jaringan bisnis di Indonesia — Anda berdiskusi langsung dengan orang yang merancang sekaligus membangun sistem Anda.",
+    en: "AppVibe Studio founder Bima Putra Sena pairs six years of digital marketing experience with hands-on web and software engineering. From helping clients scale to billions of rupiah in revenue to collaborating with academies, digital platforms, and partner networks across Indonesia — you work directly with the builder behind every system.",
   },
   link: { id: "Kenali Bima dan AppVibe", en: "Get to know Bima and AppVibe" },
 };

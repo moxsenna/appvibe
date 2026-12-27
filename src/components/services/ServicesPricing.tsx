@@ -119,19 +119,21 @@ function tierData(lang: "id" | "en"): Tier[] {
   ];
 }
 
+type ScopeCell = boolean | string | { id: string; en: string };
+
 type ScopeRow = {
   label: { id: string; en: string };
-  landing: string | boolean;
-  company: string | boolean;
-  system: string | boolean;
+  landing: ScopeCell;
+  company: ScopeCell;
+  system: ScopeCell;
 };
 
 const SCOPE_MATRIX: ScopeRow[] = [
   {
     label: { id: "Estimasi pengerjaan", en: "Delivery timeline" },
-    landing: "< 7 hari / days",
-    company: "7–30 hari / days",
-    system: "30–90 hari / days",
+    landing: { id: "< 7 hari", en: "< 7 days" },
+    company: { id: "7–30 hari", en: "7–30 days" },
+    system: { id: "30–90 hari", en: "30–90 days" },
   },
   {
     label: { id: "Putaran revisi", en: "Revision rounds" },
@@ -167,9 +169,11 @@ const SCOPE_MATRIX: ScopeRow[] = [
 
 function CellValue({
   val,
+  lang,
   highlight = false,
 }: {
-  val: string | boolean;
+  val: ScopeCell;
+  lang: "id" | "en";
   highlight?: boolean;
 }) {
   if (val === true) {
@@ -182,7 +186,10 @@ function CellValue({
             : "bg-editorial-paper text-teal-ink",
         )}
       >
-        <Check className="h-3.5 w-3.5" aria-label="Included" />
+        <Check
+          className="h-3.5 w-3.5"
+          aria-label={lang === "id" ? "Termasuk" : "Included"}
+        />
       </span>
     );
   }
@@ -193,10 +200,11 @@ function CellValue({
           "mx-auto h-4 w-4",
           highlight ? "text-[#94A8B3]" : "text-av-secondary/70",
         )}
-        aria-label="Not included"
+        aria-label={lang === "id" ? "Tidak termasuk" : "Not included"}
       />
     );
   }
+  const text = typeof val === "string" ? val : val[lang];
   return (
     <span
       className={cn(
@@ -204,7 +212,7 @@ function CellValue({
         highlight ? "text-mint-glow" : "text-av-ink",
       )}
     >
-      {val}
+      {text}
     </span>
   );
 }
@@ -430,7 +438,7 @@ export function ServicesPricing() {
                       Company Profile
                     </th>
                     <th className="px-4 py-3 text-center text-av-ink">
-                      Web App / Sistem
+                      {lang === "id" ? "Web App / Sistem" : "Web App / System"}
                     </th>
                   </tr>
                 </thead>
@@ -441,13 +449,13 @@ export function ServicesPricing() {
                         {row.label[lang]}
                       </td>
                       <td className="px-4 py-3.5 text-center">
-                        <CellValue val={row.landing} />
+                        <CellValue val={row.landing} lang={lang} />
                       </td>
                       <td className="bg-obsidian px-4 py-3.5 text-center">
-                        <CellValue val={row.company} highlight />
+                        <CellValue val={row.company} lang={lang} highlight />
                       </td>
                       <td className="px-4 py-3.5 text-center">
-                        <CellValue val={row.system} />
+                        <CellValue val={row.system} lang={lang} />
                       </td>
                     </tr>
                   ))}

@@ -1,6 +1,8 @@
-import { Suspense, lazy } from "react";
+import { DeferredCanvas } from "@/components/webgl/DeferredCanvas";
+import { lazy, useCallback, useRef } from "react";
 import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
+import { OwnerSpot, type OwnerSpotProps } from "@/components/character/OwnerSpot";
 import { KineticText } from "@/components/motion/KineticText";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { TextScramble } from "@/components/motion/TextScramble";
@@ -20,6 +22,16 @@ const AmbientHorizonCanvas = lazy(
 export function ConsultationCTA({ location = "home_final" }: { location?: string }) {
   const { lang } = useLang();
   const isId = lang === "id";
+  const consultRef = useRef<HTMLAnchorElement>(null);
+  // Phone in one hand, the other keeps pointing at the WhatsApp button.
+  const direct = useCallback<OwnerSpotProps["direct"]>(({ since, look, aimAt }) => {
+    const button = consultRef.current?.getBoundingClientRect();
+    if (!button || since < 0.35) return { phone: true, smile: 0.5 };
+    const point = aimAt(button.right, button.top + button.height / 2);
+    // every few seconds he glances from the visitor to the button himself
+    if (since % 7 < 1.3) look.copy(point);
+    return { phone: true, smile: 0.7, point };
+  }, []);
   const waUrl = buildWhatsAppUrl(getHomeConsultationMessage(lang));
 
   const proofPoints = isId
@@ -40,9 +52,9 @@ export function ConsultationCTA({ location = "home_final" }: { location?: string
       className="relative overflow-x-clip border-t border-mint-rim/24 bg-obsidian-radial bg-arch-grid text-[#F6F7F8]"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <Suspense fallback={null}>
+        <DeferredCanvas fallback={null}>
           <AmbientHorizonCanvas intensity={1.15} />
-        </Suspense>
+        </DeferredCanvas>
         <div
           className="absolute inset-0"
           style={{
@@ -92,6 +104,7 @@ export function ConsultationCTA({ location = "home_final" }: { location?: string
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
               <MagneticButton strength={0.28}>
                 <a
+                  ref={consultRef}
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -122,6 +135,13 @@ export function ConsultationCTA({ location = "home_final" }: { location?: string
               </Link>
             </div>
           </div>
+          {location === "home_final" && (
+            <OwnerSpot
+              className="relative -mb-7 ml-auto mt-8 h-64 w-52 sm:-mb-10 lg:absolute lg:bottom-0 lg:right-6 lg:m-0 lg:h-[94%] lg:w-[26rem] xl:right-14"
+              still="/images/about/owner-phone.webp"
+              direct={direct}
+            />
+          )}
         </div>
       </Container>
     </section>

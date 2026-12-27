@@ -11,10 +11,16 @@ import { cn } from "@/lib/cn";
 import { playUiClick } from "@/lib/sound";
 import { buildWhatsAppUrl, getHomeConsultationMessage } from "@/lib/whatsapp";
 
+/** Questions that decide whether someone gets in touch; the rest sits behind "see all". */
+const FEATURED = ["harga", "durasi", "revisi", "garansi", "materi"];
+const featuredItems = FEATURED.flatMap((id) => faqItems.filter((item) => item.id === id));
+const orderedItems = [...featuredItems, ...faqItems.filter((item) => !FEATURED.includes(item.id))];
+
 export function FAQSection() {
   const { lang } = useLang();
   const dict = useDict();
-  const [openId, setOpenId] = useState<string | null>(faqItems[0]?.id ?? null);
+  const [openId, setOpenId] = useState<string | null>(orderedItems[0]?.id ?? null);
+  const [showAll, setShowAll] = useState(false);
   const isId = lang === "id";
 
   return (
@@ -70,12 +76,13 @@ export function FAQSection() {
 
           <div className="lg:col-span-8">
             <div className="divide-y divide-[#1F3F47]/14 border-y border-[#1F3F47]/18 bg-white">
-              {faqItems.map((item, idx) => {
+              {orderedItems.map((item, idx) => {
                 const isOpen = openId === item.id;
                 const panelId = `faq-panel-${item.id}`;
                 return (
                   <div
                     key={item.id}
+                    hidden={!showAll && idx >= featuredItems.length}
                     className={cn(
                       "relative transition-colors duration-200",
                       isOpen ? "bg-white" : "bg-[#F9FAFB] hover:bg-white",
@@ -152,6 +159,20 @@ export function FAQSection() {
                 );
               })}
             </div>
+            <button
+              type="button"
+              aria-expanded={showAll}
+              onClick={() => {
+                playUiClick();
+                setShowAll(!showAll);
+              }}
+              className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-[#1F3F47]/25 bg-white px-4 text-sm font-bold text-[#12161B] transition-colors hover:border-[#2F5F68] hover:text-[#2F5F68]"
+            >
+              {showAll
+                ? isId ? "Tampilkan lebih sedikit" : "Show fewer"
+                : isId ? `Lihat semua ${orderedItems.length} pertanyaan` : `See all ${orderedItems.length} questions`}
+              <Plus className={cn("h-4 w-4 transition-transform", showAll && "rotate-45")} aria-hidden="true" />
+            </button>
           </div>
         </div>
       </Container>

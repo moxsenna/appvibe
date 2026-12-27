@@ -7,6 +7,16 @@ import { GlobalStructuredData } from "@/components/seo/GlobalStructuredData";
 import { AnalyticsRouteListener } from "@/components/analytics/AnalyticsRouteListener";
 
 const STORAGE_KEY = "appvibe.preferredLang";
+export const LANG_COOKIE_NAME = "appvibe_lang";
+
+export function setLangPreferenceCookie(lang: Lang): void {
+  try {
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `${LANG_COOKIE_NAME}=${lang}; path=/; max-age=31536000; SameSite=Lax${secure}`;
+  } catch {
+    // Cookie writes can fail in restricted contexts — ignore.
+  }
+}
 
 type LangProviderProps = {
   lang: Lang;

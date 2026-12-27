@@ -1,14 +1,14 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   ArrowDown,
   ArrowUpRight,
   CheckCircle2,
-  Cpu,
   Layers,
   MessageCircle,
   Workflow,
 } from "lucide-react";
+import { OwnerSpot, type OwnerSpotProps } from "@/components/character/OwnerSpot";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import { Container } from "@/components/ui/Container";
@@ -152,6 +152,11 @@ function getPhaseLabel(phase: TransformationPhase, isId: boolean): {
   };
 }
 
+/** Scroll progress at which the fingers snap; the cards start moving at the same point. */
+const SNAP_AT = 0.35;
+/** Where the four cards sit as seen by the character, in reading order. */
+const CARD_GAZE = [[-2.2, 2.2], [2.2, 2.2], [-2.2, 0.7], [2.2, 0.7]] as const;
+
 export function ChaosToSystemChapter() {
   const { lang } = useLang();
   const isId = lang === "id";
@@ -166,6 +171,31 @@ export function ChaosToSystemChapter() {
   const percentTextRef = useRef<HTMLSpanElement>(null);
   const ctaStripRef = useRef<HTMLDivElement>(null);
   const coreHubRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef(0);
+  const snappedRef = useRef(false);
+
+  // Bima inspects each problem in turn, raises his hand, and snaps right as the cards start to align.
+  const direct = useCallback<OwnerSpotProps["direct"]>(({ since, look, snap }) => {
+    const p = scrollRef.current;
+    if (p < SNAP_AT - 0.03) snappedRef.current = false;
+    else if (p >= SNAP_AT && !snappedRef.current && since > 0) {
+      snappedRef.current = true;
+      snap();
+    }
+    if (p < SNAP_AT) {
+      const raise = Math.min(1, Math.max(0, (p - SNAP_AT + 0.13) / 0.08));
+      const [x, y] = CARD_GAZE[Math.min(3, Math.floor((p / (SNAP_AT - 0.13)) * 4))]!;
+      if (raise > 0) look.set(0, 1.7, 2.4);
+      else look.set(x, y, 1.7);
+      return { raise, worry: 1 - raise, smile: raise * 0.5 };
+    }
+    // hold the snap for a beat, then hand the gaze back to the visitor's pointer
+    if (p < SNAP_AT + 0.27) {
+      look.set(0, 1.7, 2.4);
+      return { raise: 1, smile: 1 };
+    }
+    return { smile: 0.6 };
+  }, []);
 
   useLayoutEffect(() => {
     const pinEl = pinContainerRef.current;
@@ -227,7 +257,6 @@ export function ChaosToSystemChapter() {
           });
           gsap.set(systemLayers, {
             autoAlpha: 0,
-            y: 10,
             clipPath: "inset(100% 0% 0% 0%)",
           });
           gsap.set(chaosBorders, { opacity: 1 });
@@ -254,6 +283,7 @@ export function ChaosToSystemChapter() {
               invalidateOnRefresh: true,
               onUpdate: (self) => {
                 const p = Math.min(1, Math.max(0, self.progress));
+                scrollRef.current = p;
                 if (progressBarRef.current) {
                   progressBarRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
                 }
@@ -320,28 +350,26 @@ export function ChaosToSystemChapter() {
             0.42,
           );
 
-          // Scanline clipPath handoff avoids any low-opacity dead zone across Phase 2 (35%-75%)
+          // One bottom-up wipe right after the snap: both layers share the same edge, so a card is never blank
           tl.to(
             chaosLayers,
             {
               clipPath: "inset(0% 0% 100% 0%)",
-              y: -8,
-              duration: 0.08,
+              duration: 0.1,
               ease: "none",
             },
             0.37,
           );
-          tl.set(chaosLayers, { autoAlpha: 0 }, 0.45);
-          tl.set(systemLayers, { autoAlpha: 1 }, 0.43);
+          tl.set(chaosLayers, { autoAlpha: 0 }, 0.47);
+          tl.set(systemLayers, { autoAlpha: 1 }, 0.37);
           tl.to(
             systemLayers,
             {
               clipPath: "inset(0% 0% 0% 0%)",
-              y: 0,
-              duration: 0.07,
+              duration: 0.1,
               ease: "none",
             },
-            0.43,
+            0.37,
           );
 
           tl.to(
@@ -579,10 +607,9 @@ export function ChaosToSystemChapter() {
                 className="studio-chaos__core-hub"
                 aria-hidden="true"
               >
-                <Cpu size={18} className="text-mint-glow" />
                 <span>APPVIBE OS</span>
-                <small>SYNC // 100%</small>
               </div>
+              <OwnerSpot className="studio-chaos__owner" still="/images/about/owner-snap.webp" direct={direct} />
 
               {/* 4 Spatial 3D Modules */}
               <div className="studio-chaos__grid">
@@ -687,7 +714,7 @@ export function ChaosToSystemChapter() {
                   className="inline-flex min-h-[42px] items-center gap-2 border border-mint-rim/45 bg-petrol-deep px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-mint-glow transition-colors hover:border-mint-glow hover:bg-mint-glow hover:text-obsidian"
                 >
                   <Layers size={14} aria-hidden="true" />
-                  {isId ? "Uji Coba 4 Demo Live" : "Test 4 Live Demos"}
+                  {isId ? "Uji Coba 5 Demo Live" : "Test 5 Live Demos"}
                   <ArrowDown size={13} aria-hidden="true" />
                 </a>
 
@@ -748,6 +775,24 @@ export function ChaosToSystemChapter() {
               </h2>
             </div>
 
+            <div className="flex flex-col">
+            <div className="relative -mb-2 h-48 md:h-52" aria-hidden="true">
+              {(["worry", "snap"] as const).map((pose) => (
+                <img
+                  key={pose}
+                  src={`/images/about/owner-${pose}.webp`}
+                  alt=""
+                  width={640}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className={cn(
+                    "absolute inset-0 h-full w-full object-contain transition-opacity duration-200 motion-reduce:transition-none",
+                    (pose === "snap") !== showMobileSystem && "opacity-0",
+                  )}
+                />
+              ))}
+            </div>
             <div
               className="studio-chaos__tab-switch"
               role="tablist"
@@ -781,6 +826,7 @@ export function ChaosToSystemChapter() {
               >
                 {isId ? "Sesudah: Sistem AppVibe" : "After: AppVibe System"}
               </button>
+            </div>
             </div>
           </div>
 
@@ -878,7 +924,7 @@ export function ChaosToSystemChapter() {
               }}
               className="inline-flex min-h-[44px] items-center gap-2 border border-mint-rim/45 bg-petrol-deep px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-mint-glow transition-colors hover:bg-mint-glow hover:text-obsidian"
             >
-              {isId ? "Lihat 4 Demo Live" : "Explore 4 Live Demos"}
+              {isId ? "Lihat 5 Demo Live" : "Explore 5 Live Demos"}
               <ArrowDown size={14} aria-hidden="true" />
             </a>
 

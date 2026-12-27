@@ -3,8 +3,11 @@ import { Plus } from "lucide-react";
 import { faqs } from "@/data/contact/faq";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
+import { useLang } from "@/i18n/use-lang";
+import { pick } from "@/i18n/localized";
 
 export function ContactFAQ() {
+  const { lang } = useLang();
   const [openIdx, setOpenIdx] = useState<number | null>(0);
   const uid = useId().replace(/:/g, "");
 
@@ -13,17 +16,23 @@ export function ContactFAQ() {
       <Container className="py-14 lg:py-20">
         <div className="max-w-3xl">
           <p className="av-eyebrow text-teal-ink">
-            Pertanyaan tentang konsultasi
+            {lang === "id"
+              ? "Pertanyaan tentang konsultasi"
+              : "Consultation FAQ"}
           </p>
           <h2 className="mt-3 font-onest text-2xl font-bold tracking-tight text-av-ink sm:text-3xl">
-            Sebelum Anda kirim pesan
+            {lang === "id"
+              ? "Sebelum Anda kirim pesan"
+              : "Before you send a message"}
           </h2>
         </div>
         <div className="mt-8 max-w-3xl divide-y divide-av-border-soft rounded-xl border border-av-border bg-editorial-paper/45 px-6">
           {faqs.map((faq, idx) => {
             const isOpen = openIdx === idx;
+            const question = pick(faq.question, lang);
+            const answer = pick(faq.answer, lang);
             return (
-              <div key={faq.question}>
+              <div key={faq.question.en}>
                 <button
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
@@ -32,7 +41,7 @@ export function ContactFAQ() {
                   aria-controls={`faq-panel-${uid}-${idx}`}
                 >
                   <span className="text-[15px] font-semibold text-av-ink">
-                    {faq.question}
+                    {question}
                   </span>
                   <Plus
                     className={cn(
@@ -54,7 +63,7 @@ export function ContactFAQ() {
                 >
                   <div className="overflow-hidden">
                     <p className="max-w-[62ch] pb-5 text-sm leading-relaxed text-av-secondary">
-                      {faq.answer}
+                      {answer}
                     </p>
                   </div>
                 </div>

@@ -1,4 +1,5 @@
-import { Suspense, lazy, useEffect, useRef, useState, type PointerEvent } from "react";
+import { DeferredCanvas } from "@/components/webgl/DeferredCanvas";
+import { lazy, useEffect, useRef, useState, type PointerEvent } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -126,6 +127,17 @@ const SAMPLES: readonly SampleSpec[] = [
     },
   },
 ];
+
+/** Demos that are not on the stage, offered as quick links below it. */
+const MORE_DEMOS = [
+  { slug: "company-profile", name: "Pratama Karya Konsultan" },
+  { slug: "webinar-landing", name: "SkillPath Studio" },
+  { slug: "properti", name: "GrahaNusa Properti & Karya" },
+  { slug: "klinik", name: "NaturaCare Clinic" },
+].flatMap(({ slug, name }) => {
+  const item = portfolioItems.find((entry) => entry.slug === slug);
+  return item ? [{ slug, name, category: item.categoryLabel }] : [];
+});
 
 export type DemoDeviceView = "desktop" | "mobile";
 
@@ -362,14 +374,14 @@ export function StudioInstrument({
                   }}
                 >
                   <div className="studio-theatre__screen-canvas">
-                    <Suspense
+                    <DeferredCanvas
                       fallback={
                         <img
                           src={activeImageSrc}
                           width={deviceView === "mobile" ? 780 : 1600}
                           height={deviceView === "mobile" ? 1300 : 1000}
                           alt=""
-                          fetchPriority={selected === 0 ? "high" : "auto"}
+                          fetchPriority="low"
                           className="block h-full w-full object-cover object-top"
                         />
                       }
@@ -381,7 +393,7 @@ export function StudioInstrument({
                         accentColor={sample.accent}
                         className="h-full w-full"
                       />
-                    </Suspense>
+                    </DeferredCanvas>
                   </div>
                 </Link>
 
@@ -446,6 +458,48 @@ export function StudioInstrument({
               </Link>
             </MagneticButton>
           </div>
+        </div>
+
+        <div className="mt-8 border-t border-mint-rim/18 pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <h3 className="font-onest text-lg font-bold text-[#F6F7F8]">
+              {isId ? "Demo lainnya" : "More demos"}
+            </h3>
+            <Link
+              to={routes.portfolio(lang)}
+              data-cursor="view"
+              onClick={() => {
+                playUiClick();
+                trackEvent("portfolio_view", { location: "home_featured_all" });
+              }}
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-mint-glow transition-colors hover:text-white"
+            >
+              {isId ? `Lihat semua ${portfolioItems.length} proyek & konsep` : `See all ${portfolioItems.length} projects & concepts`}
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {MORE_DEMOS.map((demo) => (
+              <li key={demo.slug}>
+                <Link
+                  to={routes.demoDetail(lang, demo.slug)}
+                  data-cursor="demo"
+                  onMouseEnter={() => playUiHover()}
+                  onClick={() => {
+                    playUiClick();
+                    trackEvent("demo_open", { location: "home_more_demos", slug: demo.slug });
+                  }}
+                  className="flex min-h-[60px] items-center justify-between gap-3 rounded-[2px] border border-mint-rim/25 bg-[#131A22] px-4 py-2.5 transition-colors hover:border-mint-glow"
+                >
+                  <span className="min-w-0">
+                    <span className="block text-xs text-[#94A8B3]">{pick(demo.category, lang)}</span>
+                    <span className="block text-sm font-semibold text-[#F6F7F8]">{demo.name}</span>
+                  </span>
+                  <ArrowUpRight size={15} className="shrink-0 text-mint-glow" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>

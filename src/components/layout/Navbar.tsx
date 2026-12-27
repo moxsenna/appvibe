@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { ArrowUpRight, Menu, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/Button";
@@ -9,14 +9,8 @@ import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { ScrollProgressRail } from "@/components/motion/ScrollProgressRail";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
-import { useBlueprintMode, useMotionCapabilities } from "@/lib/motion";
-import {
-  isSoundEnabled,
-  playUiClick,
-  playUiHover,
-  subscribeSoundEnabled,
-  toggleSoundEnabled,
-} from "@/lib/sound";
+import { useMotionCapabilities } from "@/lib/motion";
+import { playUiClick } from "@/lib/sound";
 import { buildWhatsAppUrl, getDefaultConsultationMessage } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
 import { useLang } from "@/i18n/use-lang";
@@ -30,8 +24,6 @@ type NavbarProps = {
 export function Navbar({ theme = "light" }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [blueprintOn, toggleBlueprint] = useBlueprintMode();
-  const [soundOn, setSoundOn] = useState<boolean>(() => isSoundEnabled());
 
   const { lang, dict } = useLang();
   const { common } = dict;
@@ -42,7 +34,6 @@ export function Navbar({ theme = "light" }: NavbarProps) {
   const pendingProcessRafRef = useRef<number | null>(null);
 
   const isDark = theme === "dark";
-  const isId = lang === "id";
   const whatsappUrl = buildWhatsAppUrl(getDefaultConsultationMessage(lang));
 
   const navItems = [
@@ -102,20 +93,6 @@ export function Navbar({ theme = "light" }: NavbarProps) {
     trackEvent("cta_whatsapp_click", { location: placement });
   };
 
-  const handleToggleGrid = () => {
-    toggleBlueprint();
-    playUiClick();
-  };
-
-  const handleToggleSound = () => {
-    const next = toggleSoundEnabled();
-    setSoundOn(next);
-  };
-
-  useEffect(() => {
-    return subscribeSoundEnabled(setSoundOn);
-  }, []);
-
   useEffect(() => {
     closeMenu();
   }, [location.pathname, closeMenu]);
@@ -146,22 +123,6 @@ export function Navbar({ theme = "light" }: NavbarProps) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [isOpen]);
-
-  const getUtilityPillClasses = (active: boolean) =>
-    cn(
-      "inline-flex min-h-[36px] items-center gap-1.5 rounded-[3px] border px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] transition-colors duration-200",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1",
-      isDark
-        ? "focus-visible:ring-mint-rim focus-visible:ring-offset-obsidian"
-        : "focus-visible:ring-teal-ink focus-visible:ring-offset-white",
-      isDark
-        ? active
-          ? "border-mint-rim/75 bg-mint-glow/15 text-[#B8DDE4] shadow-[0_0_16px_-6px_rgba(127,179,188,0.5)]"
-          : "border-mint-glow/25 bg-white/[0.04] text-[#B6C7D0] hover:border-mint-glow/50 hover:text-[#F6F7F8]"
-        : active
-          ? "border-petrol bg-petrol text-[#F6F7F8] shadow-sm"
-          : "border-av-border bg-av-surface text-av-secondary hover:border-petrol/50 hover:text-av-ink",
-    );
 
   return (
     <header
@@ -266,68 +227,6 @@ export function Navbar({ theme = "light" }: NavbarProps) {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-2 xl:flex">
-          <button
-            type="button"
-            aria-pressed={blueprintOn}
-            aria-label={
-              isId
-                ? "Aktifkan grid blueprint arsitektural"
-                : "Toggle architectural blueprint grid"
-            }
-            title={
-              isId
-                ? "Grid Blueprint & Telemetri Scroll"
-                : "Architectural Blueprint Grid & Telemetry"
-            }
-            onClick={handleToggleGrid}
-            onMouseEnter={() => playUiHover()}
-            className={getUtilityPillClasses(blueprintOn)}
-          >
-            <span
-              aria-hidden="true"
-              className={cn(
-                "h-1.5 w-1.5 rounded-full transition-colors",
-                blueprintOn
-                  ? "bg-mint-glow shadow-[0_0_6px_rgba(127,179,188,0.9)]"
-                  : isDark
-                    ? "bg-[#B6C7D0]/65"
-                    : "bg-av-secondary/60",
-              )}
-            />
-            <span>[GRID]</span>
-          </button>
-
-          <button
-            type="button"
-            aria-pressed={soundOn}
-            aria-label={
-              isId
-                ? "Aktifkan efek suara interaksi UI"
-                : "Toggle UI interaction sound effects"
-            }
-            title={
-              isId
-                ? "Efek Suara WebAudio (Mute default)"
-                : "WebAudio Micro-SFX (Muted by default)"
-            }
-            onClick={handleToggleSound}
-            onMouseEnter={() => playUiHover()}
-            className={getUtilityPillClasses(soundOn)}
-          >
-            {soundOn ? (
-              <Volume2
-                className={cn(
-                  "h-3 w-3 shrink-0",
-                  isDark ? "text-mint-glow" : "text-[#B8DDE4]",
-                )}
-                aria-hidden="true"
-              />
-            ) : (
-              <VolumeX className="h-3 w-3 shrink-0" aria-hidden="true" />
-            )}
-            <span>[SFX]</span>
-          </button>
-
           <LanguageToggle variant={isDark ? "onDark" : "onLight"} />
 
           <MagneticButton strength={0.22}>
@@ -468,74 +367,11 @@ export function Navbar({ theme = "light" }: NavbarProps) {
                 </a>
               </li>
 
-              {/* Mobile Blueprint & Audio Controls (44px accessible hit targets) */}
               <li
                 style={
                   reducedMotion
                     ? undefined
                     : { animationDelay: `${(navItems.length + 1) * 28}ms` }
-                }
-                className={cn("grid grid-cols-2 gap-2.5 pt-4", !reducedMotion && "anim-rise")}
-              >
-                <button
-                  type="button"
-                  aria-pressed={blueprintOn}
-                  aria-label={
-                    isId
-                      ? "Aktifkan grid blueprint arsitektural"
-                      : "Toggle architectural blueprint grid"
-                  }
-                  onClick={handleToggleGrid}
-                  className={cn(
-                    getUtilityPillClasses(blueprintOn),
-                    "min-h-[44px] justify-between px-3",
-                  )}
-                >
-                  <span>[GRID]</span>
-                  <span className="text-[10px] opacity-90">
-                    {blueprintOn ? "ON" : "OFF"}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  aria-pressed={soundOn}
-                  aria-label={
-                    isId
-                      ? "Aktifkan efek suara interaksi UI"
-                      : "Toggle UI interaction sound effects"
-                  }
-                  onClick={handleToggleSound}
-                  className={cn(
-                    getUtilityPillClasses(soundOn),
-                    "min-h-[44px] justify-between px-3",
-                  )}
-                >
-                  <span className="inline-flex items-center gap-1.5">
-                    {soundOn ? (
-                      <Volume2
-                        className={cn(
-                          "h-3.5 w-3.5",
-                          isDark ? "text-mint-glow" : "text-[#B8DDE4]",
-                        )}
-                        aria-hidden="true"
-                      />
-                    ) : (
-                      <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                    <span>[SFX]</span>
-                  </span>
-                  <span className="text-[10px] opacity-90">
-                    {soundOn ? "ON" : "OFF"}
-                  </span>
-                </button>
-              </li>
-
-              <li
-                style={
-                  reducedMotion
-                    ? undefined
-                    : { animationDelay: `${(navItems.length + 2) * 28}ms` }
                 }
                 className={cn("pt-3", !reducedMotion && "anim-rise")}
               >

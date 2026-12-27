@@ -90,9 +90,11 @@ function ClinicHeroMockup() {
             <p className="text-[4px] font-semibold text-[#1E293B]">
               Appointment
             </p>
-            <p className="text-[4px] text-[#64748B]">Sen, 10.00 · Kulit</p>
+            <p className="text-[4px] text-[#64748B]">
+              {lang === "id" ? "Sen, 10.00 · Kulit" : "Mon, 10:00 · Skin"}
+            </p>
             <div className="mt-0.5 rounded bg-[#DFF8F3] px-1 py-0.5 text-[4px] text-[#0F9F8F]">
-              Slot tersedia
+              {lang === "id" ? "Slot tersedia" : "Slot available"}
             </div>
           </div>
           <div className="flex gap-0.5">
@@ -107,7 +109,7 @@ function ClinicHeroMockup() {
             ))}
           </div>
           <div className="flex flex-wrap gap-0.5">
-            {["Facial", "Dental", "Bidan"].map((tag) => (
+            {["Facial", "Dental", lang === "id" ? "Bidan" : "Midwife"].map((tag) => (
               <span
                 key={tag}
                 className="rounded bg-white px-1 py-0.5 text-[4px] text-[#64748B] ring-1 ring-[#E2E8F0]"
@@ -117,7 +119,7 @@ function ClinicHeroMockup() {
             ))}
           </div>
           <div className="rounded bg-emerald-500 px-1 py-0.5 text-center text-[4px] text-white">
-            💬 Booking WhatsApp
+            {lang === "id" ? "💬 Booking WhatsApp" : "💬 WhatsApp Booking"}
           </div>
         </div>
       </div>
@@ -158,19 +160,28 @@ function ClinicServiceCard({
 }
 
 function ClinicServicesOverview() {
+  const { lang } = useLang();
   return (
     <div className="flex h-full flex-col bg-[#DFF8F3]/40 p-2">
       <p className="text-[8px] font-semibold text-[#1E293B]">
-        Pilih Layanan Sesuai Kebutuhan Anda
+        {lang === "id"
+          ? "Pilih Layanan Sesuai Kebutuhan Anda"
+          : "Choose Services Tailored to Your Needs"}
       </p>
-      <p className="text-[5px] text-[#64748B]">8 layanan · konsultasi disarankan</p>
+      <p className="text-[5px] text-[#64748B]">
+        {lang === "id"
+          ? "8 layanan · konsultasi disarankan"
+          : "8 services · consultation recommended"}
+      </p>
       <div className="mt-1.5 grid flex-1 grid-cols-4 gap-0.5">
         {CLINIC_SERVICES.map((service) => (
           <ClinicServiceCard key={service.id} service={service} compact />
         ))}
       </div>
       <p className="mt-1 text-[4px] italic text-[#64748B]">
-        Rekomendasi dapat berbeda sesuai kondisi masing-masing
+        {lang === "id"
+          ? "Rekomendasi dapat berbeda sesuai kondisi masing-masing"
+          : "Recommendations may vary based on individual conditions"}
       </p>
     </div>
   );
@@ -244,12 +255,17 @@ function ClinicExpertCard({ expert }: { expert: (typeof CLINIC_EXPERTS)[number] 
 }
 
 function ClinicExpertsGrid() {
+  const { lang } = useLang();
   return (
     <div className="flex h-full flex-col bg-white p-2">
       <p className="text-[8px] font-semibold text-[#1E293B]">
-        Kenali Tenaga Ahli
+        {lang === "id" ? "Kenali Tenaga Ahli" : "Meet Our Specialists"}
       </p>
-      <p className="text-[5px] text-[#64748B]">4 profil · jadwal utama</p>
+      <p className="text-[5px] text-[#64748B]">
+        {lang === "id"
+          ? "4 profil · jadwal utama"
+          : "4 profiles · main schedule"}
+      </p>
       <div className="mt-1.5 grid flex-1 grid-cols-2 gap-1">
         {CLINIC_EXPERTS.map((expert) => (
           <ClinicExpertCard key={expert.id} expert={expert} />
@@ -267,14 +283,16 @@ function ClinicScheduleCard() {
     <div className="flex h-full flex-col bg-[#FFF8F2] p-2">
       <div className="flex items-center justify-between">
         <p className="text-[8px] font-semibold text-[#1E293B]">
-          Jadwal Praktik
+          {lang === "id" ? "Jadwal Praktik" : "Practice Schedule"}
         </p>
         <span className="rounded bg-[#FEF3C7] px-1 py-0.5 text-[4px] text-amber-800">
-          Hari ini
+          {lang === "id" ? "Hari ini" : "Today"}
         </span>
       </div>
       <p className="text-[4px] text-[#64748B]">
-        Jadwal dapat berubah — konfirmasi via admin
+        {lang === "id"
+          ? "Jadwal dapat berubah — konfirmasi via admin"
+          : "Schedule subject to change — confirm via admin"}
       </p>
       <div className="mt-1 space-y-0.5 overflow-hidden">
         {CLINIC_SCHEDULE.slice(0, 4).map((slot, i) => (
@@ -303,7 +321,9 @@ function ClinicScheduleCard() {
       </div>
       <div className="mt-auto flex gap-1 pt-1">
         <span className="flex-1 rounded bg-[#0F9F8F] py-0.5 text-center text-[5px] font-semibold text-white">
-          Booking Jadwal via WhatsApp
+          {lang === "id"
+            ? "Booking Jadwal via WhatsApp"
+            : "Book Schedule via WhatsApp"}
         </span>
         <span className="rounded border border-[#0F9F8F] px-1 py-0.5 text-[4px] text-[#0F9F8F]">
           {pick(todaySlot.day, lang)}
@@ -318,9 +338,13 @@ function ClinicFAQ() {
   return (
     <div className="flex h-full flex-col bg-white p-2">
       <p className="text-[8px] font-semibold text-[#1E293B]">
-        Pertanyaan yang Sering Ditanyakan
+        {lang === "id"
+          ? "Pertanyaan yang Sering Ditanyakan"
+          : "Frequently Asked Questions"}
       </p>
-      <p className="text-[4px] text-[#64748B]">6 FAQ · copy aman</p>
+      <p className="text-[4px] text-[#64748B]">
+        {lang === "id" ? "6 FAQ · copy aman" : "6 FAQs · clear copy"}
+      </p>
       <div className="mt-1 space-y-0.5 overflow-hidden">
         {CLINIC_FAQ.slice(0, 4).map((item, i) => (
           <div
@@ -348,7 +372,9 @@ function ClinicFAQ() {
       </div>
       <div className="mt-1 rounded border border-dashed border-amber-200 bg-[#FEF3C7]/50 px-1 py-0.5">
         <p className="text-[3px] text-amber-900">
-          Non-emergency · konsultasi disarankan · respons dapat berbeda
+          {lang === "id"
+            ? "Non-emergency · konsultasi disarankan · respons dapat berbeda"
+            : "Non-emergency · consultation recommended · responses may vary"}
         </p>
       </div>
       <div className="mt-1 grid grid-cols-2 gap-0.5">
@@ -376,7 +402,7 @@ function ClinicContactCTA() {
     <div className="flex h-full gap-1.5 bg-[#FFF8F2] p-2">
       <div className="flex flex-1 flex-col rounded border border-[#E2E8F0] bg-white p-1.5">
         <p className="text-[7px] font-semibold text-[#1E293B]">
-          Lokasi & Kontak
+          {lang === "id" ? "Lokasi & Kontak" : "Location & Contact"}
         </p>
         <p className="mt-0.5 text-[4px] leading-tight text-[#64748B]">
           {pick(NATURACARE_CLINIC.address, lang)}
@@ -393,17 +419,21 @@ function ClinicContactCTA() {
           </p>
         </div>
         <span className="mt-auto rounded bg-[#0F9F8F] py-0.5 text-center text-[5px] font-semibold text-white">
-          Hubungi Admin Klinik
+          {lang === "id" ? "Hubungi Admin Klinik" : "Contact Clinic Admin"}
         </span>
       </div>
       <div className="flex w-[38%] flex-col gap-1">
         <div className="flex-1 rounded border border-[#E2E8F0] bg-[#DFF8F3]/60 p-1">
-          <p className="text-[4px] font-medium text-[#1E293B]">Peta</p>
+          <p className="text-[4px] font-medium text-[#1E293B]">
+            {lang === "id" ? "Peta" : "Map"}
+          </p>
           <div className="mt-0.5 h-full min-h-[24px] rounded bg-gradient-to-br from-teal-100 to-cyan-100" />
         </div>
         <div className="rounded bg-emerald-500 p-1 text-center">
           <p className="text-[5px] font-semibold text-white">WhatsApp</p>
-          <p className="text-[3px] text-emerald-100">Booking & tanya dulu</p>
+          <p className="text-[3px] text-emerald-100">
+            {lang === "id" ? "Booking & tanya dulu" : "Book & inquire first"}
+          </p>
         </div>
         <p className="text-[3px] text-[#64748B]">
           {pick(NATURACARE_CLINIC.disclaimer, lang).slice(0, 60) + "…"}

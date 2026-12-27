@@ -127,8 +127,8 @@ export function ServicesPortfolioLink() {
             className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-petrol transition-colors hover:text-teal-ink"
           >
             {lang === "id"
-              ? `Semua ${portfolioItems.length} Karya`
-              : `All ${portfolioItems.length} projects`}
+              ? `Semua ${portfolioItems.length} Karya & Konsep`
+              : `All ${portfolioItems.length} projects & concepts`}
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>

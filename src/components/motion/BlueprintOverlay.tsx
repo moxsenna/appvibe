@@ -74,7 +74,7 @@ function detectActiveSectionTag(): string {
 
 /**
  * Live architectural blueprint & telemetry HUD overlay activated when
- * `<html data-blueprint="true">` is toggled via `[GRID]` in the Navbar.
+ * `<html data-blueprint="true">` is toggled via `[GRID]` in the footer.
  * Pure `pointer-events-none` diagnostic layer aligned to `Container` grid metrics.
  */
 export function BlueprintOverlay() {

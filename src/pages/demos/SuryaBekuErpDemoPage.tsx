@@ -89,9 +89,11 @@ interface BatteryCellReading {
   passFail: "Pass" | "Fail";
 }
 
+type LocalizedText = { id: string; en: string };
+
 interface BomLine {
   code: string;
-  name: string;
+  name: LocalizedText;
   qty: number;
   uom: string;
   unitCostIdr: number;
@@ -117,10 +119,10 @@ interface BomItem {
 interface WorkOrderDoc {
   id: string;
   itemCode: string;
-  itemName: string;
+  itemName: LocalizedText;
   bomId: string;
   qty: number;
-  salesOrderRef: string;
+  salesOrderRef: LocalizedText;
   workstation: string;
   state: WoGateState;
   thermalTempC: number | null;
@@ -129,12 +131,12 @@ interface WorkOrderDoc {
 
 interface WarehouseSummary {
   id: string;
-  shortName: string;
-  erpName: string;
+  shortName: LocalizedText;
+  erpName: LocalizedText;
   type: string;
   totalSkus: number;
   valuationIdr: number;
-  highlight: string;
+  highlight: LocalizedText;
 }
 
 interface SerialRecord {
@@ -156,20 +158,20 @@ interface SerialRecord {
 interface SupplierItem {
   code: string;
   name: string;
-  group: string;
-  origin: string;
-  items: string;
-  terms: string;
+  group: LocalizedText;
+  origin: LocalizedText;
+  items: LocalizedText;
+  terms: LocalizedText;
   leadDays: number;
 }
 
 interface CustomerItem {
   code: string;
   name: string;
-  group: string;
-  city: string;
+  group: LocalizedText;
+  city: LocalizedText;
   products: string;
-  terms: string;
+  terms: LocalizedText;
   creditLimitIdr: number;
 }
 
@@ -177,7 +179,7 @@ interface CrmDeal {
   id: string;
   customerCode: string;
   customerName: string;
-  channel: string;
+  channel: LocalizedText;
   stage: CrmStage;
   items: string;
   revenueIdr: number;
@@ -201,7 +203,7 @@ interface TelemetryLog {
   alertLevel: AlertLevel;
   gpsCoords: string;
   linkedIssue: string | null;
-  remarks: string;
+  remarks: LocalizedText;
 }
 
 interface SupportIssue {
@@ -218,10 +220,10 @@ interface SupportIssue {
 
 interface CommissioningChecklistItem {
   id: string;
-  category: string;
-  parameter: string;
-  standard: string;
-  measured: string;
+  category: LocalizedText;
+  parameter: LocalizedText;
+  standard: LocalizedText;
+  measured: LocalizedText;
   passed: boolean;
 }
 
@@ -239,7 +241,7 @@ interface CommissioningDoc {
   targetTempC: number;
   achievedTempC: number;
   iotVerified: boolean;
-  customerPic: string;
+  customerPic: LocalizedText;
   state: CommissioningState;
   items: CommissioningChecklistItem[];
 }
@@ -247,10 +249,10 @@ interface CommissioningDoc {
 interface EmployeeRecord {
   id: string;
   name: string;
-  department: string;
+  department: LocalizedText;
   costCenter: string;
   designation: string;
-  statusPtkp: string;
+  statusPtkp: LocalizedText;
   baseIdr: number;
   allowanceIdr: number;
   grossIdr: number;
@@ -261,8 +263,8 @@ interface EmployeeRecord {
 const DIVISIONS: {
   id: DivisionId;
   cc: string;
-  workspace: string;
-  label: { id: string; en: string };
+  workspace: LocalizedText;
+  label: LocalizedText;
   headcount: number;
   icon: typeof ShieldCheck;
   defaultRole: RoleId;
@@ -270,7 +272,7 @@ const DIVISIONS: {
   {
     id: "cc01",
     cc: "CC-01",
-    workspace: "SuryaBeku Direksi & QA",
+    workspace: { id: "SuryaBeku Direksi & QA", en: "SuryaBeku Executive & QA" },
     label: { id: "Direksi & QA/QC", en: "Executive & QA/QC" },
     headcount: 2,
     icon: ShieldCheck,
@@ -279,7 +281,7 @@ const DIVISIONS: {
   {
     id: "cc06",
     cc: "CC-06",
-    workspace: "SuryaBeku Manufacturing",
+    workspace: { id: "SuryaBeku Manufacturing", en: "SuryaBeku Manufacturing" },
     label: { id: "Manufaktur & 7 BOM", en: "Manufacturing & 7 BOMs" },
     headcount: 4,
     icon: Factory,
@@ -288,7 +290,7 @@ const DIVISIONS: {
   {
     id: "cc05",
     cc: "CC-05",
-    workspace: "SuryaBeku Warehouse",
+    workspace: { id: "SuryaBeku Warehouse", en: "SuryaBeku Warehouse" },
     label: { id: "Gudang & Serial No", en: "Warehouse & Serial No" },
     headcount: 2,
     icon: Warehouse,
@@ -297,7 +299,7 @@ const DIVISIONS: {
   {
     id: "cc04",
     cc: "CC-04",
-    workspace: "SuryaBeku Purchasing",
+    workspace: { id: "SuryaBeku Purchasing", en: "SuryaBeku Purchasing" },
     label: { id: "Pembelian & Impor", en: "Purchasing & Import" },
     headcount: 1,
     icon: ShoppingCart,
@@ -306,7 +308,7 @@ const DIVISIONS: {
   {
     id: "cc07",
     cc: "CC-07",
-    workspace: "SuryaBeku Sales & CRM",
+    workspace: { id: "SuryaBeku Sales & CRM", en: "SuryaBeku Sales & CRM" },
     label: { id: "Sales B2B/B2G & CRM", en: "Sales B2B/B2G & CRM" },
     headcount: 2,
     icon: TrendingUp,
@@ -315,7 +317,7 @@ const DIVISIONS: {
   {
     id: "cc08",
     cc: "CC-08",
-    workspace: "SuryaBeku Field & IoT",
+    workspace: { id: "SuryaBeku Field & IoT", en: "SuryaBeku Field & IoT" },
     label: { id: "Field & Telemetri IoT", en: "Field & IoT Telemetry" },
     headcount: 2,
     icon: Radio,
@@ -324,8 +326,8 @@ const DIVISIONS: {
   {
     id: "cc03",
     cc: "CC-03",
-    workspace: "SuryaBeku Finance & Tax",
-    label: { id: "Keuangan & Pajak UMKM", en: "Finance & UMKM Tax" },
+    workspace: { id: "SuryaBeku Finance & Tax", en: "SuryaBeku Finance & Tax" },
+    label: { id: "Keuangan & Pajak UMKM", en: "Finance & MSME Tax" },
     headcount: 2,
     icon: Receipt,
     defaultRole: "Accounts Manager",
@@ -333,7 +335,7 @@ const DIVISIONS: {
   {
     id: "cc02",
     cc: "CC-02",
-    workspace: "SuryaBeku HR & GA",
+    workspace: { id: "SuryaBeku HR & GA", en: "SuryaBeku HR & GA" },
     label: { id: "HR & Payroll (16 SDM)", en: "HR & Payroll (16 Staff)" },
     headcount: 1,
     icon: Users,
@@ -419,14 +421,14 @@ const BOMS: BomItem[] = [
     sellingPriceIdr: 21500000,
     workstation: "WS-FAB-METAL -> WS-REFRIG-VAC -> WS-QC-THERMAL",
     lines: [
-      { code: "SA-COND-UNIT24", name: "Unit Kondensasi DC 24V Terpadu", qty: 1, uom: "Nos", unitCostIdr: 3400000, isSubAssembly: true },
-      { code: "SA-BATT-24V100", name: "Modul Baterai LiFePO4 24V 100Ah (2,56 kWh)", qty: 1, uom: "Nos", unitCostIdr: 6600000, isSubAssembly: true },
-      { code: "SA-IOT-CTRL01", name: "SuryaBeku IoT Cold-Chain Telemetry Controller v2", qty: 1, uom: "Nos", unitCostIdr: 900000, isSubAssembly: true },
-      { code: "RM-SOLAR-150W", name: "Panel Surya Monocrystalline 150Wp Portable", qty: 1, uom: "Nos", unitCostIdr: 620000 },
-      { code: "RM-MPPT-40A", name: "Solar Charge Controller MPPT 40A 12V/24V", qty: 1, uom: "Nos", unitCostIdr: 950000 },
-      { code: "RM-INS-PU50", name: "Panel Insulasi Polyurethane (PU) Sandwich 50mm", qty: 1.5, uom: "m²", unitCostIdr: 285000 },
-      { code: "RM-ALU-SHEET", name: "Plat Aluminium Marine-Grade 5052 1.5mm", qty: 1.5, uom: "m²", unitCostIdr: 240000 },
-      { code: "RM-ELEC-HARNESS", name: "Kabel Surya PV 6mm², Konektor MC4, MCB DC & Box IP65", qty: 0.5, uom: "Set", unitCostIdr: 340000 },
+      { code: "SA-COND-UNIT24", name: { id: "Unit Kondensasi DC 24V Terpadu", en: "Integrated 24V DC Condensing Unit" }, qty: 1, uom: "Nos", unitCostIdr: 3400000, isSubAssembly: true },
+      { code: "SA-BATT-24V100", name: { id: "Modul Baterai LiFePO4 24V 100Ah (2,56 kWh)", en: "LiFePO4 24V 100Ah Battery Module (2.56 kWh)" }, qty: 1, uom: "Nos", unitCostIdr: 6600000, isSubAssembly: true },
+      { code: "SA-IOT-CTRL01", name: { id: "SuryaBeku IoT Cold-Chain Telemetry Controller v2", en: "SuryaBeku IoT Cold-Chain Telemetry Controller v2" }, qty: 1, uom: "Nos", unitCostIdr: 900000, isSubAssembly: true },
+      { code: "RM-SOLAR-150W", name: { id: "Panel Surya Monocrystalline 150Wp Portable", en: "Portable Monocrystalline Solar Panel 150Wp" }, qty: 1, uom: "Nos", unitCostIdr: 620000 },
+      { code: "RM-MPPT-40A", name: { id: "Solar Charge Controller MPPT 40A 12V/24V", en: "Solar Charge Controller MPPT 40A 12V/24V" }, qty: 1, uom: "Nos", unitCostIdr: 950000 },
+      { code: "RM-INS-PU50", name: { id: "Panel Insulasi Polyurethane (PU) Sandwich 50mm", en: "50mm Polyurethane (PU) Sandwich Insulation Panel" }, qty: 1.5, uom: "m²", unitCostIdr: 285000 },
+      { code: "RM-ALU-SHEET", name: { id: "Plat Aluminium Marine-Grade 5052 1.5mm", en: "Marine-Grade 5052 1.5mm Aluminum Sheet" }, qty: 1.5, uom: "m²", unitCostIdr: 240000 },
+      { code: "RM-ELEC-HARNESS", name: { id: "Kabel Surya PV 6mm², Konektor MC4, MCB DC & Box IP65", en: "6mm² PV Solar Cable, MC4 Connectors, DC MCB & IP65 Box" }, qty: 0.5, uom: "Set", unitCostIdr: 340000 },
     ],
   },
   {
@@ -443,14 +445,14 @@ const BOMS: BomItem[] = [
     sellingPriceIdr: 27500000,
     workstation: "WS-FAB-METAL -> WS-REFRIG-VAC -> WS-QC-THERMAL",
     lines: [
-      { code: "SA-COND-UNIT24", name: "Unit Kondensasi DC 24V Terpadu", qty: 1, uom: "Nos", unitCostIdr: 3400000, isSubAssembly: true },
-      { code: "SA-BATT-24V100", name: "Modul Baterai LiFePO4 24V 100Ah (2,56 kWh)", qty: 1, uom: "Nos", unitCostIdr: 6600000, isSubAssembly: true },
-      { code: "SA-IOT-CTRL01", name: "SuryaBeku IoT Cold-Chain Telemetry Controller v2", qty: 1, uom: "Nos", unitCostIdr: 900000, isSubAssembly: true },
-      { code: "RM-SOLAR-150W", name: "Panel Surya Monocrystalline 150Wp Portable", qty: 2, uom: "Nos", unitCostIdr: 620000 },
-      { code: "RM-MPPT-40A", name: "Solar Charge Controller MPPT 40A 12V/24V", qty: 1, uom: "Nos", unitCostIdr: 950000 },
-      { code: "RM-INS-PU50", name: "Panel Insulasi Polyurethane (PU) Sandwich 50mm", qty: 6, uom: "m²", unitCostIdr: 285000 },
-      { code: "RM-ALU-SHEET", name: "Plat Aluminium Marine-Grade 5052 1.5mm", qty: 4.5, uom: "m²", unitCostIdr: 240000 },
-      { code: "RM-ELEC-HARNESS", name: "Kabel Surya PV 6mm², Konektor MC4, MCB DC & Box IP65", qty: 1, uom: "Set", unitCostIdr: 340000 },
+      { code: "SA-COND-UNIT24", name: { id: "Unit Kondensasi DC 24V Terpadu", en: "Integrated 24V DC Condensing Unit" }, qty: 1, uom: "Nos", unitCostIdr: 3400000, isSubAssembly: true },
+      { code: "SA-BATT-24V100", name: { id: "Modul Baterai LiFePO4 24V 100Ah (2,56 kWh)", en: "LiFePO4 24V 100Ah Battery Module (2.56 kWh)" }, qty: 1, uom: "Nos", unitCostIdr: 6600000, isSubAssembly: true },
+      { code: "SA-IOT-CTRL01", name: { id: "SuryaBeku IoT Cold-Chain Telemetry Controller v2", en: "SuryaBeku IoT Cold-Chain Telemetry Controller v2" }, qty: 1, uom: "Nos", unitCostIdr: 900000, isSubAssembly: true },
+      { code: "RM-SOLAR-150W", name: { id: "Panel Surya Monocrystalline 150Wp Portable", en: "Portable Monocrystalline Solar Panel 150Wp" }, qty: 2, uom: "Nos", unitCostIdr: 620000 },
+      { code: "RM-MPPT-40A", name: { id: "Solar Charge Controller MPPT 40A 12V/24V", en: "Solar Charge Controller MPPT 40A 12V/24V" }, qty: 1, uom: "Nos", unitCostIdr: 950000 },
+      { code: "RM-INS-PU50", name: { id: "Panel Insulasi Polyurethane (PU) Sandwich 50mm", en: "50mm Polyurethane (PU) Sandwich Insulation Panel" }, qty: 6, uom: "m²", unitCostIdr: 285000 },
+      { code: "RM-ALU-SHEET", name: { id: "Plat Aluminium Marine-Grade 5052 1.5mm", en: "Marine-Grade 5052 1.5mm Aluminum Sheet" }, qty: 4.5, uom: "m²", unitCostIdr: 240000 },
+      { code: "RM-ELEC-HARNESS", name: { id: "Kabel Surya PV 6mm², Konektor MC4, MCB DC & Box IP65", en: "6mm² PV Solar Cable, MC4 Connectors, DC MCB & IP65 Box" }, qty: 1, uom: "Set", unitCostIdr: 340000 },
     ],
   },
   {
@@ -467,17 +469,17 @@ const BOMS: BomItem[] = [
     sellingPriceIdr: 105000000,
     workstation: "WS-FAB-METAL -> WS-REFRIG-VAC -> WS-QC-THERMAL",
     lines: [
-      { code: "SA-BATT-24V100", name: "Modul Baterai LiFePO4 24V 100Ah (4× Bank 48V 200Ah)", qty: 4, uom: "Nos", unitCostIdr: 6600000, isSubAssembly: true },
-      { code: "SA-IOT-CTRL01", name: "SuryaBeku IoT Cold-Chain Telemetry Controller v2", qty: 1, uom: "Nos", unitCostIdr: 900000, isSubAssembly: true },
-      { code: "RM-COMP-BLDC48", name: "Kompresor Inverter BLDC 48V 1.5HP R290", qty: 1, uom: "Nos", unitCostIdr: 6800000 },
-      { code: "RM-EVAP-COIL", name: "Evaporator Copper Coil & Roll-Bond Plate", qty: 2, uom: "Nos", unitCostIdr: 520000 },
-      { code: "RM-COND-FAN", name: "Kondensor Finned Tube + Kipas Axial DC 24V", qty: 2, uom: "Nos", unitCostIdr: 460000 },
-      { code: "RM-REF-R290", name: "Refrigeran Hidrokarbon R290/R600a Food-Grade", qty: 2, uom: "Kg", unitCostIdr: 185000 },
-      { code: "RM-SOLAR-450W", name: "Panel Surya Monocrystalline 450Wp Half-Cell (2,7 kWp)", qty: 6, uom: "Nos", unitCostIdr: 1450000 },
-      { code: "RM-MPPT-60A48V", name: "Hybrid Solar MPPT Inverter Controller 48V 60A", qty: 1, uom: "Nos", unitCostIdr: 3850000 },
-      { code: "RM-INS-PU100", name: "Panel Insulasi Polyurethane (PU) Cam-Lock 100mm", qty: 32, uom: "m²", unitCostIdr: 440000 },
-      { code: "RM-ALU-SHEET", name: "Plat Aluminium Marine-Grade 5052 1.5mm", qty: 8, uom: "m²", unitCostIdr: 240000 },
-      { code: "RM-ELEC-HARNESS", name: "Kabel Surya PV 6mm², Konektor MC4, MCB DC & Box IP65", qty: 4, uom: "Set", unitCostIdr: 340000 },
+      { code: "SA-BATT-24V100", name: { id: "Modul Baterai LiFePO4 24V 100Ah (4× Bank 48V 200Ah)", en: "LiFePO4 24V 100Ah Battery Module (4× 48V 200Ah Bank)" }, qty: 4, uom: "Nos", unitCostIdr: 6600000, isSubAssembly: true },
+      { code: "SA-IOT-CTRL01", name: { id: "SuryaBeku IoT Cold-Chain Telemetry Controller v2", en: "SuryaBeku IoT Cold-Chain Telemetry Controller v2" }, qty: 1, uom: "Nos", unitCostIdr: 900000, isSubAssembly: true },
+      { code: "RM-COMP-BLDC48", name: { id: "Kompresor Inverter BLDC 48V 1.5HP R290", en: "BLDC 48V 1.5HP R290 Inverter Compressor" }, qty: 1, uom: "Nos", unitCostIdr: 6800000 },
+      { code: "RM-EVAP-COIL", name: { id: "Evaporator Copper Coil & Roll-Bond Plate", en: "Evaporator Copper Coil & Roll-Bond Plate" }, qty: 2, uom: "Nos", unitCostIdr: 520000 },
+      { code: "RM-COND-FAN", name: { id: "Kondensor Finned Tube + Kipas Axial DC 24V", en: "Finned Tube Condenser + 24V DC Axial Fan" }, qty: 2, uom: "Nos", unitCostIdr: 460000 },
+      { code: "RM-REF-R290", name: { id: "Refrigeran Hidrokarbon R290/R600a Food-Grade", en: "Food-Grade Hydrocarbon Refrigerant R290/R600a" }, qty: 2, uom: "Kg", unitCostIdr: 185000 },
+      { code: "RM-SOLAR-450W", name: { id: "Panel Surya Monocrystalline 450Wp Half-Cell (2,7 kWp)", en: "Monocrystalline Solar Panel 450Wp Half-Cell (2.7 kWp)" }, qty: 6, uom: "Nos", unitCostIdr: 1450000 },
+      { code: "RM-MPPT-60A48V", name: { id: "Hybrid Solar MPPT Inverter Controller 48V 60A", en: "Hybrid Solar MPPT Inverter Controller 48V 60A" }, qty: 1, uom: "Nos", unitCostIdr: 3850000 },
+      { code: "RM-INS-PU100", name: { id: "Panel Insulasi Polyurethane (PU) Cam-Lock 100mm", en: "100mm Cam-Lock Polyurethane (PU) Insulation Panel" }, qty: 32, uom: "m²", unitCostIdr: 440000 },
+      { code: "RM-ALU-SHEET", name: { id: "Plat Aluminium Marine-Grade 5052 1.5mm", en: "Marine-Grade 5052 1.5mm Aluminum Sheet" }, qty: 8, uom: "m²", unitCostIdr: 240000 },
+      { code: "RM-ELEC-HARNESS", name: { id: "Kabel Surya PV 6mm², Konektor MC4, MCB DC & Box IP65", en: "6mm² PV Solar Cable, MC4 Connectors, DC MCB & IP65 Box" }, qty: 4, uom: "Set", unitCostIdr: 340000 },
     ],
   },
   {
@@ -494,9 +496,9 @@ const BOMS: BomItem[] = [
     sellingPriceIdr: 2950000,
     workstation: "WS-IOT-CALIB",
     lines: [
-      { code: "SA-IOT-CTRL01", name: "SuryaBeku IoT Cold-Chain Telemetry Controller v2", qty: 1, uom: "Nos", unitCostIdr: 900000, isSubAssembly: true },
-      { code: "RM-SENS-TEMP2", name: "Sensor Suhu & Kelembaban Industri PT100/SHT35 (Cadangan)", qty: 1, uom: "Nos", unitCostIdr: 165000 },
-      { code: "RM-ELEC-HARNESS", name: "Kabel Surya PV 6mm², Konektor MC4, MCB DC & Box IP65", qty: 0.5, uom: "Set", unitCostIdr: 340000 },
+      { code: "SA-IOT-CTRL01", name: { id: "SuryaBeku IoT Cold-Chain Telemetry Controller v2", en: "SuryaBeku IoT Cold-Chain Telemetry Controller v2" }, qty: 1, uom: "Nos", unitCostIdr: 900000, isSubAssembly: true },
+      { code: "RM-SENS-TEMP2", name: { id: "Sensor Suhu & Kelembaban Industri PT100/SHT35 (Cadangan)", en: "Industrial PT100/SHT35 Temp & Humidity Sensor (Spare)" }, qty: 1, uom: "Nos", unitCostIdr: 165000 },
+      { code: "RM-ELEC-HARNESS", name: { id: "Kabel Surya PV 6mm², Konektor MC4, MCB DC & Box IP65", en: "6mm² PV Solar Cable, MC4 Connectors, DC MCB & IP65 Box" }, qty: 0.5, uom: "Set", unitCostIdr: 340000 },
     ],
   },
   {
@@ -513,9 +515,9 @@ const BOMS: BomItem[] = [
     sellingPriceIdr: null,
     workstation: "WS-BMS-ELEC",
     lines: [
-      { code: "RM-BATT-LFP24100", name: "Sel Baterai LiFePO4 Prismatic 3.2V 100Ah Grade-A", qty: 8, uom: "Nos", unitCostIdr: 720000 },
-      { code: "RM-BMS-8S100A", name: "Smart BMS 8S 24V 100A UART/RS485", qty: 1, uom: "Nos", unitCostIdr: 485000 },
-      { code: "RM-ELEC-HARNESS", name: "Kabel Surya PV 6mm², Konektor MC4, MCB DC & Box IP65", qty: 0.5, uom: "Set", unitCostIdr: 340000 },
+      { code: "RM-BATT-LFP24100", name: { id: "Sel Baterai LiFePO4 Prismatic 3.2V 100Ah Grade-A", en: "Grade-A Prismatic LiFePO4 Battery Cell 3.2V 100Ah" }, qty: 8, uom: "Nos", unitCostIdr: 720000 },
+      { code: "RM-BMS-8S100A", name: { id: "Smart BMS 8S 24V 100A UART/RS485", en: "Smart BMS 8S 24V 100A UART/RS485" }, qty: 1, uom: "Nos", unitCostIdr: 485000 },
+      { code: "RM-ELEC-HARNESS", name: { id: "Kabel Surya PV 6mm², Konektor MC4, MCB DC & Box IP65", en: "6mm² PV Solar Cable, MC4 Connectors, DC MCB & IP65 Box" }, qty: 0.5, uom: "Set", unitCostIdr: 340000 },
     ],
   },
   {
@@ -532,9 +534,9 @@ const BOMS: BomItem[] = [
     sellingPriceIdr: null,
     workstation: "WS-IOT-CALIB",
     lines: [
-      { code: "RM-MCU-ESP32S3", name: "Modul Mikrokontroler ESP32-S3 + LoRa/4G Cat-1", qty: 1, uom: "Nos", unitCostIdr: 310000 },
-      { code: "RM-SENS-TEMP2", name: "Sensor Suhu & Kelembaban Industri PT100/SHT35", qty: 2, uom: "Nos", unitCostIdr: 165000 },
-      { code: "RM-ELEC-HARNESS", name: "Kabel Surya PV 6mm², Konektor MC4, MCB DC & Box IP65", qty: 0.5, uom: "Set", unitCostIdr: 340000 },
+      { code: "RM-MCU-ESP32S3", name: { id: "Modul Mikrokontroler ESP32-S3 + LoRa/4G Cat-1", en: "ESP32-S3 + LoRa/4G Cat-1 Microcontroller Module" }, qty: 1, uom: "Nos", unitCostIdr: 310000 },
+      { code: "RM-SENS-TEMP2", name: { id: "Sensor Suhu & Kelembaban Industri PT100/SHT35", en: "Industrial PT100/SHT35 Temp & Humidity Sensor" }, qty: 2, uom: "Nos", unitCostIdr: 165000 },
+      { code: "RM-ELEC-HARNESS", name: { id: "Kabel Surya PV 6mm², Konektor MC4, MCB DC & Box IP65", en: "6mm² PV Solar Cable, MC4 Connectors, DC MCB & IP65 Box" }, qty: 0.5, uom: "Set", unitCostIdr: 340000 },
     ],
   },
   {
@@ -551,30 +553,30 @@ const BOMS: BomItem[] = [
     sellingPriceIdr: null,
     workstation: "WS-REFRIG-VAC",
     lines: [
-      { code: "RM-COMP-DC24", name: "Kompresor DC Brushless 24V R600a/R290", qty: 1, uom: "Nos", unitCostIdr: 2150000 },
-      { code: "RM-EVAP-COIL", name: "Evaporator Copper Coil & Roll-Bond Plate", qty: 1, uom: "Nos", unitCostIdr: 520000 },
-      { code: "RM-COND-FAN", name: "Kondensor Finned Tube + Kipas Axial DC 24V", qty: 1, uom: "Nos", unitCostIdr: 460000 },
-      { code: "RM-REF-R290", name: "Refrigeran Hidrokarbon R290/R600a Food-Grade", qty: 0.5, uom: "Kg", unitCostIdr: 185000 },
+      { code: "RM-COMP-DC24", name: { id: "Kompresor DC Brushless 24V R600a/R290", en: "24V Brushless DC Compressor R600a/R290" }, qty: 1, uom: "Nos", unitCostIdr: 2150000 },
+      { code: "RM-EVAP-COIL", name: { id: "Evaporator Copper Coil & Roll-Bond Plate", en: "Evaporator Copper Coil & Roll-Bond Plate" }, qty: 1, uom: "Nos", unitCostIdr: 520000 },
+      { code: "RM-COND-FAN", name: { id: "Kondensor Finned Tube + Kipas Axial DC 24V", en: "Finned Tube Condenser + 24V DC Axial Fan" }, qty: 1, uom: "Nos", unitCostIdr: 460000 },
+      { code: "RM-REF-R290", name: { id: "Refrigeran Hidrokarbon R290/R600a Food-Grade", en: "Food-Grade Hydrocarbon Refrigerant R290/R600a" }, qty: 0.5, uom: "Kg", unitCostIdr: 185000 },
     ],
   },
 ];
 
 const WORKSTATIONS = [
-  { code: "WS-FAB-METAL", name: "Meja Fabrikasi Metal & Insulasi PU", location: "PIER Blok A", rateIdr: 120000, capPerDay: 4 },
-  { code: "WS-BMS-ELEC", name: "Stasiun Perakitan Baterai LiFePO4 & BMS", location: "PIER Blok B", rateIdr: 110000, capPerDay: 6 },
-  { code: "WS-REFRIG-VAC", name: "Stasiun Pemipaan, Vakum & Charging R290", location: "PIER Blok B", rateIdr: 115000, capPerDay: 4 },
-  { code: "WS-IOT-CALIB", name: "Lab Kalibrasi IoT, Firmware & Telemetri", location: "Sidoarjo / PIER", rateIdr: 90000, capPerDay: 10 },
-  { code: "WS-QC-THERMAL", name: "Ruang Uji Beban Termal & Burn-In 24 Jam", location: "PIER Blok C", rateIdr: 100000, capPerDay: 4 },
+  { code: "WS-FAB-METAL", name: { id: "Meja Fabrikasi Metal & Insulasi PU", en: "Metal Fabrication & PU Insulation Bench" }, location: "PIER Blok A", rateIdr: 120000, capPerDay: 4 },
+  { code: "WS-BMS-ELEC", name: { id: "Stasiun Perakitan Baterai LiFePO4 & BMS", en: "LiFePO4 Battery & BMS Assembly Station" }, location: "PIER Blok B", rateIdr: 110000, capPerDay: 6 },
+  { code: "WS-REFRIG-VAC", name: { id: "Stasiun Pemipaan, Vakum & Charging R290", en: "Piping, Vacuum & R290 Charging Station" }, location: "PIER Blok B", rateIdr: 115000, capPerDay: 4 },
+  { code: "WS-IOT-CALIB", name: { id: "Lab Kalibrasi IoT, Firmware & Telemetri", en: "IoT, Firmware & Telemetry Calibration Lab" }, location: "Sidoarjo / PIER", rateIdr: 90000, capPerDay: 10 },
+  { code: "WS-QC-THERMAL", name: { id: "Ruang Uji Beban Termal & Burn-In 24 Jam", en: "24-Hour Thermal Load & Burn-In Test Chamber" }, location: "PIER Blok C", rateIdr: 100000, capPerDay: 4 },
 ];
 
 const INITIAL_WORK_ORDERS: WorkOrderDoc[] = [
   {
     id: "MFG-WO-2026-001",
     itemCode: "SA-BATT-24V100",
-    itemName: "Modul Baterai LiFePO4 24V 100Ah",
+    itemName: { id: "Modul Baterai LiFePO4 24V 100Ah", en: "LiFePO4 24V 100Ah Battery Module" },
     bomId: "BOM-SA-BATT-24V100-001",
     qty: 4,
-    salesOrderRef: "SAL-ORD-2026-002",
+    salesOrderRef: { id: "SAL-ORD-2026-002", en: "SAL-ORD-2026-002" },
     workstation: "WS-BMS-ELEC",
     state: "Completed",
     thermalTempC: 26.4,
@@ -583,10 +585,10 @@ const INITIAL_WORK_ORDERS: WorkOrderDoc[] = [
   {
     id: "MFG-WO-2026-002",
     itemCode: "FG-CBX-250M",
-    itemName: "SuryaBox 250L Marine Fisher Cold Chest",
+    itemName: { id: "SuryaBox 250L Marine Fisher Cold Chest", en: "SuryaBox 250L Marine Fisher Cold Chest" },
     bomId: "BOM-FG-CBX-250M-001",
     qty: 2,
-    salesOrderRef: "SAL-ORD-2026-001",
+    salesOrderRef: { id: "SAL-ORD-2026-001", en: "SAL-ORD-2026-001" },
     workstation: "WS-QC-THERMAL",
     state: "QC Pending",
     thermalTempC: -18.2,
@@ -595,10 +597,10 @@ const INITIAL_WORK_ORDERS: WorkOrderDoc[] = [
   {
     id: "MFG-WO-2026-003",
     itemCode: "FG-CRM-10M3",
-    itemName: "SuryaRoom 10m³ Off-Grid Modular Cold Room",
+    itemName: { id: "SuryaRoom 10m³ Off-Grid Modular Cold Room", en: "SuryaRoom 10m³ Off-Grid Modular Cold Room" },
     bomId: "BOM-FG-CRM-10M3-001",
     qty: 1,
-    salesOrderRef: "SAL-ORD-2026-002",
+    salesOrderRef: { id: "SAL-ORD-2026-002", en: "SAL-ORD-2026-002" },
     workstation: "WS-REFRIG-VAC",
     state: "Released",
     thermalTempC: null,
@@ -607,10 +609,10 @@ const INITIAL_WORK_ORDERS: WorkOrderDoc[] = [
   {
     id: "MFG-WO-2026-004",
     itemCode: "FG-CBX-120S",
-    itemName: "SuryaBox 120L Solar Portable Cold Box",
+    itemName: { id: "SuryaBox 120L Solar Portable Cold Box", en: "SuryaBox 120L Solar Portable Cold Box" },
     bomId: "BOM-FG-CBX-120S-001",
     qty: 2,
-    salesOrderRef: "Buffer Stok PIER",
+    salesOrderRef: { id: "Buffer Stok PIER", en: "PIER Buffer Stock" },
     workstation: "WS-FAB-METAL",
     state: "Draft",
     thermalTempC: null,
@@ -621,66 +623,84 @@ const INITIAL_WORK_ORDERS: WorkOrderDoc[] = [
 const WAREHOUSES: WarehouseSummary[] = [
   {
     id: "WH-RM",
-    shortName: "Bahan Baku Utama",
-    erpName: "Bahan Baku Utama - SBRN",
+    shortName: { id: "Bahan Baku Utama", en: "Main Raw Materials" },
+    erpName: { id: "Bahan Baku Utama - SBRN", en: "Main Raw Materials - SBRN" },
     type: "Raw Material",
     totalSkus: 17,
     valuationIdr: 248600000,
-    highlight: "RM-BATT-LFP24100 (112 Nos) · RM-COMP-DC24 (22 Nos)",
+    highlight: {
+      id: "RM-BATT-LFP24100 (112 Nos) · RM-COMP-DC24 (22 Nos)",
+      en: "RM-BATT-LFP24100 (112 Nos) · RM-COMP-DC24 (22 Nos)",
+    },
   },
   {
     id: "WH-QC",
-    shortName: "Karantina QC",
-    erpName: "Komponen Impor & Karantina QC - SBRN",
+    shortName: { id: "Karantina QC", en: "QC Quarantine" },
+    erpName: { id: "Komponen Impor & Karantina QC - SBRN", en: "Import Components & QC Quarantine - SBRN" },
     type: "Transit / QC",
     totalSkus: 2,
     valuationIdr: 62450000,
-    highlight: "Batch LFP-2603-HK80 (80 sel LiFePO4 menunggu release QC)",
+    highlight: {
+      id: "Batch LFP-2603-HK80 (80 sel LiFePO4 menunggu release QC)",
+      en: "Batch LFP-2603-HK80 (80 LiFePO4 cells awaiting QC release)",
+    },
   },
   {
     id: "WH-WIP",
-    shortName: "WIP Perakitan",
-    erpName: "Work In Progress (WIP) - SBRN",
+    shortName: { id: "WIP Perakitan", en: "Assembly WIP" },
+    erpName: { id: "Work In Progress (WIP) - SBRN", en: "Work In Progress (WIP) - SBRN" },
     type: "WIP",
     totalSkus: 4,
     valuationIdr: 103055000,
-    highlight: "MFG-WO-2026-002 (2× CBX-250M) & MFG-WO-2026-003 (1× CRM-10M3)",
+    highlight: {
+      id: "MFG-WO-2026-002 (2× CBX-250M) & MFG-WO-2026-003 (1× CRM-10M3)",
+      en: "MFG-WO-2026-002 (2× CBX-250M) & MFG-WO-2026-003 (1× CRM-10M3)",
+    },
   },
   {
     id: "WH-FG",
-    shortName: "Barang Jadi",
-    erpName: "Barang Jadi (Finished Goods) - SBRN",
+    shortName: { id: "Barang Jadi", en: "Finished Goods" },
+    erpName: { id: "Barang Jadi (Finished Goods) - SBRN", en: "Finished Goods - SBRN" },
     type: "Finished Goods",
     totalSkus: 4,
     valuationIdr: 138450000,
-    highlight: "Serial No ready: SN-CBX120-2603-001..004, SN-IOT-2603-001..006",
+    highlight: {
+      id: "Serial No ready: SN-CBX120-2603-001..004, SN-IOT-2603-001..006",
+      en: "Serial Nos ready: SN-CBX120-2603-001..004, SN-IOT-2603-001..006",
+    },
   },
   {
     id: "WH-FLD",
-    shortName: "Gudang Proyek Lapangan",
-    erpName: "Gudang Proyek Lapangan & Sparepart - SBRN",
+    shortName: { id: "Gudang Proyek Lapangan", en: "Field Project Warehouse" },
+    erpName: { id: "Gudang Proyek Lapangan & Sparepart - SBRN", en: "Field Project & Spare Parts Warehouse - SBRN" },
     type: "Field Service",
     totalSkus: 6,
     valuationIdr: 28400000,
-    highlight: "Kit proyek Brondong & Batu + spare sensor PT100 / MCB DC",
+    highlight: {
+      id: "Kit proyek Brondong & Batu + spare sensor PT100 / MCB DC",
+      en: "Brondong & Batu project kits + spare PT100 sensors / DC MCBs",
+    },
   },
   {
     id: "WH-RET",
-    shortName: "Retur & Garansi",
-    erpName: "Retur, Garansi & Karantina Reject - SBRN",
+    shortName: { id: "Retur & Garansi", en: "Returns & Warranty" },
+    erpName: { id: "Retur, Garansi & Karantina Reject - SBRN", en: "Returns, Warranty & Reject Quarantine - SBRN" },
     type: "Warranty / Scrap",
     totalSkus: 1,
     valuationIdr: 3400000,
-    highlight: "1× unit kondensasi klaim servis rutin (dalam evaluasi)",
+    highlight: {
+      id: "1× unit kondensasi klaim servis rutin (dalam evaluasi)",
+      en: "1× condensing unit routine service claim (under evaluation)",
+    },
   },
 ];
 
 const STOCK_WATCHLIST = [
-  { code: "RM-BATT-LFP24100", name: "Sel LiFePO4 3.2V 100Ah", wh: "Bahan Baku Utama", qty: 112, minQty: 80, uom: "Nos", batch: "LFP-2602-HK120", status: "Aman" },
-  { code: "RM-COMP-DC24", name: "Kompresor DC Brushless 24V", wh: "Bahan Baku Utama", qty: 14, minQty: 15, uom: "Nos", batch: "CT-2602-SZ", status: "Reorder" },
-  { code: "RM-SOLAR-450W", name: "Panel Surya 450Wp Half-Cell", wh: "Bahan Baku Utama", qty: 18, minQty: 10, uom: "Nos", batch: "SEJ-2603-A", status: "Aman" },
-  { code: "RM-MCU-ESP32S3", name: "ESP32-S3 + LoRa/4G Cat-1", wh: "Bahan Baku Utama", qty: 26, minQty: 20, uom: "Nos", batch: "DP-2603-11", status: "Aman" },
-  { code: "RM-INS-PU100", name: "Panel PU Cam-Lock 100mm", wh: "Bahan Baku Utama", qty: 54, minQty: 60, uom: "m²", batch: "INP-2603-04", status: "Reorder" },
+  { code: "RM-BATT-LFP24100", name: { id: "Sel LiFePO4 3.2V 100Ah", en: "LiFePO4 Cell 3.2V 100Ah" }, wh: "Main Raw Materials", qty: 112, minQty: 80, uom: "Nos", batch: "LFP-2602-HK120", status: "Aman" as const },
+  { code: "RM-COMP-DC24", name: { id: "Kompresor DC Brushless 24V", en: "24V Brushless DC Compressor" }, wh: "Main Raw Materials", qty: 14, minQty: 15, uom: "Nos", batch: "CT-2602-SZ", status: "Reorder" as const },
+  { code: "RM-SOLAR-450W", name: { id: "Panel Surya 450Wp Half-Cell", en: "Solar Panel 450Wp Half-Cell" }, wh: "Main Raw Materials", qty: 18, minQty: 10, uom: "Nos", batch: "SEJ-2603-A", status: "Aman" as const },
+  { code: "RM-MCU-ESP32S3", name: { id: "ESP32-S3 + LoRa/4G Cat-1", en: "ESP32-S3 + LoRa/4G Cat-1" }, wh: "Main Raw Materials", qty: 26, minQty: 20, uom: "Nos", batch: "DP-2603-11", status: "Aman" as const },
+  { code: "RM-INS-PU100", name: { id: "Panel PU Cam-Lock 100mm", en: "100mm Cam-Lock PU Panel" }, wh: "Main Raw Materials", qty: 54, minQty: 60, uom: "m²", batch: "INP-2603-04", status: "Reorder" as const },
 ];
 
 const INITIAL_SERIALS: SerialRecord[] = [
@@ -762,23 +782,79 @@ const INITIAL_SERIALS: SerialRecord[] = [
 ];
 
 const SUPPLIERS: SupplierItem[] = [
-  { code: "SUP-001", name: "Shenzhen CoolTech Refrigeration Co., Ltd.", group: "Impor Komponen", origin: "Shenzhen, Tiongkok", items: "Kompresor DC 24V & BLDC 48V", terms: "TT 30% DP / 70% BL (USD->IDR)", leadDays: 28 },
-  { code: "SUP-002", name: "GloryPower Battery HK Ltd.", group: "Impor Komponen", origin: "Hong Kong", items: "Sel LiFePO4 3.2V 100Ah & Smart BMS 8S", terms: "TT 50% DP / 50% BL (USD->IDR)", leadDays: 21 },
-  { code: "SUP-003", name: "PT Surya Energi Jatim", group: "Distributor Lokal", origin: "Surabaya, Jatim", items: "Panel Surya 150Wp/450Wp & MPPT", terms: "Net 30 Hari (IDR)", leadDays: 5 },
-  { code: "SUP-004", name: "CV DigiPart Elektronika Surabaya", group: "Distributor Lokal", origin: "Surabaya, Jatim", items: "ESP32-S3, Sensor PT100, Kabel PV & Box IP65", terms: "Net 14 Hari (IDR)", leadDays: 3 },
-  { code: "SUP-005", name: "PT Insulasi Nusantara Prima", group: "Manufaktur Lokal", origin: "Gresik, Jatim", items: "Panel Sandwich PU 50mm & Cam-Lock 100mm", terms: "Net 30 Hari (IDR)", leadDays: 7 },
-  { code: "SUP-006", name: "PT Logam Mandiri Pasuruan", group: "Manufaktur Lokal", origin: "Pasuruan, Jatim", items: "Plat Aluminium Marine-Grade 5052", terms: "Net 14 Hari (IDR)", leadDays: 4 },
-  { code: "SUP-007", name: "CV Teknik Dingin Sentosa", group: "Distributor Lokal", origin: "Sidoarjo, Jatim", items: "Evaporator, Kondensor DC, Refrigeran R290", terms: "Cash / Net 7 Hari (IDR)", leadDays: 2 },
+  {
+    code: "SUP-001",
+    name: "Shenzhen CoolTech Refrigeration Co., Ltd.",
+    group: { id: "Impor Komponen", en: "Import Components" },
+    origin: { id: "Shenzhen, Tiongkok", en: "Shenzhen, China" },
+    items: { id: "Kompresor DC 24V & BLDC 48V", en: "24V DC & 48V BLDC Compressors" },
+    terms: { id: "TT 30% DP / 70% BL (USD->IDR)", en: "TT 30% DP / 70% BL (USD->IDR)" },
+    leadDays: 28,
+  },
+  {
+    code: "SUP-002",
+    name: "GloryPower Battery HK Ltd.",
+    group: { id: "Impor Komponen", en: "Import Components" },
+    origin: { id: "Hong Kong", en: "Hong Kong" },
+    items: { id: "Sel LiFePO4 3.2V 100Ah & Smart BMS 8S", en: "LiFePO4 3.2V 100Ah Cells & Smart BMS 8S" },
+    terms: { id: "TT 50% DP / 50% BL (USD->IDR)", en: "TT 50% DP / 50% BL (USD->IDR)" },
+    leadDays: 21,
+  },
+  {
+    code: "SUP-003",
+    name: "PT Surya Energi Jatim",
+    group: { id: "Distributor Lokal", en: "Local Distributor" },
+    origin: { id: "Surabaya, Jatim", en: "Surabaya, East Java" },
+    items: { id: "Panel Surya 150Wp/450Wp & MPPT", en: "150Wp/450Wp Solar Panels & MPPT" },
+    terms: { id: "Net 30 Hari (IDR)", en: "Net 30 Days (IDR)" },
+    leadDays: 5,
+  },
+  {
+    code: "SUP-004",
+    name: "CV DigiPart Elektronika Surabaya",
+    group: { id: "Distributor Lokal", en: "Local Distributor" },
+    origin: { id: "Surabaya, Jatim", en: "Surabaya, East Java" },
+    items: { id: "ESP32-S3, Sensor PT100, Kabel PV & Box IP65", en: "ESP32-S3, PT100 Sensors, PV Cable & IP65 Box" },
+    terms: { id: "Net 14 Hari (IDR)", en: "Net 14 Days (IDR)" },
+    leadDays: 3,
+  },
+  {
+    code: "SUP-005",
+    name: "PT Insulasi Nusantara Prima",
+    group: { id: "Manufaktur Lokal", en: "Local Manufacturer" },
+    origin: { id: "Gresik, Jatim", en: "Gresik, East Java" },
+    items: { id: "Panel Sandwich PU 50mm & Cam-Lock 100mm", en: "50mm PU Sandwich & 100mm Cam-Lock Panels" },
+    terms: { id: "Net 30 Hari (IDR)", en: "Net 30 Days (IDR)" },
+    leadDays: 7,
+  },
+  {
+    code: "SUP-006",
+    name: "PT Logam Mandiri Pasuruan",
+    group: { id: "Manufaktur Lokal", en: "Local Manufacturer" },
+    origin: { id: "Pasuruan, Jatim", en: "Pasuruan, East Java" },
+    items: { id: "Plat Aluminium Marine-Grade 5052", en: "Marine-Grade 5052 Aluminum Sheet" },
+    terms: { id: "Net 14 Hari (IDR)", en: "Net 14 Days (IDR)" },
+    leadDays: 4,
+  },
+  {
+    code: "SUP-007",
+    name: "CV Teknik Dingin Sentosa",
+    group: { id: "Distributor Lokal", en: "Local Distributor" },
+    origin: { id: "Sidoarjo, Jatim", en: "Sidoarjo, East Java" },
+    items: { id: "Evaporator, Kondensor DC, Refrigeran R290", en: "Evaporator, DC Condenser, R290 Refrigerant" },
+    terms: { id: "Cash / Net 7 Hari (IDR)", en: "Cash / Net 7 Days (IDR)" },
+    leadDays: 2,
+  },
 ];
 
 const CUSTOMERS: CustomerItem[] = [
-  { code: "CUST-001", name: "Koperasi Nelayan Mina Bahari Brondong", group: "Koperasi Nelayan", city: "Lamongan, Jatim", products: "FG-CBX-250M, FG-CRM-10M3, SRV-AMC-IOT", terms: "Net 30 Hari", creditLimitIdr: 150000000 },
-  { code: "CUST-002", name: "KUD Sumber Laut Muncar", group: "Koperasi Nelayan", city: "Banyuwangi, Jatim", products: "FG-CBX-120S, FG-CBX-250M, SRV-CAL-FIELD", terms: "Net 30 Hari", creditLimitIdr: 100000000 },
-  { code: "CUST-003", name: "PT Agro Horti Batu Lestari", group: "Agribisnis & Hortikultura", city: "Kota Batu, Jatim", products: "FG-CRM-10M3, SRV-INST-CRM, SRV-AMC-IOT", terms: "30% DP, Net 30", creditLimitIdr: 200000000 },
-  { code: "CUST-004", name: "CV Segar Tani Dieng", group: "Agribisnis & Hortikultura", city: "Wonosobo, Jateng", products: "FG-CBX-120S, FG-IOT-KIT01", terms: "Net 14 Hari", creditLimitIdr: 75000000 },
-  { code: "CUST-005", name: "Dinas Kelautan & Perikanan Prov. Jawa Timur", group: "Instansi Pemerintah (B2G)", city: "Surabaya, Jatim", products: "FG-CRM-10M3, FG-CBX-250M, SRV-INST-CRM", terms: "SP2D Net 45", creditLimitIdr: 500000000 },
-  { code: "CUST-006", name: "PT Rantai Dingin Nusantara Logistik", group: "Logistik Rantai Dingin", city: "Makassar, Sulsel", products: "FG-IOT-KIT01, FG-CBX-120S, SRV-AMC-IOT", terms: "Net 30 Hari", creditLimitIdr: 180000000 },
-  { code: "CUST-007", name: "Koperasi Susu Sapi Perah Pujon Makmur", group: "Agribisnis & Hortikultura", city: "Kab. Malang, Jatim", products: "FG-CBX-120S, SRV-CAL-FIELD", terms: "Net 14 Hari", creditLimitIdr: 60000000 },
+  { code: "CUST-001", name: "Koperasi Nelayan Mina Bahari Brondong", group: { id: "Koperasi Nelayan", en: "Fishermen Cooperative" }, city: { id: "Lamongan, Jatim", en: "Lamongan, East Java" }, products: "FG-CBX-250M, FG-CRM-10M3, SRV-AMC-IOT", terms: { id: "Net 30 Hari", en: "Net 30 Days" }, creditLimitIdr: 150000000 },
+  { code: "CUST-002", name: "KUD Sumber Laut Muncar", group: { id: "Koperasi Nelayan", en: "Fishermen Cooperative" }, city: { id: "Banyuwangi, Jatim", en: "Banyuwangi, East Java" }, products: "FG-CBX-120S, FG-CBX-250M, SRV-CAL-FIELD", terms: { id: "Net 30 Hari", en: "Net 30 Days" }, creditLimitIdr: 100000000 },
+  { code: "CUST-003", name: "PT Agro Horti Batu Lestari", group: { id: "Agribisnis & Hortikultura", en: "Agribusiness & Horticulture" }, city: { id: "Kota Batu, Jatim", en: "Batu City, East Java" }, products: "FG-CRM-10M3, SRV-INST-CRM, SRV-AMC-IOT", terms: { id: "30% DP, Net 30", en: "30% DP, Net 30" }, creditLimitIdr: 200000000 },
+  { code: "CUST-004", name: "CV Segar Tani Dieng", group: { id: "Agribisnis & Hortikultura", en: "Agribusiness & Horticulture" }, city: { id: "Wonosobo, Jateng", en: "Wonosobo, Central Java" }, products: "FG-CBX-120S, FG-IOT-KIT01", terms: { id: "Net 14 Hari", en: "Net 14 Days" }, creditLimitIdr: 75000000 },
+  { code: "CUST-005", name: "Dinas Kelautan & Perikanan Prov. Jawa Timur", group: { id: "Instansi Pemerintah (B2G)", en: "Government Agency (B2G)" }, city: { id: "Surabaya, Jatim", en: "Surabaya, East Java" }, products: "FG-CRM-10M3, FG-CBX-250M, SRV-INST-CRM", terms: { id: "SP2D Net 45", en: "SP2D Net 45" }, creditLimitIdr: 500000000 },
+  { code: "CUST-006", name: "PT Rantai Dingin Nusantara Logistik", group: { id: "Logistik Rantai Dingin", en: "Cold-Chain Logistics" }, city: { id: "Makassar, Sulsel", en: "Makassar, South Sulawesi" }, products: "FG-IOT-KIT01, FG-CBX-120S, SRV-AMC-IOT", terms: { id: "Net 30 Hari", en: "Net 30 Days" }, creditLimitIdr: 180000000 },
+  { code: "CUST-007", name: "Koperasi Susu Sapi Perah Pujon Makmur", group: { id: "Agribisnis & Hortikultura", en: "Agribusiness & Horticulture" }, city: { id: "Kab. Malang, Jatim", en: "Malang Regency, East Java" }, products: "FG-CBX-120S, SRV-CAL-FIELD", terms: { id: "Net 14 Hari", en: "Net 14 Days" }, creditLimitIdr: 60000000 },
 ];
 
 const INITIAL_DEALS: CrmDeal[] = [
@@ -786,7 +862,7 @@ const INITIAL_DEALS: CrmDeal[] = [
     id: "SAL-ORD-2026-001",
     customerCode: "CUST-001",
     customerName: "Koperasi Nelayan Mina Bahari Brondong",
-    channel: "B2B Koperasi Nelayan",
+    channel: { id: "B2B Koperasi Nelayan", en: "B2B Fishermen Cooperative" },
     stage: "Sales Order",
     items: "2× FG-CBX-250M + 1× SRV-AMC-IOT",
     revenueIdr: 59800000,
@@ -798,7 +874,7 @@ const INITIAL_DEALS: CrmDeal[] = [
     id: "SAL-ORD-2026-002",
     customerCode: "CUST-003",
     customerName: "PT Agro Horti Batu Lestari",
-    channel: "B2B Agribisnis",
+    channel: { id: "B2B Agribisnis", en: "B2B Agribusiness" },
     stage: "Sales Order",
     items: "1× FG-CRM-10M3 + 1× SRV-INST-CRM",
     revenueIdr: 117500000,
@@ -810,19 +886,19 @@ const INITIAL_DEALS: CrmDeal[] = [
     id: "CRM-QTN-2026-008",
     customerCode: "CUST-005",
     customerName: "Dinas Kelautan & Perikanan Prov. Jawa Timur",
-    channel: "B2G e-Katalog / Tender",
+    channel: { id: "B2G e-Katalog / Tender", en: "B2G e-Catalog / Tender" },
     stage: "Quotation",
     items: "2× FG-CRM-10M3 + 4× FG-CBX-250M + 2× SRV-INST-CRM",
     revenueIdr: 345000000,
     hppIdr: 206110000,
-    contractRef: "e-Katalog TKDN 38,5%–41,2%",
+    contractRef: "e-Katalog TKDN 38.5%–41.2%",
     requiresCommissioning: true,
   },
   {
     id: "CRM-OPP-2026-014",
     customerCode: "CUST-006",
     customerName: "PT Rantai Dingin Nusantara Logistik",
-    channel: "Logistik Rantai Dingin",
+    channel: { id: "Logistik Rantai Dingin", en: "Cold-Chain Logistics" },
     stage: "Opportunity",
     items: "10× FG-IOT-KIT01 + 2× SRV-AMC-IOT",
     revenueIdr: 39100000,
@@ -848,7 +924,10 @@ const INITIAL_TELEMETRY: TelemetryLog[] = [
     alertLevel: "Normal",
     gpsCoords: "-6.8894,112.2831",
     linkedIssue: null,
-    remarks: "Operasi normal pelabuhan Brondong · MPPT charging optimal",
+    remarks: {
+      id: "Operasi normal pelabuhan Brondong · MPPT charging optimal",
+      en: "Normal operation at Brondong port · Optimal MPPT charging",
+    },
   },
   {
     id: "IOT-LOG-2026-00103",
@@ -865,7 +944,10 @@ const INITIAL_TELEMETRY: TelemetryLog[] = [
     alertLevel: "Warning",
     gpsCoords: "-8.4367,114.3422",
     linkedIssue: null,
-    remarks: "Cuaca mendung di Muncar · SoC di bawah 35%, pantau pengisian PV",
+    remarks: {
+      id: "Cuaca mendung di Muncar · SoC di bawah 35%, pantau pengisian PV",
+      en: "Overcast weather in Muncar · SoC below 35%, monitor PV charging",
+    },
   },
   {
     id: "IOT-LOG-2026-00102",
@@ -882,7 +964,10 @@ const INITIAL_TELEMETRY: TelemetryLog[] = [
     alertLevel: "Normal",
     gpsCoords: "-7.8711,112.5269",
     linkedIssue: null,
-    remarks: "Mode Chiller Hortikultura (+2°C) stabil · PV 2,7 kWp puncak",
+    remarks: {
+      id: "Mode Chiller Hortikultura (+2°C) stabil · PV 2,7 kWp puncak",
+      en: "Horticulture Chiller Mode (+2°C) stable · PV 2.7 kWp peak",
+    },
   },
 ];
 
@@ -901,14 +986,14 @@ const INITIAL_COMMISSIONING: CommissioningDoc[] = [
     targetTempC: -18.0,
     achievedTempC: -18.4,
     iotVerified: true,
-    customerPic: "H. Mukhtar (Ketua Koperasi)",
+    customerPic: { id: "H. Mukhtar (Ketua Koperasi)", en: "H. Mukhtar (Cooperative Chair)" },
     state: "Accepted",
     items: [
-      { id: "c1", category: "Struktur & Insulasi", parameter: "Kerapatan gasket pintu & drain plug", standard: "Kedap tanpa kondensasi", measured: "Lolos inspeksi", passed: true },
-      { id: "c2", category: "Solar PV & MPPT", parameter: "Tegangan Open-Circuit Panel (Voc)", standard: ">= 38.0 VDC", measured: "41.8 VDC", passed: true },
-      { id: "c3", category: "Baterai & BMS", parameter: "Keseimbangan sel LiFePO4 8S", standard: "Delta <= 20 mV", measured: "Delta 8 mV", passed: true },
-      { id: "c4", category: "Sistem Refrigerasi", parameter: "Uji pull-down suhu target -18°C", standard: "<= 120 menit", measured: "95 menit (-18.4°C)", passed: true },
-      { id: "c5", category: "IoT & Sensor", parameter: "Heartbeat 4G Cat-1 & kalibrasi PT100", standard: "Online & deviasi <= 0.3°C", measured: "Online (+0.1°C)", passed: true },
+      { id: "c1", category: { id: "Struktur & Insulasi", en: "Structure & Insulation" }, parameter: { id: "Kerapatan gasket pintu & drain plug", en: "Door gasket seal & drain plug" }, standard: { id: "Kedap tanpa kondensasi", en: "Airtight without condensation" }, measured: { id: "Lolos inspeksi", en: "Passed inspection" }, passed: true },
+      { id: "c2", category: { id: "Solar PV & MPPT", en: "Solar PV & MPPT" }, parameter: { id: "Tegangan Open-Circuit Panel (Voc)", en: "Panel Open-Circuit Voltage (Voc)" }, standard: { id: ">= 38.0 VDC", en: ">= 38.0 VDC" }, measured: { id: "41.8 VDC", en: "41.8 VDC" }, passed: true },
+      { id: "c3", category: { id: "Baterai & BMS", en: "Battery & BMS" }, parameter: { id: "Keseimbangan sel LiFePO4 8S", en: "LiFePO4 8S cell balance" }, standard: { id: "Delta <= 20 mV", en: "Delta <= 20 mV" }, measured: { id: "Delta 8 mV", en: "Delta 8 mV" }, passed: true },
+      { id: "c4", category: { id: "Sistem Refrigerasi", en: "Refrigeration System" }, parameter: { id: "Uji pull-down suhu target -18°C", en: "Target -18°C pull-down test" }, standard: { id: "<= 120 menit", en: "<= 120 mins" }, measured: { id: "95 menit (-18.4°C)", en: "95 mins (-18.4°C)" }, passed: true },
+      { id: "c5", category: { id: "IoT & Sensor", en: "IoT & Sensors" }, parameter: { id: "Heartbeat 4G Cat-1 & kalibrasi PT100", en: "4G Cat-1 heartbeat & PT100 calibration" }, standard: { id: "Online & deviasi <= 0.3°C", en: "Online & drift <= 0.3°C" }, measured: { id: "Online (+0.1°C)", en: "Online (+0.1°C)" }, passed: true },
     ],
   },
   {
@@ -925,46 +1010,46 @@ const INITIAL_COMMISSIONING: CommissioningDoc[] = [
     targetTempC: 2.0,
     achievedTempC: 1.8,
     iotVerified: false,
-    customerPic: "Budi Hartono (Manajer Kebun)",
+    customerPic: { id: "Budi Hartono (Manajer Kebun)", en: "Budi Hartono (Estate Manager)" },
     state: "Submitted for Sign-off",
     items: [
-      { id: "b1", category: "Struktur & Insulasi", parameter: "Kunci Cam-Lock panel PU 100mm", standard: "Seluruh sisi rapat", measured: "Terverifikasi", passed: true },
-      { id: "b2", category: "Solar PV & MPPT", parameter: "Array PV 6× 450Wp (2,7 kWp)", standard: "Voc 135–155 VDC", measured: "146.5 VDC", passed: true },
-      { id: "b3", category: "Baterai & BMS", parameter: "Bank 48V 200Ah (4× SA-BATT-24V100)", standard: "SoC >= 80%", measured: "SoC 94%", passed: true },
-      { id: "b4", category: "Sistem Refrigerasi", parameter: "Pull-down ruang 10m³ ke +2°C", standard: "<= 150 menit", measured: "118 menit (+1.8°C)", passed: true },
-      { id: "b5", category: "IoT & Sensor", parameter: "Verifikasi dashboard & alert 4G", standard: "Online verified", measured: "Menunggu centang verifikasi", passed: false },
+      { id: "b1", category: { id: "Struktur & Insulasi", en: "Structure & Insulation" }, parameter: { id: "Kunci Cam-Lock panel PU 100mm", en: "100mm PU panel Cam-Lock latches" }, standard: { id: "Seluruh sisi rapat", en: "All sides sealed" }, measured: { id: "Terverifikasi", en: "Verified" }, passed: true },
+      { id: "b2", category: { id: "Solar PV & MPPT", en: "Solar PV & MPPT" }, parameter: { id: "Array PV 6× 450Wp (2,7 kWp)", en: "6× 450Wp PV Array (2.7 kWp)" }, standard: { id: "Voc 135–155 VDC", en: "Voc 135–155 VDC" }, measured: { id: "146.5 VDC", en: "146.5 VDC" }, passed: true },
+      { id: "b3", category: { id: "Baterai & BMS", en: "Battery & BMS" }, parameter: { id: "Bank 48V 200Ah (4× SA-BATT-24V100)", en: "48V 200Ah Bank (4× SA-BATT-24V100)" }, standard: { id: "SoC >= 80%", en: "SoC >= 80%" }, measured: { id: "SoC 94%", en: "SoC 94%" }, passed: true },
+      { id: "b4", category: { id: "Sistem Refrigerasi", en: "Refrigeration System" }, parameter: { id: "Pull-down ruang 10m³ ke +2°C", en: "10m³ room pull-down to +2°C" }, standard: { id: "<= 150 menit", en: "<= 150 mins" }, measured: { id: "118 menit (+1.8°C)", en: "118 mins (+1.8°C)" }, passed: true },
+      { id: "b5", category: { id: "IoT & Sensor", en: "IoT & Sensors" }, parameter: { id: "Verifikasi dashboard & alert 4G", en: "Dashboard & 4G alert verification" }, standard: { id: "Online verified", en: "Online verified" }, measured: { id: "Menunggu centang verifikasi", en: "Awaiting verification check" }, passed: false },
     ],
   },
 ];
 
 const EMPLOYEES: EmployeeRecord[] = [
-  { id: "SB-EMP-001", name: "Ir. Baskoro Adi Nugroho, S.T., M.T.", department: "Direksi & QA/QC", costCenter: "CC-01", designation: "Direktur Utama", statusPtkp: "Tetap (K/2)", baseIdr: 18000000, allowanceIdr: 4000000, grossIdr: 22000000, bpjsCompanyIdr: 1756246, deductionsIdr: 2660423 },
-  { id: "SB-EMP-002", name: "Ratih Kusuma Wardhani, S.T.", department: "Direksi & QA/QC", costCenter: "CC-01", designation: "QA/QC & Compliance Lead", statusPtkp: "Tetap (K/1)", baseIdr: 8500000, allowanceIdr: 1500000, grossIdr: 10000000, bpjsCompanyIdr: 1089000, deductionsIdr: 575000 },
-  { id: "SB-EMP-003", name: "Citra Dewi Anggraini, S.Psi.", department: "HR & General Affairs", costCenter: "CC-02", designation: "HR & GA Officer", statusPtkp: "Tetap (TK/0)", baseIdr: 6500000, allowanceIdr: 1000000, grossIdr: 7500000, bpjsCompanyIdr: 816750, deductionsIdr: 400000 },
-  { id: "SB-EMP-004", name: "Hendrawan Putra, S.E., BKP", department: "Finance, Accounting & Tax", costCenter: "CC-03", designation: "Finance & Tax Lead", statusPtkp: "Tetap (K/1)", baseIdr: 9000000, allowanceIdr: 1500000, grossIdr: 10500000, bpjsCompanyIdr: 1119346, deductionsIdr: 615423 },
-  { id: "SB-EMP-005", name: "Nabila Putri Rahmawati, A.Md.Ak.", department: "Finance, Accounting & Tax", costCenter: "CC-03", designation: "Accounting & AR/AP Staff", statusPtkp: "Tetap (TK/0)", baseIdr: 5500000, allowanceIdr: 800000, grossIdr: 6300000, bpjsCompanyIdr: 686070, deductionsIdr: 299250 },
-  { id: "SB-EMP-006", name: "Teguh Santoso", department: "Purchasing & Vendor Mgmt", costCenter: "CC-04", designation: "Purchasing & Import Specialist", statusPtkp: "Tetap (K/1)", baseIdr: 7500000, allowanceIdr: 1200000, grossIdr: 8700000, bpjsCompanyIdr: 947430, deductionsIdr: 478500 },
-  { id: "SB-EMP-007", name: "Bagus Prasetyo", department: "Warehouse & Cold-Chain Logistics", costCenter: "CC-05", designation: "Warehouse & Inventory Supervisor", statusPtkp: "Tetap (K/0)", baseIdr: 6200000, allowanceIdr: 1000000, grossIdr: 7200000, bpjsCompanyIdr: 784080, deductionsIdr: 378000 },
-  { id: "SB-EMP-008", name: "Fajar Ramadhan", department: "Warehouse & Cold-Chain Logistics", costCenter: "CC-05", designation: "Logistics & Material Handler", statusPtkp: "Tetap (TK/0)", baseIdr: 4800000, allowanceIdr: 700000, grossIdr: 5500000, bpjsCompanyIdr: 598950, deductionsIdr: 233750 },
-  { id: "SB-EMP-009", name: "Eko Wahyudi, S.T.", department: "Manufacturing & Assembly", costCenter: "CC-06", designation: "Production & Engineering Manager", statusPtkp: "Tetap (K/2)", baseIdr: 10500000, allowanceIdr: 2000000, grossIdr: 12500000, bpjsCompanyIdr: 1253146, deductionsIdr: 790423 },
-  { id: "SB-EMP-010", name: "Dimas Setiawan", department: "Manufacturing & Assembly", costCenter: "CC-06", designation: "Refrigeration & Piping Technician", statusPtkp: "Tetap (K/0)", baseIdr: 5800000, allowanceIdr: 900000, grossIdr: 6700000, bpjsCompanyIdr: 729630, deductionsIdr: 335000 },
-  { id: "SB-EMP-011", name: "Rizal Kurniawan", department: "Manufacturing & Assembly", costCenter: "CC-06", designation: "Solar Electrical & BMS Assembler", statusPtkp: "Tetap (TK/0)", baseIdr: 5800000, allowanceIdr: 900000, grossIdr: 6700000, bpjsCompanyIdr: 729630, deductionsIdr: 335000 },
-  { id: "SB-EMP-012", name: "Wahyu Hidayat", department: "Manufacturing & Assembly", costCenter: "CC-06", designation: "Sheet Metal & Insulation Fabricator", statusPtkp: "Kontrak (TK/0)", baseIdr: 5200000, allowanceIdr: 800000, grossIdr: 6000000, bpjsCompanyIdr: 653400, deductionsIdr: 270000 },
-  { id: "SB-EMP-013", name: "Aditya Pratama, S.Kom.", department: "Sales, B2B/B2G & CRM", costCenter: "CC-07", designation: "B2B & B2G Sales Manager", statusPtkp: "Tetap (K/1)", baseIdr: 9500000, allowanceIdr: 2000000, grossIdr: 11500000, bpjsCompanyIdr: 1188246, deductionsIdr: 745423 },
-  { id: "SB-EMP-014", name: "Maya Puspitasari", department: "Sales, B2B/B2G & CRM", costCenter: "CC-07", designation: "Inside Sales & CRM Executive", statusPtkp: "Tetap (TK/0)", baseIdr: 5500000, allowanceIdr: 1000000, grossIdr: 6500000, bpjsCompanyIdr: 707850, deductionsIdr: 318500 },
-  { id: "SB-EMP-015", name: "Yoga Permana, S.T.", department: "Field Installation & IoT Support", costCenter: "CC-08", designation: "Field Commissioning & IoT Engineer", statusPtkp: "Tetap (K/0)", baseIdr: 7800000, allowanceIdr: 1500000, grossIdr: 9300000, bpjsCompanyIdr: 1012770, deductionsIdr: 534750 },
-  { id: "SB-EMP-016", name: "Arifin Hidayatullah", department: "Field Installation & IoT Support", costCenter: "CC-08", designation: "Field Maintenance Technician", statusPtkp: "Kontrak (TK/0)", baseIdr: 5400000, allowanceIdr: 1000000, grossIdr: 6400000, bpjsCompanyIdr: 696960, deductionsIdr: 310400 },
+  { id: "SB-EMP-001", name: "Ir. Baskoro Adi Nugroho, S.T., M.T.", department: { id: "Direksi & QA/QC", en: "Executive & QA/QC" }, costCenter: "CC-01", designation: "President Director", statusPtkp: { id: "Tetap (K/2)", en: "Permanent (K/2)" }, baseIdr: 18000000, allowanceIdr: 4000000, grossIdr: 22000000, bpjsCompanyIdr: 1756246, deductionsIdr: 2660423 },
+  { id: "SB-EMP-002", name: "Ratih Kusuma Wardhani, S.T.", department: { id: "Direksi & QA/QC", en: "Executive & QA/QC" }, costCenter: "CC-01", designation: "QA/QC & Compliance Lead", statusPtkp: { id: "Tetap (K/1)", en: "Permanent (K/1)" }, baseIdr: 8500000, allowanceIdr: 1500000, grossIdr: 10000000, bpjsCompanyIdr: 1089000, deductionsIdr: 575000 },
+  { id: "SB-EMP-003", name: "Citra Dewi Anggraini, S.Psi.", department: { id: "HR & General Affairs", en: "HR & General Affairs" }, costCenter: "CC-02", designation: "HR & GA Officer", statusPtkp: { id: "Tetap (TK/0)", en: "Permanent (TK/0)" }, baseIdr: 6500000, allowanceIdr: 1000000, grossIdr: 7500000, bpjsCompanyIdr: 816750, deductionsIdr: 400000 },
+  { id: "SB-EMP-004", name: "Hendrawan Putra, S.E., BKP", department: { id: "Finance, Accounting & Tax", en: "Finance, Accounting & Tax" }, costCenter: "CC-03", designation: "Finance & Tax Lead", statusPtkp: { id: "Tetap (K/1)", en: "Permanent (K/1)" }, baseIdr: 9000000, allowanceIdr: 1500000, grossIdr: 10500000, bpjsCompanyIdr: 1119346, deductionsIdr: 615423 },
+  { id: "SB-EMP-005", name: "Nabila Putri Rahmawati, A.Md.Ak.", department: { id: "Finance, Accounting & Tax", en: "Finance, Accounting & Tax" }, costCenter: "CC-03", designation: "Accounting & AR/AP Staff", statusPtkp: { id: "Tetap (TK/0)", en: "Permanent (TK/0)" }, baseIdr: 5500000, allowanceIdr: 800000, grossIdr: 6300000, bpjsCompanyIdr: 686070, deductionsIdr: 299250 },
+  { id: "SB-EMP-006", name: "Teguh Santoso", department: { id: "Purchasing & Vendor Mgmt", en: "Purchasing & Vendor Mgmt" }, costCenter: "CC-04", designation: "Purchasing & Import Specialist", statusPtkp: { id: "Tetap (K/1)", en: "Permanent (K/1)" }, baseIdr: 7500000, allowanceIdr: 1200000, grossIdr: 8700000, bpjsCompanyIdr: 947430, deductionsIdr: 478500 },
+  { id: "SB-EMP-007", name: "Bagus Prasetyo", department: { id: "Warehouse & Cold-Chain Logistics", en: "Warehouse & Cold-Chain Logistics" }, costCenter: "CC-05", designation: "Warehouse & Inventory Supervisor", statusPtkp: { id: "Tetap (K/0)", en: "Permanent (K/0)" }, baseIdr: 6200000, allowanceIdr: 1000000, grossIdr: 7200000, bpjsCompanyIdr: 784080, deductionsIdr: 378000 },
+  { id: "SB-EMP-008", name: "Fajar Ramadhan", department: { id: "Warehouse & Cold-Chain Logistics", en: "Warehouse & Cold-Chain Logistics" }, costCenter: "CC-05", designation: "Logistics & Material Handler", statusPtkp: { id: "Tetap (TK/0)", en: "Permanent (TK/0)" }, baseIdr: 4800000, allowanceIdr: 700000, grossIdr: 5500000, bpjsCompanyIdr: 598950, deductionsIdr: 233750 },
+  { id: "SB-EMP-009", name: "Eko Wahyudi, S.T.", department: { id: "Manufacturing & Assembly", en: "Manufacturing & Assembly" }, costCenter: "CC-06", designation: "Production & Engineering Manager", statusPtkp: { id: "Tetap (K/2)", en: "Permanent (K/2)" }, baseIdr: 10500000, allowanceIdr: 2000000, grossIdr: 12500000, bpjsCompanyIdr: 1253146, deductionsIdr: 790423 },
+  { id: "SB-EMP-010", name: "Dimas Setiawan", department: { id: "Manufacturing & Assembly", en: "Manufacturing & Assembly" }, costCenter: "CC-06", designation: "Refrigeration & Piping Technician", statusPtkp: { id: "Tetap (K/0)", en: "Permanent (K/0)" }, baseIdr: 5800000, allowanceIdr: 900000, grossIdr: 6700000, bpjsCompanyIdr: 729630, deductionsIdr: 335000 },
+  { id: "SB-EMP-011", name: "Rizal Kurniawan", department: { id: "Manufacturing & Assembly", en: "Manufacturing & Assembly" }, costCenter: "CC-06", designation: "Solar Electrical & BMS Assembler", statusPtkp: { id: "Tetap (TK/0)", en: "Permanent (TK/0)" }, baseIdr: 5800000, allowanceIdr: 900000, grossIdr: 6700000, bpjsCompanyIdr: 729630, deductionsIdr: 335000 },
+  { id: "SB-EMP-012", name: "Wahyu Hidayat", department: { id: "Manufacturing & Assembly", en: "Manufacturing & Assembly" }, costCenter: "CC-06", designation: "Sheet Metal & Insulation Fabricator", statusPtkp: { id: "Kontrak (TK/0)", en: "Contract (TK/0)" }, baseIdr: 5200000, allowanceIdr: 800000, grossIdr: 6000000, bpjsCompanyIdr: 653400, deductionsIdr: 270000 },
+  { id: "SB-EMP-013", name: "Aditya Pratama, S.Kom.", department: { id: "Sales, B2B/B2G & CRM", en: "Sales, B2B/B2G & CRM" }, costCenter: "CC-07", designation: "B2B & B2G Sales Manager", statusPtkp: { id: "Tetap (K/1)", en: "Permanent (K/1)" }, baseIdr: 9500000, allowanceIdr: 2000000, grossIdr: 11500000, bpjsCompanyIdr: 1188246, deductionsIdr: 745423 },
+  { id: "SB-EMP-014", name: "Maya Puspitasari", department: { id: "Sales, B2B/B2G & CRM", en: "Sales, B2B/B2G & CRM" }, costCenter: "CC-07", designation: "Inside Sales & CRM Executive", statusPtkp: { id: "Tetap (TK/0)", en: "Permanent (TK/0)" }, baseIdr: 5500000, allowanceIdr: 1000000, grossIdr: 6500000, bpjsCompanyIdr: 707850, deductionsIdr: 318500 },
+  { id: "SB-EMP-015", name: "Yoga Permana, S.T.", department: { id: "Field Installation & IoT Support", en: "Field Installation & IoT Support" }, costCenter: "CC-08", designation: "Field Commissioning & IoT Engineer", statusPtkp: { id: "Tetap (K/0)", en: "Permanent (K/0)" }, baseIdr: 7800000, allowanceIdr: 1500000, grossIdr: 9300000, bpjsCompanyIdr: 1012770, deductionsIdr: 534750 },
+  { id: "SB-EMP-016", name: "Arifin Hidayatullah", department: { id: "Field Installation & IoT Support", en: "Field Installation & IoT Support" }, costCenter: "CC-08", designation: "Field Maintenance Technician", statusPtkp: { id: "Kontrak (TK/0)", en: "Contract (TK/0)" }, baseIdr: 5400000, allowanceIdr: 1000000, grossIdr: 6400000, bpjsCompanyIdr: 696960, deductionsIdr: 310400 },
 ];
 
 const COST_CENTER_PL = [
-  { cc: "CC-01", name: "Direksi & QA/QC", revenue: 0, expense: 34845246, note: "Gaji Direksi, QA/QC & Compliance TKDN" },
-  { cc: "CC-02", name: "HR & General Affairs", revenue: 0, expense: 8316750, note: "Operasional HR, K3 Workshop PIER" },
-  { cc: "CC-03", name: "Finance, Accounting & Tax", revenue: 0, expense: 18605416, note: "Pembukuan, AR/AP & Kepatuhan Pajak" },
-  { cc: "CC-04", name: "Purchasing & Vendor Mgmt", revenue: 0, expense: 9647430, note: "Pengadaan Impor & Lokal" },
-  { cc: "CC-05", name: "Warehouse & Logistics", revenue: 0, expense: 14283030, note: "Gudang PIER & Pengiriman Proyek" },
-  { cc: "CC-06", name: "Manufacturing & Assembly", revenue: 0, expense: 35265806, note: "Tenaga Kerja Produksi & Burn-In" },
-  { cc: "CC-07", name: "Sales, B2B/B2G & CRM", revenue: 164800000, expense: 19896096, note: "Penjualan Unit SuryaBox/SuryaRoom" },
-  { cc: "CC-08", name: "Field Installation & IoT", revenue: 12500000, expense: 17209730, note: "Jasa Commissioning & Kontrak AMC IoT" },
+  { cc: "CC-01", name: { id: "Direksi & QA/QC", en: "Executive & QA/QC" }, revenue: 0, expense: 34845246, note: { id: "Gaji Direksi, QA/QC & Compliance TKDN", en: "Executive Salaries, QA/QC & TKDN Compliance" } },
+  { cc: "CC-02", name: { id: "HR & General Affairs", en: "HR & General Affairs" }, revenue: 0, expense: 8316750, note: { id: "Operasional HR, K3 Workshop PIER", en: "HR Operations & PIER Workshop HSE" } },
+  { cc: "CC-03", name: { id: "Finance, Accounting & Tax", en: "Finance, Accounting & Tax" }, revenue: 0, expense: 18605416, note: { id: "Pembukuan, AR/AP & Kepatuhan Pajak", en: "Bookkeeping, AR/AP & Tax Compliance" } },
+  { cc: "CC-04", name: { id: "Purchasing & Vendor Mgmt", en: "Purchasing & Vendor Mgmt" }, revenue: 0, expense: 9647430, note: { id: "Pengadaan Impor & Lokal", en: "Import & Local Procurement" } },
+  { cc: "CC-05", name: { id: "Warehouse & Logistics", en: "Warehouse & Logistics" }, revenue: 0, expense: 14283030, note: { id: "Gudang PIER & Pengiriman Proyek", en: "PIER Warehouse & Project Logistics" } },
+  { cc: "CC-06", name: { id: "Manufacturing & Assembly", en: "Manufacturing & Assembly" }, revenue: 0, expense: 35265806, note: { id: "Tenaga Kerja Produksi & Burn-In", en: "Production Labor & Burn-In Testing" } },
+  { cc: "CC-07", name: { id: "Sales, B2B/B2G & CRM", en: "Sales, B2B/B2G & CRM" }, revenue: 164800000, expense: 19896096, note: { id: "Penjualan Unit SuryaBox/SuryaRoom", en: "SuryaBox / SuryaRoom Unit Sales" } },
+  { cc: "CC-08", name: { id: "Field Installation & IoT", en: "Field Installation & IoT" }, revenue: 12500000, expense: 17209730, note: { id: "Jasa Commissioning & Kontrak AMC IoT", en: "Commissioning Services & IoT AMC Contracts" } },
 ];
 
 function formatIdr(value: number): string {
@@ -975,12 +1060,16 @@ function formatIdr(value: number): string {
   }).format(value);
 }
 
-function formatCompactIdr(value: number): string {
+function formatCompactIdr(value: number, lang: "id" | "en" = "id"): string {
   if (Math.abs(value) >= 1_000_000_000) {
-    return `Rp ${(value / 1_000_000_000).toFixed(2)} M`;
+    return lang === "id"
+      ? `Rp ${(value / 1_000_000_000).toFixed(2)} M`
+      : `IDR ${(value / 1_000_000_000).toFixed(2)}B`;
   }
   if (Math.abs(value) >= 1_000_000) {
-    return `Rp ${(value / 1_000_000).toFixed(1)} Jt`;
+    return lang === "id"
+      ? `Rp ${(value / 1_000_000).toFixed(1)} Jt`
+      : `IDR ${(value / 1_000_000).toFixed(1)}M`;
   }
   return formatIdr(value);
 }
@@ -1142,7 +1231,7 @@ export function SuryaBekuErpDemoPage() {
   const awesomeItems = useMemo(() => {
     const base: { label: string; sub: string; div: DivisionId; onPick?: () => void }[] = [
       ...DIVISIONS.map((d) => ({
-        label: `${d.cc} · ${d.workspace}`,
+        label: `${d.cc} · ${d.workspace[lang]}`,
         sub: d.label[lang],
         div: d.id,
       })),
@@ -1261,8 +1350,10 @@ export function SuryaBekuErpDemoPage() {
       alertLevel: "Critical",
       gpsCoords: "-6.8897,112.2835",
       linkedIssue: issueId,
-      remarks:
-        "THRESHOLD BREACH: Suhu ruang >-10°C (-6.4°C) & SoC <20% (18%). Auto-created Issue ticket!",
+      remarks: {
+        id: "THRESHOLD BREACH: Suhu ruang >-10°C (-6.4°C) & SoC <20% (18%). Auto-created Issue ticket!",
+        en: "THRESHOLD BREACH: Chamber temp >-10°C (-6.4°C) & SoC <20% (18%). Auto-created Issue ticket!",
+      },
     };
 
     const newIssue: SupportIssue = {
@@ -1324,13 +1415,13 @@ export function SuryaBekuErpDemoPage() {
           ...doc,
           iotVerified: nextVerified,
           items: doc.items.map((it) =>
-            it.category === "IoT & Sensor"
+            it.category.id === "IoT & Sensor"
               ? {
                   ...it,
                   passed: nextVerified,
                   measured: nextVerified
-                    ? "Online & Terkalibrasi (+0.1°C)"
-                    : "Menunggu centang verifikasi",
+                    ? { id: "Online & Terkalibrasi (+0.1°C)", en: "Online & Calibrated (+0.1°C)" }
+                    : { id: "Menunggu centang verifikasi", en: "Awaiting verification check" },
                 }
               : it,
           ),
@@ -1408,7 +1499,7 @@ export function SuryaBekuErpDemoPage() {
                 PT SuryaBeku Rekayasa
               </p>
               <p className="truncate text-[10px] text-slate-500">
-                PIER Pasuruan · 8 Divisi
+                {isId ? "PIER Pasuruan · 8 Divisi" : "PIER Pasuruan · 8 Divisions"}
               </p>
             </div>
           </div>
@@ -1465,7 +1556,7 @@ export function SuryaBekuErpDemoPage() {
                     <div className="min-w-0">
                       <p className="truncate font-semibold">{div.label[lang]}</p>
                       <p className="truncate font-mono text-[10px] text-slate-400">
-                        {div.cc} · {div.headcount} SDM
+                        {div.cc} · {div.headcount} {isId ? "SDM" : "Staff"}
                       </p>
                     </div>
                   </div>
@@ -1826,7 +1917,7 @@ export function SuryaBekuErpDemoPage() {
                     <span>SuryaBeku ERP</span>
                     <ChevronRight className="h-3 w-3" aria-hidden />
                     <span className="font-semibold text-cyan-700">
-                      {activeDivisionMeta.workspace}
+                      {activeDivisionMeta.workspace[lang]}
                     </span>
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-2">
@@ -1931,7 +2022,8 @@ export function SuryaBekuErpDemoPage() {
                       {pendingPoCount} {isId ? "Menunggu" : "Pending"}
                     </p>
                     <p className="mt-1 text-[11px] text-slate-500">
-                      Workflow: <span className="font-mono">PO Approval SuryaBeku</span> (&ge; Rp 25 Jt)
+                      Workflow: <span className="font-mono">PO Approval SuryaBeku</span> (
+                      {isId ? "≥ Rp 25 Jt" : "≥ IDR 25M"})
                     </p>
                   </div>
 
@@ -1966,8 +2058,12 @@ export function SuryaBekuErpDemoPage() {
                     </p>
                     <p className="mt-1 text-[11px] text-slate-500">
                       {openIssueCount > 0
-                        ? `${openIssueCount} tiket eksursi suhu terbuka`
-                        : "Seluruh unit beroperasi normal"}
+                        ? isId
+                          ? `${openIssueCount} tiket eksursi suhu terbuka`
+                          : `${openIssueCount} open temperature excursion tickets`
+                        : isId
+                          ? "Seluruh unit beroperasi normal"
+                          : "All units operating normally"}
                     </p>
                   </div>
                 </div>
@@ -2118,7 +2214,8 @@ export function SuryaBekuErpDemoPage() {
                       <p className="mt-1 text-xs text-slate-500">
                         Batch <span className="font-mono font-semibold">LFP-2603-HK80</span> (80
                         pcs <span className="font-mono">RM-BATT-LFP24100</span> ·{" "}
-                        <span className="font-mono">SUP-002</span>) · Toleransi Grade A:{" "}
+                        <span className="font-mono">SUP-002</span>) ·{" "}
+                        {isId ? "Toleransi Grade A:" : "Grade A Tolerance:"}{" "}
                         <span className="font-mono">3.25V–3.35V</span> &amp;{" "}
                         <span className="font-mono">IR &le; 0.45 mΩ</span>
                       </p>
@@ -2150,7 +2247,7 @@ export function SuryaBekuErpDemoPage() {
                     <div>
                       <span className="text-slate-500">Sample Size</span>
                       <p className="font-mono font-bold text-slate-900">
-                        {cellReadings.length} / 80 Sel
+                        {cellReadings.length} / 80 {isId ? "Sel" : "Cells"}
                       </p>
                     </div>
                     <div>
@@ -2285,7 +2382,8 @@ export function SuryaBekuErpDemoPage() {
                             <p className="mt-1 text-xs font-semibold text-slate-900">{bom.name}</p>
                             <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                               <span className="font-mono text-slate-600">
-                                HPP: <strong className="text-slate-900">{formatIdr(bom.totalHppIdr)}</strong>
+                                {isId ? "HPP" : "COGS"}:{" "}
+                                <strong className="text-slate-900">{formatIdr(bom.totalHppIdr)}</strong>
                               </span>
                               {marginPct !== null && (
                                 <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-800">
@@ -2314,7 +2412,9 @@ export function SuryaBekuErpDemoPage() {
                           )}
                           {activeBom.warrantyDays && (
                             <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] text-slate-600">
-                              Garansi {activeBom.warrantyDays} hari
+                              {isId
+                                ? `Garansi ${activeBom.warrantyDays} hari`
+                                : `${activeBom.warrantyDays}-Day Warranty`}
                             </span>
                           )}
                         </div>
@@ -2358,13 +2458,17 @@ export function SuryaBekuErpDemoPage() {
                         </p>
                       </div>
                       <div className="rounded-lg bg-cyan-50 p-2.5 ring-1 ring-cyan-200 sm:p-3">
-                        <span className="text-[10px] uppercase text-cyan-800">Total HPP ({bomQtyMultiplier}×)</span>
+                        <span className="text-[10px] uppercase text-cyan-800">
+                          {isId ? "Total HPP" : "Total COGS"} ({bomQtyMultiplier}×)
+                        </span>
                         <p className="mt-0.5 font-mono text-xs font-bold text-cyan-900 sm:text-sm">
                           {formatIdr(activeBom.totalHppIdr * bomQtyMultiplier)}
                         </p>
                       </div>
                       <div className="rounded-lg bg-emerald-50 p-2.5 ring-1 ring-emerald-200 sm:p-3">
-                        <span className="text-[10px] uppercase text-emerald-800">Harga Jual B2B</span>
+                        <span className="text-[10px] uppercase text-emerald-800">
+                          {isId ? "Harga Jual B2B" : "B2B Selling Price"}
+                        </span>
                         <p className="mt-0.5 font-mono text-xs font-bold text-emerald-900 sm:text-sm">
                           {activeBom.sellingPriceIdr
                             ? formatIdr(activeBom.sellingPriceIdr * bomQtyMultiplier)
@@ -2395,7 +2499,7 @@ export function SuryaBekuErpDemoPage() {
                                   </span>
                                 )}
                               </td>
-                              <td className="py-2 px-2 text-slate-800">{line.name}</td>
+                              <td className="py-2 px-2 text-slate-800">{line.name[lang]}</td>
                               <td className="py-2 px-2 text-right font-mono text-slate-700">
                                 {line.qty * bomQtyMultiplier} {line.uom}
                               </td>
@@ -2456,9 +2560,11 @@ export function SuryaBekuErpDemoPage() {
                                   {wo.qty}× {wo.itemCode}
                                 </span>
                               </div>
-                              <p className="mt-1 text-sm font-bold text-slate-900">{wo.itemName}</p>
+                              <p className="mt-1 text-sm font-bold text-slate-900">
+                                {wo.itemName[lang]}
+                              </p>
                               <p className="text-[11px] text-slate-500">
-                                Ref: <span className="font-mono">{wo.salesOrderRef}</span> ·{" "}
+                                Ref: <span className="font-mono">{wo.salesOrderRef[lang]}</span> ·{" "}
                                 {wo.workstation}
                               </p>
                             </div>
@@ -2493,7 +2599,9 @@ export function SuryaBekuErpDemoPage() {
                             <span>
                               {wo.thermalTempC !== null
                                 ? `Burn-In Temp: ${wo.thermalTempC}°C`
-                                : "Belum uji burn-in"}
+                                : isId
+                                  ? "Belum uji burn-in"
+                                  : "Burn-in test pending"}
                             </span>
                             <span className="font-mono font-semibold text-slate-800">
                               {formatIdr(wo.totalCostIdr)}
@@ -2547,16 +2655,19 @@ export function SuryaBekuErpDemoPage() {
                 {/* 5 Workstations Table */}
                 <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
                   <h3 className="text-sm font-bold text-slate-900">
-                    5 Workstations &amp; Kapasitas Workshop PIER / Lab Sidoarjo
+                    {isId
+                      ? "5 Workstations & Kapasitas Workshop PIER / Lab Sidoarjo"
+                      : "5 Workstations & PIER Workshop / Sidoarjo Lab Capacity"}
                   </h3>
                   <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
                     {WORKSTATIONS.map((ws) => (
                       <div key={ws.code} className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
                         <p className="font-mono text-[11px] font-bold text-cyan-800">{ws.code}</p>
-                        <p className="mt-1 font-semibold text-slate-900">{ws.name}</p>
+                        <p className="mt-1 font-semibold text-slate-900">{ws.name[lang]}</p>
                         <p className="mt-1 text-[11px] text-slate-500">{ws.location}</p>
                         <p className="mt-2 font-mono text-[11px] text-slate-800">
-                          {formatIdr(ws.rateIdr)}/jam · {ws.capPerDay} unit/hr
+                          {formatIdr(ws.rateIdr)}/{isId ? "jam" : "hr"} · {ws.capPerDay}{" "}
+                          {isId ? "unit/hr" : "units/day"}
                         </p>
                       </div>
                     ))}
@@ -2598,12 +2709,14 @@ export function SuryaBekuErpDemoPage() {
                             {wh.totalSkus} SKU
                           </span>
                         </div>
-                        <h3 className="mt-2 text-sm font-bold text-slate-900">{wh.shortName}</h3>
-                        <p className="font-mono text-[10px] text-slate-400">{wh.erpName}</p>
+                        <h3 className="mt-2 text-sm font-bold text-slate-900">
+                          {wh.shortName[lang]}
+                        </h3>
+                        <p className="font-mono text-[10px] text-slate-400">{wh.erpName[lang]}</p>
                         <p className="mt-2 font-mono text-base font-bold text-slate-900">
                           {formatIdr(wh.valuationIdr)}
                         </p>
-                        <p className="mt-1.5 text-[11px] text-slate-600">{wh.highlight}</p>
+                        <p className="mt-1.5 text-[11px] text-slate-600">{wh.highlight[lang]}</p>
                       </div>
                     ))}
                   </div>
@@ -2695,7 +2808,9 @@ export function SuryaBekuErpDemoPage() {
 
                     <dl className="mt-4 grid grid-cols-2 gap-3 text-xs">
                       <div className="rounded-lg bg-slate-50 p-3">
-                        <dt className="text-[10px] uppercase text-slate-500">Pelanggan</dt>
+                        <dt className="text-[10px] uppercase text-slate-500">
+                          {isId ? "Pelanggan" : "Customer"}
+                        </dt>
                         <dd className="mt-0.5 font-semibold text-slate-900">
                           {activeSerial.customerName}
                         </dd>
@@ -2724,16 +2839,20 @@ export function SuryaBekuErpDemoPage() {
                           Warranty Expiry ({activeSerial.warrantyDays}d)
                         </dt>
                         <dd className="mt-0.5 font-mono font-semibold text-emerald-700">
-                          {activeSerial.warrantyExpiry ?? "Aktif saat Commissioning"}
+                          {activeSerial.warrantyExpiry ??
+                            (isId ? "Aktif saat Commissioning" : "Active upon Commissioning")}
                         </dd>
                       </div>
                       <div className="rounded-lg bg-slate-900 p-3 text-white col-span-2 flex items-center justify-between">
                         <div>
                           <dt className="text-[10px] uppercase text-slate-400">
-                            Live Sync dari Cold Chain Telemetry Log
+                            {isId
+                              ? "Live Sync dari Cold Chain Telemetry Log"
+                              : "Live Sync from Cold Chain Telemetry Log"}
                           </dt>
                           <dd className="mt-0.5 font-mono text-sm font-bold text-cyan-300">
-                            Suhu: {activeSerial.lastTempC}°C · SoC: {activeSerial.batterySocPct}%
+                            {isId ? "Suhu" : "Temp"}: {activeSerial.lastTempC}°C · SoC:{" "}
+                            {activeSerial.batterySocPct}%
                           </dd>
                         </div>
                         <span className="font-mono text-[11px] text-slate-400">
@@ -2747,7 +2866,9 @@ export function SuryaBekuErpDemoPage() {
                 {/* Raw Material Reorder Watchlist */}
                 <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
                   <h3 className="text-sm font-bold text-slate-900">
-                    Reorder Level Watchlist (Bahan Baku Utama &amp; Batch)
+                    {isId
+                      ? "Reorder Level Watchlist (Bahan Baku Utama & Batch)"
+                      : "Reorder Level Watchlist (Main Raw Materials & Batches)"}
                   </h3>
                   <div className="sb-scroll mt-3 overflow-x-auto">
                     <table className="w-full min-w-[540px] text-left text-xs">
@@ -2767,7 +2888,7 @@ export function SuryaBekuErpDemoPage() {
                             <td className="py-2 pr-3 font-mono font-semibold text-cyan-800">
                               {item.code}
                             </td>
-                            <td className="py-2 px-3 text-slate-800">{item.name}</td>
+                            <td className="py-2 px-3 text-slate-800">{item.name[lang]}</td>
                             <td className="py-2 px-3 font-mono text-slate-500">{item.batch}</td>
                             <td className="py-2 px-3 text-right font-mono font-bold text-slate-900">
                               {item.qty} {item.uom}
@@ -2784,7 +2905,7 @@ export function SuryaBekuErpDemoPage() {
                                     : "bg-amber-100 text-amber-800",
                                 )}
                               >
-                                {item.status === "Reorder" ? "Reorder MR" : "Aman"}
+                                {item.status === "Reorder" ? "Reorder MR" : isId ? "Aman" : "Safe"}
                               </span>
                             </td>
                           </tr>
@@ -2807,14 +2928,36 @@ export function SuryaBekuErpDemoPage() {
                     LiFePO4 Incoming Quarantine Gate
                   </span>
                   <h2 className="mt-1 text-base font-bold text-slate-900">
-                    Alur Pengadaan Impor &amp; Karantina QC Sel Baterai
+                    {isId
+                      ? "Alur Pengadaan Impor & Karantina QC Sel Baterai"
+                      : "Import Procurement & Battery Cell QC Quarantine Flow"}
                   </h2>
                   <div className="mt-3 grid gap-2.5 sm:grid-cols-4">
                     {[
-                      { step: "1. Purchase Order", desc: "SUP-002 (USD->IDR) ≥ Rp 25 Jt -> Approval Direktur" },
-                      { step: "2. Landed Cost", desc: "Bea Masuk + Freight Tanjung Perak -> PIER" },
-                      { step: "3. Karantina QC", desc: "Purchase Receipt masuk ke Gudang Karantina QC" },
-                      { step: "4. Battery QC Pass", desc: `Status saat ini: ${cellBatchStatus} -> Bahan Baku Utama` },
+                      {
+                        step: "1. Purchase Order",
+                        desc: isId
+                          ? "SUP-002 (USD->IDR) ≥ Rp 25 Jt -> Approval Direktur"
+                          : "SUP-002 (USD->IDR) ≥ IDR 25M -> Director Approval",
+                      },
+                      {
+                        step: "2. Landed Cost",
+                        desc: isId
+                          ? "Bea Masuk + Freight Tanjung Perak -> PIER"
+                          : "Import Duty + Freight Tanjung Perak -> PIER",
+                      },
+                      {
+                        step: isId ? "3. Karantina QC" : "3. QC Quarantine",
+                        desc: isId
+                          ? "Purchase Receipt masuk ke Gudang Karantina QC"
+                          : "Purchase Receipt routed to QC Quarantine Warehouse",
+                      },
+                      {
+                        step: "4. Battery QC Pass",
+                        desc: isId
+                          ? `Status saat ini: ${cellBatchStatus} -> Bahan Baku Utama`
+                          : `Current status: ${cellBatchStatus} -> Main Raw Materials`,
+                      },
                     ].map((node) => (
                       <div key={node.step} className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
                         <p className="font-bold text-cyan-800">{node.step}</p>
@@ -2842,11 +2985,13 @@ export function SuryaBekuErpDemoPage() {
                     <table className="w-full min-w-[680px] text-left text-xs">
                       <thead>
                         <tr className="border-b border-slate-200 text-[10px] uppercase text-slate-500">
-                          <th className="py-2 pr-3">Kode</th>
-                          <th className="py-2 px-3">Pemasok</th>
-                          <th className="py-2 px-3">Grup &amp; Asal</th>
-                          <th className="py-2 px-3">Komponen Utama</th>
-                          <th className="py-2 px-3">Termin</th>
+                          <th className="py-2 pr-3">{isId ? "Kode" : "Code"}</th>
+                          <th className="py-2 px-3">{isId ? "Pemasok" : "Supplier"}</th>
+                          <th className="py-2 px-3">{isId ? "Grup & Asal" : "Group & Origin"}</th>
+                          <th className="py-2 px-3">
+                            {isId ? "Komponen Utama" : "Key Components"}
+                          </th>
+                          <th className="py-2 px-3">{isId ? "Termin" : "Terms"}</th>
                           <th className="py-2 pl-3 text-right">Lead Time</th>
                         </tr>
                       </thead>
@@ -2863,21 +3008,21 @@ export function SuryaBekuErpDemoPage() {
                               <span
                                 className={cn(
                                   "mr-1.5 rounded px-1.5 py-0.5 text-[10px] font-semibold",
-                                  sup.group.includes("Impor")
+                                  sup.group.id.includes("Impor")
                                     ? "bg-amber-100 text-amber-800"
                                     : "bg-slate-100 text-slate-700",
                                 )}
                               >
-                                {sup.group}
+                                {sup.group[lang]}
                               </span>
-                              {sup.origin}
+                              {sup.origin[lang]}
                             </td>
-                            <td className="py-2.5 px-3 text-slate-700">{sup.items}</td>
+                            <td className="py-2.5 px-3 text-slate-700">{sup.items[lang]}</td>
                             <td className="py-2.5 px-3 font-mono text-[11px] text-slate-600">
-                              {sup.terms}
+                              {sup.terms[lang]}
                             </td>
                             <td className="py-2.5 pl-3 text-right font-mono font-semibold text-slate-900">
-                              {sup.leadDays} hr
+                              {sup.leadDays} {isId ? "hr" : "d"}
                             </td>
                           </tr>
                         ))}
@@ -2889,7 +3034,9 @@ export function SuryaBekuErpDemoPage() {
                 {/* Active Purchase Orders synced with CC-01 */}
                 <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
                   <h3 className="text-sm font-bold text-slate-900">
-                    Purchase Orders &amp; Landed Cost Impor
+                    {isId
+                      ? "Purchase Orders & Landed Cost Impor"
+                      : "Purchase Orders & Import Landed Cost"}
                   </h3>
                   <div className="mt-3 grid gap-3 md:grid-cols-3">
                     {purchaseOrders.map((po) => (
@@ -2930,7 +3077,9 @@ export function SuryaBekuErpDemoPage() {
                         CRM Pipeline · Lead &rarr; Opportunity &rarr; Quotation &rarr; Sales Order
                       </span>
                       <h2 className="mt-1 text-base font-bold text-slate-900">
-                        Pipeline Penjualan B2B Koperasi, Agribisnis &amp; Tender B2G
+                        {isId
+                          ? "Pipeline Penjualan B2B Koperasi, Agribisnis & Tender B2G"
+                          : "B2B Cooperative, Agribusiness & B2G Tender Sales Pipeline"}
                       </h2>
                     </div>
                     <button
@@ -2972,7 +3121,7 @@ export function SuryaBekuErpDemoPage() {
                             {deal.customerCode} · {deal.customerName}
                           </h3>
                           <p className="text-[11px] text-slate-500">
-                            {deal.channel} · {deal.contractRef}
+                            {deal.channel[lang]} · {deal.contractRef}
                           </p>
                           <p className="mt-2 rounded bg-white px-2.5 py-1.5 font-mono text-[11px] text-slate-700 ring-1 ring-slate-200">
                             {deal.items}
@@ -2980,15 +3129,19 @@ export function SuryaBekuErpDemoPage() {
 
                           <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
                             <div>
-                              <span className="text-[10px] text-slate-500">Nilai Order</span>
+                              <span className="text-[10px] text-slate-500">
+                                {isId ? "Nilai Order" : "Order Value"}
+                              </span>
                               <p className="font-mono font-bold text-slate-900">
-                                {formatCompactIdr(deal.revenueIdr)}
+                                {formatCompactIdr(deal.revenueIdr, lang)}
                               </p>
                             </div>
                             <div>
-                              <span className="text-[10px] text-slate-500">Est. HPP</span>
+                              <span className="text-[10px] text-slate-500">
+                                {isId ? "Est. HPP" : "Est. COGS"}
+                              </span>
                               <p className="font-mono font-semibold text-slate-700">
-                                {formatCompactIdr(deal.hppIdr)}
+                                {formatCompactIdr(deal.hppIdr, lang)}
                               </p>
                             </div>
                             <div>
@@ -3007,8 +3160,12 @@ export function SuryaBekuErpDemoPage() {
                             >
                               <span>
                                 {deal.stage === "Quotation"
-                                  ? "Konversi ke Sales Order"
-                                  : "Majukan Tahap Pipeline"}
+                                  ? isId
+                                    ? "Konversi ke Sales Order"
+                                    : "Convert to Sales Order"
+                                  : isId
+                                    ? "Majukan Tahap Pipeline"
+                                    : "Advance Pipeline Stage"}
                               </span>
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                             </button>
@@ -3025,18 +3182,26 @@ export function SuryaBekuErpDemoPage() {
                     Customer Master (CUST-001..007)
                   </span>
                   <h3 className="mt-0.5 text-base font-bold text-slate-900">
-                    7 Mitra Koperasi Nelayan, Agribisnis, B2G &amp; Logistik
+                    {isId
+                      ? "7 Mitra Koperasi Nelayan, Agribisnis, B2G & Logistik"
+                      : "7 Fishermen Coop, Agribusiness, B2G & Logistics Partners"}
                   </h3>
                   <div className="sb-scroll mt-3 overflow-x-auto">
                     <table className="w-full min-w-[680px] text-left text-xs">
                       <thead>
                         <tr className="border-b border-slate-200 text-[10px] uppercase text-slate-500">
-                          <th className="py-2 pr-3">Kode</th>
-                          <th className="py-2 px-3">Pelanggan</th>
-                          <th className="py-2 px-3">Segmen &amp; Wilayah</th>
-                          <th className="py-2 px-3">Produk/Jasa Utama</th>
-                          <th className="py-2 px-3">Termin</th>
-                          <th className="py-2 pl-3 text-right">Limit Kredit</th>
+                          <th className="py-2 pr-3">{isId ? "Kode" : "Code"}</th>
+                          <th className="py-2 px-3">{isId ? "Pelanggan" : "Customer"}</th>
+                          <th className="py-2 px-3">
+                            {isId ? "Segmen & Wilayah" : "Segment & Region"}
+                          </th>
+                          <th className="py-2 px-3">
+                            {isId ? "Produk/Jasa Utama" : "Key Products & Services"}
+                          </th>
+                          <th className="py-2 px-3">{isId ? "Termin" : "Terms"}</th>
+                          <th className="py-2 pl-3 text-right">
+                            {isId ? "Limit Kredit" : "Credit Limit"}
+                          </th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
@@ -3048,14 +3213,14 @@ export function SuryaBekuErpDemoPage() {
                             <td className="py-2.5 px-3 font-semibold text-slate-900">{c.name}</td>
                             <td className="py-2.5 px-3 text-slate-600">
                               <span className="mr-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700">
-                                {c.group}
+                                {c.group[lang]}
                               </span>
-                              {c.city}
+                              {c.city[lang]}
                             </td>
                             <td className="py-2.5 px-3 font-mono text-[11px] text-slate-700">
                               {c.products}
                             </td>
-                            <td className="py-2.5 px-3 text-slate-600">{c.terms}</td>
+                            <td className="py-2.5 px-3 text-slate-600">{c.terms[lang]}</td>
                             <td className="py-2.5 pl-3 text-right font-mono font-semibold text-slate-900">
                               {formatIdr(c.creditLimitIdr)}
                             </td>
@@ -3183,14 +3348,16 @@ export function SuryaBekuErpDemoPage() {
                             </p>
                           </div>
                           <div className="col-span-2 rounded bg-slate-950/80 px-2.5 py-1.5 sm:col-span-1">
-                            <span className="text-[10px] text-slate-400">Pelanggan</span>
+                            <span className="text-[10px] text-slate-400">
+                              {isId ? "Pelanggan" : "Customer"}
+                            </span>
                             <p className="truncate font-medium text-slate-200">
                               {log.customerName}
                             </p>
                           </div>
                         </div>
 
-                        <p className="mt-2 text-[11px] text-slate-300">{log.remarks}</p>
+                        <p className="mt-2 text-[11px] text-slate-300">{log.remarks[lang]}</p>
                       </div>
                     ))}
                   </div>
@@ -3243,7 +3410,9 @@ export function SuryaBekuErpDemoPage() {
                         {isId ? "Modul Kustom & Alur Kerja" : "Custom Module & Workflow"} · Field Commissioning Checklist
                       </span>
                       <h2 className="mt-1 text-base font-bold text-slate-900">
-                        Berita Acara &amp; Sign-off Commissioning Lapangan
+                        {isId
+                          ? "Berita Acara & Sign-off Commissioning Lapangan"
+                          : "Field Commissioning Report & Sign-off"}
                       </h2>
                     </div>
                     <div className="flex gap-2">
@@ -3267,7 +3436,9 @@ export function SuryaBekuErpDemoPage() {
 
                   <div className="mt-4 grid gap-3 rounded-lg bg-slate-50 p-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
                     <div>
-                      <span className="text-slate-500">Pelanggan &amp; Lokasi</span>
+                      <span className="text-slate-500">
+                        {isId ? "Pelanggan & Lokasi" : "Customer & Site Location"}
+                      </span>
                       <p className="font-semibold text-slate-900">
                         {activeCommissioning.customerName}
                       </p>
@@ -3285,17 +3456,21 @@ export function SuryaBekuErpDemoPage() {
                       </p>
                     </div>
                     <div>
-                      <span className="text-slate-500">Pull-Down &amp; Suhu Tercapai</span>
+                      <span className="text-slate-500">
+                        {isId ? "Pull-Down & Suhu Tercapai" : "Pull-Down & Achieved Temp"}
+                      </span>
                       <p className="font-mono font-bold text-emerald-700">
                         {activeCommissioning.achievedTempC}°C (Target {activeCommissioning.targetTempC}°C)
                       </p>
                       <p className="text-[11px] text-slate-500">
-                        Durasi: {activeCommissioning.pullDownMin} menit · Voc{" "}
-                        {activeCommissioning.solarVocV}V
+                        {isId ? "Durasi" : "Duration"}: {activeCommissioning.pullDownMin}{" "}
+                        {isId ? "menit" : "mins"} · Voc {activeCommissioning.solarVocV}V
                       </p>
                     </div>
                     <div>
-                      <span className="text-slate-500">Status Sign-off</span>
+                      <span className="text-slate-500">
+                        {isId ? "Status Sign-off" : "Sign-off Status"}
+                      </span>
                       <p className="mt-0.5">
                         <span
                           className={cn(
@@ -3309,7 +3484,7 @@ export function SuryaBekuErpDemoPage() {
                         </span>
                       </p>
                       <p className="mt-0.5 text-[11px] text-slate-500">
-                        PIC: {activeCommissioning.customerPic}
+                        PIC: {activeCommissioning.customerPic[lang]}
                       </p>
                     </div>
                   </div>
@@ -3318,23 +3493,27 @@ export function SuryaBekuErpDemoPage() {
                     <table className="w-full min-w-[560px] text-left text-xs">
                       <thead>
                         <tr className="border-b border-slate-200 text-[10px] uppercase text-slate-500">
-                          <th className="py-2 pr-3">Kategori</th>
-                          <th className="py-2 px-3">Parameter Uji</th>
-                          <th className="py-2 px-3">Standar</th>
-                          <th className="py-2 px-3">Nilai Terukur</th>
-                          <th className="py-2 pl-3 text-right">Lulus</th>
+                          <th className="py-2 pr-3">{isId ? "Kategori" : "Category"}</th>
+                          <th className="py-2 px-3">{isId ? "Parameter Uji" : "Test Parameter"}</th>
+                          <th className="py-2 px-3">{isId ? "Standar" : "Standard"}</th>
+                          <th className="py-2 px-3">
+                            {isId ? "Nilai Terukur" : "Measured Value"}
+                          </th>
+                          <th className="py-2 pl-3 text-right">{isId ? "Lulus" : "Pass"}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
                         {activeCommissioning.items.map((item) => (
                           <tr key={item.id}>
                             <td className="py-2 pr-3 font-semibold text-slate-800">
-                              {item.category}
+                              {item.category[lang]}
                             </td>
-                            <td className="py-2 px-3 text-slate-700">{item.parameter}</td>
-                            <td className="py-2 px-3 font-mono text-slate-500">{item.standard}</td>
+                            <td className="py-2 px-3 text-slate-700">{item.parameter[lang]}</td>
+                            <td className="py-2 px-3 font-mono text-slate-500">
+                              {item.standard[lang]}
+                            </td>
                             <td className="py-2 px-3 font-mono font-semibold text-slate-900">
-                              {item.measured}
+                              {item.measured[lang]}
                             </td>
                             <td className="py-2 pl-3 text-right">
                               {item.passed ? (
@@ -3359,7 +3538,7 @@ export function SuryaBekuErpDemoPage() {
                           className="h-4 w-4 rounded border-slate-300 text-cyan-700 focus:ring-cyan-500"
                         />
                         <span>
-                          iot_online_verified = 1 (Syarat Workflow{" "}
+                          iot_online_verified = 1 ({isId ? "Syarat Workflow" : "Workflow Gate"}{" "}
                           <span className="font-mono">Field Commissioning Sign-off</span>)
                         </span>
                       </label>
@@ -3395,14 +3574,22 @@ export function SuryaBekuErpDemoPage() {
                         {isId ? "Modul Kustom" : "Custom Module"} · UMKM Tax Monthly Summary
                       </span>
                       <h2 className="mt-1 text-base font-bold text-slate-900">
-                        TAX-SBRN-2026-03-01 · Simulasi Transisi Pajak PP 55/2022 vs PKP
+                        {isId
+                          ? "TAX-SBRN-2026-03-01 · Simulasi Transisi Pajak PP 55/2022 vs PKP"
+                          : "TAX-SBRN-2026-03-01 · PP 55/2022 vs PKP Tax Transition Simulator"}
                       </h2>
                     </div>
 
                     <div className="flex flex-wrap gap-1.5">
                       {[
-                        { id: "pp55_final" as const, label: "PP 55/2022 (0,5%)" },
-                        { id: "pkp_ppn11" as const, label: "PKP PPN 11%" },
+                        {
+                          id: "pp55_final" as const,
+                          label: isId ? "PP 55/2022 (0,5%)" : "PP 55/2022 (0.5%)",
+                        },
+                        {
+                          id: "pkp_ppn11" as const,
+                          label: isId ? "PKP PPN 11%" : "PKP VAT 11%",
+                        },
                         { id: "pkp_pmk131" as const, label: "PMK 131/2024 (11/12)" },
                       ].map((mode) => (
                         <button
@@ -3457,7 +3644,7 @@ export function SuryaBekuErpDemoPage() {
                               onClick={() => setMonthlyGrossIdr(preset)}
                               className="rounded border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] text-slate-700 hover:border-cyan-400"
                             >
-                              {formatCompactIdr(preset)}
+                              {formatCompactIdr(preset, lang)}
                             </button>
                           ))}
                         </div>
@@ -3467,10 +3654,12 @@ export function SuryaBekuErpDemoPage() {
                       <div className="rounded-lg border border-slate-200 bg-white p-4">
                         <div className="flex flex-col gap-1 text-xs sm:flex-row sm:items-center sm:justify-between">
                           <span className="font-semibold text-slate-700">
-                            Monitoring Ambang Batas UMKM PP 55/2022 (Rp 4,8 M/tahun)
+                            {isId
+                              ? "Monitoring Ambang Batas UMKM PP 55/2022 (Rp 4,8 M/tahun)"
+                              : "MSME Threshold Monitoring PP 55/2022 (IDR 4.8B/yr)"}
                           </span>
                           <span className="font-mono font-bold text-slate-900">
-                            {formatCompactIdr(taxCalc.ytdProjected)} ({taxCalc.capPct.toFixed(1)}%)
+                            {formatCompactIdr(taxCalc.ytdProjected, lang)} ({taxCalc.capPct.toFixed(1)}%)
                           </span>
                         </div>
                         <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
@@ -3481,8 +3670,9 @@ export function SuryaBekuErpDemoPage() {
                         </div>
                         {taxRegime === "pkp_pmk131" && (
                           <p className="mt-2 text-[11px] text-amber-700">
-                            PMK 131/2024: Tarif 12% × DPP Nilai Lain (11/12) = PPN Efektif 11% atas
-                            BKP non-mewah.
+                            {isId
+                              ? "PMK 131/2024: Tarif 12% × DPP Nilai Lain (11/12) = PPN Efektif 11% atas BKP non-mewah."
+                              : "PMK 131/2024: 12% Rate × Other Tax Base (11/12) = Effective 11% VAT for non-luxury taxable goods."}
                           </p>
                         )}
                       </div>
@@ -3491,7 +3681,9 @@ export function SuryaBekuErpDemoPage() {
                         <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
                           <div className="flex items-center justify-between text-xs">
                             <label htmlFor="ppn-input-range" className="font-semibold text-slate-700">
-                              Kredit PPN Masukan (Pembelian Komponen PKP)
+                              {isId
+                                ? "Kredit PPN Masukan (Pembelian Komponen PKP)"
+                                : "Input VAT Credit (PKP Component Purchases)"}
                             </label>
                             <span className="font-mono font-bold text-slate-900">
                               {formatIdr(ppnInputIdr)}
@@ -3514,47 +3706,71 @@ export function SuryaBekuErpDemoPage() {
                     {/* Tax Payable Summary & NTPN */}
                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 lg:col-span-5">
                       <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Rincian Pajak Terutang Bulan Maret 2026
+                        {isId
+                          ? "Rincian Pajak Terutang Bulan Maret 2026"
+                          : "March 2026 Tax Payable Breakdown"}
                       </h3>
                       <dl className="mt-3 space-y-2.5 text-xs">
                         <div className="flex justify-between">
-                          <dt className="text-slate-600">PPh Final UMKM 0,5% (PP 55/2022)</dt>
+                          <dt className="text-slate-600">
+                            {isId
+                              ? "PPh Final UMKM 0,5% (PP 55/2022)"
+                              : "MSME Final Tax 0.5% (PP 55/2022)"}
+                          </dt>
                           <dd className="font-mono font-bold text-slate-900">
                             {formatIdr(taxCalc.pphFinal05)}
                           </dd>
                         </div>
                         <div className="flex justify-between">
-                          <dt className="text-slate-600">PPN Keluaran (11% / Eff. 11%)</dt>
+                          <dt className="text-slate-600">
+                            {isId
+                              ? "PPN Keluaran (11% / Eff. 11%)"
+                              : "Output VAT (11% / Eff. 11%)"}
+                          </dt>
                           <dd className="font-mono text-slate-900">
                             {formatIdr(taxCalc.ppnOutput)}
                           </dd>
                         </div>
                         <div className="flex justify-between">
-                          <dt className="text-slate-600">(-) PPN Masukan</dt>
+                          <dt className="text-slate-600">
+                            {isId ? "(-) PPN Masukan" : "(-) Input VAT"}
+                          </dt>
                           <dd className="font-mono text-emerald-700">
                             -{formatIdr(taxCalc.effectiveInput)}
                           </dd>
                         </div>
                         <div className="flex justify-between">
-                          <dt className="text-slate-600">PPN Kurang Bayar (Net)</dt>
+                          <dt className="text-slate-600">
+                            {isId ? "PPN Kurang Bayar (Net)" : "Net VAT Payable"}
+                          </dt>
                           <dd className="font-mono font-bold text-slate-900">
                             {formatIdr(taxCalc.netPpn)}
                           </dd>
                         </div>
                         <div className="flex justify-between">
-                          <dt className="text-slate-600">PPh 21 TER Karyawan (16 SDM)</dt>
+                          <dt className="text-slate-600">
+                            {isId
+                              ? "PPh 21 TER Karyawan (16 SDM)"
+                              : "Employee PPh 21 TER (16 Staff)"}
+                          </dt>
                           <dd className="font-mono text-slate-900">
                             {formatIdr(taxCalc.pph21Only)}
                           </dd>
                         </div>
                         <div className="flex justify-between">
-                          <dt className="text-slate-600">PPh 23 Jasa Instalasi (2%)</dt>
+                          <dt className="text-slate-600">
+                            {isId
+                              ? "PPh 23 Jasa Instalasi (2%)"
+                              : "PPh 23 Installation Service (2%)"}
+                          </dt>
                           <dd className="font-mono text-slate-900">
                             {formatIdr(taxCalc.pph23Jasa)}
                           </dd>
                         </div>
                         <div className="flex justify-between border-t border-slate-200 pt-2.5 text-sm">
-                          <dt className="font-bold text-slate-900">Total Pajak Terutang</dt>
+                          <dt className="font-bold text-slate-900">
+                            {isId ? "Total Pajak Terutang" : "Total Tax Payable"}
+                          </dt>
                           <dd className="font-mono font-bold text-cyan-800">
                             {formatIdr(taxCalc.totalTaxPayable)}
                           </dd>
@@ -3563,7 +3779,9 @@ export function SuryaBekuErpDemoPage() {
 
                       <div className="mt-4 space-y-2 border-t border-slate-200 pt-3">
                         <label className="block text-[11px] font-semibold text-slate-700">
-                          Nomor NTPN e-Billing (16 Karakter)
+                          {isId
+                            ? "Nomor NTPN e-Billing (16 Karakter)"
+                            : "e-Billing NTPN Number (16 Chars)"}
                         </label>
                         <input
                           type="text"
@@ -3583,7 +3801,9 @@ export function SuryaBekuErpDemoPage() {
                         >
                           {taxSubmitted
                             ? "Status: Paid & Reported (Submitted)"
-                            : "Submit & Catat NTPN ke Buku Besar"}
+                            : isId
+                              ? "Submit & Catat NTPN ke Buku Besar"
+                              : "Submit & Post NTPN to General Ledger"}
                         </button>
                       </div>
                     </div>
@@ -3593,17 +3813,25 @@ export function SuryaBekuErpDemoPage() {
                 {/* Cost Center Margin & Expense View */}
                 <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
                   <h3 className="text-sm font-bold text-slate-900">
-                    Profit &amp; Loss per Cost Center (8 Divisi · CC-01..CC-08)
+                    {isId
+                      ? "Profit & Loss per Cost Center (8 Divisi · CC-01..CC-08)"
+                      : "Profit & Loss by Cost Center (8 Divisions · CC-01..CC-08)"}
                   </h3>
                   <div className="sb-scroll mt-3 overflow-x-auto">
                     <table className="w-full min-w-[580px] text-left text-xs">
                       <thead>
                         <tr className="border-b border-slate-200 text-[10px] uppercase text-slate-500">
                           <th className="py-2 pr-3">Cost Center</th>
-                          <th className="py-2 px-3">Divisi</th>
-                          <th className="py-2 px-3 text-right">Pendapatan (IDR)</th>
-                          <th className="py-2 px-3 text-right">Beban Operasional &amp; SDM</th>
-                          <th className="py-2 pl-3">Keterangan Akun</th>
+                          <th className="py-2 px-3">{isId ? "Divisi" : "Division"}</th>
+                          <th className="py-2 px-3 text-right">
+                            {isId ? "Pendapatan (IDR)" : "Revenue (IDR)"}
+                          </th>
+                          <th className="py-2 px-3 text-right">
+                            {isId ? "Beban Operasional & SDM" : "Operating & Payroll Expense"}
+                          </th>
+                          <th className="py-2 pl-3">
+                            {isId ? "Keterangan Akun" : "Account Notes"}
+                          </th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
@@ -3612,14 +3840,18 @@ export function SuryaBekuErpDemoPage() {
                             <td className="py-2 pr-3 font-mono font-bold text-cyan-800">
                               {row.cc}
                             </td>
-                            <td className="py-2 px-3 font-semibold text-slate-900">{row.name}</td>
+                            <td className="py-2 px-3 font-semibold text-slate-900">
+                              {row.name[lang]}
+                            </td>
                             <td className="py-2 px-3 text-right font-mono font-semibold text-emerald-700">
                               {row.revenue > 0 ? formatIdr(row.revenue) : "-"}
                             </td>
                             <td className="py-2 px-3 text-right font-mono text-slate-800">
                               {formatIdr(row.expense)}
                             </td>
-                            <td className="py-2 pl-3 text-[11px] text-slate-500">{row.note}</td>
+                            <td className="py-2 pl-3 text-[11px] text-slate-500">
+                              {row.note[lang]}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -3637,23 +3869,32 @@ export function SuryaBekuErpDemoPage() {
                 {/* Payroll Summary Cards */}
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-                    <span className="text-xs text-slate-500">Total Gaji Pokok (16 SDM)</span>
+                    <span className="text-xs text-slate-500">
+                      {isId ? "Total Gaji Pokok (16 SDM)" : "Total Base Salary (16 Staff)"}
+                    </span>
                     <p className="mt-1.5 font-mono text-lg font-bold text-slate-900">
                       {formatIdr(payrollTotals.base)}
                     </p>
                     <p className="mt-0.5 text-[11px] text-slate-500">
-                      + Tunjangan Tetap {formatIdr(payrollTotals.allowance)}
+                      {isId ? "+ Tunjangan Tetap" : "+ Fixed Allowances"}{" "}
+                      {formatIdr(payrollTotals.allowance)}
                     </p>
                   </div>
                   <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-                    <span className="text-xs text-slate-500">Total Bruto / Bulan</span>
+                    <span className="text-xs text-slate-500">
+                      {isId ? "Total Bruto / Bulan" : "Total Gross / Month"}
+                    </span>
                     <p className="mt-1.5 font-mono text-lg font-bold text-cyan-800">
                       {formatIdr(payrollTotals.gross)}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-slate-500">8 Departemen · FY 2026</p>
+                    <p className="mt-0.5 text-[11px] text-slate-500">
+                      {isId ? "8 Departemen · FY 2026" : "8 Departments · FY 2026"}
+                    </p>
                   </div>
                   <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-                    <span className="text-xs text-slate-500">BPJS Perusahaan (Kes + TK)</span>
+                    <span className="text-xs text-slate-500">
+                      {isId ? "BPJS Perusahaan (Kes + TK)" : "Employer BPJS (Health + Labor)"}
+                    </span>
                     <p className="mt-1.5 font-mono text-lg font-bold text-amber-700">
                       {formatIdr(payrollTotals.bpjsCo)}
                     </p>
@@ -3662,11 +3903,17 @@ export function SuryaBekuErpDemoPage() {
                     </p>
                   </div>
                   <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-                    <span className="text-xs text-slate-500">Est. Potongan BPJS + PPh 21 TER</span>
+                    <span className="text-xs text-slate-500">
+                      {isId
+                        ? "Est. Potongan BPJS + PPh 21 TER"
+                        : "Est. BPJS + PPh 21 TER Deductions"}
+                    </span>
                     <p className="mt-1.5 font-mono text-lg font-bold text-slate-900">
                       {formatIdr(payrollTotals.deductions)}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-slate-500">Skema TER PP 58/2023</p>
+                    <p className="mt-0.5 text-[11px] text-slate-500">
+                      {isId ? "Skema TER PP 58/2023" : "TER Scheme PP 58/2023"}
+                    </p>
                   </div>
                 </div>
 
@@ -3679,17 +3926,23 @@ export function SuryaBekuErpDemoPage() {
                           Employee Master · SB-EMP-001..016
                         </span>
                         <h2 className="text-base font-bold text-slate-900">
-                          Daftar 16 Karyawan Lintas 8 Divisi
+                          {isId
+                            ? "Daftar 16 Karyawan Lintas 8 Divisi"
+                            : "16 Employees Across 8 Divisions"}
                         </h2>
                       </div>
                       <select
-                        aria-label="Filter divisi karyawan"
+                        aria-label={isId ? "Filter divisi karyawan" : "Filter employee division"}
                         value={deptFilter}
                         onChange={(e) => setDeptFilter(e.target.value)}
                         className="h-8 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-700 focus:border-cyan-500 focus:outline-none"
                       >
-                        <option value="ALL">Semua Divisi (16 SDM)</option>
-                        <option value="CC-01">CC-01 Direksi &amp; QA/QC (2)</option>
+                        <option value="ALL">
+                          {isId ? "Semua Divisi (16 SDM)" : "All Divisions (16 Staff)"}
+                        </option>
+                        <option value="CC-01">
+                          {isId ? "CC-01 Direksi & QA/QC (2)" : "CC-01 Executive & QA/QC (2)"}
+                        </option>
                         <option value="CC-02">CC-02 HR &amp; GA (1)</option>
                         <option value="CC-03">CC-03 Finance &amp; Tax (2)</option>
                         <option value="CC-04">CC-04 Purchasing (1)</option>
@@ -3705,10 +3958,14 @@ export function SuryaBekuErpDemoPage() {
                         <thead>
                           <tr className="border-b border-slate-200 text-[10px] uppercase text-slate-500">
                             <th className="py-2 pr-2">ID</th>
-                            <th className="py-2 px-2">Nama &amp; Jabatan</th>
-                            <th className="py-2 px-2">Divisi</th>
+                            <th className="py-2 px-2">
+                              {isId ? "Nama & Jabatan" : "Name & Role"}
+                            </th>
+                            <th className="py-2 px-2">{isId ? "Divisi" : "Division"}</th>
                             <th className="py-2 px-2">PTKP</th>
-                            <th className="py-2 pl-2 text-right">Bruto / Bln</th>
+                            <th className="py-2 pl-2 text-right">
+                              {isId ? "Bruto / Bln" : "Gross / Mo"}
+                            </th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
@@ -3735,7 +3992,7 @@ export function SuryaBekuErpDemoPage() {
                                   {emp.costCenter}
                                 </span>
                               </td>
-                              <td className="py-2 px-2 text-slate-600">{emp.statusPtkp}</td>
+                              <td className="py-2 px-2 text-slate-600">{emp.statusPtkp[lang]}</td>
                               <td className="py-2 pl-2 text-right font-mono font-semibold text-slate-900">
                                 {formatIdr(emp.grossIdr)}
                               </td>
@@ -3755,42 +4012,52 @@ export function SuryaBekuErpDemoPage() {
                       {selectedEmployee.name}
                     </h3>
                     <p className="text-xs text-slate-500">
-                      {selectedEmployee.designation} · {selectedEmployee.department}
+                      {selectedEmployee.designation} · {selectedEmployee.department[lang]}
                     </p>
 
                     <dl className="mt-4 space-y-2.5 border-t border-slate-100 pt-3 text-xs">
                       <div className="flex justify-between">
                         <dt className="text-slate-500">Status &amp; PTKP</dt>
                         <dd className="font-semibold text-slate-900">
-                          {selectedEmployee.statusPtkp}
+                          {selectedEmployee.statusPtkp[lang]}
                         </dd>
                       </div>
                       <div className="flex justify-between">
-                        <dt className="text-slate-500">Gaji Pokok</dt>
+                        <dt className="text-slate-500">{isId ? "Gaji Pokok" : "Base Salary"}</dt>
                         <dd className="font-mono text-slate-900">
                           {formatIdr(selectedEmployee.baseIdr)}
                         </dd>
                       </div>
                       <div className="flex justify-between">
-                        <dt className="text-slate-500">Tunjangan Tetap</dt>
+                        <dt className="text-slate-500">
+                          {isId ? "Tunjangan Tetap" : "Fixed Allowances"}
+                        </dt>
                         <dd className="font-mono text-slate-900">
                           {formatIdr(selectedEmployee.allowanceIdr)}
                         </dd>
                       </div>
                       <div className="flex justify-between border-t border-slate-100 pt-2">
-                        <dt className="font-semibold text-slate-800">Total Bruto</dt>
+                        <dt className="font-semibold text-slate-800">
+                          {isId ? "Total Bruto" : "Total Gross"}
+                        </dt>
                         <dd className="font-mono font-bold text-cyan-800">
                           {formatIdr(selectedEmployee.grossIdr)}
                         </dd>
                       </div>
                       <div className="flex justify-between">
-                        <dt className="text-slate-500">BPJS Perusahaan (4% Kes + TK)</dt>
+                        <dt className="text-slate-500">
+                          {isId
+                            ? "BPJS Perusahaan (4% Kes + TK)"
+                            : "Employer BPJS (Health + Labor)"}
+                        </dt>
                         <dd className="font-mono text-amber-700">
                           +{formatIdr(selectedEmployee.bpjsCompanyIdr)}
                         </dd>
                       </div>
                       <div className="flex justify-between">
-                        <dt className="text-slate-500">Potongan BPJS + PPh 21 TER</dt>
+                        <dt className="text-slate-500">
+                          {isId ? "Potongan BPJS + PPh 21 TER" : "BPJS + PPh 21 TER Deductions"}
+                        </dt>
                         <dd className="font-mono text-rose-700">
                           -{formatIdr(selectedEmployee.deductionsIdr)}
                         </dd>

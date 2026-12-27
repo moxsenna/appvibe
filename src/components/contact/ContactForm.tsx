@@ -22,6 +22,8 @@ import {
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { useLang } from "@/i18n/use-lang";
+import { pick } from "@/i18n/localized";
+import type { Lang } from "@/i18n/types";
 
 type FormData = Record<string, string>;
 type FormErrors = Partial<Record<string, string>>;
@@ -30,17 +32,19 @@ const initialData: FormData = Object.fromEntries(
   formFields.map((f) => [f.name, ""]),
 );
 
-const optionLabelByValue = (name: string, value: string): string => {
+const optionLabelByValue = (name: string, value: string, lang: Lang): string => {
   const field = formFields.find((f) => f.name === name);
   const opt = field?.options?.find((o) => o.value === value);
-  return opt?.label ?? value;
+  return opt ? pick(opt.label, lang) : value;
 };
 
-function validate(data: FormData): FormErrors {
+function validate(data: FormData, lang: Lang): FormErrors {
   const errors: FormErrors = {};
   for (const field of formFields) {
     if (field.required && !data[field.name]?.trim()) {
-      errors[field.name] = `${field.label} wajib diisi`;
+      const label = pick(field.label, lang);
+      errors[field.name] =
+        lang === "id" ? `${label} wajib diisi` : `${label} is required`;
     }
   }
   if (data.contact && data.contact.trim()) {
@@ -48,26 +52,42 @@ function validate(data: FormData): FormErrors {
     const isPhone = /^[+\d\s\-()]{8,}$/.test(v);
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
     if (!isPhone && !isEmail) {
-      errors.contact = "Format harus nomor WhatsApp atau email";
+      errors.contact =
+        lang === "id"
+          ? "Format harus nomor WhatsApp atau email"
+          : "Must be a valid WhatsApp number or email";
     }
   }
   return errors;
 }
 
-function buildPrefilledMessage(data: FormData): string {
-  return whatsappPrefill
-    .replace("[nama]", data.name || "(nama)")
-    .replace("[nama bisnis]", data.business || "(nama bisnis)")
-    .replace("[WhatsApp/email]", data.contact || "-")
-    .replace(
-      "[pilih: Company profile / Landing page / Dashboard / Automation / Kombinasi / Belum yakin]",
-      optionLabelByValue("need", data.need) || "-",
-    )
-    .replace(
-      "[pilih: <10jt / 10-25jt / 25-50jt / >50jt / Belum tahu]",
-      optionLabelByValue("budget", data.budget) || "-",
-    )
-    .replace("[opsional]", data.message || "(tidak ada)");
+function buildPrefilledMessage(data: FormData, lang: Lang): string {
+  const needLabel = optionLabelByValue("need", data.need, lang) || "-";
+  const budgetLabel = optionLabelByValue("budget", data.budget, lang) || "-";
+
+  if (lang === "id") {
+    return whatsappPrefill.id
+      .replace("[nama]", data.name || "(nama)")
+      .replace("[nama bisnis]", data.business || "(nama bisnis)")
+      .replace("[WhatsApp/email]", data.contact || "-")
+      .replace(
+        "[pilih: Company profile / Landing page / Dashboard / Automation / Kombinasi / Belum yakin]",
+        needLabel,
+      )
+      .replace(
+        "[pilih: <10jt / 10-25jt / 25-50jt / >50jt / Belum tahu]",
+        budgetLabel,
+      )
+      .replace("[opsional]", data.message || "(tidak ada)");
+  }
+
+  return whatsappPrefill.en
+    .replace("[name]", data.name || "(name)")
+    .replace("[business]", data.business || "(business name)")
+    .replace("[contact]", data.contact || "-")
+    .replace("[need]", needLabel)
+    .replace("[budget]", budgetLabel)
+    .replace("[notes]", data.message || "(none)");
 }
 
 const inputCls = (hasError: boolean, isFilled: boolean) =>
@@ -111,12 +131,12 @@ export function ContactForm() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const validation = validate(data);
+    const validation = validate(data, lang);
     if (Object.keys(validation).length > 0) {
       setErrors(validation);
       return;
     }
-    const whatsappUrl = buildWhatsAppUrl(buildPrefilledMessage(data));
+    const whatsappUrl = buildWhatsAppUrl(buildPrefilledMessage(data, lang));
     trackEvent("contact_form_submit", {
       form: "contact_page",
       need: data.need,
@@ -145,9 +165,9 @@ export function ContactForm() {
                 : "Prepare a complete WhatsApp inquiry brief"}
             </KineticText>
             <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-av-text">
-              Isi form singkat berikut. Setelah Anda klik kirim, WhatsApp akan
-              terbuka dengan pesan yang sudah terformat otomatis — tinggal
-              review dan kirim ke kami. Tidak ada data yang dikirim ke server.
+              {lang === "id"
+                ? "Isi form singkat berikut. Setelah Anda klik kirim, WhatsApp akan terbuka dengan pesan yang sudah terformat otomatis — tinggal review dan kirim ke kami. Tidak ada data yang dikirim ke server."
+                : "Fill out this short form. Once you click send, WhatsApp will open with a pre-formatted message — just review and send it to us. No data is sent to any server."}
             </p>
 
             <form
@@ -177,6 +197,9 @@ export function ContactForm() {
                 const value = data[field.name] ?? "";
                 const isFilled = Boolean(value.trim());
                 const hasError = Boolean(errors[field.name]);
+                const label = pick(field.label, lang);
+                const placeholder = pick(field.placeholder, lang);
+                const helper = field.helper ? pick(field.helper, lang) : undefined;
 
                 if (field.type === "select") {
                   return (
@@ -186,7 +209,7 @@ export function ContactForm() {
                           htmlFor={`contact-${field.name}`}
                           className="block text-sm font-medium text-av-ink"
                         >
-                          {field.label}{" "}
+                          {label}{" "}
                           {field.required && (
                             <span className="text-red-700">*</span>
                           )}
@@ -209,10 +232,10 @@ export function ContactForm() {
                             "appearance-none pr-10",
                           )}
                         >
-                          <option value="">{field.placeholder}</option>
+                          <option value="">{placeholder}</option>
                           {field.options?.map((opt) => (
                             <option key={opt.value} value={opt.value}>
-                              {opt.label}
+                              {pick(opt.label, lang)}
                             </option>
                           ))}
                         </select>
@@ -237,20 +260,20 @@ export function ContactForm() {
                         htmlFor={`contact-${field.name}`}
                         className="mb-1.5 block text-sm font-medium text-av-ink"
                       >
-                        {field.label}
+                        {label}
                       </label>
                       <textarea
                         id={`contact-${field.name}`}
                         name={field.name}
                         value={value}
                         onChange={(e) => update(field.name, e.target.value)}
-                        placeholder={field.placeholder}
+                        placeholder={placeholder}
                         rows={4}
                         className={inputCls(false, isFilled)}
                       />
-                      {field.helper && (
+                      {helper && (
                         <p className="mt-1 text-xs text-av-secondary">
-                          {field.helper}
+                          {helper}
                         </p>
                       )}
                     </div>
@@ -264,7 +287,7 @@ export function ContactForm() {
                         htmlFor={`contact-${field.name}`}
                         className="block text-sm font-medium text-av-ink"
                       >
-                        {field.label}{" "}
+                        {label}{" "}
                         {field.required && (
                           <span className="text-red-700">*</span>
                         )}
@@ -282,12 +305,12 @@ export function ContactForm() {
                       type={field.type === "tel" ? "text" : field.type}
                       value={value}
                       onChange={(e) => update(field.name, e.target.value)}
-                      placeholder={field.placeholder}
+                      placeholder={placeholder}
                       className={inputCls(hasError, isFilled)}
                     />
-                    {field.helper && !errors[field.name] && (
+                    {helper && !errors[field.name] && (
                       <p className="mt-1 text-xs text-av-secondary">
-                        {field.helper}
+                        {helper}
                       </p>
                     )}
                     {errors[field.name] && (
@@ -302,11 +325,16 @@ export function ContactForm() {
               <div className="flex flex-col gap-4 border-t border-av-border-soft pt-4 sm:flex-row sm:items-center sm:justify-between">
                 <p className="inline-flex items-center gap-1.5 text-xs text-av-secondary">
                   <Shield className="h-3.5 w-3.5 text-teal-ink" aria-hidden />{" "}
-                  Data hanya digunakan untuk follow-up konsultasi.
+                  {lang === "id"
+                    ? "Data hanya digunakan untuk follow-up konsultasi."
+                    : "Your details are only used to follow up on this consultation."}
                 </p>
                 <MagneticButton>
                   <Button type="submit" surface="light" size="lg" data-cursor="cta">
-                    <Send className="h-4 w-4" aria-hidden /> Kirim via WhatsApp
+                    <Send className="h-4 w-4" aria-hidden />{" "}
+                    {lang === "id"
+                      ? "Kirim via WhatsApp"
+                      : "Send via WhatsApp"}
                   </Button>
                 </MagneticButton>
               </div>

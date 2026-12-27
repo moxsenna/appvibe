@@ -125,10 +125,14 @@ const DP_OPTIONS = [10, 20, 30, 40] as const;
 const TENOR_OPTIONS = [5, 10, 15, 20] as const;
 const RATE_OPTIONS = [6.5, 7.5, 8.5] as const;
 
-const NEED_PLACEHOLDER =
-  "[pilih: Hunian / Investasi / Komersial / Renovasi / Interior / Konsultasi]";
-const VISIT_PLACEHOLDER =
-  "[pilih: Minggu ini / Minggu depan / 2 minggu / Belum pasti]";
+const NEED_PLACEHOLDER: Record<Lang, RegExp> = {
+  id: /\[pilih: Hunian \/ Investasi \/ Komersial \/ Renovasi \/ Interior \/ Konsultasi\]/,
+  en: /\[(?:pilih: Hunian \/ Investasi \/ Komersial \/ Renovasi \/ Interior \/ Konsultasi|choose: [^[\]]+)\]/,
+};
+const VISIT_PLACEHOLDER: Record<Lang, RegExp> = {
+  id: /\[pilih: Minggu ini \/ Minggu depan \/ 2 minggu \/ Belum pasti\]/,
+  en: /\[(?:pilih: Minggu ini \/ Minggu depan \/ 2 minggu \/ Belum pasti|choose: [^[\]]+)\]/,
+};
 
 function formatIdr(amount: number, lang: Lang): string {
   return new Intl.NumberFormat(lang === "id" ? "id-ID" : "en-US", {
@@ -197,11 +201,14 @@ export function PropertiListingDetailModal({
   );
 
   const waMessage = whatsappPrefill[lang]
-    .replace("[nama]", lang === "id" ? "(nama)" : "(name)")
-    .replace("[pilih listing]", listing.title[lang])
-    .replace(NEED_PLACEHOLDER, copy.defaultNeed)
-    .replace(VISIT_PLACEHOLDER, copy.defaultVisit)
-    .replace(/^(Pesan tambahan|Additional notes): \[opsional\]\n?/m, "");
+    .replace(/\[(nama|name)\]/, lang === "id" ? "(nama)" : "(name)")
+    .replace(/\[(pilih listing|choose listing)\]/, listing.title[lang])
+    .replace(NEED_PLACEHOLDER[lang], copy.defaultNeed)
+    .replace(VISIT_PLACEHOLDER[lang], copy.defaultVisit)
+    .replace(
+      /^(Pesan tambahan|Additional notes): \[(opsional|optional)\]\n?/m,
+      "",
+    );
 
   const wa = buildWhatsAppUrl(waMessage);
 

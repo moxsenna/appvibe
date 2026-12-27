@@ -1,4 +1,4 @@
-import { same, type Localized } from "@/i18n/localized";
+import type { Localized } from "@/i18n/localized";
 
 export type ClinicCategoryKey = "skin" | "dental" | "maternal" | "wellness";
 
@@ -271,4 +271,7 @@ export const CLINIC_TIME_SLOTS = [
   "16:30 WIB",
 ] as const;
 
-export const CLINIC_BANK_NOTES = same("QRIS · Debit/Kredit · Transfer Bank");
+export const CLINIC_BANK_NOTES = {
+  id: "QRIS · Debit/Kredit · Transfer Bank",
+  en: "QRIS · Debit/Credit · Bank Transfer",
+};

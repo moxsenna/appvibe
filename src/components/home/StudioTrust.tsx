@@ -1,8 +1,9 @@
 import { ArrowRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import { KineticText } from "@/components/motion/KineticText";
-import { ParallaxFrame } from "@/components/motion/ParallaxFrame";
+import { FounderPortrait } from "./FounderPortrait";
 import { TextScramble } from "@/components/motion/TextScramble";
+import { ClientBrandsMarquee } from "@/components/sections/ClientBrandsSection";
 import { Container } from "@/components/ui/Container";
 import { homeTrust } from "@/data/home";
 import { pick } from "@/i18n/localized";
@@ -40,41 +41,14 @@ export function StudioTrust() {
 
   return (
     <section
+      id="founder"
       className="border-t border-[#1F3F47]/14 bg-white text-[#12161B]"
       aria-labelledby="studio-trust-title"
     >
       <Container className="py-20 lg:py-28">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
-            <div
-              data-surface="obsidian"
-              className="relative mx-auto max-w-[380px] rounded-[2px] border border-[#1F3F47]/22 bg-[#0D1116] p-2.5 shadow-[0_32px_72px_-34px_rgba(13,17,22,0.45)] lg:mx-0"
-            >
-              <span className="arch-bracket arch-bracket--tl text-mint-rim/70" aria-hidden="true" />
-              <span className="arch-bracket arch-bracket--tr text-mint-rim/70" aria-hidden="true" />
-              <span className="arch-bracket arch-bracket--bl text-mint-rim/70" aria-hidden="true" />
-              <span className="arch-bracket arch-bracket--br text-mint-rim/70" aria-hidden="true" />
-
-              <ParallaxFrame intensity={6} scale={1.07} className="aspect-[4/5] w-full rounded-[2px]">
-                <img
-                  src="/images/about/founder.webp"
-                  alt="Bima Putra Sena"
-                  width={800}
-                  height={1000}
-                  fetchPriority="low"
-                  decoding="async"
-                  className="h-full w-full object-cover object-top"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
-              </ParallaxFrame>
-
-              <div className="mt-2.5 flex items-center justify-between border-t border-mint-rim/18 px-1.5 pt-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#94A8B3]">
-                <span className="text-mint-glow">BIMA PUTRA SENA</span>
-                <span>FOUNDER // ENGINEER</span>
-              </div>
-            </div>
+            <FounderPortrait />
           </div>
 
           <div className="lg:col-span-7">
@@ -85,7 +59,7 @@ export function StudioTrust() {
               id="studio-trust-title"
               className="mt-2 max-w-[20ch] py-0.5 font-onest text-[clamp(2rem,4vw,3.45rem)] font-bold leading-[1.09] tracking-[-0.035em] text-[#12161B]"
             >
-              <KineticText as="span" splitBy="words" triggerStart="top bottom" className="block">
+              <KineticText as="span" splitBy="words" triggerStart="top bottom" className="block text-balance">
                 {pick(homeTrust.title, lang)}
               </KineticText>
             </h2>
@@ -131,6 +105,10 @@ export function StudioTrust() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
+        </div>
+
+        <div id="klien" className="mt-14 scroll-mt-28 border-t border-[#1F3F47]/14 pt-8">
+          <ClientBrandsMarquee surface="light" />
         </div>
       </Container>
     </section>

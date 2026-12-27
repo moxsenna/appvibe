@@ -32,7 +32,7 @@ const copy = {
     photoAlt: "Foto Bima Putra Sena, Founder AppVibe Studio",
     paragraphs: [
       "Sebelum fokus sebagai developer, Bima menghabiskan enam tahun di digital marketing dan membantu klien meraih omzet miliaran rupiah. Pengalaman itu membentuk cara ia melihat proyek: pahami dulu apa yang membuat pelanggan tertarik, apa yang membuat mereka ragu, dan langkah apa yang perlu dipermudah.",
-      "Di AppVibe Studio, Bima membawa cara berpikir itu ke pekerjaan sehari-hari. Ia membangun website yang membantu calon pelanggan memahami penawaran Anda, serta software yang mempermudah tim menangani prospek, pesanan, dan pekerjaan rutin.",
+      "Di AppVibe Studio, Bima membawa cara berpikir itu ke pekerjaan sehari-hari — membangun website, sistem informasi, portal mitra, dan dukungan engineering untuk berbagai brand, platform digital, serta institusi pendidikan yang pernah kami kerjakan.",
       "Anda bisa berdiskusi langsung dengan Bima, dari menggali kebutuhan hingga proyek siap digunakan. Tak perlu datang dengan spesifikasi lengkap. Ceritakan bagian yang ingin Anda perbaiki; Bima akan membantu menentukan apa yang layak dibangun dulu dan apa yang bisa menyusul.",
     ],
   },
@@ -47,7 +47,7 @@ const copy = {
     photoAlt: "Photo of Bima Putra Sena, Founder of AppVibe Studio",
     paragraphs: [
       "Before focusing on development, Bima spent six years in digital marketing and helped clients generate billions of rupiah in revenue. That experience shapes where he starts: what draws customers in, what makes them hesitate, and how to make their next step easier.",
-      "At AppVibe Studio, Bima brings that perspective to what he builds: websites that help customers understand your offer, and software that makes it easier for your team to manage leads, orders, and everyday work.",
+      "At AppVibe Studio, Bima brings that perspective to every collaboration — building websites, operational systems, partner portals, and engineering foundations across the brands, digital platforms, and learning institutions we have worked with.",
       "You can work directly with Bima from your first conversation to launch. No detailed specification required. Tell him what you’d like to improve, and he’ll help you decide what to build first and what can wait.",
     ],
   },

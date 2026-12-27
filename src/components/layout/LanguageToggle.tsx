@@ -1,5 +1,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useLang } from "@/i18n/use-lang";
+import { setLangPreferenceCookie } from "@/i18n/LangProvider";
 import { LANGS, LANG_LABEL, LANG_NAME } from "@/i18n/types";
 import { getEquivalentPath } from "@/lib/routes";
 import { trackEvent } from "@/lib/analytics";
@@ -67,6 +68,7 @@ export function LanguageToggle({
             aria-label={LANG_NAME[target][lang]}
             onClick={() => {
               if (active) return;
+              setLangPreferenceCookie(target);
               trackEvent("lang_switch", {
                 from_lang: lang,
                 to_lang: target,

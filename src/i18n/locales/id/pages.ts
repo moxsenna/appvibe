@@ -272,7 +272,7 @@ export const pagesId = {
     meta: {
       title: "Tentang AppVibe Studio — Pendekatan & Nilai",
       description:
-        "Kenali AppVibe Studio: pendekatan bisnis-first, nilai transparansi, cara kerja bertahap, dan founder yang terlibat langsung di setiap project.",
+        "Kenali AppVibe Studio: pendekatan bisnis-first, kolaborasi bersama brand & institusi Indonesia, cara kerja bertahap, dan founder yang terlibat langsung di setiap project.",
     },
   },
 

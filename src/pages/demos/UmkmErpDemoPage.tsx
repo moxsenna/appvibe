@@ -26,29 +26,31 @@ type ErpTab = "tax" | "batches" | "bom" | "orders";
 type QcStatus = "draft" | "in_progress" | "qc_pending" | "passed" | "rejected";
 type TaxRegime = "pp55_final" | "pkp_normal";
 
+type LocalizedText = { id: string; en: string };
+
 interface BatchItem {
   id: string;
   code: string;
   date: string;
-  product: string;
+  product: LocalizedText;
   sku: string;
   responsible: string;
-  roastProfile: string;
+  roastProfile: LocalizedText;
   qtyPlanned: number;
   qtyActual: number;
   shrinkagePct: number;
   qcStatus: QcStatus;
-  qcNotes: string;
+  qcNotes: LocalizedText;
 }
 
 interface SkuItem {
   sku: string;
-  name: string;
-  category: string;
+  name: LocalizedText;
+  category: LocalizedText;
   hpp: number;
   price: number;
   shelfLifeDays: number;
-  bom: { code: string; name: string; qty: string }[];
+  bom: { code: string; name: LocalizedText; qty: LocalizedText }[];
 }
 
 const INITIAL_BATCHES: BatchItem[] = [
@@ -56,158 +58,322 @@ const INITIAL_BATCHES: BatchItem[] = [
     id: "batch-1",
     code: "BATCH/2026/0001",
     date: "2026-11-15",
-    product: "Kopi Sangrai Arabika Arjuno 250g",
+    product: {
+      id: "Kopi Sangrai Arabika Arjuno 250g",
+      en: "Arjuno Arabica Roasted Coffee 250g",
+    },
     sku: "FG-KOP-ARJ250",
     responsible: "Hendra Wijaya (Head Roaster)",
-    roastProfile: "Medium Roast",
+    roastProfile: { id: "Medium Roast", en: "Medium Roast" },
     qtyPlanned: 40,
     qtyActual: 40,
     shrinkagePct: 19.0,
     qcStatus: "passed",
-    qcNotes:
-      "Medium roast profile konsisten, kadar air green bean 11.2%, aroma floral & citrus lolos uji organoleptik oleh Staf QC (EMP-004).",
+    qcNotes: {
+      id: "Medium roast profile konsisten, kadar air green bean 11.2%, aroma floral & citrus lolos uji organoleptik oleh Staf QC (EMP-004).",
+      en: "Consistent medium roast profile, 11.2% green bean moisture, floral & citrus aroma passed organoleptic testing by QC Staff (EMP-004).",
+    },
   },
   {
     id: "batch-2",
     code: "BATCH/2026/0002",
     date: "2026-11-18",
-    product: "Artisan Dark Choco Cookies 150g",
+    product: {
+      id: "Artisan Dark Choco Cookies 150g",
+      en: "Artisan Dark Choco Cookies 150g",
+    },
     sku: "FG-KUE-CHOC150",
     responsible: "Rina Marlina (Artisan Baker)",
-    roastProfile: "Non-Kopi / Bakery",
+    roastProfile: { id: "Non-Kopi / Bakery", en: "Non-Coffee / Bakery" },
     qtyPlanned: 50,
     qtyActual: 48,
     shrinkagePct: 4.0,
     qcStatus: "qc_pending",
-    qcNotes:
-      "Menunggu pengecekan kerenyahan dan bobot bersih 150g per kemasan oleh Dewi Lestari (EMP-004).",
+    qcNotes: {
+      id: "Menunggu pengecekan kerenyahan dan bobot bersih 150g per kemasan oleh Dewi Lestari (EMP-004).",
+      en: "Awaiting crispness check and 150g net weight verification per pack by Dewi Lestari (EMP-004).",
+    },
   },
   {
     id: "batch-3",
     code: "BATCH/2026/0003",
     date: "2026-11-20",
-    product: "Kopi House Blend Nusantara 1kg (B2B)",
+    product: {
+      id: "Kopi House Blend Nusantara 1kg (B2B)",
+      en: "Nusantara House Blend Coffee 1kg (B2B)",
+    },
     sku: "FG-KOP-HSB1000",
     responsible: "Hendra Wijaya (Head Roaster)",
-    roastProfile: "Medium-Dark",
+    roastProfile: { id: "Medium-Dark", en: "Medium-Dark" },
     qtyPlanned: 25,
     qtyActual: 0,
     shrinkagePct: 18.8,
     qcStatus: "in_progress",
-    qcNotes: "Proses sangrai House Blend 60/40 untuk pesanan B2B Kafe.",
+    qcNotes: {
+      id: "Proses sangrai House Blend 60/40 untuk pesanan B2B Kafe.",
+      en: "Roasting 60/40 House Blend for B2B Cafe order.",
+    },
   },
 ];
 
 const SKU_CATALOG: SkuItem[] = [
   {
     sku: "FG-KOP-ARJ250",
-    name: "Kopi Sangrai Arabika Arjuno 250g",
-    category: "Produk Jadi",
+    name: {
+      id: "Kopi Sangrai Arabika Arjuno 250g",
+      en: "Arjuno Arabica Roasted Coffee 250g",
+    },
+    category: { id: "Produk Jadi", en: "Finished Goods" },
     hpp: 43000,
     price: 75000,
     shelfLifeDays: 90,
     bom: [
-      { code: "RM-GB-ARB", name: "Biji Kopi Mentah Arabika Arjuno", qty: "0,31 kg" },
-      { code: "RM-KMS-K250", name: "Kemasan Standing Pouch Valve 250g", qty: "1 pcs" },
-      { code: "RM-LBL-STK", name: "Stiker Label Produk & Tanggal Sangrai", qty: "1 pcs" },
+      {
+        code: "RM-GB-ARB",
+        name: { id: "Biji Kopi Mentah Arabika Arjuno", en: "Arjuno Arabica Green Beans" },
+        qty: { id: "0,31 kg", en: "0.31 kg" },
+      },
+      {
+        code: "RM-KMS-K250",
+        name: { id: "Kemasan Standing Pouch Valve 250g", en: "250g Valve Standing Pouch" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
+      {
+        code: "RM-LBL-STK",
+        name: { id: "Stiker Label Produk & Tanggal Sangrai", en: "Product & Roast Date Label Sticker" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
     ],
   },
   {
     sku: "FG-KOP-ARJ1000",
-    name: "Kopi Sangrai Arabika Arjuno 1kg (B2B)",
-    category: "Produk Jadi",
+    name: {
+      id: "Kopi Sangrai Arabika Arjuno 1kg (B2B)",
+      en: "Arjuno Arabica Roasted Coffee 1kg (B2B)",
+    },
+    category: { id: "Produk Jadi", en: "Finished Goods" },
     hpp: 160000,
     price: 260000,
     shelfLifeDays: 90,
     bom: [
-      { code: "RM-GB-ARB", name: "Biji Kopi Mentah Arabika Arjuno", qty: "1,25 kg" },
-      { code: "RM-KMS-K1000", name: "Kemasan Gusset Bag Valve 1kg", qty: "1 pcs" },
-      { code: "RM-LBL-STK", name: "Stiker Label Produk & Tanggal Sangrai", qty: "1 pcs" },
+      {
+        code: "RM-GB-ARB",
+        name: { id: "Biji Kopi Mentah Arabika Arjuno", en: "Arjuno Arabica Green Beans" },
+        qty: { id: "1,25 kg", en: "1.25 kg" },
+      },
+      {
+        code: "RM-KMS-K1000",
+        name: { id: "Kemasan Gusset Bag Valve 1kg", en: "1kg Valve Gusset Bag" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
+      {
+        code: "RM-LBL-STK",
+        name: { id: "Stiker Label Produk & Tanggal Sangrai", en: "Product & Roast Date Label Sticker" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
     ],
   },
   {
     sku: "FG-KOP-HSB250",
-    name: "Kopi House Blend Nusantara 250g",
-    category: "Produk Jadi",
+    name: {
+      id: "Kopi House Blend Nusantara 250g",
+      en: "Nusantara House Blend Coffee 250g",
+    },
+    category: { id: "Produk Jadi", en: "Finished Goods" },
     hpp: 34000,
     price: 60000,
     shelfLifeDays: 90,
     bom: [
-      { code: "RM-GB-ARB", name: "Arabika Arjuno (60%)", qty: "0,19 kg" },
-      { code: "RM-GB-RBS", name: "Robusta Dampit (40%)", qty: "0,12 kg" },
-      { code: "RM-KMS-K250", name: "Kemasan Standing Pouch Valve 250g", qty: "1 pcs" },
-      { code: "RM-LBL-STK", name: "Stiker Label Produk", qty: "1 pcs" },
+      {
+        code: "RM-GB-ARB",
+        name: { id: "Arabika Arjuno (60%)", en: "Arjuno Arabica (60%)" },
+        qty: { id: "0,19 kg", en: "0.19 kg" },
+      },
+      {
+        code: "RM-GB-RBS",
+        name: { id: "Robusta Dampit (40%)", en: "Dampit Robusta (40%)" },
+        qty: { id: "0,12 kg", en: "0.12 kg" },
+      },
+      {
+        code: "RM-KMS-K250",
+        name: { id: "Kemasan Standing Pouch Valve 250g", en: "250g Valve Standing Pouch" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
+      {
+        code: "RM-LBL-STK",
+        name: { id: "Stiker Label Produk", en: "Product Label Sticker" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
     ],
   },
   {
     sku: "FG-KOP-HSB1000",
-    name: "Kopi House Blend Nusantara 1kg (B2B)",
-    category: "Produk Jadi",
+    name: {
+      id: "Kopi House Blend Nusantara 1kg (B2B)",
+      en: "Nusantara House Blend Coffee 1kg (B2B)",
+    },
+    category: { id: "Produk Jadi", en: "Finished Goods" },
     hpp: 125000,
     price: 210000,
     shelfLifeDays: 90,
     bom: [
-      { code: "RM-GB-ARB", name: "Arabika Arjuno (60%)", qty: "0,75 kg" },
-      { code: "RM-GB-RBS", name: "Robusta Dampit (40%)", qty: "0,50 kg" },
-      { code: "RM-KMS-K1000", name: "Kemasan Gusset Bag Valve 1kg", qty: "1 pcs" },
-      { code: "RM-LBL-STK", name: "Stiker Label Produk", qty: "1 pcs" },
+      {
+        code: "RM-GB-ARB",
+        name: { id: "Arabika Arjuno (60%)", en: "Arjuno Arabica (60%)" },
+        qty: { id: "0,75 kg", en: "0.75 kg" },
+      },
+      {
+        code: "RM-GB-RBS",
+        name: { id: "Robusta Dampit (40%)", en: "Dampit Robusta (40%)" },
+        qty: { id: "0,50 kg", en: "0.50 kg" },
+      },
+      {
+        code: "RM-KMS-K1000",
+        name: { id: "Kemasan Gusset Bag Valve 1kg", en: "1kg Valve Gusset Bag" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
+      {
+        code: "RM-LBL-STK",
+        name: { id: "Stiker Label Produk", en: "Product Label Sticker" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
     ],
   },
   {
     sku: "FG-KOP-IJN250",
-    name: "Kopi Sangrai Arabika Ijen Single Origin 250g",
-    category: "Produk Jadi",
+    name: {
+      id: "Kopi Sangrai Arabika Ijen Single Origin 250g",
+      en: "Ijen Single Origin Arabica Roasted Coffee 250g",
+    },
+    category: { id: "Produk Jadi", en: "Finished Goods" },
     hpp: 47000,
     price: 82000,
     shelfLifeDays: 90,
     bom: [
-      { code: "RM-GB-IJN", name: "Biji Kopi Mentah Arabika Ijen", qty: "0,31 kg" },
-      { code: "RM-KMS-K250", name: "Kemasan Standing Pouch Valve 250g", qty: "1 pcs" },
-      { code: "RM-LBL-STK", name: "Stiker Label Produk", qty: "1 pcs" },
+      {
+        code: "RM-GB-IJN",
+        name: { id: "Biji Kopi Mentah Arabika Ijen", en: "Ijen Arabica Green Beans" },
+        qty: { id: "0,31 kg", en: "0.31 kg" },
+      },
+      {
+        code: "RM-KMS-K250",
+        name: { id: "Kemasan Standing Pouch Valve 250g", en: "250g Valve Standing Pouch" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
+      {
+        code: "RM-LBL-STK",
+        name: { id: "Stiker Label Produk", en: "Product Label Sticker" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
     ],
   },
   {
     sku: "FG-KUE-CHOC150",
-    name: "Artisan Dark Choco Cookies 150g",
-    category: "Produk Jadi",
+    name: {
+      id: "Artisan Dark Choco Cookies 150g",
+      en: "Artisan Dark Choco Cookies 150g",
+    },
+    category: { id: "Produk Jadi", en: "Finished Goods" },
     hpp: 22000,
     price: 42000,
     shelfLifeDays: 60,
     bom: [
-      { code: "RM-TPG-TRG", name: "Tepung Terigu Protein Sedang", qty: "0,08 kg" },
-      { code: "RM-MNT-BRS", name: "Mentega Tawar Artisan", qty: "0,05 kg" },
-      { code: "RM-CKL-DRK", name: "Cokelat Hitam Couverture 70%", qty: "0,04 kg" },
-      { code: "RM-GLA-ARN", name: "Gula Aren Semut Organik", qty: "0,03 kg" },
-      { code: "RM-SSU-UHT", name: "Susu Cair Full Cream", qty: "0,02 L" },
-      { code: "RM-KMS-BOX", name: "Kotak Kemasan Kue Artisan", qty: "1 pcs" },
+      {
+        code: "RM-TPG-TRG",
+        name: { id: "Tepung Terigu Protein Sedang", en: "All-Purpose Wheat Flour" },
+        qty: { id: "0,08 kg", en: "0.08 kg" },
+      },
+      {
+        code: "RM-MNT-BRS",
+        name: { id: "Mentega Tawar Artisan", en: "Artisan Unsalted Butter" },
+        qty: { id: "0,05 kg", en: "0.05 kg" },
+      },
+      {
+        code: "RM-CKL-DRK",
+        name: { id: "Cokelat Hitam Couverture 70%", en: "70% Dark Couverture Chocolate" },
+        qty: { id: "0,04 kg", en: "0.04 kg" },
+      },
+      {
+        code: "RM-GLA-ARN",
+        name: { id: "Gula Aren Semut Organik", en: "Organic Palm Sugar" },
+        qty: { id: "0,03 kg", en: "0.03 kg" },
+      },
+      {
+        code: "RM-SSU-UHT",
+        name: { id: "Susu Cair Full Cream", en: "Full Cream Liquid Milk" },
+        qty: { id: "0,02 L", en: "0.02 L" },
+      },
+      {
+        code: "RM-KMS-BOX",
+        name: { id: "Kotak Kemasan Kue Artisan", en: "Artisan Cookie Box" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
     ],
   },
   {
     sku: "FG-KUE-AREN150",
-    name: "Artisan Palm Sugar Butter Cookies 150g",
-    category: "Produk Jadi",
+    name: {
+      id: "Artisan Palm Sugar Butter Cookies 150g",
+      en: "Artisan Palm Sugar Butter Cookies 150g",
+    },
+    category: { id: "Produk Jadi", en: "Finished Goods" },
     hpp: 19000,
     price: 38000,
     shelfLifeDays: 60,
     bom: [
-      { code: "RM-TPG-TRG", name: "Tepung Terigu Protein Sedang", qty: "0,09 kg" },
-      { code: "RM-MNT-BRS", name: "Mentega Tawar Artisan", qty: "0,06 kg" },
-      { code: "RM-GLA-ARN", name: "Gula Aren Semut Organik", qty: "0,05 kg" },
-      { code: "RM-SSU-UHT", name: "Susu Cair Full Cream", qty: "0,02 L" },
-      { code: "RM-KMS-BOX", name: "Kotak Kemasan Kue Artisan", qty: "1 pcs" },
+      {
+        code: "RM-TPG-TRG",
+        name: { id: "Tepung Terigu Protein Sedang", en: "All-Purpose Wheat Flour" },
+        qty: { id: "0,09 kg", en: "0.09 kg" },
+      },
+      {
+        code: "RM-MNT-BRS",
+        name: { id: "Mentega Tawar Artisan", en: "Artisan Unsalted Butter" },
+        qty: { id: "0,06 kg", en: "0.06 kg" },
+      },
+      {
+        code: "RM-GLA-ARN",
+        name: { id: "Gula Aren Semut Organik", en: "Organic Palm Sugar" },
+        qty: { id: "0,05 kg", en: "0.05 kg" },
+      },
+      {
+        code: "RM-SSU-UHT",
+        name: { id: "Susu Cair Full Cream", en: "Full Cream Liquid Milk" },
+        qty: { id: "0,02 L", en: "0.02 L" },
+      },
+      {
+        code: "RM-KMS-BOX",
+        name: { id: "Kotak Kemasan Kue Artisan", en: "Artisan Cookie Box" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
     ],
   },
   {
     sku: "FG-BND-HAMP",
-    name: "Paket Hampers Kopi & Cookies Nusantara",
-    category: "Paket/Hampers",
+    name: {
+      id: "Paket Hampers Kopi & Cookies Nusantara",
+      en: "Nusantara Coffee & Cookies Hampers",
+    },
+    category: { id: "Paket/Hampers", en: "Bundle / Hampers" },
     hpp: 69000,
     price: 125000,
     shelfLifeDays: 60,
     bom: [
-      { code: "FG-KOP-ARJ250", name: "Kopi Sangrai Arabika Arjuno 250g", qty: "1 pcs" },
-      { code: "FG-KUE-CHOC150", name: "Artisan Dark Choco Cookies 150g", qty: "1 pcs" },
-      { code: "RM-KMS-BOX", name: "Kotak Kemasan Tambahan/Hampers", qty: "1 pcs" },
+      {
+        code: "FG-KOP-ARJ250",
+        name: { id: "Kopi Sangrai Arabika Arjuno 250g", en: "Arjuno Arabica Roasted Coffee 250g" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
+      {
+        code: "FG-KUE-CHOC150",
+        name: { id: "Artisan Dark Choco Cookies 150g", en: "Artisan Dark Choco Cookies 150g" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
+      {
+        code: "RM-KMS-BOX",
+        name: { id: "Kotak Kemasan Tambahan/Hampers", en: "Gift / Hampers Packaging Box" },
+        qty: { id: "1 pcs", en: "1 pcs" },
+      },
     ],
   },
 ];
@@ -215,21 +381,27 @@ const SKU_CATALOG: SkuItem[] = [
 const SAMPLE_ORDERS = [
   {
     id: "SO-B2B-01",
-    customer: "Kopi Senja Malang",
-    channel: "B2B Kafe/Resto",
+    customer: { id: "Kopi Senja Malang", en: "Kopi Senja Malang" },
+    channel: { id: "B2B Kafe/Resto", en: "B2B Cafe/Restaurant" },
     date: "2026-11-16",
-    terms: "Net 14 Hari",
-    lines: "10× House Blend 1kg + 5× Arabika Arjuno 1kg",
+    terms: { id: "Net 14 Hari", en: "Net 14 Days" },
+    lines: {
+      id: "10× House Blend 1kg + 5× Arabika Arjuno 1kg",
+      en: "10× House Blend 1kg + 5× Arjuno Arabica 1kg",
+    },
     revenue: 3400000,
     hpp: 2050000,
   },
   {
     id: "SO-B2C-01",
-    customer: "Pelanggan Retail Toko Offline",
-    channel: "B2C Retail/Online",
+    customer: { id: "Pelanggan Retail Toko Offline", en: "Offline Store Retail Customers" },
+    channel: { id: "B2C Retail/Online", en: "B2C Retail/Online" },
     date: "2026-11-18",
-    terms: "Tunai / QRIS",
-    lines: "4× Arabika Arjuno 250g + 6× Dark Choco Cookies + 2× Hampers",
+    terms: { id: "Tunai / QRIS", en: "Cash / QRIS" },
+    lines: {
+      id: "4× Arabika Arjuno 250g + 6× Dark Choco Cookies + 2× Hampers",
+      en: "4× Arjuno Arabica 250g + 6× Dark Choco Cookies + 2× Hampers",
+    },
     revenue: 802000,
     hpp: 442000,
   },
@@ -377,7 +549,7 @@ export function UmkmErpDemoPage() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-400">
-                  UMKM ERP
+                  {lang === "id" ? "UMKM ERP" : "SMB ERP"}
                 </span>
                 <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
                   umkm_erp
@@ -408,7 +580,7 @@ export function UmkmErpDemoPage() {
           <p className="px-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
             {lang === "id" ? "Modul UMKM ERP" : "SMB ERP Modules"}
           </p>
-          <nav className="mt-2 space-y-1" aria-label="UMKM ERP Modules">
+          <nav className="mt-2 space-y-1" aria-label={lang === "id" ? "Modul UMKM ERP" : "SMB ERP Modules"}>
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -462,7 +634,7 @@ export function UmkmErpDemoPage() {
           </dl>
           <div className="mt-3 flex items-center gap-1.5 border-t border-slate-800 pt-2.5 text-[11px] text-emerald-400">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            <span>Halal MUI &amp; P-IRT Aktif</span>
+            <span>{lang === "id" ? "Halal MUI & P-IRT Aktif" : "Halal MUI & P-IRT Active"}</span>
           </div>
         </div>
 
@@ -516,7 +688,7 @@ export function UmkmErpDemoPage() {
             </button>
             <div className="min-w-0">
               <p className="truncate font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-400">
-                UMKM ERP · {activeTabMeta.label[lang]}
+                {lang === "id" ? "UMKM ERP" : "SMB ERP"} · {activeTabMeta.label[lang]}
               </p>
               <h1 className="truncate text-sm font-semibold text-white">
                 CV Nusantara Roastery &amp; Artisan Bakery
@@ -537,16 +709,16 @@ export function UmkmErpDemoPage() {
         <header className="hidden items-center justify-between gap-4 border-b border-slate-800 bg-[#181B23]/60 px-6 py-4 lg:flex">
           <div className="min-w-0">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-400">
-              UMKM ERP · umkm_erp · {activeTabMeta.label[lang]}
+              {lang === "id" ? "UMKM ERP" : "SMB ERP"} · umkm_erp · {activeTabMeta.label[lang]}
             </p>
             <h1 className="mt-0.5 truncate text-lg font-semibold text-white">
               CV Nusantara Roastery &amp; Artisan Bakery
             </h1>
           </div>
           <div className="flex shrink-0 items-center gap-3 text-xs text-slate-400">
-            <span>12 Bahan Baku</span>
+            <span>{lang === "id" ? "12 Bahan Baku" : "12 Raw Materials"}</span>
             <span>·</span>
-            <span>8 SKU &amp; BOM</span>
+            <span>{lang === "id" ? "8 SKU & BOM" : "8 SKUs & BOMs"}</span>
             <span>·</span>
             <span className="inline-flex items-center gap-1 text-emerald-400">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
@@ -566,7 +738,9 @@ export function UmkmErpDemoPage() {
             <p className="mt-2 text-2xl font-bold text-white">
               {formatIdr(totals.baseRevenue)}
             </p>
-            <p className="mt-1 text-xs text-emerald-400">B2B Kafe + B2C Retail</p>
+            <p className="mt-1 text-xs text-emerald-400">
+              {lang === "id" ? "B2B Kafe + B2C Retail" : "B2B Cafe + B2C Retail"}
+            </p>
           </div>
 
           <div className="rounded-lg border border-slate-800 bg-[#181B23] p-5">
@@ -596,8 +770,12 @@ export function UmkmErpDemoPage() {
           <div className="rounded-lg border border-amber-600/50 bg-amber-950/20 p-5">
             <p className="font-mono text-[11px] uppercase tracking-wider text-amber-300">
               {taxRegime === "pp55_final"
-                ? "PPh Final UMKM (0,5%)"
-                : "Simulasi PKP Normal (PPN 11%)"}
+                ? lang === "id"
+                  ? "PPh Final UMKM (0,5%)"
+                  : "MSME Final Tax (0.5%)"
+                : lang === "id"
+                  ? "Simulasi PKP Normal (PPN 11%)"
+                  : "Normal PKP Simulation (11% VAT)"}
             </p>
             <p className="mt-2 text-2xl font-bold text-amber-200">
               {taxRegime === "pp55_final"
@@ -608,10 +786,10 @@ export function UmkmErpDemoPage() {
               {taxRegime === "pp55_final"
                 ? lang === "id"
                   ? "PP 55/2022 · Non-PKP"
-                  : "PP 55/2022 · Non-PKP"
+                  : "PP 55/2022 Compliant · Non-PKP"
                 : lang === "id"
                   ? "PPh Final = Rp 0 (Mode PKP)"
-                  : "PPh Final = Rp 0 (PKP Mode)"}
+                  : "PPh Final = IDR 0 (PKP Mode)"}
             </p>
           </div>
         </div>
@@ -675,7 +853,7 @@ export function UmkmErpDemoPage() {
                         : "text-slate-300 hover:text-white",
                     )}
                   >
-                    PP 55/2022 (0,5%)
+                    {lang === "id" ? "PP 55/2022 (0,5%)" : "PP 55/2022 (0.5%)"}
                   </button>
                   <button
                     type="button"
@@ -687,7 +865,7 @@ export function UmkmErpDemoPage() {
                         : "text-slate-300 hover:text-white",
                     )}
                   >
-                    PKP Normal (11%)
+                    {lang === "id" ? "PKP Normal (11%)" : "Normal PKP (11% VAT)"}
                   </button>
                 </div>
               </div>
@@ -730,15 +908,27 @@ export function UmkmErpDemoPage() {
               <div className="mt-6 grid gap-3 border-t border-slate-800 pt-5 text-xs text-slate-400 sm:grid-cols-3">
                 <div className="flex items-center gap-2">
                   <Warehouse className="h-4 w-4 text-amber-400" aria-hidden />
-                  <span>3 Sub-Lokasi: Bahan Baku, Barang Jadi, Karantina QC</span>
+                  <span>
+                    {lang === "id"
+                      ? "3 Sub-Lokasi: Bahan Baku, Barang Jadi, Karantina QC"
+                      : "3 Sub-Locations: Raw Materials, Finished Goods, QC Quarantine"}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Package className="h-4 w-4 text-amber-400" aria-hidden />
-                  <span>12 Bahan Baku &amp; Kemasan · 8 Produk Jadi</span>
+                  <span>
+                    {lang === "id"
+                      ? "12 Bahan Baku & Kemasan · 8 Produk Jadi"
+                      : "12 Raw Materials & Packaging · 8 Finished Goods"}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-amber-400" aria-hidden />
-                  <span>3 Grup RBAC &amp; QWeb PDF Report</span>
+                  <span>
+                    {lang === "id"
+                      ? "3 Grup RBAC & QWeb PDF Report"
+                      : "3 RBAC Groups & QWeb PDF Report"}
+                  </span>
                 </div>
               </div>
             </section>
@@ -775,19 +965,25 @@ export function UmkmErpDemoPage() {
                   className="mt-3 w-full accent-amber-500"
                 />
                 <div className="mt-1 flex justify-between font-mono text-[11px] text-slate-500">
-                  <span>Rp 1 jt</span>
-                  <span>Rp 200 jt</span>
-                  <span>Rp 400 jt/bln</span>
+                  <span>{lang === "id" ? "Rp 1 jt" : "IDR 1M"}</span>
+                  <span>{lang === "id" ? "Rp 200 jt" : "IDR 200M"}</span>
+                  <span>{lang === "id" ? "Rp 400 jt/bln" : "IDR 400M/mo"}</span>
                 </div>
               </div>
 
               <div className="mt-6 space-y-3 rounded-md border border-slate-800 bg-[#12141A] p-4 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Proyeksi Omzet Tahunan</span>
+                  <span className="text-slate-400">
+                    {lang === "id" ? "Proyeksi Omzet Tahunan" : "Projected Annual Revenue"}
+                  </span>
                   <span className="font-mono text-white">{formatIdr(simRevenue * 12)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Status Batas UMKM (Rp 4,8 M/thn)</span>
+                  <span className="text-slate-400">
+                    {lang === "id"
+                      ? "Status Batas UMKM (Rp 4,8 M/thn)"
+                      : "MSME Threshold Status (IDR 4.8B/yr)"}
+                  </span>
                   <span
                     className={cn(
                       "font-semibold",
@@ -795,12 +991,18 @@ export function UmkmErpDemoPage() {
                     )}
                   >
                     {simRevenue * 12 <= 4800000000
-                      ? "Memenuhi PP 55/2022"
-                      : "Wajib PKP (> Rp 4,8 M)"}
+                      ? lang === "id"
+                        ? "Memenuhi PP 55/2022"
+                        : "PP 55/2022 Compliant"
+                      : lang === "id"
+                        ? "Wajib PKP (> Rp 4,8 M)"
+                        : "PKP Required (> IDR 4.8B)"}
                   </span>
                 </div>
                 <div className="flex justify-between border-t border-slate-800 pt-3">
-                  <span className="font-medium text-amber-300">PPh Final 0,5% / Bulan</span>
+                  <span className="font-medium text-amber-300">
+                    {lang === "id" ? "PPh Final 0,5% / Bulan" : "MSME Final Tax (0.5% / Mo)"}
+                  </span>
                   <span className="font-mono text-lg font-bold text-amber-300">
                     {formatIdr(simRevenue * 0.005)}
                   </span>
@@ -849,18 +1051,20 @@ export function UmkmErpDemoPage() {
                           {qcLabel(batch.qcStatus)}
                         </span>
                         <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">
-                          {batch.roastProfile}
+                          {batch.roastProfile[lang]}
                         </span>
                       </div>
                       <h3 className="mt-2 text-base font-semibold text-white">
-                        {batch.product} <span className="font-mono text-xs text-slate-400">({batch.sku})</span>
+                        {batch.product[lang]}{" "}
+                        <span className="font-mono text-xs text-slate-400">({batch.sku})</span>
                       </h3>
                       <p className="mt-1 text-xs text-slate-400">
-                        {batch.date} · {batch.responsible} · Target: {batch.qtyPlanned} pcs · Aktual:{" "}
-                        <strong className="text-white">{batch.qtyActual} pcs</strong> · Susut:{" "}
-                        {batch.shrinkagePct}%
+                        {batch.date} · {batch.responsible} · Target: {batch.qtyPlanned} pcs ·{" "}
+                        {lang === "id" ? "Aktual" : "Actual"}:{" "}
+                        <strong className="text-white">{batch.qtyActual} pcs</strong> ·{" "}
+                        {lang === "id" ? "Susut" : "Shrinkage"}: {batch.shrinkagePct}%
                       </p>
-                      <p className="mt-2 text-sm text-slate-300">{batch.qcNotes}</p>
+                      <p className="mt-2 text-sm text-slate-300">{batch.qcNotes[lang]}</p>
                     </div>
 
                     <div className="flex flex-wrap gap-2">
@@ -870,7 +1074,7 @@ export function UmkmErpDemoPage() {
                           onClick={() => updateBatchStatus(batch.id, "qc_pending")}
                           className="rounded bg-amber-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-amber-400"
                         >
-                          Ajukan QC
+                          {lang === "id" ? "Ajukan QC" : "Submit for QC"}
                         </button>
                       )}
                       {batch.qcStatus === "qc_pending" && (
@@ -881,7 +1085,7 @@ export function UmkmErpDemoPage() {
                             className="inline-flex items-center gap-1 rounded bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
-                            Lolos QC
+                            {lang === "id" ? "Lolos QC" : "Pass QC"}
                           </button>
                           <button
                             type="button"
@@ -889,7 +1093,7 @@ export function UmkmErpDemoPage() {
                             className="inline-flex items-center gap-1 rounded bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500"
                           >
                             <XCircle className="h-3.5 w-3.5" aria-hidden />
-                            Karantina
+                            {lang === "id" ? "Karantina" : "Quarantine"}
                           </button>
                         </>
                       )}
@@ -899,7 +1103,7 @@ export function UmkmErpDemoPage() {
                           onClick={() => updateBatchStatus(batch.id, "qc_pending")}
                           className="rounded border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800"
                         >
-                          Uji Ulang QC
+                          {lang === "id" ? "Uji Ulang QC" : "Re-test QC"}
                         </button>
                       )}
                     </div>
@@ -943,9 +1147,10 @@ export function UmkmErpDemoPage() {
                     >
                       <div>
                         <p className="font-mono text-xs text-amber-300">{item.sku}</p>
-                        <p className="mt-0.5 text-sm font-semibold text-white">{item.name}</p>
+                        <p className="mt-0.5 text-sm font-semibold text-white">{item.name[lang]}</p>
                         <p className="mt-0.5 text-xs text-slate-400">
-                          HPP {formatIdr(item.hpp)} · Jual {formatIdr(item.price)}
+                          {lang === "id" ? "HPP" : "COGS"} {formatIdr(item.hpp)} ·{" "}
+                          {lang === "id" ? "Jual" : "Price"} {formatIdr(item.price)}
                         </p>
                       </div>
                       <div className="text-right">
@@ -953,7 +1158,7 @@ export function UmkmErpDemoPage() {
                           {marginPct.toFixed(1)}%
                         </span>
                         <p className="mt-1 text-[11px] text-slate-400">
-                          {item.shelfLifeDays} hari
+                          {item.shelfLifeDays} {lang === "id" ? "hari" : "days"}
                         </p>
                       </div>
                     </button>
@@ -966,9 +1171,12 @@ export function UmkmErpDemoPage() {
               <p className="font-mono text-xs uppercase tracking-wider text-amber-400">
                 mrp.bom · {activeSkuItem.sku}
               </p>
-              <h3 className="mt-1 text-lg font-semibold text-white">{activeSkuItem.name}</h3>
+              <h3 className="mt-1 text-lg font-semibold text-white">{activeSkuItem.name[lang]}</h3>
               <p className="mt-1 text-xs text-slate-400">
-                {activeSkuItem.category} · Masa simpan {activeSkuItem.shelfLifeDays} hari (FEFO/FIFO)
+                {activeSkuItem.category[lang]} ·{" "}
+                {lang === "id"
+                  ? `Masa simpan ${activeSkuItem.shelfLifeDays} hari (FEFO/FIFO)`
+                  : `Shelf life ${activeSkuItem.shelfLifeDays} days (FEFO/FIFO)`}
               </p>
 
               <div className="mt-5 space-y-2.5">
@@ -979,9 +1187,11 @@ export function UmkmErpDemoPage() {
                   >
                     <div>
                       <span className="font-mono text-xs text-amber-300">{line.code}</span>
-                      <p className="text-slate-200">{line.name}</p>
+                      <p className="text-slate-200">{line.name[lang]}</p>
                     </div>
-                    <span className="font-mono text-xs font-semibold text-white">{line.qty}</span>
+                    <span className="font-mono text-xs font-semibold text-white">
+                      {line.qty[lang]}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -1016,37 +1226,47 @@ export function UmkmErpDemoPage() {
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-sm font-bold text-amber-300">{order.id}</span>
                       <span className="rounded bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-200">
-                        {order.channel}
+                        {order.channel[lang]}
                       </span>
                     </div>
-                    <h3 className="mt-2 text-base font-semibold text-white">{order.customer}</h3>
+                    <h3 className="mt-2 text-base font-semibold text-white">
+                      {order.customer[lang]}
+                    </h3>
                     <p className="mt-1 text-xs text-slate-400">
-                      {order.date} · Termin: {order.terms}
+                      {order.date} · {lang === "id" ? "Termin" : "Terms"}: {order.terms[lang]}
                     </p>
                     <p className="mt-3 rounded bg-slate-900/90 px-3 py-2 text-xs text-slate-300">
-                      {order.lines}
+                      {order.lines[lang]}
                     </p>
                     <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-800 pt-4 text-xs">
                       <div>
-                        <dt className="text-slate-400">Omzet Order</dt>
+                        <dt className="text-slate-400">
+                          {lang === "id" ? "Omzet Order" : "Order Revenue"}
+                        </dt>
                         <dd className="mt-0.5 font-mono text-sm font-semibold text-white">
                           {formatIdr(order.revenue)}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-slate-400">Total HPP</dt>
+                        <dt className="text-slate-400">
+                          {lang === "id" ? "Total HPP" : "Total COGS"}
+                        </dt>
                         <dd className="mt-0.5 font-mono text-sm text-slate-200">
                           {formatIdr(order.hpp)}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-slate-400">Margin Kotor</dt>
+                        <dt className="text-slate-400">
+                          {lang === "id" ? "Margin Kotor" : "Gross Margin"}
+                        </dt>
                         <dd className="mt-0.5 font-mono text-sm font-semibold text-emerald-400">
                           {formatIdr(margin)} ({marginPct.toFixed(1)}%)
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-slate-400">Est. PPh Final 0,5%</dt>
+                        <dt className="text-slate-400">
+                          {lang === "id" ? "Est. PPh Final 0,5%" : "Est. Final Tax (0.5%)"}
+                        </dt>
                         <dd className="mt-0.5 font-mono text-sm font-semibold text-amber-300">
                           {formatIdr(pph)}
                         </dd>

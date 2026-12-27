@@ -4,6 +4,7 @@ import { routes } from "@/lib/routes";
 import { cn } from "@/lib/cn";
 import { Container } from "@/components/ui/Container";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
+import { StudioToggles } from "@/components/layout/StudioToggles";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { buildWhatsAppUrl, getDefaultConsultationMessage } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
@@ -227,33 +228,36 @@ export function Footer({ className }: FooterProps) {
           <p className="text-xs leading-relaxed text-[#94A8B3]">
             © {year} {APP_NAME}. {common.footer.copyright}
           </p>
-          <nav aria-label={common.aria.legalNav}>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#94A8B3]">
-              {legalLinks.map((link) =>
-                link.external ? (
-                  <li key={link.label}>
-                    <a
-                      href={link.to}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="transition-colors hover:text-[#F6F7F8]"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ) : (
-                  <li key={link.label}>
-                    <Link
-                      to={link.to}
-                      className="transition-colors hover:text-[#F6F7F8]"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ),
-              )}
-            </ul>
-          </nav>
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+            <nav aria-label={common.aria.legalNav}>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#94A8B3]">
+                {legalLinks.map((link) =>
+                  link.external ? (
+                    <li key={link.label}>
+                      <a
+                        href={link.to}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-colors hover:text-[#F6F7F8]"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ) : (
+                    <li key={link.label}>
+                      <Link
+                        to={link.to}
+                        className="transition-colors hover:text-[#F6F7F8]"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </nav>
+            <StudioToggles className="shrink-0" />
+          </div>
         </div>
       </Container>
     </footer>
