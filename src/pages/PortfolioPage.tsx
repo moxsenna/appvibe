@@ -30,6 +30,8 @@ import { trackEvent } from "@/lib/analytics";
 
 type FilterGroupId =
   | "all"
+  | "auto-hvac"
+  | "us-redesign"
   | "health"
   | "property"
   | "saas"
@@ -38,6 +40,43 @@ type FilterGroupId =
   | "business";
 
 const GROUP_SLUGS: Record<Exclude<FilterGroupId, "all">, string[]> = {
+  "auto-hvac": [
+    "motor-city-auto-repair",
+    "als-auto-repair",
+    "worth-automotive-exhaust",
+    "teds-garage",
+    "ecs-auto-repair",
+    "jn-auto-service",
+    "garage360-mechanics",
+    "castanedas-auto-repair",
+    "rs-automotive-works",
+    "paradise-hvac",
+    "olveras-auto-repair",
+    "keith-hvac",
+    "rockys-automotive",
+    "ac-assistance",
+    "keans-auto-repair",
+  ],
+  "us-redesign": [
+    "electrician-on-call",
+    "texas-mobile-mechanics",
+    "auto-1-repair-center",
+    "temp-pro-mechanical",
+    "douglas-electrical-services",
+    "beattie-automotive",
+    "fort-worth-mechanical-group",
+    "specialty-z",
+    "river-oaks-car-care",
+    "affordable-heating-air-simi",
+    "thompsons-cooling-heating",
+    "appliance-air-care-experts",
+    "all-aire-heating-cooling",
+    "harlen-johnson-hvac",
+    "mba-mechanical-hvac-solar",
+    "all-weather-air-dfw",
+    "gravity-electric",
+    "lone-wolf-electric",
+  ],
   health: ["klinik", "natura-skin-clinic", "littlestar"],
   property: ["properti", "nusa-grove-residences", "ruangtumbuh-interior"],
   saas: [
@@ -65,6 +104,14 @@ const FILTER_TABS: {
   label: { id: string; en: string };
 }[] = [
   { id: "all", label: { id: "Semua", en: "All" } },
+  {
+    id: "auto-hvac",
+    label: { id: "Konsep Otomotif & HVAC AS", en: "US Auto & HVAC Concepts" },
+  },
+  {
+    id: "us-redesign",
+    label: { id: "Konsep Redesign AS", en: "US Redesign Concepts" },
+  },
   {
     id: "health",
     label: { id: "Kesehatan & Klinik", en: "Health & Clinic" },
@@ -309,8 +356,8 @@ export function PortfolioPage() {
 
   const countLabel =
     lang === "id"
-      ? `${portfolioItems.length} website aktif & studi kasus`
-      : `${portfolioItems.length} live websites & case studies`;
+      ? `${portfolioItems.length} demo, studi kasus & konsep`
+      : `${portfolioItems.length} demos, case studies & concepts`;
 
   return (
     <PageShell headerTheme="dark">
@@ -347,8 +394,8 @@ export function PortfolioPage() {
             className="mt-5 max-w-[20ch] font-onest text-display-lg font-bold tracking-[-0.035em] text-[#F6F7F8]"
           >
             {lang === "id"
-              ? `${portfolioItems.length} website bisnis & sistem digital yang bisa Anda coba langsung.`
-              : `${portfolioItems.length} live business websites & digital systems you can explore directly.`}
+              ? `${portfolioItems.length} website, sistem digital, dan konsep desain yang bisa Anda coba langsung.`
+              : `${portfolioItems.length} websites, digital systems, and design concepts you can explore directly.`}
           </KineticText>
 
           <div className="mt-8 grid gap-6 border-t border-mint-rim/15 pt-7 md:grid-cols-12">

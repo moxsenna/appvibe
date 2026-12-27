@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Texas Mobile Mechanics — On-Site Auto Repair &amp; Free Diagnosis | Fort Worth &amp; DFW</title>
+  <meta name="description" content="Texas Mobile Mechanics brings certified auto repair straight to your driveway, office, or roadside across Fort Worth, Dallas, Arlington &amp; DFW. Free Diagnosis. Call or Text (817) 382-2377.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-asphalt: #121417;
+      --bg-panel: #1B1F24;
+      --bg-concrete: #EFF2F5;
+      --bg-white: #FFFFFF;
+      --ink-dark: #111315;
+      --ink-muted: #495057;
+      --ink-light: #F8F9FA;
+      --ink-light-muted: #CED4DA;
+      --accent-orange: #C2410C;
+      --accent-orange-hover: #9A3412;
+      --border-dark: rgba(248, 249, 250, 0.14);
+      --border-light: #D1D5DB;
+      --font-display: 'Archivo Black', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --radius: 6px;
+      --shadow-sm: 0 4px 12px rgba(18, 20, 23, 0.08);
+      --shadow-lg: 0 18px 38px rgba(18, 20, 23, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      scrollbar-color: var(--accent-orange) var(--bg-asphalt);
+      scrollbar-width: thin;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink-dark);
+      background: var(--bg-white);
+      line-height: 1.55;
+      font-size: 16px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--accent-orange);
+      color: #FFFFFF;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent-orange);
+      outline-offset: 2px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-asphalt);
+      border-bottom: 2px solid var(--accent-orange);
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      background: #FFFFFF;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--ink-light-muted);
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-orange);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-orange-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--ink-light);
+      border-color: rgba(248, 249, 250, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+    }
+
+    .btn-dark {
+      background: var(--bg-asphalt);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background: #272B30;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-asphalt);
+      color: var(--ink-light);
+      padding: 56px 0 68px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-content {
+      min-width: 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(234, 88, 12, 0.16);
+      border: 1px solid rgba(234, 88, 12, 0.5);
+      color: #FDBA74;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 4.6vw, 3.9rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: 18px;
+      color: var(--ink-light-muted);
+      max-width: 56ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .hero-facts strong {
+      display: block;
+      font-size: 15px;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+
+    .hero-facts span {
+      font-size: 13px;
+      color: var(--ink-light-muted);
+    }
+
+    /* Quick Dispatch Card in Hero */
+    .dispatch-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      min-width: 0;
+    }
+
+    .dispatch-box h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .dispatch-box p {
+      font-size: 14px;
+      color: var(--ink-light-muted);
+      margin-bottom: 18px;
+    }
+
+    .dispatch-steps {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .dispatch-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: 4px;
+    }
+
+    .step-badge {
+      background: var(--accent-orange);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dispatch-step strong {
+      display: block;
+      font-size: 15px;
+      color: #FFFFFF;
+    }
+
+    .dispatch-step div span {
+      font-size: 13px;
+      color: var(--ink-light-muted);
+    }
+
+    .trust-logos {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .trust-logos img {
+      height: 34px;
+      width: auto;
+      background: #FFFFFF;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-concrete);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+      line-height: 1.04;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      margin-bottom: 12px;
+      text-wrap: balance;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 60ch;
+      margin-bottom: 32px;
+    }
+
+    /* Service Ledger (Two-Column Interactive Selector + List) */
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .symptom-panel {
+      background: var(--bg-asphalt);
+      color: var(--ink-light);
+      padding: 28px;
+      border-radius: var(--radius);
+    }
+
+    .symptom-panel h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .symptom-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .symptom-btn {
+      padding: 9px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border-dark);
+      background: var(--bg-panel);
+      color: var(--ink-light);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .symptom-btn[aria-pressed="true"] {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: #FFFFFF;
+    }
+
+    .symptom-result {
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-dark);
+      border-radius: 4px;
+      font-size: 15px;
+      color: var(--ink-light-muted);
+    }
+
+    .symptom-result strong {
+      display: block;
+      color: #FDBA74;
+      margin-bottom: 4px;
+    }
+
+    .service-ledger {
+      display: grid;
+      gap: 14px;
+    }
+
+    .ledger-row {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ledger-row h4 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .ledger-row p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .ledger-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-orange);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* DFW Cities Strip */
+    .cities-band {
+      background: var(--bg-asphalt);
+      color: var(--ink-light);
+      padding: 56px 0;
+    }
+
+    .cities-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .city-pill {
+      padding: 8px 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-light);
+    }
+
+    /* Contact & Request Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .info-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .info-list strong {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: var(--accent-orange);
+      letter-spacing: 0.04em;
+    }
+
+    .info-list a, .info-list span {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .form-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 12px 14px;
+      border: 1px solid #9CA3AF;
+      border-radius: 4px;
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      caret-color: var(--accent-orange);
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.is-success {
+      display: block;
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #0B0D0F;
+      color: var(--ink-light-muted);
+      padding: 44px 0 28px;
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid,
+      .ledger-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 16px;
+      }
+      .header-actions .btn-outline-light {
+        display: none;
+      }
+      .hero {
+        padding: 36px 0 44px;
+      }
+      .hero-facts,
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ledger-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .section {
+        padding: 48px 0;
+      }
+      .form-card, .info-card, .dispatch-box {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Texas Mobile Mechanics. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img class="brand-logo" src="assets/banner_or_logo.webp" alt="Texas Mobile Mechanics logo" width="150" height="44">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#services">Mobile Services</a></li>
+        <li><a href="#coverage">DFW Coverage</a></li>
+        <li><a href="#request">Free Diagnosis</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <a href="sms:+18173822377" class="btn btn-outline-light tabular">Text (817) 382-2377</a>
+        <a href="tel:+18173822377" class="btn btn-primary tabular">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call (817) 382-2377
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">We Bring the Repair Shop to Your Driveway</h1>
+          <p class="hero-lead">Skip the tow truck and waiting room. Texas Mobile Mechanics dispatches straight to your home, workplace, or roadside across Fort Worth, Dallas, Arlington, and surrounding cities—starting with a Free Diagnosis.</p>
+          <div class="hero-actions">
+            <a href="tel:+18173822377" class="btn btn-primary tabular">Call Now: (817) 382-2377</a>
+            <a href="#request" class="btn btn-outline-light">Request Free Diagnosis</a>
+          </div>
+          <div class="hero-badge tabular">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            4.7 Rating &bull; 319+ DFW Reviews &bull; Free Diagnosis
+          </div>
+          <div class="hero-facts">
+            <div>
+              <strong>Free Diagnosis</strong>
+              <span>Know the issue before paying</span>
+            </div>
+            <div>
+              <strong>Call or Text Direct</strong>
+              <span>Fast dispatch across DFW</span>
+            </div>
+            <div>
+              <strong>No Tow Required</strong>
+              <span>On-site repairs at your location</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dispatch-box">
+          <h2>How Mobile Dispatch Works</h2>
+          <p>Based at 2501 E Lancaster Ave, Fort Worth, TX 76103—rolling across the entire Metroplex.</p>
+          <div class="dispatch-steps">
+            <div class="dispatch-step">
+              <span class="step-badge">1</span>
+              <div>
+                <strong>Call or Text (817) 382-2377</strong>
+                <span>Share your vehicle make, model, symptoms, and parked location.</span>
+              </div>
+            </div>
+            <div class="dispatch-step">
+              <span class="step-badge">2</span>
+              <div>
+                <strong>Free On-Site Diagnosis</strong>
+                <span>We inspect the vehicle where it sits and give you an upfront quote.</span>
+              </div>
+            </div>
+            <div class="dispatch-step">
+              <span class="step-badge">3</span>
+              <div>
+                <strong>Repaired on the Spot</strong>
+                <span>Starters, alternators, brakes, diagnostics, and more—done in your driveway.</span>
+              </div>
+            </div>
+          </div>
+          <div class="trust-logos">
+            <img src="assets/yelp.webp" alt="Yelp rated Texas Mobile Mechanics" width="140" height="34">
+            <img src="assets/angies.webp" alt="Angie's List mobile mechanic" width="120" height="34">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section-title">On-Site Repairs Across DFW</h2>
+        <p class="section-sub">Select a symptom below or review our core mobile services—performed at your home, office parking lot, or roadside.</p>
+
+        <div class="ledger-grid">
+          <div class="symptom-panel">
+            <h3>Quick Symptom Check</h3>
+            <p style="color: var(--ink-light-muted); font-size: 14px;">Tap what your vehicle is doing to see what our mobile tech checks first:</p>
+            <div class="symptom-buttons" role="group" aria-label="Vehicle Symptoms">
+              <button class="symptom-btn" aria-pressed="true" data-symptom="wont-start">Won't Start / Clicking</button>
+              <button class="symptom-btn" aria-pressed="false" data-symptom="cel">Check Engine Light</button>
+              <button class="symptom-btn" aria-pressed="false" data-symptom="brakes">Grinding / Soft Brakes</button>
+              <button class="symptom-btn" aria-pressed="false" data-symptom="overheat">Overheating / Leak</button>
+            </div>
+            <div class="symptom-result" id="symptom-output">
+              <strong>No-Start &amp; Charging Inspection (Free Diagnosis)</strong>
+              We load-test your battery, test alternator output, inspect starter draw, and check terminal connections right in your driveway.
+            </div>
+          </div>
+
+          <div class="service-ledger">
+            <div class="ledger-row">
+              <div>
+                <h4>Free Vehicle Diagnosis</h4>
+                <p>OBD-II scan, live sensor data, and mechanical inspection before you commit to a repair.</p>
+              </div>
+              <span class="ledger-tag">Free Diagnosis</span>
+            </div>
+            <div class="ledger-row">
+              <div>
+                <h4>Alternators, Starters &amp; Batteries</h4>
+                <p>Full charging and starting system replacement on-site so you don't pay for a tow.</p>
+              </div>
+              <span class="ledger-tag">Same-Day Mobile</span>
+            </div>
+            <div class="ledger-row">
+              <div>
+                <h4>Brakes, Pads, Rotors &amp; Calipers</h4>
+                <p>Complete front and rear brake service, fluid checks, and line inspections at your home.</p>
+              </div>
+              <span class="ledger-tag">On-Site Service</span>
+            </div>
+            <div class="ledger-row">
+              <div>
+                <h4>Cooling System, Belts &amp; Hoses</h4>
+                <p>Water pumps, thermostats, radiators, serpentine belts, and coolant leak repairs.</p>
+              </div>
+              <span class="ledger-tag">DFW Dispatch</span>
+            </div>
+            <div class="ledger-row">
+              <div>
+                <h4>Tune-Ups, Ignition &amp; Fuel Delivery</h4>
+                <p>Spark plugs, ignition coils, fuel pumps, and drivability troubleshooting.</p>
+              </div>
+              <span class="ledger-tag">Domestic &amp; Import</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coverage" class="cities-band">
+      <div class="container">
+        <h2 class="section-title" style="color: #FFFFFF;">Serving Dallas, Fort Worth, Arlington &amp; Surrounding Cities</h2>
+        <p style="color: var(--ink-light-muted); max-width: 60ch;">Dispatched from Fort Worth (2501 E Lancaster Ave) across Tarrant and Dallas counties.</p>
+        <div class="cities-wrap">
+          <span class="city-pill">Fort Worth</span>
+          <span class="city-pill">Dallas</span>
+          <span class="city-pill">Arlington</span>
+          <span class="city-pill">Irving</span>
+          <span class="city-pill">Hurst</span>
+          <span class="city-pill">Euless</span>
+          <span class="city-pill">Bedford</span>
+          <span class="city-pill">Garland</span>
+          <span class="city-pill">Grand Prairie</span>
+          <span class="city-pill">North Richland Hills</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="request" class="section section-alt">
+      <div class="container contact-grid">
+        <div class="info-card">
+          <h2 class="section-title" style="font-size: 28px;">Call or Text Dispatch</h2>
+          <p style="color: var(--ink-muted); font-size: 15px;">Need immediate help or want to schedule a mobile mechanic at your home or office?</p>
+          <div class="info-list">
+            <div>
+              <strong>Call or Text</strong>
+              <a href="tel:+18173822377" class="tabular">(817) 382-2377</a>
+            </div>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:texasmobilemechanics@gmail.com">texasmobilemechanics@gmail.com</a>
+            </div>
+            <div>
+              <strong>Fort Worth Base</strong>
+              <span>2501 E Lancaster Ave, Fort Worth, TX 76103</span>
+            </div>
+            <div>
+              <strong>Rating</strong>
+              <span class="tabular">4.7★ across 319+ Customer Reviews</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="form-card" id="tmm-form">
+          <h3 style="font-family: var(--font-display); font-size: 26px; text-transform: uppercase; margin-bottom: 18px;">Book Your Free Diagnosis</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="tmm-name">Your Name *</label>
+              <input id="tmm-name" type="text" required placeholder="Alex Rivera">
+            </div>
+            <div class="field">
+              <label for="tmm-phone">Phone Number (Call/Text) *</label>
+              <input id="tmm-phone" type="tel" required placeholder="(817) 555-0148">
+            </div>
+            <div class="field">
+              <label for="tmm-vehicle">Vehicle Year / Make / Model *</label>
+              <input id="tmm-vehicle" type="text" required placeholder="2019 Ford F-150">
+            </div>
+            <div class="field">
+              <label for="tmm-city">City / Location *</label>
+              <select id="tmm-city" required>
+                <option value="Fort Worth">Fort Worth</option>
+                <option value="Arlington">Arlington</option>
+                <option value="Dallas">Dallas</option>
+                <option value="Irving">Irving</option>
+                <option value="Hurst / Euless / Bedford">Hurst / Euless / Bedford</option>
+                <option value="Garland / Other DFW">Garland / Other DFW</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="tmm-issue">What's Happening With the Vehicle?</label>
+              <textarea id="tmm-issue" rows="3" placeholder="Won't start, alternator, brakes, check engine light..."></textarea>
+            </div>
+            <div class="field field-full">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Send Free Diagnosis Request</button>
+            </div>
+          </div>
+          <div class="form-status" id="tmm-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color: #FFFFFF; font-size: 16px;">Texas Mobile Mechanics Inc.</strong>
+          <div>2501 E Lancaster Ave, Fort Worth, TX 76103 &bull; Dallas, Fort Worth, Arlington &amp; Surrounding Cities</div>
+        </div>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+          <a href="tel:+18173822377" class="tabular" style="color: #FB923C; font-weight: 700;">Call/Text: (817) 382-2377</a>
+          <a href="mailto:texasmobilemechanics@gmail.com">texasmobilemechanics@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Texas Mobile Mechanics Inc. All rights reserved.</span>
+        <span>Free Diagnosis &bull; Mobile Auto Repair</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const symptomMap = {
+      'wont-start': {
+        title: "No-Start & Charging Inspection (Free Diagnosis)",
+        desc: "We load-test your battery, test alternator output, inspect starter draw, and check terminal connections right in your driveway."
+      },
+      'cel': {
+        title: "OBD-II & Live Data Diagnostics (Free Diagnosis)",
+        desc: "We pull fault codes, inspect live fuel-trim/misfire/sensor data, and pinpoint the root cause instead of guessing with parts."
+      },
+      'brakes': {
+        title: "Mobile Brake & Rotor Inspection (Free Diagnosis)",
+        desc: "We measure pad thickness, rotor runout, caliper slide pins, and brake fluid condition on-site at your home or office."
+      },
+      'overheat': {
+        title: "Cooling System & Leak Pressure Test (Free Diagnosis)",
+        desc: "We pressure-test your radiator, hoses, water pump, and thermostat housing to stop overheating before engine damage occurs."
+      }
+    };
+
+    const sBtns = document.querySelectorAll('.symptom-btn');
+    const sOut = document.getElementById('symptom-output');
+    sBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sBtns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        const item = symptomMap[btn.dataset.symptom];
+        sOut.innerHTML = `<strong>${item.title}</strong>${item.desc}`;
+      });
+    });
+
+    const tmmForm = document.getElementById('tmm-form');
+    const tmmStatus = document.getElementById('tmm-status');
+    tmmForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('tmm-name').value.trim();
+      const vehicle = document.getElementById('tmm-vehicle').value.trim();
+      tmmStatus.className = 'form-status is-success';
+      tmmStatus.textContent = `Message sent for ${name} (${vehicle}). For fastest dispatch, call or text (817) 382-2377.`;
+      tmmForm.reset();
+    });
+  </script>
+</body>
+</html>

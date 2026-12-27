@@ -10,6 +10,10 @@
     '[tabindex]:not([tabindex="-1"])'
   ].join(',');
 
+  function isEnglish() {
+    return (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  }
+
   function escapeHTML(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
@@ -46,7 +50,7 @@
     var el = document.createElement('div');
     el.className = 'demo-toast';
     el.setAttribute('role', 'status');
-    el.textContent = String(message || 'Aksi berhasil dijalankan.');
+    el.textContent = String(message || (isEnglish() ? 'Action completed successfully.' : 'Aksi berhasil dijalankan.'));
     stack.appendChild(el);
 
     requestAnimationFrame(function () {
@@ -80,7 +84,7 @@
             '<h3 id="demo-modal-title"></h3>' +
             '<p id="demo-modal-subtitle" hidden></p>' +
           '</div>' +
-          '<button type="button" class="demo-modal-close" aria-label="Tutup dialog">&times;</button>' +
+          '<button type="button" class="demo-modal-close" aria-label="' + (isEnglish() ? 'Close dialog' : 'Tutup dialog') + '">&times;</button>' +
         '</div>' +
         '<div class="demo-modal-body" id="demo-modal-body"></div>' +
       '</div>';
@@ -203,31 +207,36 @@
     var text = opts.text || buildWhatsAppText(opts.title || 'Inquiry Demo', opts.fields || {});
     var brand = opts.brand || document.title.split('—')[0].trim();
 
+    var en = isEnglish();
     openModal({
-      title: opts.modalTitle || 'Preview Pesan WhatsApp',
-      subtitle: 'Ringkasan terstruktur siap dikirim ke tim ' + brand + '.',
+      title: opts.modalTitle || (en ? 'WhatsApp Message Preview' : 'Preview Pesan WhatsApp'),
+      subtitle: en
+        ? ('Structured summary ready to send to the ' + brand + ' team.')
+        : ('Ringkasan terstruktur siap dikirim ke tim ' + brand + '.'),
       html:
         '<pre class="demo-modal-pre" id="wa-preview-text">' + escapeHTML(text) + '</pre>' +
         '<div class="tool-actions">' +
-          '<button type="button" class="tool-btn-wa" id="wa-sim-send">' + escapeHTML(opts.ctaLabel || 'Simulasi Kirim ke WhatsApp') + '</button>' +
-          '<button type="button" class="tool-btn-secondary" id="wa-copy-btn">Salin Pesan</button>' +
+          '<button type="button" class="tool-btn-wa" id="wa-sim-send">' + escapeHTML(opts.ctaLabel || (en ? 'Simulate Send to WhatsApp' : 'Simulasi Kirim ke WhatsApp')) + '</button>' +
+          '<button type="button" class="tool-btn-secondary" id="wa-copy-btn">' + (en ? 'Copy Message' : 'Salin Pesan') + '</button>' +
         '</div>' +
-        '<p class="tool-note">Mode demo interaktif — pesan tidak dikirim ke nomor eksternal.</p>',
+        '<p class="tool-note">' + (en ? 'Interactive demo mode — messages are not sent to an external number.' : 'Mode demo interaktif — pesan tidak dikirim ke nomor eksternal.') + '</p>',
       onMount: function (body) {
         body.querySelector('#wa-copy-btn').addEventListener('click', function () {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(function () {
-              toast('Ringkasan pesan WhatsApp disalin ke clipboard.');
+              toast(en ? 'WhatsApp message summary copied to clipboard.' : 'Ringkasan pesan WhatsApp disalin ke clipboard.');
             }).catch(function () {
-              toast('Pesan siap disalin dari preview.');
+              toast(en ? 'Message ready to copy from preview.' : 'Pesan siap disalin dari preview.');
             });
           } else {
-            toast('Pesan siap disalin dari preview.');
+            toast(en ? 'Message ready to copy from preview.' : 'Pesan siap disalin dari preview.');
           }
         });
         body.querySelector('#wa-sim-send').addEventListener('click', function () {
           closeModal();
-          toast('Simulasi WhatsApp terkirim ke ' + brand + ' — tim merespons dalam jam kerja.');
+          toast(en
+            ? ('Simulated WhatsApp message sent to ' + brand + ' — team responds during business hours.')
+            : ('Simulasi WhatsApp terkirim ke ' + brand + ' — tim merespons dalam jam kerja.'));
         });
       }
     });
@@ -281,7 +290,7 @@
       toggle = document.createElement('button');
       toggle.type = 'button';
       toggle.className = 'nav-toggle';
-      toggle.setAttribute('aria-label', 'Buka menu navigasi');
+      toggle.setAttribute('aria-label', isEnglish() ? 'Open navigation menu' : 'Buka menu navigasi');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.innerHTML =
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
@@ -301,7 +310,7 @@
     if (!drawer) {
       drawer = document.createElement('nav');
       drawer.className = 'nav-drawer';
-      drawer.setAttribute('aria-label', 'Menu mobile');
+      drawer.setAttribute('aria-label', isEnglish() ? 'Mobile menu' : 'Menu mobile');
       drawer.id = 'mobile-nav-drawer';
 
       links.querySelectorAll('a').forEach(function (anchor) {
@@ -330,7 +339,12 @@
     function setDrawer(open) {
       drawer.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+      toggle.setAttribute(
+        'aria-label',
+        isEnglish()
+          ? (open ? 'Close navigation menu' : 'Open navigation menu')
+          : (open ? 'Tutup menu navigasi' : 'Buka menu navigasi')
+      );
     }
 
     toggle.addEventListener('click', function (e) {
@@ -410,12 +424,12 @@
         openWhatsAppPreview({
           title: el.dataset.waTitle,
           text: el.dataset.waText || undefined,
-          fields: { Sumber: el.textContent.trim() }
+          fields: isEnglish() ? { Source: el.textContent.trim() } : { Sumber: el.textContent.trim() }
         });
         return;
       }
 
-      toast(el.dataset.message || 'Demo interaktif siap dicoba.');
+      toast(el.dataset.message || (isEnglish() ? 'Interactive demo ready to try.' : 'Demo interaktif siap dicoba.'));
     });
   }
 

@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Olvera’s Auto Repair — Fort Worth, TX 76110</title>
+  <meta name="description" content="Honest mechanical diagnostics, brake repair, A/C service, and routine maintenance in South Fort Worth. 4.7★ across 58 Google reviews. Call (817) 919-5220.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #F3F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-dark: #121923;
+      --bg-dark-elevated: #1A2433;
+      --ink-primary: #121923;
+      --ink-secondary: #435061;
+      --ink-on-dark: #F4F7FA;
+      --ink-on-dark-muted: #B8C4D4;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-tint: #EFF4FF;
+      --amber: #D97706;
+      --amber-tint: #FEF3C7;
+      --border: #D5DCE4;
+      --border-dark: #2B394D;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'Source Sans 3', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --shadow-panel: 0 12px 32px -12px rgba(18, 25, 35, 0.12), 0 2px 6px rgba(18, 25, 35, 0.05);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink-primary);
+      background-color: var(--bg-page);
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-page);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 5px;
+      border: 2px solid var(--bg-page);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ink-secondary);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: color 150ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 150ms ease;
+    }
+
+    .header-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 14px 26px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 150ms ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink-primary);
+      background-color: #E8EDF3;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+      background-color: var(--bg-page);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 5.2vw, 4.35rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      margin: 0 0 20px;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .hero-meta-item svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Shop Bay Quick-Check Panel */
+    .bay-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-panel);
+      overflow: hidden;
+    }
+
+    .bay-panel-head {
+      background-color: var(--bg-dark);
+      color: var(--ink-on-dark);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bay-panel-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--amber-tint);
+      color: #92400E;
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .bay-panel-body {
+      padding: 24px;
+    }
+
+    .bay-photo-wrap {
+      margin: 0;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-dark);
+    }
+
+    .bay-photo-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .bay-photo-caption {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      background: rgba(18, 25, 35, 0.86);
+      color: var(--ink-on-dark);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .bay-detail-list {
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bay-detail-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .bay-detail-list li:last-child {
+      border-bottom: none;
+    }
+
+    .bay-label {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .bay-val {
+      color: var(--ink-primary);
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .symptom-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .symptom-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .symptom-btn {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .symptom-btn:hover,
+    .symptom-btn[aria-pressed="true"] {
+      background-color: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Services Ledger */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-surface {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+      text-wrap: balance;
+    }
+
+    .section-sub {
+      color: var(--ink-secondary);
+      max-width: 65ch;
+      margin: 0 0 36px;
+      font-size: 1.05rem;
+    }
+
+    .ledger-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .ledger-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ledger-tab {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .ledger-tab:hover {
+      border-color: var(--ink-secondary);
+    }
+
+    .ledger-tab[aria-selected="true"] {
+      background-color: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .ledger-detail {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+    }
+
+    .ledger-detail h3 {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+      line-height: 1.1;
+    }
+
+    .ledger-detail p {
+      color: var(--ink-secondary);
+      margin: 0 0 22px;
+      max-width: 65ch;
+    }
+
+    .service-checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .service-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--ink-primary);
+    }
+
+    .service-checklist svg {
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Trust & Reviews */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .standards-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .standards-list li {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .standards-list h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+
+    .standards-list p {
+      margin: 0;
+      color: var(--ink-secondary);
+      max-width: 60ch;
+    }
+
+    .reviews-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .review-block {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .review-stars {
+      display: inline-flex;
+      gap: 3px;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .review-quote {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--ink-primary);
+    }
+
+    .review-source {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* Dark Location & Estimate Section */
+    .section-dark {
+      background-color: var(--bg-dark);
+      color: var(--ink-on-dark);
+      padding: 72px 0;
+    }
+
+    .section-dark .section-sub {
+      color: var(--ink-on-dark-muted);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hours-table th,
+    .hours-table td {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-dark);
+      text-align: left;
+      font-size: 0.98rem;
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--ink-on-dark);
+    }
+
+    .hours-table th {
+      font-weight: 600;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .address-box {
+      background-color: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .address-box p {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .map-link {
+      color: #93C5FD;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .map-link:hover {
+      color: #FFFFFF;
+    }
+
+    .estimate-form {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+    }
+
+    .estimate-form h3 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+
+    .estimate-form > p {
+      color: var(--ink-secondary);
+      margin: 0 0 22px;
+      font-size: 0.95rem;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink-primary);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      background-color: #FFFFFF;
+      border-color: var(--accent);
+      outline: 2px solid var(--accent);
+      outline-offset: -1px;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background-color: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+
+    .form-status.error {
+      display: block;
+      background-color: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+    }
+
+    .site-footer {
+      background-color: #0B1017;
+      color: var(--ink-on-dark-muted);
+      padding: 28px 0;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid,
+      .ledger-layout,
+      .trust-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+      .header-inner {
+        gap: 10px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+      }
+      .brand-name {
+        font-size: 1.1rem;
+      }
+      .header-cta {
+        padding: 7px 10px;
+        font-size: 0.8125rem;
+        gap: 6px;
+      }
+      .hero {
+        padding: 36px 0 44px;
+      }
+      .section,
+      .section-dark {
+        padding: 48px 0;
+      }
+      .service-checklist,
+      .form-row-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ledger-detail,
+      .estimate-form {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Olvera’s Auto Repair. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        <span class="brand-name">Olvera’s Auto Repair</span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#hours-location">Hours &amp; Location</a></li>
+          <li><a href="#estimate">Estimate</a></li>
+        </ul>
+      </nav>
+
+      <a href="tel:+18179195220" class="header-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>(817) 919-5220</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Straightforward diagnostics and repair in South Fort Worth.</h1>
+          <p class="hero-lead">
+            Independent mechanical service on Stuart Drive. We inspect the problem, explain what actually needs fixing, and get your daily driver back on the road safely.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:+18179195220" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Call (817) 919-5220
+            </a>
+            <a href="#estimate" class="btn-secondary">Request an Estimate</a>
+          </div>
+          <div class="hero-meta-row">
+            <span class="hero-meta-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              3312 Stuart Dr, Fort Worth, TX 76110
+            </span>
+            <span class="hero-meta-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Mon–Fri: 9:00 AM – 6:00 PM
+            </span>
+          </div>
+        </div>
+
+        <aside class="bay-panel" aria-label="Shop details and quick symptom selector">
+          <div class="bay-panel-head">
+            <h2 class="bay-panel-title">Shop Bay Info</h2>
+            <span class="rating-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              4.7 ★ (58 reviews)
+            </span>
+          </div>
+          <figure class="bay-photo-wrap">
+            <img src="assets/ac-electrical-bay.webp" alt="Automotive mechanic testing car A/C refrigerant pressure gauges and electrical system under an open hood in a repair bay" loading="eager" width="1792" height="1024">
+            <figcaption class="bay-photo-caption">A/C pressure &amp; electrical diagnostics bay</figcaption>
+          </figure>
+          <div class="bay-panel-body">
+            <ul class="bay-detail-list">
+              <li>
+                <span class="bay-label">Address</span>
+                <span class="bay-val">3312 Stuart Dr, 76110</span>
+              </li>
+              <li>
+                <span class="bay-label">Phone</span>
+                <span class="bay-val">(817) 919-5220</span>
+              </li>
+              <li>
+                <span class="bay-label">Weekday Hours</span>
+                <span class="bay-val">9:00 AM – 6:00 PM</span>
+              </li>
+              <li>
+                <span class="bay-label">Weekends</span>
+                <span class="bay-val">Closed (Call ahead)</span>
+              </li>
+            </ul>
+            <span class="symptom-label">Need a quick quote? Pick a symptom:</span>
+            <div class="symptom-chips" role="group" aria-label="Common vehicle symptoms">
+              <button type="button" class="symptom-btn" data-issue="Check Engine Light / Diagnostics">Check Engine Light</button>
+              <button type="button" class="symptom-btn" data-issue="Brakes Squeaking or Grinding">Brake Service</button>
+              <button type="button" class="symptom-btn" data-issue="A/C Blowing Warm Air">A/C Repair</button>
+              <button type="button" class="symptom-btn" data-issue="Oil Change & Fluid Maintenance">Maintenance</button>
+            </div>
+            <a href="#estimate" class="btn-secondary" style="width: 100%;">Continue to Estimate Form</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" class="section section-surface">
+      <div class="container">
+        <h2 class="section-heading">What We Service on Stuart Drive</h2>
+        <p class="section-sub">
+          Select a system below to see the inspections, repairs, and routine maintenance handled in our Fort Worth shop. Call ahead for major powertrain inquiries.
+        </p>
+
+        <div class="ledger-layout">
+          <div class="ledger-tabs" role="tablist" aria-label="Service categories">
+            <button type="button" class="ledger-tab" role="tab" aria-selected="true" data-tab="diagnostics">
+              <span>Diagnostics &amp; Engine</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button type="button" class="ledger-tab" role="tab" aria-selected="false" data-tab="brakes">
+              <span>Brakes &amp; Steering</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button type="button" class="ledger-tab" role="tab" aria-selected="false" data-tab="ac">
+              <span>A/C &amp; Electrical</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button type="button" class="ledger-tab" role="tab" aria-selected="false" data-tab="maintenance">
+              <span>Routine Maintenance</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <div class="ledger-detail" id="ledger-panel" role="tabpanel">
+            <h3 id="ledger-title">Diagnostics &amp; Engine Repair</h3>
+            <p id="ledger-desc">
+              Pinpointing warning lights, rough idling, overheating, and drivability issues before replacing parts—so you only pay for the repair your vehicle actually needs.
+            </p>
+            <ul class="service-checklist" id="ledger-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Check-engine light &amp; fault code diagnostics</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Cooling system, radiator &amp; thermostat work</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Ignition coils, spark plugs &amp; tune-ups</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Serpentine belts, hoses &amp; leak checks</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="section">
+      <div class="container trust-grid">
+        <div>
+          <h2 class="section-heading">Why South Fort Worth Drivers Come Back</h2>
+          <p class="section-sub">
+            Rated 4.7 stars across 58 Google reviews for honest recommendations, clear communication, and dependable mechanical work.
+          </p>
+          <ul class="standards-list">
+            <li>
+              <h3>Clear Explanations First</h3>
+              <p>We walk you through what failed, what can wait, and what needs attention now before turning a wrench.</p>
+            </li>
+            <li>
+              <h3>Honest Local Pricing</h3>
+              <p>Straightforward labor and parts estimates without dealership markups or unnecessary add-ons.</p>
+            </li>
+            <li>
+              <h3>Reliable Everyday Repairs</h3>
+              <p>Focused on keeping commuter cars, family SUVs, and work trucks running safely in Texas heat.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="reviews-stack">
+          <article class="review-block">
+            <div class="review-stars" aria-label="5 out of 5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="review-quote">
+              “Honest work and helpful communication from start to finish. They explained exactly what was wrong and got my vehicle back in reliable shape.”
+            </p>
+            <div class="review-source">Google Review Theme · 4.7★ Average (58 Reviews)</div>
+          </article>
+
+          <article class="review-block">
+            <div class="review-stars" aria-label="5 out of 5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="review-quote">
+              “Dependable neighborhood mechanic in 76110. No runaround, fair pricing, and they take the time to answer questions.”
+            </p>
+            <div class="review-source">Local Fort Worth Customer Feedback</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours-location" class="section-dark">
+      <div class="container contact-grid">
+        <div>
+          <h2 class="section-heading">Hours &amp; Location</h2>
+          <p class="section-sub">
+            Located just off I-35W in South Fort Worth. Call ahead to confirm bay availability before dropping off your vehicle.
+          </p>
+
+          <div class="address-box">
+            <p>3312 Stuart Dr, Fort Worth, TX 76110</p>
+            <a class="map-link" href="https://www.google.com/maps/place/Olvera%E2%80%99s+Auto+Repair/data=!4m7!3m6!1s0x864e71c401be3a31:0xda2192b1d0c57911!8m2!3d32.701678!4d-97.324598!16s%2Fg%2F11bw50j1kk!19sChIJMTq-AcRxToYREXnF0LGSIdo?authuser=0&hl=en" target="_blank" rel="noopener noreferrer">
+              Open in Google Maps
+            </a>
+          </div>
+
+          <table class="hours-table" aria-label="Shop operating hours">
+            <tbody>
+              <tr>
+                <th>Monday – Friday</th>
+                <td>9:00 AM – 6:00 PM</td>
+              </tr>
+              <tr>
+                <th>Saturday</th>
+                <td>Closed</td>
+              </tr>
+              <tr>
+                <th>Sunday</th>
+                <td>Closed</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <a href="tel:+18179195220" class="btn-primary">
+            Call (817) 919-5220
+          </a>
+        </div>
+
+        <div id="estimate" class="estimate-form">
+          <h3>Request an Estimate</h3>
+          <p>Tell us what your vehicle is doing and we will follow up during shop hours, or call us directly for immediate bay availability.</p>
+          <form id="olvera-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="cust-name">Your Name</label>
+                <input type="text" id="cust-name" name="name" placeholder="Maria Hernandez" required>
+              </div>
+              <div class="field">
+                <label for="cust-phone">Phone Number</label>
+                <input type="tel" id="cust-phone" name="phone" placeholder="(817) 555-0142" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cust-vehicle">Vehicle (Year, Make &amp; Model)</label>
+              <input type="text" id="cust-vehicle" name="vehicle" placeholder="2017 Ford F-150" required>
+            </div>
+            <div class="field">
+              <label for="cust-issue">What needs attention?</label>
+              <textarea id="cust-issue" name="issue" rows="3" placeholder="Brakes squeaking, check engine light, or A/C not cooling..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%;">Send Estimate Request</button>
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Olvera’s Auto Repair · 3312 Stuart Dr, Fort Worth, TX 76110</span>
+      <span>(817) 919-5220 · Mon–Fri 9:00 AM – 6:00 PM</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const servicesData = {
+        diagnostics: {
+          title: 'Diagnostics & Engine Repair',
+          desc: 'Pinpointing warning lights, rough idling, overheating, and drivability issues before replacing parts—so you only pay for the repair your vehicle actually needs.',
+          items: [
+            'Check-engine light & fault code diagnostics',
+            'Cooling system, radiator & thermostat work',
+            'Ignition coils, spark plugs & tune-ups',
+            'Serpentine belts, hoses & leak checks'
+          ]
+        },
+        brakes: {
+          title: 'Brakes, Rotors & Steering',
+          desc: 'Complete brake inspections and mechanical repairs for squeaking, grinding, soft pedals, or steering pull—built for safe stopping in Fort Worth traffic.',
+          items: [
+            'Brake pad & rotor replacement',
+            'Caliper, brake line & fluid service',
+            'Suspension, shocks & strut inspection',
+            'Tie rods, ball joints & steering components'
+          ]
+        },
+        ac: {
+          title: 'A/C & Electrical Troubleshooting',
+          desc: 'Keep your cabin cold through Texas summers and track down stubborn battery, alternator, or starter issues.',
+          items: [
+            'A/C performance check & refrigerant service',
+            'Compressor, condenser & blower motor repair',
+            'Battery, alternator & starter replacement',
+            'Electrical circuit & sensor troubleshooting'
+          ]
+        },
+        maintenance: {
+          title: 'Routine Maintenance & Fluids',
+          desc: 'Preventive upkeep that extends engine life and catches worn belts, hoses, or low fluids before they leave you stranded.',
+          items: [
+            'Oil & filter changes',
+            'Coolant, brake & transmission fluid service',
+            'Air, cabin & fuel filter replacement',
+            'Pre-trip & general mechanical inspections'
+          ]
+        }
+      };
+
+      const tabs = document.querySelectorAll('.ledger-tab');
+      const titleEl = document.getElementById('ledger-title');
+      const descEl = document.getElementById('ledger-desc');
+      const listEl = document.getElementById('ledger-list');
+
+      const checkSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+          tab.setAttribute('aria-selected', 'true');
+          const data = servicesData[tab.dataset.tab];
+          if (!data) return;
+          titleEl.textContent = data.title;
+          descEl.textContent = data.desc;
+          listEl.innerHTML = data.items.map(function (item) {
+            return '<li>' + checkSvg + '<span>' + item + '</span></li>';
+          }).join('');
+        });
+      });
+
+      const symptomBtns = document.querySelectorAll('.symptom-btn');
+      const issueInput = document.getElementById('cust-issue');
+      symptomBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          symptomBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          issueInput.value = btn.dataset.issue;
+        });
+      });
+
+      const form = document.getElementById('olvera-form');
+      const status = document.getElementById('form-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('cust-name').value.trim();
+        const phone = document.getElementById('cust-phone').value.trim();
+        const vehicle = document.getElementById('cust-vehicle').value.trim();
+        const issue = issueInput.value.trim();
+
+        if (!name || !phone || !vehicle || !issue) {
+          status.className = 'form-status error';
+          status.textContent = 'Please fill in your name, phone number, vehicle, and issue—or call (817) 919-5220 directly.';
+          return;
+        }
+
+        status.className = 'form-status success';
+        status.textContent = 'Request prepared for ' + name + ' (' + vehicle + '). For immediate bay scheduling, call (817) 919-5220 Mon–Fri 9:00 AM–6:00 PM.';
+        form.reset();
+        symptomBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      });
+    })();
+  </script>
+</body>
+</html>

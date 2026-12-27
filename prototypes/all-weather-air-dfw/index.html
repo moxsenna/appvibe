@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>All Weather Air DFW | Owner-Operated HVAC in Fort Worth &amp; DFW</title>
+  <meta name="description" content="All Weather Air DFW — owner-operated heating and air conditioning installation, repair, and maintenance across Fort Worth and the DFW Metroplex. 5.0★ (41 reviews). Call (817) 632-9139.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #0B1117;
+      --bg-obsidian-soft: #131C26;
+      --bg-steel: #F2F6FA;
+      --bg-white: #FFFFFF;
+      --text-ink: #0F1722;
+      --text-muted: #475569;
+      --text-on-dark: #F4F7FA;
+      --text-on-dark-muted: #B8C4D0;
+      --accent-heat: #D94E1F;
+      --accent-heat-hover: #B83E14;
+      --accent-heat-soft: #FDECE6;
+      --accent-cool: #0369A1;
+      --accent-cool-bright: #38BDF8;
+      --accent-cool-soft: #E0F2FE;
+      --border-light: #D5E0EB;
+      --border-dark: #22303E;
+      --focus-ring: #38BDF8;
+      --font-display: 'Archivo', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --shadow-sm: 0 2px 10px rgba(11, 17, 23, 0.06);
+      --shadow-md: 0 14px 32px rgba(11, 17, 23, 0.12);
+      --shadow-dark: 0 18px 40px rgba(0, 0, 0, 0.42);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--accent-cool) var(--bg-obsidian);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-ink);
+      background: var(--bg-steel);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--accent-heat);
+      color: #FFFFFF;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-obsidian);
+      border-bottom: 1px solid var(--border-dark);
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 74px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-dark);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text-on-dark);
+      white-space: nowrap;
+    }
+
+    .brand-loc {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-cool-bright);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-on-dark-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-on-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      padding: 13px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-heat);
+      color: #FFFFFF;
+      border-color: var(--accent-heat);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-heat-hover);
+      border-color: var(--accent-heat-hover);
+    }
+
+    .btn-secondary-dark {
+      background: var(--bg-obsidian-soft);
+      color: var(--text-on-dark);
+      border-color: var(--border-dark);
+    }
+
+    .btn-secondary-dark:hover {
+      border-color: var(--accent-cool-bright);
+      background: #182533;
+    }
+
+    .btn-outline-light {
+      background: var(--bg-white);
+      color: var(--text-ink);
+      border-color: var(--border-light);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--accent-cool);
+      color: var(--accent-cool);
+    }
+
+    .header-call {
+      padding: 10px 16px;
+      font-size: 0.875rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-obsidian);
+      color: var(--text-on-dark);
+      padding: 56px 0 68px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-obsidian-soft);
+      border: 1px solid var(--border-dark);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-on-dark);
+      margin-bottom: 18px;
+    }
+
+    .rating-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: #FBBF24;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.25rem, 4.4vw, 3.65rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      color: var(--text-on-dark);
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--text-on-dark-muted);
+      max-width: 58ch;
+      margin: 0 0 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-proof-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .proof-item {
+      min-width: 0;
+    }
+
+    .proof-val {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-on-dark);
+      margin: 0 0 2px;
+    }
+
+    .proof-desc {
+      font-size: 0.8125rem;
+      color: var(--text-on-dark-muted);
+      margin: 0;
+    }
+
+    /* Hero Dispatch Card */
+    .hero-panel {
+      background: var(--bg-obsidian-soft);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-dark);
+      min-width: 0;
+    }
+
+    .hero-seal-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-seal-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-dark);
+      flex-shrink: 0;
+    }
+
+    .hero-seal-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--text-on-dark);
+      margin: 0 0 4px;
+    }
+
+    .hero-seal-sub {
+      font-size: 0.875rem;
+      color: var(--text-on-dark-muted);
+      margin: 0;
+    }
+
+    .dispatch-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-on-dark-muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text-on-dark);
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #8899AA;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: 2px solid var(--accent-cool-bright);
+      outline-offset: 0;
+      border-color: var(--accent-cool-bright);
+    }
+
+    .form-status {
+      font-size: 0.875rem;
+      color: var(--accent-cool-bright);
+      min-height: 20px;
+      margin: 0;
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-white {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-dark {
+      background: var(--bg-obsidian);
+      color: var(--text-on-dark);
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .section-head {
+      max-width: 68ch;
+      margin-bottom: 38px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      text-wrap: balance;
+    }
+
+    .section-lead {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .section-dark .section-lead {
+      color: var(--text-on-dark-muted);
+    }
+
+    /* Services Layout — Asymmetric Feature + 3-Item List */
+    .services-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .service-feature {
+      background: var(--bg-obsidian);
+      color: var(--text-on-dark);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--border-dark);
+      min-width: 0;
+    }
+
+    .service-feature-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .service-feature h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .service-feature p {
+      color: var(--text-on-dark-muted);
+      margin: 0 0 20px;
+    }
+
+    .service-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .service-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9375rem;
+      color: var(--text-on-dark);
+    }
+
+    .services-stack {
+      display: grid;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .service-row {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-badge-cool {
+      background: var(--accent-cool-soft);
+      color: var(--accent-cool);
+    }
+
+    .icon-badge-heat {
+      background: var(--accent-heat-soft);
+      color: var(--accent-heat);
+    }
+
+    .service-row h3 {
+      font-family: var(--font-display);
+      font-size: 1.1875rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.015em;
+    }
+
+    .service-row p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+    }
+
+    /* Owner Story */
+    .owner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .owner-emblem-card {
+      background: var(--bg-obsidian);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      text-align: center;
+      border: 1px solid var(--border-dark);
+      box-shadow: var(--shadow-md);
+      min-width: 0;
+    }
+
+    .owner-emblem-card img {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    .owner-caption {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-on-dark-muted);
+      margin: 0;
+    }
+
+    .owner-copy h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+    }
+
+    .owner-copy p {
+      color: var(--text-muted);
+      margin: 0 0 16px;
+      max-width: 62ch;
+    }
+
+    .owner-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .highlight-box {
+      background: var(--bg-steel);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .highlight-box span {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--bg-obsidian-soft);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .review-quote {
+      margin: 0;
+      color: var(--text-on-dark);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .review-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.8125rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    .review-author {
+      font-weight: 700;
+      color: var(--text-on-dark);
+    }
+
+    .review-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-cool-bright);
+    }
+
+    /* Contact & Service Area */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      display: grid;
+      gap: 16px;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .contact-list strong {
+      display: block;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .contact-list a,
+    .contact-list span {
+      font-weight: 600;
+      color: var(--text-ink);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      color: var(--accent-heat);
+      text-decoration: underline;
+    }
+
+    .area-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .area-pill {
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-steel);
+      border: 1px solid var(--border-light);
+      color: var(--text-ink);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-obsidian);
+      color: var(--text-on-dark-muted);
+      padding: 40px 0;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-on-dark-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-on-dark);
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid,
+      .services-split,
+      .owner-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+      .hero {
+        padding: 36px 0 44px;
+      }
+      .section {
+        padding: 48px 0;
+      }
+      .hero-proof-row,
+      .form-row-2,
+      .owner-highlights,
+      .reviews-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .header-call {
+        padding: 9px 12px;
+        font-size: 0.8125rem;
+      }
+      .brand-loc {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of All Weather Air DFW. Forms on this page do not send anything.</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="All Weather Air DFW Home">
+        <img class="brand-mark" src="assets/hero-brand.webp" alt="All Weather Air DFW emblem" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-name">All Weather Air DFW</span>
+          <span class="brand-loc">Fort Worth &amp; DFW Metroplex</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#owner">Danny Hall</a></li>
+          <li><a href="#reviews">Reviews (41)</a></li>
+          <li><a href="#contact">Service Area</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary header-call tabular" href="tel:+18176329139">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (817) 632-9139
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="rating-pill tabular">
+            <span class="rating-stars" aria-label="5.0 out of 5 stars">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </span>
+            <span>5.0★ (41 Verified Reviews)</span>
+          </div>
+
+          <h1 class="hero-title">Honest HVAC. Quality Work Across Fort Worth.</h1>
+          <p class="hero-sub">Owner-operated heating and air conditioning installation, repair, and maintenance across the DFW Metroplex. Work directly with Danny Hall—no call-center runaround, no upsell scripts, and systems fixed right the first time.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary tabular" href="tel:+18176329139">Call Danny: (817) 632-9139</a>
+            <a class="btn btn-secondary-dark" href="#request-service">Request Same-Day Service</a>
+          </div>
+
+          <div class="hero-proof-row">
+            <div class="proof-item">
+              <p class="proof-val">Owner-Operated</p>
+              <p class="proof-desc">Hands-on service directly from Danny Hall</p>
+            </div>
+            <div class="proof-item">
+              <p class="proof-val">Fast Dispatch</p>
+              <p class="proof-desc">Text updates on arrival &amp; weekend repairs</p>
+            </div>
+            <div class="proof-item">
+              <p class="proof-val">All 5-Star Reviews</p>
+              <p class="proof-desc">41 verified DFW homeowner reviews</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel" id="request-service" aria-label="Direct HVAC Service Request">
+          <div class="hero-seal-row">
+            <img class="hero-seal-img" src="assets/hero-brand.webp" alt="All Weather Air DFW Heating and Cooling Emblem" width="72" height="72">
+            <div>
+              <h2 class="hero-seal-title">Hands-On Help When You Need It</h2>
+              <p class="hero-seal-sub">Tell us what your system is doing for a fast, straightforward plan.</p>
+            </div>
+          </div>
+
+          <form class="dispatch-form" id="aw-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="aw-name">Your Name</label>
+                <input id="aw-name" name="name" type="text" placeholder="Jordan Taylor" required>
+              </div>
+              <div class="field">
+                <label for="aw-phone">Phone Number</label>
+                <input id="aw-phone" name="phone" type="tel" placeholder="(817) 555-0192" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="aw-service">What Do You Need Help With?</label>
+              <select id="aw-service" name="service">
+                <option value="AC Repair / Not Cooling">AC Repair / Warm Air Blowing</option>
+                <option value="Heating / Furnace Repair">Heating / Furnace Diagnostics</option>
+                <option value="System Replacement / Heat Pump">System Replacement or Heat Pump</option>
+                <option value="Smart Thermostat / Wiring">Smart Thermostat &amp; Wiring</option>
+                <option value="Seasonal Maintenance">Routine Tune-Up &amp; Maintenance</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="aw-notes">System Details or Symptoms</label>
+              <textarea id="aw-notes" name="notes" rows="2" placeholder="e.g., Outside fan isn't running, or attic furnace won't ignite"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Send Request to Danny</button>
+            <p class="form-status" id="aw-status" role="status" aria-live="polite"></p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Heating, Cooling &amp; Diagnostic Services Built for Texas Weather</h2>
+          <p class="section-lead">From 105°F Fort Worth summer afternoons to sudden North Texas winter freezes, every repair and installation is handled with transparent diagnostics and durable parts.</p>
+        </div>
+
+        <div class="services-split">
+          <article class="service-feature">
+            <div class="service-feature-head">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              <h3>Diagnostic-First Repairs</h3>
+            </div>
+            <p>Customers frequently call Danny after another company missed the root cause. We test electrical loads, burners, airflow, and controls thoroughly before recommending a fix.</p>
+            <ul class="service-checklist">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Warm air from vents &amp; outdoor fan failures</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Multi-burner furnace ignition &amp; cycling faults</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Clear arrival texts &amp; upfront pricing</span>
+              </li>
+            </ul>
+            <a class="btn btn-primary tabular" href="tel:+18176329139">Schedule Diagnostic: (817) 632-9139</a>
+          </article>
+
+          <div class="services-stack">
+            <article class="service-row">
+              <span class="icon-badge icon-badge-cool">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M12 2v20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>
+              </span>
+              <div>
+                <h3>Central Air Conditioning Repair &amp; Installation</h3>
+                <p>Rapid troubleshooting for condensers, capacitors, refrigerant leaks, and air handlers—plus full high-efficiency AC replacements sized properly for your home.</p>
+              </div>
+            </article>
+
+            <article class="service-row">
+              <span class="icon-badge icon-badge-heat">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              </span>
+              <div>
+                <h3>Heating, Furnaces &amp; Heat Pump Systems</h3>
+                <p>Gas furnace burner diagnostics, heat pump installations, and attic ductwork repairs—explained clearly so you know exactly how your system operates.</p>
+              </div>
+            </article>
+
+            <article class="service-row">
+              <span class="icon-badge icon-badge-cool">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M12 8v1"/></svg>
+              </span>
+              <div>
+                <h3>Smart Thermostats, Wiring &amp; Seasonal Maintenance</h3>
+                <p>Honeywell Smart WiFi controller setups, low-voltage wiring repairs, and thorough pre-summer / pre-winter tune-ups to prevent mid-season breakdowns.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="owner">
+      <div class="container owner-grid">
+        <div class="owner-emblem-card">
+          <img src="assets/hero-brand.webp" alt="All Weather Air DFW Heating and Air Conditioning Seal" width="280" height="280">
+          <p class="owner-caption">All Weather Air DFW • Fort Worth, TX</p>
+        </div>
+
+        <div class="owner-copy">
+          <h2>Building Trust, One Project at a Time</h2>
+          <p>Danny Hall is the proud owner and main operator of All Weather Air DFW, delivering dependable heating and air conditioning services with honesty, professionalism, and care.</p>
+          <p>With years of hands-on experience across the DFW Metroplex, Danny is committed to keeping homes and businesses comfortable year-round. His focus on quality workmanship, fast response times, and clear communication gives every client confidence that their comfort is in good hands.</p>
+
+          <div class="owner-highlights">
+            <div class="highlight-box">
+              <strong>Direct Owner Accountability</strong>
+              <span>Danny inspects, explains, and stands behind every repair personally.</span>
+            </div>
+            <div class="highlight-box">
+              <strong>No-Surprise Communication</strong>
+              <span>Arrival texts before pull-up and honest options—repair before replace.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">What DFW Homeowners Say About Danny Hall</h2>
+          <p class="section-lead">100% 5-star rating across 41 verified reviews—highlighted for work quality, professionalism, and rapid responsiveness.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p class="review-quote">“Daniel was AWESOME! He came in a timely manner and completed the AC repair in about an hour.. ON A SATURDAY! Very knowledgeable and professional! Quality work for a fair price.”</p>
+            <div class="review-meta">
+              <span class="review-author">Leandra S.</span>
+              <span class="review-tag">AC Repair • Oct 2025</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <p class="review-quote">“I was really impressed with his honesty and professionalism. He responded immediately and came to repair my AC within one hour. I highly recommend him and will definitely use him in the future!”</p>
+            <div class="review-meta">
+              <span class="review-author">Charity M.</span>
+              <span class="review-tag">AC Repair • Mar 2025</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <p class="review-quote">“Daniel was great. He was knowledgeable and even explained how our new heat pump worked. Came back to fix some ductwork in the attic as well. Will use him again and definitely recommend.”</p>
+            <div class="review-meta">
+              <span class="review-author">Susan H.</span>
+              <span class="review-tag">Heat Pump • Aug 2025</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <p class="review-quote">“Danny is an experienced pro. He solved our wiring/power failures and got our forced air unit working quickly with a new Honeywell Smart WiFi controller. We recommend him highly.”</p>
+            <div class="review-meta">
+              <span class="review-author">Newt H.</span>
+              <span class="review-tag">Thermostat • Jan 2024</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <p class="review-quote">“Danny is an absolute lifesaver! We were selling our house and needed someone quickly. He came out the next day and found the issue that another heating and air company failed to do.”</p>
+            <div class="review-meta">
+              <span class="review-author">Clarissa K.</span>
+              <span class="review-tag">AC Diagnostic • Oct 2023</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <p class="review-quote">“So happy with All Weather Air. Texted he was on the way (so helpful because we have dogs). Was thorough—explained what he was doing. Will be using in the future.”</p>
+            <div class="review-meta">
+              <span class="review-author">Liz D.</span>
+              <span class="review-tag">Maintenance • Apr 2024</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <h2 class="section-title">Call or Message All Weather Air DFW</h2>
+          <p class="section-lead">Based in West Fort Worth and serving residential and light-commercial properties across the DFW Metroplex.</p>
+          <ul class="contact-list">
+            <li>
+              <span class="icon-badge icon-badge-heat">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <strong>Direct Phone</strong>
+                <a class="tabular" href="tel:+18176329139">(817) 632-9139</a>
+              </div>
+            </li>
+            <li>
+              <span class="icon-badge icon-badge-cool">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:allweatherairdfw@gmail.com">allweatherairdfw@gmail.com</a>
+              </div>
+            </li>
+            <li>
+              <span class="icon-badge icon-badge-cool">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <strong>Fort Worth Location</strong>
+                <span>6465 Camp Bowie Blvd, Fort Worth, TX 76116</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-card">
+          <h3 class="section-title" style="font-size: 1.5rem;">DFW Metroplex Coverage</h3>
+          <p class="section-lead">Fast dispatch from Camp Bowie Blvd across Tarrant County and surrounding North Texas communities.</p>
+          <div class="area-pills">
+            <span class="area-pill">Fort Worth</span>
+            <span class="area-pill">Arlington</span>
+            <span class="area-pill">Benbrook</span>
+            <span class="area-pill">Weatherford</span>
+            <span class="area-pill">Aledo</span>
+            <span class="area-pill">Keller</span>
+            <span class="area-pill">Southlake</span>
+            <span class="area-pill">Burleson</span>
+            <span class="area-pill">Crowley</span>
+            <span class="area-pill">White Settlement</span>
+            <span class="area-pill">North Richland Hills</span>
+            <span class="area-pill">Grapevine</span>
+          </div>
+          <div style="margin-top: 24px;">
+            <a class="btn btn-outline-light tabular" href="tel:+18176329139">Call (817) 632-9139 Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 All Weather Air DFW. Owner-Operated by Danny Hall.</span>
+      <div class="footer-links">
+        <a href="tel:+18176329139" class="tabular">(817) 632-9139</a>
+        <a href="mailto:allweatherairdfw@gmail.com">allweatherairdfw@gmail.com</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('aw-form');
+      var status = document.getElementById('aw-status');
+      if (!form || !status) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('aw-name').value.trim();
+        var phone = document.getElementById('aw-phone').value.trim();
+        if (!name || !phone) {
+          status.textContent = 'Please enter your name and phone number so Danny can reach you.';
+          status.style.color = '#FCA5A5';
+          return;
+        }
+        status.textContent = 'Request prepared for ' + name + '. For immediate dispatch, call (817) 632-9139.';
+        status.style.color = '#38BDF8';
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

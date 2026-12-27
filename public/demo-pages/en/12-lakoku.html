@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lakoku — Indonesian interactive fiction and choice-based novel platform featuring a branching narrative engine, reader inventory, and interactive story map." />
+  <title>Lakoku — Interactive Fiction &amp; Choice-Based Novels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0F1219;
+      --surface: #171D2B;
+      --surface-elevated: #1E293B;
+      --ink: #F8FAFC;
+      --ink-soft: #CBD5E1;
+      --muted: #94A3B8;
+      --line: #293548;
+      --amber: #F59E0B;
+      --amber-solid: #D97706;
+      --amber-ink: #0F1219;
+      --emerald: #34D399;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    body.reader-paper {
+      --reader-bg: #FAF5EB;
+      --reader-surface: #FFFFFF;
+      --reader-ink: #1C1917;
+      --reader-soft: #44403C;
+      --reader-line: #E7DEC8;
+      --reader-accent: #7C2D12;
+      --reader-tag-bg: #FEF3C7;
+    }
+    body:not(.reader-paper) {
+      --reader-bg: #131824;
+      --reader-surface: #1A2130;
+      --reader-ink: #F1F5F9;
+      --reader-soft: #CBD5E1;
+      --reader-line: #2B3648;
+      --reader-accent: #FCD34D;
+      --reader-tag-bg: #292218;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: #D97706; color: #0F1219; }
+    input, textarea, select { caret-color: var(--amber); font-family: inherit; }
+    :focus-visible { outline: 2.5px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #0B0E14; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; border: 2px solid #0B0E14; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: min(1200px, calc(100% - 32px)); margin-inline: auto; }
+    h1, h2, h3 { font-family: var(--font-serif); letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+    p { margin: 0; }
+    button { font-family: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; text-underline-offset: 3px; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 18, 25, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(217, 119, 6, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      display: grid;
+      place-items: center;
+      color: var(--amber);
+      flex: none;
+    }
+    .brand-title strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .brand-title span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .nav-tabs { display: flex; align-items: center; gap: 4px; }
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { background: var(--surface-elevated); color: #FFFFFF; }
+    .nav-tab.active {
+      background: var(--amber-solid);
+      color: var(--amber-ink);
+      font-weight: 700;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 17px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-amber { background: var(--amber-solid); color: #0F1219; }
+    .btn-amber:hover { background: #F59E0B; }
+    .btn-ghost {
+      background: var(--surface-elevated);
+      color: var(--ink);
+      border-color: #334155;
+    }
+    .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+    .btn-sm { padding: 7px 12px; font-size: 13px; }
+
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      place-items: center;
+    }
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 8, 15, 0.72);
+    }
+    .nav-drawer.open { display: flex; justify-content: flex-end; }
+    .nav-drawer-panel {
+      width: min(320px, 86vw);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer-link {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .drawer-link.active {
+      background: var(--amber-solid);
+      color: var(--amber-ink);
+      border-color: var(--amber-solid);
+    }
+
+    .view-panel { display: none; padding-bottom: 64px; }
+    .view-panel.active { display: block; animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero */
+    .hero { padding: 44px 0 28px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      font-weight: 600;
+      max-width: 15ch;
+      text-wrap: balance;
+    }
+    .hero p {
+      margin-top: 14px;
+      font-size: 16.5px;
+      color: var(--ink-soft);
+      max-width: 55ch;
+    }
+    .hero-visual-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
+    }
+    .hero-visual-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-visual-meta {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Filter bar & Novel Grid */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 26px 0 20px;
+    }
+    .genre-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .genre-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .genre-chip.active {
+      background: var(--amber-solid);
+      border-color: var(--amber-solid);
+      color: #0F1219;
+      font-weight: 700;
+    }
+
+    .novels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .novel-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .novel-card:hover { transform: translateY(-3px); border-color: rgba(245, 158, 11, 0.55); }
+    .novel-cover {
+      height: 196px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .novel-cover svg { width: 100%; height: 100%; display: block; }
+    .novel-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .novel-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .novel-body h3 { font-size: 21px; color: #FFFFFF; }
+    .novel-body p { font-size: 13.5px; color: var(--ink-soft); }
+    .novel-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Interactive Reader */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      padding-top: 28px;
+      align-items: start;
+    }
+    .reader-stage {
+      background: var(--reader-bg);
+      color: var(--reader-ink);
+      border: 1px solid var(--reader-line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .reader-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--reader-line);
+    }
+    .reader-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .reader-ctrl-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--reader-line);
+      background: var(--reader-surface);
+      color: var(--reader-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .reader-prose {
+      max-width: 65ch;
+      margin-inline: auto;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      line-height: 1.78;
+      color: var(--reader-ink);
+    }
+    .reader-prose h2 {
+      font-size: 30px;
+      color: var(--reader-ink);
+      margin-bottom: 14px;
+    }
+    .reader-prose p + p { margin-top: 16px; }
+    .reader-choices {
+      max-width: 65ch;
+      margin: 28px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--reader-line);
+      display: grid;
+      gap: 10px;
+    }
+    .choice-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--reader-line);
+      background: var(--reader-surface);
+      color: var(--reader-ink);
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.16s ease, transform 0.15s ease;
+    }
+    .choice-btn:hover { border-color: var(--reader-accent); transform: translateX(3px); }
+    .choice-tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--reader-tag-bg);
+      color: var(--reader-accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .reader-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: grid;
+      gap: 18px;
+    }
+    .stat-meter {
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #0F1219;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--amber);
+      transition: width 0.25s ease;
+    }
+    .inv-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .inv-badge {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      border: 1px solid #334155;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    /* Branch Map */
+    .map-shell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .node-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .node-box {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .node-box.unlocked {
+      border-color: var(--amber);
+      background: rgba(217, 119, 6, 0.08);
+    }
+    .node-box.ending { border-color: var(--emerald); }
+
+    /* Creator view */
+    .creator-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .creator-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: var(--bg);
+      color: #FFFFFF;
+      font-size: 14px;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #94A3B8; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .reader-layout, .creator-grid { grid-template-columns: 1fr; }
+      .novels-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-tabs, .header-cta-desktop { display: none; }
+      .nav-toggle { display: grid; }
+    }
+    @media (max-width: 640px) {
+      .novels-grid, .node-grid { grid-template-columns: 1fr; }
+      .reader-stage { padding: 18px; }
+      .reader-prose { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#jelajah" class="brand" data-nav-view="jelajah">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </span>
+        <span class="brand-title">
+          <strong>Lakoku</strong>
+          <span>Interactive Fiction Indonesia</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button type="button" class="nav-tab active" data-nav-view="jelajah">Explore Stories</button>
+        <button type="button" class="nav-tab" data-nav-view="reader">Interactive Reader</button>
+        <button type="button" class="nav-tab" data-nav-view="peta">Branch Map</button>
+        <button type="button" class="nav-tab" data-nav-view="penulis">For Writers</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-amber btn-sm header-cta-desktop" data-nav-view="reader">Continue Chapter 1</button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+    <div class="nav-drawer-panel" role="dialog" aria-label="Navigation menu">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--line);">
+        <strong style="font-family:var(--font-serif); font-size:19px;">Lakoku</strong>
+        <button type="button" class="btn btn-ghost btn-sm" id="nav-drawer-close">Close</button>
+      </div>
+      <button type="button" class="drawer-link active" data-nav-view="jelajah">Explore Stories</button>
+      <button type="button" class="drawer-link" data-nav-view="reader">Interactive Reader</button>
+      <button type="button" class="drawer-link" data-nav-view="peta">Branch Map</button>
+      <button type="button" class="drawer-link" data-nav-view="penulis">For Writers</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- VIEW 1: JELAJAH CERITA -->
+    <section id="view-jelajah" class="view-panel active">
+      <div class="container hero">
+        <div class="hero-grid">
+          <div>
+            <h1>Every chapter awaits your own decision.</h1>
+            <p>
+              Lakoku brings Indonesian-set choice-based novels powered by a branching narrative engine. Character relationships, items in your reader inventory, and witness trust shift with every choice you make.
+            </p>
+            <div style="margin-top:22px; display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-amber" id="hero-start-featured">Play "Night Train from Gambir"</button>
+              <button type="button" class="btn btn-ghost" data-nav-view="peta">View Branch Map</button>
+            </div>
+          </div>
+
+          <div class="hero-visual-card">
+            <img src="/images/demo/lakoku-hero.webp" alt="Illustration of Lakoku interactive story reading experience" loading="eager" />
+            <div class="hero-visual-meta">
+              <div>
+                <strong style="display:block; font-size:15px; color:#FFFFFF;">Featured Story This Week: Night Train from Gambir</strong>
+                <span style="font-size:13px; color:var(--muted);">Mystery · 18 min read · 4 Unique Endings</span>
+              </div>
+              <button type="button" class="btn btn-amber btn-sm" id="hero-quick-play">Open Reader →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <h2 style="font-size:26px;">Choice-Based Novel Library</h2>
+          <div class="genre-chips" id="genre-chips" role="group" aria-label="Filter story genres">
+            <button type="button" class="genre-chip active" data-genre="All">All</button>
+            <button type="button" class="genre-chip" data-genre="Mystery">Mystery</button>
+            <button type="button" class="genre-chip" data-genre="Romance">Romance</button>
+            <button type="button" class="genre-chip" data-genre="Thriller">Thriller</button>
+            <button type="button" class="genre-chip" data-genre="History">History</button>
+          </div>
+        </div>
+
+        <div class="novels-grid" id="novels-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: READER INTERAKTIF -->
+    <section id="view-reader" class="view-panel">
+      <div class="container reader-layout">
+        <article class="reader-stage" id="reader-stage">
+          <div class="reader-toolbar">
+            <div>
+              <strong id="reader-book-title" style="font-family:var(--font-serif); font-size:18px; display:block;">Night Train from Gambir</strong>
+              <span id="reader-scene-label" style="font-size:12.5px; color:var(--reader-soft);">Scene 1 · Executive Car 4</span>
+            </div>
+            <div class="reader-controls">
+              <button type="button" class="reader-ctrl-btn" id="toggle-paper-mode">Mode: Night Ink</button>
+              <button type="button" class="reader-ctrl-btn" id="font-dec" aria-label="Decrease font size">A-</button>
+              <button type="button" class="reader-ctrl-btn" id="font-inc" aria-label="Increase font size">A+</button>
+              <button type="button" class="reader-ctrl-btn" id="btn-reset-story">Restart Chapter</button>
+            </div>
+          </div>
+
+          <div class="reader-prose" id="reader-prose"></div>
+          <div class="reader-choices" id="reader-choices"></div>
+        </article>
+
+        <aside class="reader-sidebar" aria-label="Reader status and inventory">
+          <div>
+            <h3 style="font-size:19px; color:#FFFFFF;">Narrative Status</h3>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Progress auto-saves in your browser.</p>
+          </div>
+
+          <div class="stat-meter">
+            <div style="display:flex; justify-content:space-between;">
+              <span>Inspector Raka's Trust</span>
+              <strong class="tabular" id="stat-affinity" style="color:var(--amber);">50 / 100</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="bar-affinity" style="width:50%;"></div></div>
+          </div>
+
+          <div class="stat-meter">
+            <div style="display:flex; justify-content:space-between;">
+              <span>Composure &amp; Observation</span>
+              <strong class="tabular" id="stat-focus" style="color:var(--emerald);">60 / 100</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="bar-focus" style="width:60%; background:var(--emerald);"></div></div>
+          </div>
+
+          <div>
+            <strong style="display:block; font-size:13.5px; margin-bottom:8px;">Reader Inventory</strong>
+            <div class="inv-list" id="inv-list"></div>
+          </div>
+
+          <div>
+            <strong style="display:block; font-size:13.5px; margin-bottom:8px;">Recent Checkpoints</strong>
+            <div id="checkpoint-list" style="display:grid; gap:6px;"></div>
+          </div>
+
+          <button type="button" class="btn btn-ghost btn-sm" data-nav-view="peta">View Unlocked Branch Map →</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PETA CABANG -->
+    <section id="view-peta" class="view-panel">
+      <div class="container" style="padding-top:32px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px;">
+          <div>
+            <h2 style="font-size:30px;">Branch Map &amp; Unlocked Endings</h2>
+            <p style="color:var(--ink-soft); margin-top:6px;">Every scene you have played unlocks automatically on the narrative map below.</p>
+          </div>
+          <button type="button" class="btn btn-amber btn-sm" data-nav-view="reader">Back to Reader</button>
+        </div>
+
+        <div class="map-shell">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:center;">
+            <strong id="map-progress-text" class="tabular" style="color:var(--amber);">1 of 8 nodes unlocked</strong>
+            <span style="font-size:13px; color:var(--muted);">Click any unlocked node to jump directly to that scene.</span>
+          </div>
+          <div style="margin-top:18px; overflow-x:auto;">
+            <svg viewBox="0 0 820 210" style="min-width:620px; width:100%; height:auto; display:block;" aria-label="Story branch flow diagram">
+              <line x1="110" y1="105" x2="290" y2="55" stroke="#334155" stroke-width="2.5"/>
+              <line x1="110" y1="105" x2="290" y2="155" stroke="#334155" stroke-width="2.5"/>
+              <line x1="290" y1="55" x2="490" y2="55" stroke="#334155" stroke-width="2.5"/>
+              <line x1="290" y1="155" x2="490" y2="155" stroke="#334155" stroke-width="2.5"/>
+              <line x1="490" y1="55" x2="700" y2="35" stroke="#334155" stroke-width="2.5"/>
+              <line x1="490" y1="55" x2="700" y2="105" stroke="#334155" stroke-width="2.5"/>
+              <line x1="490" y1="155" x2="700" y2="175" stroke="#334155" stroke-width="2.5"/>
+              <g id="svg-map-nodes"></g>
+            </svg>
+          </div>
+          <div class="node-grid" id="node-cards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: UNTUK PENULIS -->
+    <section id="view-penulis" class="view-panel">
+      <div class="container" style="padding-top:32px;">
+        <h2 style="font-size:30px;">Branching Story Creator Studio</h2>
+        <p style="color:var(--ink-soft); margin-top:6px; max-width:62ch;">Design interactive scripts with character relationship variables and items without writing code. Test your opening scene draft live on the right.</p>
+
+        <div class="creator-grid">
+          <form class="creator-card" id="creator-form">
+            <div class="field">
+              <label for="cr-title">New Script Title</label>
+              <input id="cr-title" type="text" value="The Old Bell at Sunda Harbor" />
+            </div>
+            <div class="field">
+              <label for="cr-genre">Primary Genre</label>
+              <select id="cr-genre">
+                <option value="Mystery">Mystery</option>
+                <option value="History">History</option>
+                <option value="Thriller">Thriller</option>
+                <option value="Romance">Romance</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cr-var">Key State Variables</label>
+              <input id="cr-var" type="text" value="Captain's Trust + Ancient Map" />
+            </div>
+            <div class="field">
+              <label for="cr-opening">Opening Scene Paragraph</label>
+              <textarea id="cr-opening" rows="4">Morning fog blankets the wooden pier when a brass chest washes ashore right in front of your boots. On the other side of the gangway, the expedition ship's whistle blows twice.</textarea>
+            </div>
+            <button type="submit" class="btn btn-amber">Save &amp; Preview Node Structure</button>
+          </form>
+
+          <div class="creator-card" id="creator-preview"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>© 2026 Lakoku Interactive Fiction. Indonesian Literary &amp; Branching Narrative Platform.</span>
+      <span>Night Ink &amp; Warm Paper Reading Modes · Auto-Save Reader Progress</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const NOVELS = [
+        {
+          id: "gambir",
+          title: "Night Train from Gambir",
+          author: "Nadia Prasetya",
+          genre: "Mystery",
+          duration: "18 min",
+          endings: 4,
+          blurb: "A combination-locked briefcase is left behind in Executive Car 4 bound for Semarang. Choose who to trust before the train stops at Cirebon.",
+          playable: true,
+          accent: "#F59E0B",
+          bg1: "#1E293B",
+          bg2: "#0F172A"
+        },
+        {
+          id: "kopi-senja",
+          title: "Letters from Braga Alley",
+          author: "Bagas Prakoso",
+          genre: "Romance",
+          duration: "15 min",
+          endings: 3,
+          blurb: "Two young architects uncover a 1978 sketchbook in an old Bandung bookstore—and every reply letter reshapes how their reunion ends.",
+          playable: false,
+          accent: "#FB7185",
+          bg1: "#3B1D2A",
+          bg2: "#1A121C"
+        },
+        {
+          id: "kabut-merapi",
+          title: "3 AM Observation Post",
+          author: "Rendra Mahesa",
+          genre: "Thriller",
+          duration: "22 min",
+          endings: 5,
+          blurb: "An amateur radio broadcast picks up an encrypted transmission from a volcano watchtower closed five years ago.",
+          playable: false,
+          accent: "#38BDF8",
+          bg1: "#162A3A",
+          bg2: "#0C1520"
+        },
+        {
+          id: "sunda-kelapa",
+          title: "Spice Sails 1618",
+          author: "Citra Lestari",
+          genre: "History",
+          duration: "25 min",
+          endings: 4,
+          blurb: "Step into the shoes of a trade scribe at Sunda Kelapa harbor navigating diplomacy, supply routes, and secret guild ledgers.",
+          playable: false,
+          accent: "#34D399",
+          bg1: "#16302B",
+          bg2: "#0B1917"
+        },
+        {
+          id: "villa-lembang",
+          title: "The Last Guest in Cikole",
+          author: "Dimas Prawira",
+          genre: "Mystery",
+          duration: "16 min",
+          endings: 3,
+          blurb: "A storm cuts off all signal at a pine-forest villa just as the family will is about to be read aloud.",
+          playable: false,
+          accent: "#A78BFA",
+          bg1: "#251E3E",
+          bg2: "#131022"
+        },
+        {
+          id: "batavia-1929",
+          title: "The Pecenongan Street Press",
+          author: "Ratna Dewi",
+          genre: "History",
+          duration: "20 min",
+          endings: 4,
+          blurb: "Rescue underground printing manuscripts before the morning inspection arrives.",
+          playable: false,
+          accent: "#FBBF24",
+          bg1: "#332618",
+          bg2: "#18120B"
+        }
+      ];
+
+      const STORY_NODES = {
+        start: {
+          id: "start",
+          label: "Scene 1 · Executive Car 4",
+          title: "The Briefcase on Luggage Rack 7B",
+          x: 110, y: 105,
+          paragraphs: [
+            "Heavy rain lashes the windowpane of the Argo Muria express as your watch reads 22:40 WIB. In seat 7A directly ahead of you, a man in a grey wool coat has just hurried toward the dining car—leaving behind a brown leather briefcase with its dial lock still spinning.",
+            "At the far end of the aisle, on-duty Inspector Raka greets the conductor while glancing toward your carriage. The next stop at Cirebon Station is only forty minutes away."
+          ],
+          choices: [
+            {
+              text: "Check the seat pocket of 7A first before touching the briefcase",
+              tag: "+15 Observation · Gain Torn Ticket",
+              next: "clue_ticket",
+              effect: { focus: 15, affinity: 5, addItem: "Torn Ticket 7A" }
+            },
+            {
+              text: "Call Inspector Raka immediately and report the suspicious briefcase",
+              tag: "+20 Raka's Trust",
+              next: "report_raka",
+              effect: { affinity: 20, focus: -5, addItem: "Raka's Stamped Note" }
+            }
+          ]
+        },
+        clue_ticket: {
+          id: "clue_ticket",
+          label: "Scene 2A · Evidence Analysis",
+          title: "Numbers Written Behind the Ticket",
+          x: 290, y: 55,
+          paragraphs: [
+            "On the back of the torn Gambir–Semarang ticket stub, three digits are scribbled in faded blue ink: '4-1-9'. Just as you slip it into your pocket, the connecting door hisses open.",
+            "The man in the wool coat returns, but stops two meters short of you. He glances up at the luggage rack, then meets your eyes calmly."
+          ],
+          choices: [
+            {
+              text: "Unlock the briefcase with code 419 in front of Raka as he walks past",
+              tag: "Requires Observation · Archive Route",
+              next: "restorasi_reveal",
+              effect: { affinity: 15, focus: 10, addItem: "Microfilm Reel" }
+            },
+            {
+              text: "Pretend to read your novel and trail the man into the dining car",
+              tag: "Stealth Route",
+              next: "restorasi_reveal",
+              effect: { focus: 15, affinity: -5 }
+            }
+          ]
+        },
+        report_raka: {
+          id: "report_raka",
+          label: "Scene 2B · Official Coordination",
+          title: "Joint Inspection in the Aisle",
+          x: 290, y: 155,
+          paragraphs: [
+            "Inspector Raka gives a brief nod as he hears your report. Alongside a train security officer, he carefully lifts the leather briefcase down using cloth gloves.",
+            "Before the case is taken to the conductor's cabin, a bespectacled woman in seat 9C whispers: 'Do not hand it to station officers before crossing the Cisomang Bridge. Inside is proof of a forged auction deal.'"
+          ],
+          choices: [
+            {
+              text: "Trust the 9C passenger's whisper and ask Raka to check the passenger manifest",
+              tag: "+10 Trust · Witness Route",
+              next: "cirebon_dock",
+              effect: { affinity: 10, addItem: "Curator's Calling Card" }
+            },
+            {
+              text: "Follow standard procedure and seal the briefcase in the conductor's cabin",
+              tag: "Protocol Route",
+              next: "cirebon_dock",
+              effect: { focus: 10, affinity: 5 }
+            }
+          ]
+        },
+        restorasi_reveal: {
+          id: "restorasi_reveal",
+          label: "Scene 3A · Dining Car",
+          title: "Corner Table by the Espresso Machine",
+          x: 490, y: 55,
+          paragraphs: [
+            "The dining car's amber lamps tremble with the rhythm of the rails. On the round table lies a manila envelope matching the texture of the briefcase in 7B.",
+            "Inspector Raka stands at the doorway, waiting for your signal before the train enters the tunnel ahead of Cirebon."
+          ],
+          choices: [
+            {
+              text: "Hand the microfilm reel & code 419 to Raka for official safekeeping",
+              tag: "Toward Ending: Archive Saved",
+              next: "ending_arsip",
+              effect: { affinity: 20, focus: 10 }
+            },
+            {
+              text: "Negotiate a document handoff with the true curator on the platform",
+              tag: "Toward Ending: Platform Accord",
+              next: "ending_peron",
+              effect: { focus: 15 }
+            }
+          ]
+        },
+        cirebon_dock: {
+          id: "cirebon_dock",
+          label: "Scene 3B · Approaching Cirebon Platform",
+          title: "Lights of Kejaksan Station",
+          x: 490, y: 155,
+          paragraphs: [
+            "The train slows onto Track 1 at Cirebon Kejaksan Station. Beyond the rain-streaked glass, two uniformed officers wait beside the platform clock post.",
+            "Raka turns to you: 'Your call back in the carriage decides who holds the authority to open this briefcase tonight.'"
+          ],
+          choices: [
+            {
+              text: "Open the briefcase in the stationmaster's office with witness 9C and Raka",
+              tag: "Toward Ending: Kejaksan Witness",
+              next: "ending_kejaksan",
+              effect: { affinity: 15, focus: 10 }
+            }
+          ]
+        },
+        ending_arsip: {
+          id: "ending_arsip",
+          label: "Ending 1 / 4 · Archive Saved",
+          title: "Clear Dawn at Semarang Tawang",
+          x: 700, y: 35,
+          isEnding: true,
+          paragraphs: [
+            "Thanks to the early clue you secured and full coordination with Inspector Raka, every microfilm reel of the auction records is lawfully seized before the syndicate steps onto the platform.",
+            "That morning at Semarang Tawang, you close your notebook over a warm cup of tea—knowing one small decision in seat 7A saved a national museum archive."
+          ],
+          choices: []
+        },
+        ending_peron: {
+          id: "ending_peron",
+          label: "Ending 2 / 4 · Platform Accord",
+          title: "Footsteps in the Platform Mist",
+          x: 700, y: 105,
+          isEnding: true,
+          paragraphs: [
+            "The exchange at the far end of the platform unfolds without commotion. The true curator reclaims her family papers, while Raka finds only an empty, neatly locked briefcase.",
+            "The train pulls away from the station lamps, carrying a secret shared by just two passengers in Car 4."
+          ],
+          choices: []
+        },
+        ending_kejaksan: {
+          id: "ending_kejaksan",
+          label: "Ending 3 / 4 · Kejaksan Witness",
+          title: "Pre-Dawn Hearing in the Stationmaster's Office",
+          x: 700, y: 175,
+          isEnding: true,
+          paragraphs: [
+            "Beneath the fluorescent lights of the Kejaksan stationmaster's office, the briefcase seal is broken before three official witnesses. Passenger 9C's testimony locks in the forger's identity.",
+            "The train crew's reputation stays intact, and Raka extends you a special invitation for his next archival case."
+          ],
+          choices: []
+        }
+      };
+
+      const STORAGE_KEY = "lakoku_reader_state_v1";
+      let state = {
+        view: "jelajah",
+        genre: "All",
+        paperMode: false,
+        fontSize: 19,
+        currentNode: "start",
+        affinity: 50,
+        focus: 60,
+        inventory: ["Press Pass"] ,
+        visited: ["start"],
+        checkpoints: [{ node: "start", label: "Start: Car 4", affinity: 50, focus: 60 }]
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && STORY_NODES[saved.currentNode]) {
+          state = Object.assign(state, saved);
+        }
+      } catch (e) {}
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            currentNode: state.currentNode,
+            affinity: state.affinity,
+            focus: state.focus,
+            inventory: state.inventory,
+            visited: state.visited,
+            checkpoints: state.checkpoints,
+            paperMode: state.paperMode,
+            fontSize: state.fontSize
+          }));
+        } catch (e) {}
+      }
+
+      function coverSvg(n) {
+        return `
+          <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g-${n.id}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${n.bg1}"/>
+                <stop offset="100%" stop-color="${n.bg2}"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#g-${n.id})"/>
+            <circle cx="320" cy="56" r="68" fill="${n.accent}" fill-opacity="0.14"/>
+            <circle cx="320" cy="56" r="36" fill="${n.accent}" fill-opacity="0.22"/>
+            <path d="M0 175 Q110 135 220 168 T400 150 L400 220 L0 220 Z" fill="#0B0E14" fill-opacity="0.55"/>
+            <rect x="26" y="24" width="64" height="4" rx="2" fill="${n.accent}"/>
+            <text x="26" y="198" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">${n.genre.toUpperCase()} · ${n.endings} ENDINGS</text>
+          </svg>
+        `;
+      }
+
+      function renderNovels() {
+        const grid = document.getElementById("novels-grid");
+        const list = state.genre === "All" ? NOVELS : NOVELS.filter((n) => n.genre === state.genre);
+        grid.innerHTML = list.map((n) => `
+          <article class="novel-card">
+            <div class="novel-cover">${coverSvg(n)}</div>
+            <div class="novel-body">
+              <div class="novel-meta">
+                <span>${n.genre}</span>
+                <span class="tabular" style="color:var(--muted);">${n.duration} · ${n.endings} endings</span>
+              </div>
+              <h3>${n.title}</h3>
+              <p>${n.blurb}</p>
+              <div class="novel-foot">
+                <span style="font-size:12.5px; color:var(--muted);">By ${n.author}</span>
+                <button type="button" class="btn btn-amber btn-sm" data-play-novel="${n.id}">${n.playable ? "Read Interactive" : "Read Preview"}</button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll("[data-play-novel]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (btn.dataset.playNovel !== "gambir") {
+              const nov = NOVELS.find((x) => x.id === btn.dataset.playNovel);
+              document.getElementById("reader-book-title").textContent = nov.title + " (Loading Chapter 1 from Night Train from Gambir)";
+            } else {
+              document.getElementById("reader-book-title").textContent = "Night Train from Gambir";
+            }
+            switchView("reader");
+          });
+        });
+      }
+
+      function renderReader() {
+        document.body.classList.toggle("reader-paper", state.paperMode);
+        document.getElementById("toggle-paper-mode").textContent = state.paperMode ? "Mode: Warm Paper" : "Mode: Night Ink";
+
+        const node = STORY_NODES[state.currentNode] || STORY_NODES.start;
+        document.getElementById("reader-scene-label").textContent = node.label;
+        const prose = document.getElementById("reader-prose");
+        prose.style.fontSize = state.fontSize + "px";
+        prose.innerHTML = `
+          <h2>${node.title}</h2>
+          ${node.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+        `;
+
+        const choicesEl = document.getElementById("reader-choices");
+        if (node.isEnding) {
+          choicesEl.innerHTML = `
+            <div style="padding:16px; border-radius:12px; background:rgba(52,211,153,0.14); border:1px solid rgba(52,211,153,0.4);">
+              <strong style="display:block; font-size:16px;">You reached one of the story's endings!</strong>
+              <p style="font-size:14px; margin-top:4px; color:var(--reader-soft);">Use a checkpoint in the right panel or restart the chapter to unlock the other 3 endings.</p>
+              <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-amber btn-sm" id="ending-replay">Play Another Route</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="ending-map">View Branch Map</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("ending-replay").addEventListener("click", resetStory);
+          document.getElementById("ending-map").addEventListener("click", () => switchView("peta"));
+        } else {
+          choicesEl.innerHTML = node.choices.map((c, idx) => `
+            <button type="button" class="choice-btn" data-choice-idx="${idx}">
+              <span>${c.text}</span>
+              <span class="choice-tag">${c.tag}</span>
+            </button>
+          `).join("");
+          choicesEl.querySelectorAll("[data-choice-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const c = node.choices[Number(btn.dataset.choiceIdx)];
+              if (c.effect) {
+                state.affinity = Math.max(0, Math.min(100, state.affinity + (c.effect.affinity || 0)));
+                state.focus = Math.max(0, Math.min(100, state.focus + (c.effect.focus || 0)));
+                if (c.effect.addItem && !state.inventory.includes(c.effect.addItem)) {
+                  state.inventory.push(c.effect.addItem);
+                }
+              }
+              state.currentNode = c.next;
+              if (!state.visited.includes(c.next)) state.visited.push(c.next);
+              const nextNode = STORY_NODES[c.next];
+              if (!state.checkpoints.some((cp) => cp.node === c.next)) {
+                state.checkpoints.push({ node: c.next, label: nextNode.label, affinity: state.affinity, focus: state.focus });
+              }
+              saveState();
+              renderReader();
+              renderMap();
+            });
+          });
+        }
+
+        document.getElementById("stat-affinity").textContent = state.affinity + " / 100";
+        document.getElementById("bar-affinity").style.width = state.affinity + "%";
+        document.getElementById("stat-focus").textContent = state.focus + " / 100";
+        document.getElementById("bar-focus").style.width = state.focus + "%";
+        document.getElementById("inv-list").innerHTML = state.inventory.map((i) => `<span class="inv-badge">${i}</span>`).join("");
+
+        const cpEl = document.getElementById("checkpoint-list");
+        cpEl.innerHTML = state.checkpoints.map((cp) => `
+          <button type="button" class="btn btn-ghost btn-sm" style="justify-content:flex-start; text-align:left;" data-cp-node="${cp.node}">
+            ${cp.label}
+          </button>
+        `).join("");
+        cpEl.querySelectorAll("[data-cp-node]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.currentNode = btn.dataset.cpNode;
+            saveState();
+            renderReader();
+          });
+        });
+      }
+
+      function resetStory() {
+        state.currentNode = "start";
+        state.affinity = 50;
+        state.focus = 60;
+        state.inventory = ["Press Pass"];
+        saveState();
+        renderReader();
+        renderMap();
+      }
+
+      function renderMap() {
+        const nodes = Object.values(STORY_NODES);
+        const unlockedCount = nodes.filter((n) => state.visited.includes(n.id)).length;
+        document.getElementById("map-progress-text").textContent = `${unlockedCount} of ${nodes.length} story nodes unlocked`;
+
+        const svgG = document.getElementById("svg-map-nodes");
+        svgG.innerHTML = nodes.map((n) => {
+          const isUnlocked = state.visited.includes(n.id);
+          const isCurrent = state.currentNode === n.id;
+          const fill = isCurrent ? "#F59E0B" : (isUnlocked ? "#1E293B" : "#0F1219");
+          const stroke = n.isEnding ? "#34D399" : (isUnlocked ? "#F59E0B" : "#475569");
+          const textFill = isCurrent ? "#0F1219" : "#F8FAFC";
+          return `
+            <g style="cursor:${isUnlocked ? "pointer" : "default"};" data-svg-node="${n.id}">
+              <rect x="${n.x - 62}" y="${n.y - 22}" width="124" height="44" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+              <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${textFill}" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">${n.id.replace("_", " ").toUpperCase()}</text>
+            </g>
+          `;
+        }).join("");
+
+        const cards = document.getElementById("node-cards-grid");
+        cards.innerHTML = nodes.map((n) => {
+          const isUnlocked = state.visited.includes(n.id);
+          return `
+            <div class="node-box ${isUnlocked ? "unlocked" : ""} ${n.isEnding ? "ending" : ""}">
+              <strong style="display:block; font-size:14px; color:#FFFFFF;">${n.label}</strong>
+              <span style="display:block; font-size:13px; color:var(--muted); margin-top:4px;">${isUnlocked ? n.title : "Not yet explored — choose a different route in the Reader"}</span>
+              ${isUnlocked ? `<button type="button" class="btn btn-ghost btn-sm" style="margin-top:10px;" data-jump-node="${n.id}">Jump to Scene</button>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        cards.querySelectorAll("[data-jump-node]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.currentNode = btn.dataset.jumpNode;
+            saveState();
+            renderReader();
+            switchView("reader");
+          });
+        });
+      }
+
+      function renderCreatorPreview() {
+        const title = document.getElementById("cr-title").value.trim() || "Script Title";
+        const genre = document.getElementById("cr-genre").value;
+        const variable = document.getElementById("cr-var").value.trim();
+        const opening = document.getElementById("cr-opening").value.trim();
+        document.getElementById("creator-preview").innerHTML = `
+          <strong style="color:var(--amber); font-size:12.5px;">STUDIO CARD &amp; VARIABLE PREVIEW</strong>
+          <h3 style="font-size:24px; margin-top:6px;">${title}</h3>
+          <div style="font-size:13px; color:var(--muted); margin-top:4px;">Genre: ${genre} · Active variables: ${variable}</div>
+          <div style="margin-top:16px; padding:16px; border-radius:12px; background:var(--bg); border:1px solid var(--line); font-family:var(--font-serif); font-size:17px; line-height:1.7;">
+            ${opening}
+          </div>
+          <div style="margin-top:14px; display:grid; gap:8px;">
+            <div style="padding:10px 12px; border-radius:10px; border:1px solid var(--line); font-size:13.5px;">Branch A → Inspect the brass chest (+15 Clues)</div>
+            <div style="padding:10px 12px; border-radius:10px; border:1px solid var(--line); font-size:13.5px;">Branch B → Board the expedition ship (+15 Captain's Trust)</div>
+          </div>
+        `;
+      }
+
+      document.getElementById("creator-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        renderCreatorPreview();
+      });
+
+      document.getElementById("toggle-paper-mode").addEventListener("click", () => {
+        state.paperMode = !state.paperMode;
+        saveState();
+        renderReader();
+      });
+      document.getElementById("font-dec").addEventListener("click", () => {
+        state.fontSize = Math.max(16, state.fontSize - 1);
+        saveState();
+        renderReader();
+      });
+      document.getElementById("font-inc").addEventListener("click", () => {
+        state.fontSize = Math.min(23, state.fontSize + 1);
+        saveState();
+        renderReader();
+      });
+      document.getElementById("btn-reset-story").addEventListener("click", resetStory);
+      document.getElementById("hero-start-featured").addEventListener("click", () => switchView("reader"));
+      document.getElementById("hero-quick-play").addEventListener("click", () => switchView("reader"));
+
+      document.querySelectorAll("#genre-chips .genre-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll("#genre-chips .genre-chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          state.genre = chip.dataset.genre;
+          renderNovels();
+        });
+      });
+
+      const drawer = document.getElementById("nav-drawer");
+      const toggleBtn = document.getElementById("nav-toggle");
+      function openDrawer() { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); toggleBtn.setAttribute("aria-expanded", "true"); }
+      function closeDrawer() { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); toggleBtn.setAttribute("aria-expanded", "false"); }
+      toggleBtn.addEventListener("click", openDrawer);
+      document.getElementById("nav-drawer-close").addEventListener("click", closeDrawer);
+      drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+      function switchView(viewName) {
+        state.view = viewName;
+        document.querySelectorAll(".view-panel").forEach((p) => p.classList.toggle("active", p.id === "view-" + viewName));
+        document.querySelectorAll("[data-nav-view]").forEach((b) => {
+          if (b.classList.contains("nav-tab") || b.classList.contains("drawer-link")) {
+            b.classList.toggle("active", b.dataset.navView === viewName);
+          }
+        });
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.querySelectorAll("[data-nav-view]").forEach((b) => {
+        b.addEventListener("click", (e) => {
+          if (b.tagName === "A") e.preventDefault();
+          switchView(b.dataset.navView);
+        });
+      });
+
+      renderNovels();
+      renderReader();
+      renderMap();
+      renderCreatorPreview();
+    })();
+  </script>
+</body>
+</html>

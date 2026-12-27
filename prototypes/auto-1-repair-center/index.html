@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>AUTO 1 REPAIR CENTER — Friendly, Honest Auto Repair | Fort Worth, TX</title>
+  <meta name="description" content="Fort Worth's trusted auto repair shop for over 30 years. We beat any dealership estimate by 20%. Brakes, oil changes, EV tires, AC, engine diagnostics, and 10% TCU &amp; Hero discounts. Call (817) 782-9912.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #0D0F12;
+      --bg-garage: #171A20;
+      --bg-shop: #F1F5F9;
+      --bg-white: #FFFFFF;
+      --ink-dark: #0F172A;
+      --ink-muted: #475569;
+      --ink-light: #F8FAFC;
+      --ink-light-muted: #CBD5E1;
+      --accent-yellow: #EAB308;
+      --accent-yellow-hover: #CA8A04;
+      --accent-red: #B91C1C;
+      --border-dark: rgba(248, 250, 252, 0.14);
+      --border-light: #CBD5E1;
+      --font-display: 'Chakra Petch', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --radius: 6px;
+      --shadow-sm: 0 4px 12px rgba(13, 15, 18, 0.08);
+      --shadow-lg: 0 18px 40px rgba(13, 15, 18, 0.3);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      scrollbar-color: var(--accent-yellow) var(--bg-obsidian);
+      scrollbar-width: thin;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink-dark);
+      background: var(--bg-white);
+      line-height: 1.55;
+      font-size: 16px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--accent-yellow);
+      color: var(--bg-obsidian);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent-yellow);
+      outline-offset: 2px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Guarantee Bar */
+    .top-bar {
+      background: #07080A;
+      color: var(--ink-light-muted);
+      font-size: 13px;
+      border-bottom: 1px solid var(--border-dark);
+      padding: 10px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar strong {
+      color: var(--accent-yellow);
+    }
+
+    .top-bar a {
+      color: var(--ink-light);
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
+
+    .top-bar a:hover {
+      color: var(--accent-yellow);
+      text-decoration: underline;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-obsidian);
+      border-bottom: 3px solid var(--accent-yellow);
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      height: 46px;
+      width: auto;
+      background: #FFFFFF;
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-light);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--ink-light-muted);
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-yellow);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-yellow);
+      color: var(--bg-obsidian);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--ink-light);
+      border-color: rgba(248, 250, 252, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background-color: var(--bg-obsidian);
+      background-image: linear-gradient(95deg, rgba(13, 15, 18, 0.94) 0%, rgba(13, 15, 18, 0.84) 55%, rgba(13, 15, 18, 0.72) 100%), url('assets/hero_bg.webp');
+      background-size: cover;
+      background-position: center;
+      color: var(--ink-light);
+      padding: 52px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-content {
+      min-width: 0;
+    }
+
+    .hero-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(234, 179, 8, 0.15);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: var(--accent-yellow);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.8vw, 4rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: 18px;
+      color: var(--ink-light-muted);
+      max-width: 56ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-size: 15px;
+      color: #FFFFFF;
+    }
+
+    .hero-meta span {
+      font-size: 13px;
+      color: var(--ink-light-muted);
+    }
+
+    /* Above-the-fold Appointment Form */
+    .hero-form-card {
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      min-width: 0;
+    }
+
+    .hero-form-card h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .hero-form-card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .form-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 10px 12px;
+      border: 1px solid #94A3B8;
+      border-radius: 4px;
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      caret-color: var(--accent-red);
+    }
+
+    .form-status {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.is-success {
+      display: block;
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+
+    /* Sections */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-shop);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.04;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      margin-bottom: 12px;
+      text-wrap: balance;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 62ch;
+      margin-bottom: 32px;
+    }
+
+    /* Discounts & Price Match Band */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 0.85fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .offer-highlight {
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      padding: 28px;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .offer-highlight h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--accent-yellow);
+      text-transform: uppercase;
+      line-height: 1.08;
+    }
+
+    .offer-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .offer-card img {
+      max-height: 76px;
+      width: auto;
+      object-fit: contain;
+      align-self: flex-start;
+    }
+
+    .offer-card h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+
+    .offer-card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Services Directory (Interactive Tabs + Multi-Column Spec List) */
+    .service-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .service-tab {
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-light);
+      background: var(--bg-white);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .service-tab[aria-selected="true"] {
+      background: var(--bg-obsidian);
+      color: var(--accent-yellow);
+      border-color: var(--bg-obsidian);
+    }
+
+    .service-directory {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-entry {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-entry.is-hidden {
+      display: none;
+    }
+
+    .service-entry h3 {
+      font-family: var(--font-display);
+      font-size: 21px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--ink-dark);
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .service-tags span {
+      background: var(--bg-shop);
+      border: 1px solid var(--border-light);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    /* Fleet & 24/7 Towing Split */
+    .fleet-band {
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      padding: 60px 0;
+    }
+
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .fleet-box {
+      background: var(--bg-garage);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .fleet-box h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--accent-yellow);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .fleet-box p {
+      color: var(--ink-light-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Contact & Hours */
+    .location-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .loc-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .loc-card h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .loc-card a {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #07080A;
+      color: var(--ink-light-muted);
+      padding: 40px 0 28px;
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid,
+      .offers-grid,
+      .fleet-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .location-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 16px;
+      }
+      .top-bar {
+        display: none;
+      }
+      .header-inner {
+        gap: 10px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand img {
+        height: 34px;
+      }
+      .brand-name {
+        display: none;
+      }
+      .header-actions .btn {
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+      .header-actions .btn-outline-light {
+        display: none;
+      }
+      .hero {
+        padding: 36px 0 44px;
+      }
+      .hero-meta,
+      .service-directory,
+      .location-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .section {
+        padding: 48px 0;
+      }
+      .hero-form-card, .offer-highlight, .fleet-box {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of AUTO 1 REPAIR CENTER. Forms on this page do not send anything.</div>
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div><strong>Price Match Guarantee:</strong> We beat any dealership estimate by 20% &bull; Mon–Fri 8am–6pm</div>
+      <div>24/7 Towing (TwoBit Tow): <a href="tel:+18178387777" class="tabular">(817) 838-7777</a> &bull; Shop: <a href="tel:+18177829912" class="tabular">(817) 782-9912</a></div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.webp" alt="Auto 1 Repair Center logo" width="98" height="46">
+        <span class="brand-name">AUTO 1 REPAIR CENTER</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#offers">Price Match &amp; Discounts</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#fleet">Fleet &amp; Towing</a></li>
+        <li><a href="#contact">Contact &amp; Hours</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <a href="tel:+18177829912" class="btn btn-outline-light tabular">(817) 782-9912</a>
+        <a href="#hero-book" class="btn btn-primary">Book Appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">Friendly, Honest Auto Repair in Fort Worth</h1>
+          <p class="hero-lead">Servicing domestic and import vehicles for over 30 years using OEM-quality parts and state-of-the-art diagnostics. Bring us any dealership estimate and we will beat it by 20%.</p>
+          <div class="hero-actions">
+            <a href="tel:+18177829912" class="btn btn-primary tabular">Call Shop: (817) 782-9912</a>
+            <a href="#services" class="btn btn-outline-light">Explore All Services</a>
+          </div>
+          <div class="hero-rating tabular">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            4.6 Rating &bull; 319+ Fort Worth Reviews &bull; 30+ Years
+          </div>
+          <div class="hero-meta">
+            <div>
+              <strong>Beat Dealers by 20%</strong>
+              <span>Written price match guarantee</span>
+            </div>
+            <div>
+              <strong>10% Local Discounts</strong>
+              <span>TCU, Military, Nurses &amp; Teachers</span>
+            </div>
+            <div>
+              <strong>5353 Wedgmont Cir N</strong>
+              <span>Mon–Fri 8am–6pm &bull; Fort Worth</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="hero-form-card" id="hero-book">
+          <h2>Book Your Appointment</h2>
+          <p>Request a same-week bay or beat-the-dealer estimate check.</p>
+          <div class="form-stack">
+            <div class="field">
+              <label for="a1-name">Full Name *</label>
+              <input id="a1-name" type="text" required placeholder="Jordan Taylor">
+            </div>
+            <div class="field">
+              <label for="a1-phone">Phone Number *</label>
+              <input id="a1-phone" type="tel" required placeholder="(817) 555-0194">
+            </div>
+            <div class="field">
+              <label for="a1-vehicle">Vehicle Year / Make / Model *</label>
+              <input id="a1-vehicle" type="text" required placeholder="2020 Toyota Camry">
+            </div>
+            <div class="field">
+              <label for="a1-service">Service Needed *</label>
+              <select id="a1-service" required>
+                <option value="Brakes & Brake Repair">Brakes &amp; Brake Repair</option>
+                <option value="Synthetic / High Mileage Oil Change">Oil Change</option>
+                <option value="Check Engine Light / Engine Repair">Check Engine Light / Diagnostics</option>
+                <option value="New Tires / EV Tires / Alignment">Tires &amp; Wheel Alignment</option>
+                <option value="AC & Heating Repair">AC &amp; Heating Repair</option>
+                <option value="Dealership Estimate Price Match (20% Off)">Beat Dealership Estimate (20% Off)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">Request Appointment</button>
+          </div>
+          <div class="form-status" id="a1-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="offers" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Unbeatable Prices &amp; Community Discounts</h2>
+        <p class="section-sub">Transparent estimates before any wrench turns—plus exclusive savings for Fort Worth's TCU community and local heroes.</p>
+
+        <div class="offers-grid">
+          <div class="offer-highlight">
+            <div>
+              <h3>We Beat Any Dealership Estimate by 20%</h3>
+              <p style="color: var(--ink-light-muted); margin-top: 10px;">We install top-brand OEM-quality parts and back our work with honest diagnostics—without dealership overhead.</p>
+            </div>
+            <a href="tel:+18177829912" class="btn btn-primary tabular" style="align-self: flex-start;">Call (817) 782-9912 for Estimate</a>
+          </div>
+
+          <div class="offer-card">
+            <img src="assets/tcu_discount.webp" alt="TCU Student, Faculty & Alumni 10% Discount" width="185" height="90">
+            <div>
+              <h3>10% TCU Student &amp; Alumni Discount</h3>
+              <p>Valid for TCU students, faculty, and alumni near our Wedgmont Circle shop. FrogBucks accepted.</p>
+            </div>
+          </div>
+
+          <div class="offer-card">
+            <img src="assets/military_discount.webp" alt="Military, First Responder, Nurse & Teacher Discount" width="230" height="92">
+            <div>
+              <h3>Hero &amp; Educator Discount</h3>
+              <p>Special savings for Military, First Responders, Nurses, and Teachers across Fort Worth.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section-title">Complete Domestic, Import &amp; EV Service</h2>
+        <p class="section-sub">Filter by system below to see every repair and maintenance service handled in our Fort Worth bays.</p>
+
+        <div class="service-tabs" role="tablist" aria-label="Auto Repair Categories">
+          <button class="service-tab" role="tab" aria-selected="true" data-cat="all">All Services</button>
+          <button class="service-tab" role="tab" aria-selected="false" data-cat="brakes-tires">Brakes, Tires &amp; Alignment</button>
+          <button class="service-tab" role="tab" aria-selected="false" data-cat="engine-oil">Engine, Oil &amp; Belts</button>
+          <button class="service-tab" role="tab" aria-selected="false" data-cat="ac-elec">AC, Heating &amp; Electrical</button>
+        </div>
+
+        <div class="service-directory">
+          <article class="service-entry" data-cat="brakes-tires">
+            <h3>Brakes &amp; Brake Repair</h3>
+            <p>Full brake system inspection and repair for safe stopping power.</p>
+            <div class="service-tags">
+              <span>Brake Rotor Replacement</span>
+              <span>Brake Fluid</span>
+              <span>ABS Brakes</span>
+              <span>Soft &amp; Spongy Brakes</span>
+            </div>
+          </article>
+
+          <article class="service-entry" data-cat="brakes-tires">
+            <h3>New Tires, EV Tires &amp; Alignment</h3>
+            <p>Tires sourced by make and model, including electric vehicle (EV) tire service.</p>
+            <div class="service-tags">
+              <span>Wheel Alignment</span>
+              <span>EV Tires</span>
+              <span>Flat Tire Repair</span>
+              <span>Balancing &amp; TPMS</span>
+            </div>
+          </article>
+
+          <article class="service-entry" data-cat="engine-oil">
+            <h3>Oil Changes &amp; Leak Repair</h3>
+            <p>Conventional, synthetic, and high-mileage oil changes plus oil leak diagnostics.</p>
+            <div class="service-tags">
+              <span>Synthetic Oil Change</span>
+              <span>High Mileage Oil</span>
+              <span>Oil Leak Repair</span>
+            </div>
+          </article>
+
+          <article class="service-entry" data-cat="engine-oil">
+            <h3>Engine Repair, Exhaust &amp; Belts</h3>
+            <p>Keep your drivetrain reliable with factory-interval belts, hoses, and tune-ups.</p>
+            <div class="service-tags">
+              <span>Check Engine Light</span>
+              <span>Timing &amp; Serpentine Belts</span>
+              <span>Mufflers &amp; Dual Exhaust</span>
+              <span>Steering &amp; Suspension</span>
+            </div>
+          </article>
+
+          <article class="service-entry" data-cat="ac-elec">
+            <h3>AC &amp; Heating Repair</h3>
+            <p>Beat the Texas heat with complete A/C diagnostics, recharge, and compressor service.</p>
+            <div class="service-tags">
+              <span>Car A/C Repair</span>
+              <span>Car A/C Recharge</span>
+              <span>Heating Systems</span>
+            </div>
+          </article>
+
+          <article class="service-entry" data-cat="ac-elec">
+            <h3>Alternators, Starters &amp; Lighting</h3>
+            <p>Electrical starting/charging repairs plus headlights and windshield wipers.</p>
+            <div class="service-tags">
+              <span>Alternators &amp; Starters</span>
+              <span>Headlight Replacement</span>
+              <span>Windshield Wipers</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fleet" class="fleet-band">
+      <div class="container fleet-grid">
+        <div class="fleet-box">
+          <h3>Fleet Maintenance</h3>
+          <p>Maximize uptime for your Fort Worth commercial vehicles. Our quality maintenance and repair services help fleets avoid disruption and unnecessary expenses.</p>
+          <a href="tel:+18177829912" class="btn btn-primary tabular">Set Up Fleet Account: (817) 782-9912</a>
+        </div>
+        <div class="fleet-box">
+          <h3>24/7 Towing Dispatch</h3>
+          <p>Stranded and need a reliable tow to our shop? Call TwoBit Tow 24/7 for fast, dependable towing straight to Auto 1 Repair Center.</p>
+          <a href="tel:+18178387777" class="btn btn-outline-light tabular">Call TwoBit Tow: (817) 838-7777</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Visit Us in Fort Worth</h2>
+        <p class="section-sub">Conveniently located off Wedgmont Circle North with transparent estimates and fast turnaround.</p>
+        <div class="location-grid">
+          <div class="loc-card">
+            <h3>Call Us</h3>
+            <p style="color: var(--ink-muted); margin-bottom: 8px;">Speak directly with our service desk.</p>
+            <a href="tel:+18177829912" class="tabular">(817) 782-9912</a>
+          </div>
+          <div class="loc-card">
+            <h3>Email Us</h3>
+            <p style="color: var(--ink-muted); margin-bottom: 8px;">Send your dealership quote for 20% off.</p>
+            <a href="mailto:auto1repairnow@gmail.com">auto1repairnow@gmail.com</a>
+          </div>
+          <div class="loc-card">
+            <h3>Hours &amp; Address</h3>
+            <p style="color: var(--ink-dark); font-weight: 600;">5353 Wedgmont Cir N, Fort Worth, TX 76133</p>
+            <p style="color: var(--ink-muted); margin-top: 4px;">Mon–Fri: 8:00 AM – 6:00 PM<br>Closed Sat–Sun</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color: #FFFFFF; font-size: 16px;">AUTO 1 REPAIR CENTER</strong>
+          <div>5353 Wedgmont Cir N, Fort Worth, TX 76133 &bull; Mon–Fri 8am–6pm</div>
+        </div>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+          <a href="tel:+18177829912" class="tabular" style="color: var(--accent-yellow); font-weight: 700;">Shop: (817) 782-9912</a>
+          <a href="tel:+18178387777" class="tabular">24/7 Tow: (817) 838-7777</a>
+          <a href="mailto:auto1repairnow@gmail.com">auto1repairnow@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 AUTO 1 REPAIR CENTER. All rights reserved.</span>
+        <span>Servicing Cars in Fort Worth for Over 30 Years</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const a1Tabs = document.querySelectorAll('.service-tab');
+    const a1Entries = document.querySelectorAll('.service-entry');
+    a1Tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        a1Tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        const cat = tab.dataset.cat;
+        a1Entries.forEach(entry => {
+          const show = cat === 'all' || entry.dataset.cat === cat;
+          entry.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+
+    const a1Form = document.getElementById('hero-book');
+    const a1Status = document.getElementById('a1-status');
+    a1Form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('a1-name').value.trim();
+      const vehicle = document.getElementById('a1-vehicle').value.trim();
+      const svc = document.getElementById('a1-service').value;
+      a1Status.className = 'form-status is-success';
+      a1Status.textContent = `Appointment request received for ${name} (${vehicle} — ${svc}). We will confirm shortly, or call (817) 782-9912.`;
+      a1Form.reset();
+    });
+  </script>
+</body>
+</html>

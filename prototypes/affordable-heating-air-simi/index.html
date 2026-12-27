@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Affordable Heating and Air — Simi Valley &amp; Ventura County 24/7 HVAC</title>
+  <meta name="description" content="24/7 HVAC repair, heat pump installation, and wildfire smoke filtration in Simi Valley &amp; Ventura County. California C-20 License #1081403. 4.9★ (309 Google reviews).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f7f6;
+      --surface: #ffffff;
+      --surface-tint: #ebf1ee;
+      --ink: #0d2118;
+      --ink-muted: #395146;
+      --brand: #0c683b;
+      --brand-hover: #094f2d;
+      --accent: #b82462;
+      --border: #d4dfd9;
+      --shadow-sm: 0 2px 8px rgba(13, 33, 24, 0.06);
+      --shadow-md: 0 12px 32px rgba(13, 33, 24, 0.09);
+      --radius: 10px;
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-body: 'Source Sans 3', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      scrollbar-color: var(--brand) var(--surface-tint);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-size: 0.875rem; }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-inline: clamp(16px, 4vw, 36px);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 56px;
+      height: 44px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-loc {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--brand);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      transition: color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover { color: var(--brand); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--brand);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 2px solid var(--brand);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--brand);
+      background: var(--surface-tint);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(13, 33, 24, 0.55);
+    }
+
+    .mobile-drawer.open { display: flex; justify-content: flex-end; }
+
+    .drawer-panel {
+      width: min(320px, 100vw);
+      background: var(--surface);
+      height: 100%;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .drawer-close {
+      align-self: flex-end;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .drawer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .drawer-links a {
+      display: block;
+      padding: 12px 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(32px, 5vw, 64px) 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+
+    .hero-content { min-width: 0; }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.15rem, 4.2vw, 3.65rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+      color: var(--ink-muted);
+      margin: 0 0 24px;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions .btn-primary {
+      padding: 14px 24px;
+      font-size: 1rem;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-badge-img {
+      height: 30px;
+      width: auto;
+    }
+
+    .hero-media {
+      min-width: 0;
+      position: relative;
+    }
+
+    .hero-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      background: var(--surface-tint);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .hero-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      margin-right: 6px;
+    }
+
+    /* Sections */
+    .section {
+      padding: clamp(44px, 6vw, 76px) 0;
+    }
+
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: clamp(24px, 3.5vw, 40px);
+      max-width: 68ch;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Climate / Engineering Split */
+    .climate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .climate-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .climate-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .climate-card p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.97rem;
+    }
+
+    .icon-inline {
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    /* Services List Table-style Editorial */
+    .services-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .services-aside {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .services-aside h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin: 0 0 12px;
+    }
+
+    .services-aside ul {
+      margin: 16px 0 20px;
+      padding-left: 18px;
+      color: var(--ink-muted);
+    }
+
+    .services-aside li { margin-bottom: 8px; }
+
+    .service-rows {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+      gap: 12px 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .service-row h3 {
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .service-row p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.97rem;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 3px;
+      color: #d97706;
+    }
+
+    .review-quote {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    /* Service Areas + Booking Form */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+
+    .city-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 24px;
+    }
+
+    .city-chip {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .contact-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      background: var(--surface-tint);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .contact-facts div {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .booking-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 3vw, 32px);
+      box-shadow: var(--shadow-md);
+      min-width: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 11px 12px;
+      border: 1px solid #b8c7bf;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .field textarea { min-height: 92px; resize: vertical; }
+
+    .form-status {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .form-status.ok {
+      display: block;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .form-status.err {
+      display: block;
+      background: #fee2e2;
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--ink);
+      color: #e2ece7;
+      padding-block: 44px 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin: 0 0 8px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: #ffffff;
+      margin: 0 0 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .footer-col a {
+      color: #c6d8cf;
+      text-decoration: none;
+    }
+
+    .footer-col a:hover { color: #ffffff; text-decoration: underline; }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 20px;
+      font-size: 0.85rem;
+      color: #a9c0b5;
+    }
+
+    /* Breakpoints */
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero-grid,
+      .services-layout,
+      .booking-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .climate-grid,
+      .reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-actions .btn-secondary { display: none; }
+      .climate-grid,
+      .reviews-grid,
+      .form-grid,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .service-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Affordable Heating and Air - Simi Valley. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/logo.webp" alt="Affordable Heating and Air logo" width="56" height="44">
+        <span class="brand-text">
+          <span class="brand-name">Affordable Heating &amp; Air</span>
+          <span class="brand-loc">Simi Valley &amp; Ventura County</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#climate">Ventura Climate</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#areas">Service Areas</a></li>
+          <li><a href="#dispatch">Book Online</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-secondary tabular" href="tel:+18057554074">(805) 755-4074</a>
+        <a class="btn-primary" href="#dispatch">Free Estimate</a>
+        <button class="menu-toggle" type="button" id="openMenu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-label="Mobile Navigation">
+      <button class="drawer-close" type="button" id="closeMenu">Close</button>
+      <ul class="drawer-links">
+        <li><a href="#climate">Ventura Climate</a></li>
+        <li><a href="#services">HVAC Services</a></li>
+        <li><a href="#reviews">Verified Reviews</a></li>
+        <li><a href="#areas">Cities We Serve</a></li>
+        <li><a href="#dispatch">Book 24/7 Dispatch</a></li>
+      </ul>
+      <a class="btn-primary tabular" href="tel:+18057554074">Call (805) 755-4074</a>
+      <a class="btn-secondary" href="mailto:info@affordableairla.com">info@affordableairla.com</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">24/7 HVAC Repair &amp; Title 24 Installations in Simi Valley</h1>
+          <p class="hero-lead">
+            Built for Ventura County’s inland heatwaves, coastal salt air, and Santa Ana smoke. California C-20 licensed technicians (<span class="mono">#1081403</span>) delivering Manual J–sized systems and same-day dispatch.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#dispatch">Book Same-Day Service</a>
+            <a class="btn-secondary tabular" href="tel:+18057554074">Call 24/7: (805) 755-4074</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item">
+              <img class="trust-badge-img" src="assets/google-reviews.webp" alt="Google 4.9 star rating" width="135" height="58">
+              <span class="tabular">4.9★ (309 Reviews)</span>
+            </div>
+            <div class="trust-item">
+              <img class="trust-badge-img" src="assets/acaa-badge.webp" alt="ACAA Certified" width="42" height="33">
+              <span>CA Lic <span class="mono">#1081403</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-frame">
+            <img src="assets/hero-ventura.webp" alt="Affordable Heating and Air Ventura County installation and service team" width="1000" height="563">
+            <div class="hero-caption">
+              <span><span class="status-dot" aria-hidden="true"></span>24/7 Live Dispatch — Simi Valley</span>
+              <span>749 California Ave, Simi Valley, CA 93065</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="climate">
+      <div class="container">
+        <div class="section-head">
+          <h2>Engineered for Ventura County Microclimates</h2>
+          <p>Off-the-shelf sizing fails here. Every installation starts with a Manual J load calculation and 2025 California Title 24 compliance check.</p>
+        </div>
+
+        <div class="climate-grid">
+          <article class="climate-card">
+            <h3>
+              <svg class="icon-inline" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              Inland Heatwaves
+            </h3>
+            <p>Simi Valley and Thousand Oaks see sustained summer peaks that burn out undersized compressors and aging ductwork.</p>
+          </article>
+
+          <article class="climate-card">
+            <h3>
+              <svg class="icon-inline" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              Coastal Salt Corrosion
+            </h3>
+            <p>In Oxnard, Ventura, and Port Hueneme, marine air accelerates condenser coil rust. We spec coastal-protected units.</p>
+          </article>
+
+          <article class="climate-card">
+            <h3>
+              <svg class="icon-inline" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+              Wildfire Smoke &amp; Santa Ana
+            </h3>
+            <p>High-MERV filtration, sealed ducting, and whole-home air scrubbers keep ash and fine particulates out of living spaces.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="services">
+      <div class="container services-layout">
+        <aside class="services-aside">
+          <h3>Care Club &amp; Rebate Guidance</h3>
+          <p>We walk you through California HVAC rebates, utility incentives, and flexible financing options before work begins—never hidden fees.</p>
+          <ul>
+            <li>Pre-arrival tech photo &amp; text alert</li>
+            <li>No-shoes household protection</li>
+            <li>Upfront, line-item repair &amp; replacement quotes</li>
+            <li>Updated 2025 Title 24 HERS-ready installs</li>
+          </ul>
+          <a class="btn-primary" href="#dispatch">Request Free Quote</a>
+        </aside>
+
+        <div class="service-rows">
+          <div class="service-row">
+            <h3>AC Repair &amp; 24/7 Emergency</h3>
+            <p>Fast diagnostics on warm rooms, frozen coils, capacitors, and blower motors—including nights and weekends during heatwaves.</p>
+          </div>
+          <div class="service-row">
+            <h3>High-Efficiency Heat Pumps</h3>
+            <p>Dual-fuel and all-electric heat pump conversions sized via Manual J to cut SoCal Edison &amp; gas bills year-round.</p>
+          </div>
+          <div class="service-row">
+            <h3>Ductless Mini-Splits</h3>
+            <p>Single-day multi-zone mini-split installations for additions, ADUs, garages, and older Simi Valley homes without ductwork.</p>
+          </div>
+          <div class="service-row">
+            <h3>Heating &amp; Furnace Service</h3>
+            <p>Safety inspections, heat exchanger checks, igniter repairs, and high-efficiency furnace replacements.</p>
+          </div>
+          <div class="service-row">
+            <h3>Ductwork &amp; Attic Insulation</h3>
+            <p>Duct sealing, replacement, air duct cleaning, and attic insulation upgrades to stop conditioned air loss.</p>
+          </div>
+          <div class="service-row">
+            <h3>Indoor Air Quality</h3>
+            <p>HEPA/MERV filtration, smart thermostat controls, and air purification engineered for wildfire smoke seasons.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2>4.9★ Across 309 Ventura &amp; LA County Reviews</h2>
+          <p>Verified Google feedback from Simi Valley and neighboring homeowners who worked with our crew.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="review-quote" style="margin-top:12px;">“A component of our AC unit stopped working and I called Affordable Heating and Air. They dispatched Robert in no time and he got our AC working within a few minutes!”</p>
+            </div>
+            <div class="review-meta">
+              <strong>Sam A.</strong>
+              <span>Google Review</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="review-quote" style="margin-top:12px;">“The price was fair, the communication was exceptional, and Humberto and Axzel who did the heating and central AC installation were professional, conscientious, and knowledgeable.”</p>
+            </div>
+            <div class="review-meta">
+              <strong>Madison Christian</strong>
+              <span>Google Review</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="review-quote" style="margin-top:12px;">“Benji walked the property, helped with our power company rebate program, and his four-person crew completed our five-unit ductless mini-split installation in a single day.”</p>
+            </div>
+            <div class="review-meta">
+              <strong>Diana Chamberlain</strong>
+              <span>Google Review</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="areas">
+      <div class="container booking-grid">
+        <div id="dispatch">
+          <div class="section-head" style="margin-bottom:16px;">
+            <h2>Simi Valley Dispatch &amp; Service Territory</h2>
+            <p>Local crews stationed in Simi Valley serving Ventura County and neighboring Los Angeles County communities 24 hours a day.</p>
+          </div>
+
+          <div class="city-chips">
+            <span class="city-chip">Simi Valley</span>
+            <span class="city-chip">Thousand Oaks</span>
+            <span class="city-chip">Oxnard</span>
+            <span class="city-chip">Ventura</span>
+            <span class="city-chip">Agoura Hills</span>
+            <span class="city-chip">Chatsworth</span>
+            <span class="city-chip">Granada Hills</span>
+            <span class="city-chip">Woodland Hills</span>
+            <span class="city-chip">Santa Clarita</span>
+          </div>
+
+          <div class="contact-facts">
+            <div><strong>Dispatch Line (24/7)</strong> <a class="tabular" href="tel:+18057554074">(805) 755-4074</a></div>
+            <div><strong>Email</strong> <a href="mailto:info@affordableairla.com">info@affordableairla.com</a></div>
+            <div><strong>Shop Address</strong> <span>749 California Ave, Simi Valley, CA 93065</span></div>
+            <div><strong>License</strong> <span class="mono">California C-20 #1081403</span></div>
+          </div>
+        </div>
+
+        <form class="booking-form" id="quoteForm" novalidate>
+          <h3 style="font-family:var(--font-display);font-size:1.4rem;margin:0 0 6px;">Schedule Service or Free Estimate</h3>
+          <p style="margin:0 0 18px;color:var(--ink-muted);font-size:0.95rem;">Tell us what your system is doing and we’ll confirm your arrival window.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName">Full Name *</label>
+              <input id="fName" name="name" type="text" required placeholder="Alex Rivera">
+            </div>
+            <div class="field">
+              <label for="fPhone">Phone Number *</label>
+              <input id="fPhone" name="phone" type="tel" required placeholder="(805) 555-0192">
+            </div>
+            <div class="field">
+              <label for="fCity">City</label>
+              <input id="fCity" name="city" type="text" placeholder="Simi Valley">
+            </div>
+            <div class="field">
+              <label for="fService">Service Needed</label>
+              <select id="fService" name="service">
+                <option value="AC Repair (Urgent)">AC Repair (Urgent)</option>
+                <option value="Heat Pump / AC Replacement">Heat Pump / AC Replacement</option>
+                <option value="Ductless Mini-Split">Ductless Mini-Split</option>
+                <option value="Heating / Furnace Repair">Heating / Furnace Repair</option>
+                <option value="Indoor Air Quality / Ducts">Indoor Air Quality / Ducts</option>
+                <option value="Care Club Tune-Up">Care Club Tune-Up</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="fNotes">System Symptoms or Request</label>
+              <textarea id="fNotes" name="notes" placeholder="Warm air from vents, thermostat error, or quote for heat pump upgrade..."></textarea>
+            </div>
+          </div>
+          <button class="btn-primary" type="submit" style="width:100%;margin-top:16px;">Request Dispatch Callback</button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Affordable Heating and Air — Simi Valley</p>
+          <p style="margin:0;color:#c6d8cf;font-size:0.94rem;max-width:44ch;">
+            California C-20 License #1081403. Serving Simi Valley, Ventura County, and Greater Los Angeles with 24/7 HVAC repair, heat pumps, and indoor air quality solutions.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">24/7 AC Repair</a></li>
+            <li><a href="#services">Heat Pump Installations</a></li>
+            <li><a href="#services">Ductless Mini-Splits</a></li>
+            <li><a href="#services">Wildfire Smoke IAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Simi Valley</h4>
+          <ul>
+            <li><a class="tabular" href="tel:+18057554074">(805) 755-4074</a></li>
+            <li><a href="mailto:info@affordableairla.com">info@affordableairla.com</a></li>
+            <li><a href="#areas">749 California Ave, Simi Valley, CA 93065</a></li>
+            <li><a href="#dispatch">Request Free Estimate</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Affordable Heating and Air. All rights reserved.</span>
+        <span>C-20 License #1081403 · Open 24/7 Emergency Service</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const drawer = document.getElementById('mobileDrawer');
+    const openBtn = document.getElementById('openMenu');
+    const closeBtn = document.getElementById('closeMenu');
+
+    function setDrawer(open) {
+      drawer.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      openBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    openBtn.addEventListener('click', () => setDrawer(true));
+    closeBtn.addEventListener('click', () => setDrawer(false));
+    drawer.addEventListener('click', (e) => { if (e.target === drawer) setDrawer(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
+
+    document.getElementById('quoteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      const phone = document.getElementById('fPhone').value.trim();
+      const status = document.getElementById('formStatus');
+      if (!name || !phone) {
+        status.className = 'form-status err';
+        status.textContent = 'Please enter your name and phone number so our Simi Valley dispatcher can call you back.';
+        return;
+      }
+      status.className = 'form-status ok';
+      status.textContent = `Thank you, ${name}. Your dispatch request is queued—for immediate 24/7 assistance call (805) 755-4074.`;
+      this.reset();
+    });
+  </script>
+</body>
+</html>

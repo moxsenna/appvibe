@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Rocky's Automotive — Foreign &amp; Domestic Repair in Fort Worth, TX</title>
+  <meta name="description" content="Trusted foreign and domestic auto repair at 3301 San Jacinto Dr, Fort Worth, TX 76116. 4.7★ across 51 Google reviews. Honest diagnostics, fair pricing, no upsells.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-charcoal: #161618;
+      --bg-charcoal-elevated: #202024;
+      --bg-concrete: #F7F7F8;
+      --bg-white: #FFFFFF;
+      --ink-dark: #18181B;
+      --ink-muted: #52525B;
+      --ink-light: #FAFAFA;
+      --ink-light-muted: #C4C4CC;
+      --rust: #9A2E05;
+      --rust-hover: #7C2404;
+      --rust-bright: #B93807;
+      --rust-tint: #FFF7ED;
+      --border-light: #E4E4E7;
+      --border-dark: #2E2E34;
+      --gold: #F59E0B;
+      --font-display: 'Archivo', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --radius: 6px;
+      --shadow-soft: 0 10px 28px -10px rgba(22, 22, 24, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--ink-dark);
+      background-color: var(--bg-concrete);
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--rust);
+      color: #FFFFFF;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-charcoal);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #52525B;
+      border-radius: 5px;
+      border: 2px solid var(--bg-charcoal);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--rust-bright);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--rust-bright);
+      outline-offset: 3px;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-charcoal);
+      color: var(--ink-light);
+      border-bottom: 1px solid var(--border-dark);
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius);
+      background-color: var(--rust-bright);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-light);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink-light-muted);
+      transition: color 150ms ease;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--rust-bright);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 9px 16px;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 150ms ease;
+    }
+
+    .nav-call:hover {
+      background-color: var(--rust);
+    }
+
+    /* Hero */
+    .hero {
+      background-color: var(--bg-charcoal);
+      color: var(--ink-light);
+      padding: 64px 0 20px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 40px;
+      align-items: center;
+      padding-bottom: 44px;
+    }
+
+    .hero-main {
+      max-width: 820px;
+    }
+
+    .hero-media {
+      margin: 0;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background-color: var(--bg-charcoal-elevated);
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .hero-media-caption {
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--ink-light-muted);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      margin: 0 0 20px;
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--ink-light-muted);
+      max-width: 60ch;
+      margin: 0 0 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--rust-bright);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--rust-bright);
+      text-decoration: none;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--rust);
+      border-color: var(--rust);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: transparent;
+      color: var(--ink-light);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-dark);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .btn-ghost-dark:hover {
+      border-color: var(--ink-light-muted);
+      background-color: var(--bg-charcoal-elevated);
+    }
+
+    .btn-ghost-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--bg-white);
+      color: var(--ink-dark);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-light);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .btn-ghost-light:hover {
+      border-color: var(--ink-dark);
+      background-color: var(--bg-concrete);
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .trust-cell {
+      padding: 20px 20px 22px 0;
+      border-right: 1px solid var(--border-dark);
+      padding-left: 20px;
+    }
+
+    .trust-cell:first-child {
+      padding-left: 0;
+    }
+
+    .trust-cell:last-child {
+      border-right: none;
+    }
+
+    .trust-cell strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trust-cell span {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--ink-light-muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-white {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      text-wrap: balance;
+    }
+
+    .section-lead {
+      color: var(--ink-muted);
+      max-width: 64ch;
+      margin: 0 0 36px;
+      font-size: 1.05rem;
+    }
+
+    /* Accordion Spec Matrix */
+    .spec-list {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 8px 20px;
+      background-color: var(--bg-concrete);
+    }
+
+    .spec-item {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .spec-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      transition: color 150ms ease;
+    }
+
+    .spec-trigger:hover {
+      color: var(--rust);
+    }
+
+    .spec-trigger-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .spec-icon {
+      transition: transform 200ms ease;
+    }
+
+    .spec-trigger[aria-expanded="true"] .spec-icon {
+      transform: rotate(180deg);
+    }
+
+    .spec-panel {
+      display: none;
+      padding: 0 0 24px;
+    }
+
+    .spec-panel.open {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .spec-panel p {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 62ch;
+    }
+
+    .spec-bullets {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .spec-bullets li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .spec-bullets svg {
+      color: var(--rust);
+      flex-shrink: 0;
+    }
+
+    /* Comparison & Loyalty Section */
+    .split-loyalty {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .compare-table thead th {
+      background-color: var(--bg-charcoal);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table td:first-child {
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .compare-table td:last-child {
+      color: var(--ink-muted);
+    }
+
+    .quote-group {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .quote-box {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+
+    .quote-stars {
+      display: inline-flex;
+      gap: 3px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .quote-box p {
+      margin: 0 0 12px;
+      color: var(--ink-dark);
+      font-size: 1.02rem;
+    }
+
+    .quote-meta {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Visit & Callback Section */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .info-card {
+      background-color: var(--bg-concrete);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.96rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-row span:first-child {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .info-row span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .note-box {
+      background-color: var(--rust-tint);
+      border: 1px solid #FED7AA;
+      color: #9A3412;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .callback-box {
+      background-color: var(--bg-concrete);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+    }
+
+    .callback-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    .callback-box > p {
+      color: var(--ink-muted);
+      margin: 0 0 20px;
+      font-size: 0.95rem;
+    }
+
+    .form-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 11px 13px;
+      border: 1px solid #D4D4D8;
+      border-radius: var(--radius);
+      background-color: #FFFFFF;
+      color: var(--ink-dark);
+      transition: border-color 150ms ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--rust);
+      outline: 2px solid var(--rust);
+      outline-offset: -1px;
+    }
+
+    .form-msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-msg.ok {
+      display: block;
+      background-color: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+
+    .form-msg.err {
+      display: block;
+      background-color: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+    }
+
+    .footer {
+      background-color: var(--bg-charcoal);
+      color: var(--ink-light-muted);
+      padding: 28px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .trust-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .trust-cell {
+        padding: 16px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border-dark);
+      }
+      .hero-top-grid,
+      .split-loyalty,
+      .visit-grid,
+      .spec-panel.open {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+      .topbar-inner {
+        gap: 10px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-badge {
+        width: 28px;
+        height: 28px;
+      }
+      .brand-text {
+        font-size: 1rem;
+      }
+      .nav-call {
+        padding: 7px 10px;
+        font-size: 0.8125rem;
+        gap: 5px;
+      }
+      .hero {
+        padding: 40px 0 16px;
+      }
+      .section {
+        padding: 48px 0;
+      }
+      .trust-strip,
+      .form-2col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .callback-box {
+        padding: 20px 18px;
+      }
+      .spec-trigger {
+        font-size: 1.15rem;
+      }
+      .spec-trigger-meta span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Rocky&#x27;s Automotive. Forms on this page do not send anything.</div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </span>
+        <span class="brand-text">Rocky's Automotive</span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#why-rockys">Why Rocky's</a></li>
+          <li><a href="#visit">Hours &amp; Drop-Off</a></li>
+        </ul>
+      </nav>
+
+      <a href="tel:+18175600740" class="nav-call">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>(817) 560-0740</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top-grid">
+          <div class="hero-main">
+            <h1 class="hero-title">Honest foreign and domestic repair—without the dealership upsell.</h1>
+            <p class="hero-sub">
+              At 3301 San Jacinto Dr in West Fort Worth, Rocky's Automotive delivers accurate troubleshooting, fair pricing, and quick turnaround trusted by local drivers for years.
+            </p>
+            <div class="hero-actions">
+              <a href="tel:+18175600740" class="btn-primary">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                Call (817) 560-0740
+              </a>
+              <a href="#visit" class="btn-ghost-dark">Hours &amp; Drop-Off Info</a>
+            </div>
+          </div>
+
+          <figure class="hero-media">
+            <img src="assets/mechanical-bay.webp" alt="Independent auto repair shop bay with hydraulic two-post lift, rolling tool chest, and mechanic inspecting front suspension" loading="eager" width="1792" height="1024">
+            <figcaption class="hero-media-caption">Full-service lift &amp; mechanical repair bay</figcaption>
+          </figure>
+        </div>
+
+        <div class="trust-strip" aria-label="Shop summary">
+          <div class="trust-cell">
+            <strong>4.7 ★ (51 Reviews)</strong>
+            <span>Google Maps Rating</span>
+          </div>
+          <div class="trust-cell">
+            <strong>Foreign &amp; Domestic</strong>
+            <span>Cars, Trucks &amp; SUVs</span>
+          </div>
+          <div class="trust-cell">
+            <strong>3301 San Jacinto Dr</strong>
+            <span>Fort Worth, TX 76116</span>
+          </div>
+          <div class="trust-cell">
+            <strong>Mon–Sat 9 AM – 4 PM</strong>
+            <span>Call ahead to confirm bay</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section section-white">
+      <div class="container">
+        <h2 class="section-title">Repair &amp; Maintenance Capabilities</h2>
+        <p class="section-lead">
+          We troubleshoot the root cause before quoting work—covering both foreign imports and domestic vehicles. Expand any system below to see what we handle.
+        </p>
+
+        <div class="spec-list">
+          <div class="spec-item">
+            <button type="button" class="spec-trigger" aria-expanded="true" aria-controls="spec-1">
+              <span>Diagnostics &amp; Mechanical Troubleshooting</span>
+              <span class="spec-trigger-meta">
+                <span>Foreign &amp; Domestic</span>
+                <svg class="spec-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div id="spec-1" class="spec-panel open">
+              <p>Accurate fault isolation for check-engine lights, odd noises, starting trouble, and drivability issues—without guessing or throwing parts at the problem.</p>
+              <ul class="spec-bullets">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Check-engine &amp; warning light diagnostics</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Cooling, radiator &amp; overheating checks</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Fuel, ignition &amp; sensor troubleshooting</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="spec-item">
+            <button type="button" class="spec-trigger" aria-expanded="false" aria-controls="spec-2">
+              <span>Brakes, Suspension &amp; Steering</span>
+              <span class="spec-trigger-meta">
+                <span>Safety &amp; Ride</span>
+                <svg class="spec-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div id="spec-2" class="spec-panel">
+              <p>Straightforward brake pad, rotor, and suspension repairs to eliminate squealing, vibration, or loose handling.</p>
+              <ul class="spec-bullets">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Brake pads, rotors &amp; hydraulic service</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Shocks, struts &amp; control arms</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Steering rack &amp; tie-rod replacement</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="spec-item">
+            <button type="button" class="spec-trigger" aria-expanded="false" aria-controls="spec-3">
+              <span>Electrical, Alternators &amp; Starters</span>
+              <span class="spec-trigger-meta">
+                <span>Charging &amp; Starting</span>
+                <svg class="spec-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div id="spec-3" class="spec-panel">
+              <p>Reliable testing and replacement for dead batteries, weak alternators, failing starters, and parasitic draws.</p>
+              <ul class="spec-bullets">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Battery &amp; charging system load tests</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Alternator &amp; starter replacement</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Wiring, relays &amp; fuse diagnostics</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="spec-item">
+            <button type="button" class="spec-trigger" aria-expanded="false" aria-controls="spec-4">
+              <span>Routine Maintenance &amp; Mechanical Care</span>
+              <span class="spec-trigger-meta">
+                <span>Scheduled Service</span>
+                <svg class="spec-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div id="spec-4" class="spec-panel">
+              <p>Keep your vehicle dependable year-round with timely oil changes, fluid checks, belts, hoses, and preventive inspections.</p>
+              <ul class="spec-bullets">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Oil, filter &amp; fluid maintenance</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Belts, hoses &amp; tune-up intervals</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Used-car pre-purchase inspections</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-rockys" class="section">
+      <div class="container split-loyalty">
+        <div>
+          <h2 class="section-title">Why Customers Stay for Years</h2>
+          <p class="section-lead">
+            Long-term Fort Worth drivers bring their vehicles to Rocky because they get an honest diagnosis, fair pricing, and quick turnaround—never a high-pressure sales script.
+          </p>
+
+          <table class="compare-table" aria-label="How Rocky's Automotive compares to dealerships">
+            <thead>
+              <tr>
+                <th>What Matters</th>
+                <th>Rocky's Automotive</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Diagnosis</td>
+                <td>Honest root-cause inspection, no unnecessary upsells</td>
+              </tr>
+              <tr>
+                <td>Pricing</td>
+                <td>Fair, transparent rates compared to dealerships</td>
+              </tr>
+              <tr>
+                <td>Turnaround</td>
+                <td>Quick, efficient mechanical work to get you moving</td>
+              </tr>
+              <tr>
+                <td>Vehicles</td>
+                <td>Both foreign imports and domestic makes serviced</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="quote-group">
+          <article class="quote-box">
+            <div class="quote-stars" aria-label="5 out of 5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p>
+              “Rocky is as honest and trustworthy as they come. Fair pricing, quick turnaround, and never tries to sell you repairs you don't need.”
+            </p>
+            <div class="quote-meta">Local Review Theme · 4.7★ (51 Google Reviews)</div>
+          </article>
+
+          <article class="quote-box">
+            <div class="quote-stars" aria-label="5 out of 5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p>
+              “Been taking our family cars to Rocky for years. Reliable work every single time and always reasonable compared to the dealer.”
+            </p>
+            <div class="quote-meta">Long-Term West Fort Worth Client Feedback</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="section section-white">
+      <div class="container visit-grid">
+        <div>
+          <h2 class="section-title">Visit or Call Ahead</h2>
+          <p class="section-lead">
+            Located at 3301 San Jacinto Dr in Fort Worth, TX 76116. Give us a call before heading over so we can confirm bay space for your vehicle.
+          </p>
+
+          <div class="info-card">
+            <div class="info-row">
+              <span>Address</span>
+              <span>3301 San Jacinto Dr, Fort Worth, TX 76116</span>
+            </div>
+            <div class="info-row">
+              <span>Phone</span>
+              <span>(817) 560-0740</span>
+            </div>
+            <div class="info-row">
+              <span>Monday – Saturday</span>
+              <span>9:00 AM – 4:00 PM</span>
+            </div>
+            <div class="info-row">
+              <span>Sunday</span>
+              <span>Closed</span>
+            </div>
+          </div>
+
+          <div class="note-box">
+            Shop hours can occasionally vary—please call (817) 560-0740 ahead to confirm daily drop-off availability.
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href="tel:+18175600740" class="btn-primary">Call (817) 560-0740</a>
+            <a href="https://www.google.com/maps/place/Rocky%27s+Automotive/data=!4m7!3m6!1s0x864e0c51f56af483:0xc161acba66844d5c!8m2!3d32.725731!4d-97.490978!16s%2Fg%2F1260fbfj2!19sChIJg_Rq9VEMToYRXE2EZrqsYcE?authuser=0&hl=en" target="_blank" rel="noopener noreferrer" class="btn-ghost-light">
+              Get Directions
+            </a>
+          </div>
+        </div>
+
+        <div class="callback-box">
+          <h3>Request a Callback</h3>
+          <p>Leave your vehicle details and what you are experiencing, or call (817) 560-0740 directly.</p>
+          <form id="rocky-form" novalidate>
+            <div class="form-2col">
+              <div class="field">
+                <label for="r-name">Name</label>
+                <input type="text" id="r-name" name="name" placeholder="David Miller" required>
+              </div>
+              <div class="field">
+                <label for="r-phone">Phone</label>
+                <input type="tel" id="r-phone" name="phone" placeholder="(817) 555-0198" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="r-vehicle">Vehicle (Year / Make / Model)</label>
+              <input type="text" id="r-vehicle" name="vehicle" placeholder="2019 Honda Accord" required>
+            </div>
+            <div class="field">
+              <label for="r-notes">Issue or Service Needed</label>
+              <textarea id="r-notes" name="notes" rows="3" placeholder="Check engine light, brake inspection, routine maintenance..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%;">Request Callback</button>
+            <div id="r-status" class="form-msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Rocky's Automotive · 3301 San Jacinto Dr, Fort Worth, TX 76116</span>
+      <span>(817) 560-0740 · Mon–Sat 9:00 AM – 4:00 PM (Call ahead)</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const triggers = document.querySelectorAll('.spec-trigger');
+      triggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          if (panel) {
+            panel.classList.toggle('open', !isOpen);
+          }
+        });
+      });
+
+      const form = document.getElementById('rocky-form');
+      const msg = document.getElementById('r-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('r-name').value.trim();
+        const phone = document.getElementById('r-phone').value.trim();
+        const vehicle = document.getElementById('r-vehicle').value.trim();
+        const notes = document.getElementById('r-notes').value.trim();
+
+        if (!name || !phone || !vehicle || !notes) {
+          msg.className = 'form-msg err';
+          msg.textContent = 'Please complete all fields, or call (817) 560-0740 to speak with the shop directly.';
+          return;
+        }
+
+        msg.className = 'form-msg ok';
+        msg.textContent = 'Callback note ready for ' + name + ' (' + vehicle + '). For fastest scheduling, call (817) 560-0740.';
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

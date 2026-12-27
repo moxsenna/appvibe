@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex">
+  <title>RS Automotive Works — Simi Valley, CA | Toyota, Lexus &amp; Off-Road</title>
+  <meta name="description" content="5.0★ rated independent Toyota, Lexus, and off-road specialist in Simi Valley. Led by Richard at 1378 E Los Angeles Ave Ste A. Mon–Fri 8:30 AM – 6:00 PM." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-mineral: #F5F7F6;
+      --bg-white: #FFFFFF;
+      --bg-forest: #0F1E1A;
+      --bg-forest-panel: #172B25;
+      --ink-primary: #101C18;
+      --ink-secondary: #3A4D46;
+      --ink-on-dark: #F5F7F6;
+      --ink-on-dark-muted: #B6C7C0;
+      --amber: #D97706;
+      --amber-hover: #B45309;
+      --amber-text-light: #9A4406;
+      --pine: #164E3F;
+      --border-light: #D2DDD8;
+      --border-dark: #27423A;
+      --ok-bg: #E3F3EB;
+      --ok-ink: #145C3B;
+      --font-display: 'Archivo', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --shadow-card: 0 14px 32px -10px rgba(15, 30, 26, 0.16);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--pine) var(--bg-mineral);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.58;
+      color: var(--ink-primary);
+      background-color: var(--bg-mineral);
+      caret-color: var(--amber);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background-color: var(--pine);
+      color: #FFFFFF;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-mineral);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7A9188;
+      border-radius: 999px;
+      border: 2px solid var(--bg-mineral);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--pine);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 8px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-white);
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding-block: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background-color: var(--bg-forest);
+      color: var(--amber);
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-primary);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-forest);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 180ms ease, transform 180ms var(--ease-out-expo);
+    }
+
+    .header-cta:hover {
+      background-color: var(--pine);
+      transform: translateY(-1px);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--amber);
+      color: #101C18;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.02rem;
+      padding: 14px 24px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--amber);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 200ms var(--ease-out-expo), box-shadow 200ms var(--ease-out-expo);
+      box-shadow: 0 8px 20px -6px rgba(10, 20, 17, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: #F59E0B;
+      border-color: #F59E0B;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: transparent;
+      color: var(--ink-on-dark);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.02rem;
+      padding: 14px 22px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-dark);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .btn-secondary-dark:hover {
+      border-color: var(--ink-on-dark-muted);
+      background-color: var(--bg-forest-panel);
+    }
+
+    /* Dark Hero */
+    .hero {
+      background-color: var(--bg-forest);
+      color: var(--ink-on-dark);
+      padding: 44px 16px 52px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.45rem, 4.8vw, 4rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px 0;
+      text-wrap: balance;
+    }
+
+    .hero-copy {
+      font-size: 1.12rem;
+      color: var(--ink-on-dark-muted);
+      max-width: 58ch;
+      margin: 0 0 28px 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-metrics-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.94rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .hero-metrics-inline strong {
+      color: #FFFFFF;
+    }
+
+    .hero-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .hero-photo-frame {
+      margin: 0;
+      background-color: var(--bg-forest-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .hero-photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .hero-photo-caption {
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--ink-on-dark-muted);
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bench-panel {
+      background-color: var(--bg-forest-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .bench-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .bench-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin: 0;
+      color: #FFFFFF;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(217, 119, 6, 0.16);
+      color: #FBBF24;
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .bench-list {
+      list-style: none;
+      margin: 0 0 18px 0;
+      padding: 0;
+    }
+
+    .bench-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 0.94rem;
+    }
+
+    .bench-list li:last-child {
+      border-bottom: none;
+    }
+
+    .bench-key {
+      color: var(--ink-on-dark-muted);
+    }
+
+    .bench-val {
+      font-family: var(--font-mono);
+      color: #FFFFFF;
+      text-align: right;
+    }
+
+    .maps-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #FBBF24;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: underline;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 16px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px 0;
+      text-wrap: balance;
+    }
+
+    .section-lead {
+      font-size: 1.06rem;
+      color: var(--ink-secondary);
+      max-width: 65ch;
+      margin: 0 0 32px 0;
+    }
+
+    /* Interactive Platform & Interval Selector */
+    .programs-section {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .program-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .program-btn {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background-color: var(--bg-mineral);
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .program-btn:hover {
+      border-color: var(--pine);
+    }
+
+    .program-btn[aria-selected="true"] {
+      background-color: var(--bg-forest);
+      color: #FFFFFF;
+      border-color: var(--bg-forest);
+    }
+
+    .program-board {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 28px;
+      background-color: var(--bg-mineral);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .program-board h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      margin: 0 0 10px 0;
+    }
+
+    .program-board p {
+      margin: 0 0 18px 0;
+      color: var(--ink-secondary);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.95rem;
+    }
+
+    .spec-table th {
+      background-color: #EBF0EE;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .spec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Comparison Section */
+    .compare-section {
+      background-color: var(--bg-mineral);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .compare-table-wrap {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px -8px rgba(15, 30, 26, 0.08);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    .compare-table th {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      background-color: var(--bg-forest);
+      color: #FFFFFF;
+    }
+
+    .compare-table td:first-child {
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .compare-table td:nth-child(2) {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .compare-table td:nth-child(3) {
+      color: var(--ink-secondary);
+    }
+
+    /* Reviews Section */
+    .reviews-section {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .score-panel {
+      background-color: var(--bg-forest);
+      color: var(--ink-on-dark);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .score-big {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #FBBF24;
+      margin: 0 0 8px 0;
+    }
+
+    .score-panel p {
+      color: var(--ink-on-dark-muted);
+      margin: 0 0 18px 0;
+    }
+
+    .bbb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-forest-panel);
+      border: 1px solid var(--border-dark);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .review-entry {
+      background-color: var(--bg-mineral);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .review-entry blockquote {
+      margin: 0 0 10px 0;
+      font-size: 1.04rem;
+    }
+
+    .review-entry cite {
+      font-style: normal;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--amber-text-light);
+    }
+
+    /* Booking Section */
+    .booking-section {
+      background-color: var(--bg-mineral);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .booking-form {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 11px 13px;
+      background-color: var(--bg-mineral);
+      border: 1px solid #B6C4BE;
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--pine);
+      background-color: #FFFFFF;
+    }
+
+    .booking-status {
+      grid-column: 1 / -1;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .booking-status.ok {
+      display: block;
+      background-color: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid #9BD4B8;
+    }
+
+    .booking-status.err {
+      display: block;
+      background-color: #FEF2E6;
+      color: var(--amber-text-light);
+      border: 1px solid #F3C69F;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-forest);
+      color: var(--ink-on-dark-muted);
+      padding-block: 36px;
+      font-size: 0.94rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-inner strong {
+      color: #FFFFFF;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid,
+      .program-board,
+      .reviews-grid,
+      .booking-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: 16px;
+      }
+      .header-inner {
+        gap: 8px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+      }
+      .brand-name {
+        font-size: 0.98rem;
+      }
+      .header-cta {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+        gap: 5px;
+      }
+      .header-cta svg {
+        display: none;
+      }
+      .hero {
+        padding: 36px 16px 44px;
+      }
+      section {
+        padding: 52px 16px;
+      }
+      .booking-form {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .compare-table thead {
+        display: none;
+      }
+      .compare-table,
+      .compare-table tbody,
+      .compare-table tr,
+      .compare-table td {
+        display: block;
+        width: 100%;
+      }
+      .compare-table tr {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .compare-table tr:last-child {
+        border-bottom: none;
+      }
+      .compare-table td {
+        padding: 4px 0;
+        border-bottom: none;
+        font-size: 0.94rem;
+      }
+      .compare-table td:first-child {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        margin-bottom: 4px;
+      }
+      .compare-table td:nth-child(2)::before {
+        content: "RS Automotive Works: ";
+        font-weight: 700;
+        color: var(--pine);
+      }
+      .compare-table td:nth-child(3)::before {
+        content: "Typical Dealership: ";
+        font-weight: 600;
+        color: var(--ink-secondary);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of RS Automotive Works. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </span>
+        <span class="brand-name">RS Automotive Works</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#programs">Toyota &amp; Lexus</a></li>
+          <li><a href="#compare">Why RS</a></li>
+          <li><a href="#reviews">5.0★ Reviews</a></li>
+          <li><a href="#schedule">Schedule Service</a></li>
+        </ul>
+      </nav>
+
+      <a href="tel:+18052850266" class="header-cta tabular">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        (805) 285-0266
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">5.0★ Toyota, Lexus &amp; off-road care in Simi Valley.</h1>
+          <p class="hero-copy">
+            Led by Richard at 1378 E Los Angeles Ave Ste A. Get dealership-level Japanese import diagnostics, factory-scheduled maintenance, and off-road rig prep, with direct mechanic communication and zero upsell pressure.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:+18052850266" class="btn-primary tabular">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Call (805) 285-0266
+            </a>
+            <a href="#programs" class="btn-secondary-dark">View Maintenance Programs</a>
+          </div>
+          <div class="hero-metrics-inline tabular">
+            <span><strong>5.0★</strong> across 71 Google Reviews</span>
+            <span><strong>BBB A+</strong> Zero Complaints</span>
+            <span><strong>Mon–Fri</strong> 8:30 AM – 6:00 PM</span>
+          </div>
+        </div>
+
+        <div class="hero-aside">
+          <figure class="hero-photo-frame">
+            <img src="assets/toyota-lexus-bay.webp" alt="Technician inspecting suspension and undercarriage of a Japanese off-road SUV on a hydraulic lift" width="1536" height="1024" loading="eager" decoding="async" />
+            <figcaption class="hero-photo-caption">
+              <span>TOYOTA, LEXUS &amp; OFF-ROAD LIFT BAY</span>
+              <span>SIMI VALLEY · SUITE A</span>
+            </figcaption>
+          </figure>
+
+          <aside class="bench-panel" aria-label="Shop specifications">
+          <div class="bench-head">
+            <h2>Simi Valley Service Bench</h2>
+            <span class="rating-pill tabular">5.0★ (71)</span>
+          </div>
+          <ul class="bench-list">
+            <li>
+              <span class="bench-key">Specialties</span>
+              <span class="bench-val">Toyota, Lexus &amp; Off-Road</span>
+            </li>
+            <li>
+              <span class="bench-key">Lead Technician</span>
+              <span class="bench-val">Richard &amp; Crew</span>
+            </li>
+            <li>
+              <span class="bench-key">Suite Location</span>
+              <span class="bench-val">1378 E Los Angeles Ave Ste A</span>
+            </li>
+            <li>
+              <span class="bench-key">Weekday Hours</span>
+              <span class="bench-val tabular">8:30 AM – 6:00 PM</span>
+            </li>
+            <li>
+              <span class="bench-key">Weekend Hours</span>
+              <span class="bench-val">Closed Sat &amp; Sun</span>
+            </li>
+          </ul>
+          <a href="https://www.google.com/maps/place/RS+Automotive+Works/data=!4m7!3m6!1s0x80c2eb1d23b7def9:0x8ea4e358f61a2e06!8m2!3d34.2712181!4d-118.7725659!16s%2Fg%2F11q1b4jbnq!19sChIJ-d63Ix3rwoARBi4a9ljjpI4?authuser=0&hl=en" target="_blank" rel="noopener noreferrer" class="maps-link">
+            Get Directions to Suite A in Simi Valley →
+          </a>
+        </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs" class="programs-section">
+      <div class="container">
+        <h2 class="section-heading">Built around Toyota, Lexus &amp; off-road platforms</h2>
+        <p class="section-lead">Choose your vehicle focus to see what Richard and the crew inspect, service, and verify on every bay visit.</p>
+
+        <div class="program-switcher" role="tablist" aria-label="Vehicle service programs">
+          <button class="program-btn" role="tab" aria-selected="true" data-program="toyota">Toyota &amp; Lexus Factory Care</button>
+          <button class="program-btn" role="tab" aria-selected="false" data-program="offroad">4Runner, Tacoma &amp; Off-Road</button>
+          <button class="program-btn" role="tab" aria-selected="false" data-program="diagnostics">Diagnostics &amp; General Repair</button>
+        </div>
+
+        <div class="program-board" id="program-board" role="tabpanel" aria-live="polite">
+          <div>
+            <h3 id="prog-title">Toyota &amp; Lexus Factory Care</h3>
+            <p id="prog-desc">
+              Keep your warranty intact and your drivetrain running past 200,000 miles with OEM-spec fluids, filters, and scheduled inspections.
+            </p>
+            <a href="#schedule" class="btn-primary">Request This Service</a>
+          </div>
+          <div>
+            <table class="spec-table" aria-label="Inspection checklist">
+              <thead>
+                <tr>
+                  <th>System</th>
+                  <th>What We Service</th>
+                </tr>
+              </thead>
+              <tbody id="prog-rows">
+                <tr><td>30k / 60k / 90k Intervals</td><td>Factory fluid, filter &amp; spark plug schedules</td></tr>
+                <tr><td>Oil &amp; Tire Rotation</td><td>Full-synthetic service, tread depth &amp; torque check</td></tr>
+                <tr><td>Brakes &amp; Fluids</td><td>Pad measurement, rotor runout &amp; brake fluid</td></tr>
+                <tr><td>Cooling &amp; Timing</td><td>Water pumps, hoses, belts &amp; thermostat health</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="compare-section">
+      <div class="container">
+        <h2 class="section-heading">Why Simi Valley drivers skip the dealership</h2>
+        <p class="section-lead">You get the same Japanese import precision without waiting in a service lane or paying inflated parts markups.</p>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>What Matters</th>
+                <th>RS Automotive Works</th>
+                <th>Typical Dealership</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Who You Talk To</td>
+                <td>Direct conversation with Richard &amp; the crew</td>
+                <td>Service advisor middleman reading a script</td>
+              </tr>
+              <tr>
+                <td>Platform Depth</td>
+                <td>Focused on Toyota, Lexus &amp; off-road rigs</td>
+                <td>High-volume turnover across every trim</td>
+              </tr>
+              <tr>
+                <td>Recommendations</td>
+                <td>Honest priority list: what needs work now vs. later</td>
+                <td>Blanket upsell menu at every oil change</td>
+              </tr>
+              <tr>
+                <td>Evening Pickup</td>
+                <td class="tabular">Open until 6:00 PM Mon–Fri</td>
+                <td>Often closes service bays before commute ends</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="reviews-section">
+      <div class="container reviews-grid">
+        <div class="score-panel">
+          <p class="score-big tabular">5.0★</p>
+          <p class="tabular">71 Verified Reviews on Google &amp; Carfax</p>
+          <div class="bbb-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            BBB A+ · Zero Complaints
+          </div>
+        </div>
+
+        <div class="review-list">
+          <article class="review-entry">
+            <blockquote>"Richard is the only mechanic I trust with my Toyota. Thorough communication, fair pricing, and zero pressure on things that can wait."</blockquote>
+            <cite>Simi Valley Toyota Owner · Google &amp; Carfax Review Theme</cite>
+          </article>
+          <article class="review-entry">
+            <blockquote>"Brought my Lexus in after a dealership quote felt way off. RS Automotive diagnosed it accurately and saved me hundreds."</blockquote>
+            <cite>Ventura County Lexus Driver · Verified Feedback</cite>
+          </article>
+          <article class="review-entry">
+            <blockquote>"Honest, dependable, and genuinely knows off-road rigs. Having them open until 6:00 PM makes weekday drop-off and pickup easy."</blockquote>
+            <cite>Simi Valley Off-Road Customer · 5.0★ Review</cite>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="booking-section">
+      <div class="container booking-grid">
+        <div>
+          <h2 class="section-heading">Book your bay time with Richard</h2>
+          <p class="section-lead">
+            Tell us your Toyota, Lexus, or off-road rig details below, or call <a href="tel:+18052850266" class="tabular"><strong>(805) 285-0266</strong></a> Monday–Friday between 8:30 AM and 6:00 PM.
+          </p>
+        </div>
+
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="field">
+            <label for="cust-name">Name</label>
+            <input id="cust-name" name="name" type="text" placeholder="e.g. Jordan K." required />
+          </div>
+          <div class="field">
+            <label for="cust-phone">Phone</label>
+            <input id="cust-phone" name="phone" type="tel" placeholder="(805) 555-0192" required />
+          </div>
+          <div class="field">
+            <label for="cust-vehicle">Vehicle &amp; Mileage</label>
+            <input id="cust-vehicle" name="vehicle" type="text" placeholder="e.g. 2019 Toyota 4Runner · 75k mi" required />
+          </div>
+          <div class="field">
+            <label for="cust-service">Service Needed</label>
+            <select id="cust-service" name="service">
+              <option value="Toyota / Lexus Factory Maintenance">Toyota / Lexus Factory Maintenance</option>
+              <option value="Off-Road / Suspension / Drivetrain">Off-Road / Suspension / Drivetrain</option>
+              <option value="Diagnostics / Check Engine">Diagnostics / Check Engine</option>
+              <option value="Oil Change &amp; Tire Rotation">Oil Change &amp; Tire Rotation</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="cust-notes">Notes for Richard</label>
+            <textarea id="cust-notes" name="notes" rows="3" placeholder="Preferred drop-off day or specific symptoms..."></textarea>
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn-primary">Confirm Intake Summary</button>
+          </div>
+          <div class="booking-status" id="booking-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RS Automotive Works</strong> · 1378 E Los Angeles Ave Ste A, Simi Valley, CA 93065
+      </div>
+      <div class="tabular">
+        Mon–Fri 8:30 AM – 6:00 PM &nbsp;|&nbsp; <a href="tel:+18052850266">(805) 285-0266</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const programs = {
+      toyota: {
+        title: "Toyota & Lexus Factory Care",
+        desc: "Keep your warranty intact and your drivetrain running past 200,000 miles with OEM-spec fluids, filters, and scheduled inspections.",
+        rows: [
+          ["30k / 60k / 90k Intervals", "Factory fluid, filter & spark plug schedules"],
+          ["Oil & Tire Rotation", "Full-synthetic service, tread depth & torque check"],
+          ["Brakes & Fluids", "Pad measurement, rotor runout & brake fluid"],
+          ["Cooling & Timing", "Water pumps, hoses, belts & thermostat health"]
+        ]
+      },
+      offroad: {
+        title: "4Runner, Tacoma & Off-Road",
+        desc: "Trail-ready inspections and drivetrain maintenance for lifted trucks, daily-driven rigs, and weekend overland builds.",
+        rows: [
+          ["Differential & Transfer Case", "Front/rear diff & transfer case fluid service"],
+          ["Suspension & Alignment", "Ball joints, control arms, bushings & shocks"],
+          ["Underbody Inspection", "Skid plates, boots, seals & trail-wear checks"],
+          ["Braking Under Load", "Heavy-duty pad/rotor wear & fluid heat check"]
+        ]
+      },
+      diagnostics: {
+        title: "Diagnostics & General Repair",
+        desc: "Pinpoint electrical, drivability, and mechanical issues accurately the first time with thorough testing and clear photos/explanations.",
+        rows: [
+          ["Check Engine & Sensors", "Factory-level scan data & root-cause testing"],
+          ["Charging & Starting", "Alternator, starter & battery load diagnostics"],
+          ["Leaks & Gaskets", "Valve cover, oil pan & cooling pressure checks"],
+          ["Pre-Purchase Checks", "Full mechanical inspection before you buy"]
+        ]
+      }
+    };
+
+    const progBtns = document.querySelectorAll(".program-btn");
+    const progTitle = document.getElementById("prog-title");
+    const progDesc = document.getElementById("prog-desc");
+    const progRows = document.getElementById("prog-rows");
+
+    progBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        progBtns.forEach((b) => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        const data = programs[btn.dataset.program];
+        progTitle.textContent = data.title;
+        progDesc.textContent = data.desc;
+        progRows.innerHTML = data.rows
+          .map(([sys, detail]) => `<tr><td>${sys}</td><td>${detail}</td></tr>`)
+          .join("");
+      });
+    });
+
+    const bookingForm = document.getElementById("booking-form");
+    const bookingStatus = document.getElementById("booking-status");
+
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const vehicle = document.getElementById("cust-vehicle").value.trim();
+
+      if (!name || !phone || !vehicle) {
+        bookingStatus.className = "booking-status err";
+        bookingStatus.textContent = "Please enter your name, phone number, and vehicle so Richard can confirm bay time.";
+        return;
+      }
+
+      bookingStatus.className = "booking-status ok";
+      bookingStatus.textContent = `Summary ready for ${vehicle}. Call (805) 285-0266 (Mon–Fri 8:30 AM–6:00 PM) to lock in your Suite A bay.`;
+    });
+  </script>
+</body>
+</html>

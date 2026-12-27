@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Kean's Auto Repair Services Inc | STAR Smog &amp; Auto Repair in Simi Valley, CA</title>
+  <meta name="description" content="California BAR STAR-certified Test &amp; Repair smog station and full-service auto repair at 2399 Tapo St, Simi Valley. Open Saturdays. Call (805) 526-7740.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-garage: #141619;
+      --bg-bay: #1E2228;
+      --bg-steel: #F2F4F7;
+      --bg-white: #FFFFFF;
+      --ink-dark: #141619;
+      --ink-muted: #475569;
+      --ink-light: #F8FAFC;
+      --ink-light-muted: #CBD5E1;
+      --amber: #F59E0B;
+      --amber-hover: #D97706;
+      --amber-text-on-light: #9A4A03;
+      --green-pass: #15803D;
+      --green-bg: #DCFCE7;
+      --border-dark: #2E343D;
+      --border-light: #D1D9E2;
+      --font-display: 'Barlow Condensed', system-ui, sans-serif;
+      --font-body: 'Work Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--amber);
+      color: var(--ink-dark);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--ink-muted) var(--bg-steel);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-steel);
+      color: var(--ink-dark);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.22em;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-garage);
+      color: var(--ink-light);
+      border-bottom: 1px solid var(--border-dark);
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.45rem;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand svg {
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-light-muted);
+      white-space: nowrap;
+      transition: color 0.16s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--amber);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--amber);
+      color: var(--ink-dark);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: 12px 20px;
+      border: 1px solid var(--amber);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s var(--ease-out), transform 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #FBBF24;
+      border-color: #FBBF24;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-outline-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink-light);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: 12px 20px;
+      border: 1px solid #4B5563;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--amber);
+      background: var(--bg-bay);
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: 12px 20px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--ink-dark);
+      background: var(--bg-steel);
+    }
+
+    /* Dark Garage Hero */
+    .hero {
+      background: var(--bg-garage);
+      color: var(--ink-light);
+      padding: 46px 0 56px;
+      border-bottom: 3px solid var(--amber);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.65rem, 5vw, 4.25rem);
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin: 0 0 18px;
+      color: var(--ink-light);
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: 1.0625rem;
+      color: var(--ink-light-muted);
+      max-width: 58ch;
+      margin: 0 0 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .credential-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.875rem;
+      color: var(--ink-light-muted);
+    }
+
+    .credential-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .credential-item svg {
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    /* Hours & STAR Bay Ledger */
+    .bay-ledger {
+      background: var(--bg-bay);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .ledger-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .bay-photo {
+      margin: 0 0 16px;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-garage);
+    }
+
+    .bay-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .bay-photo-caption {
+      padding: 7px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-light-muted);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .ledger-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin: 0;
+      color: var(--ink-light);
+    }
+
+    .star-badge {
+      background: var(--green-bg);
+      color: var(--green-pass);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 0.9375rem;
+    }
+
+    .hours-table th,
+    .hours-table td {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-dark);
+      text-align: left;
+    }
+
+    .hours-table th {
+      color: var(--ink-light-muted);
+      font-weight: 500;
+    }
+
+    .hours-table td {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-light);
+      font-weight: 500;
+    }
+
+    .ledger-note {
+      font-size: 0.875rem;
+      color: var(--ink-light-muted);
+      margin: 0;
+      background: var(--bg-garage);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    /* STAR Test & Repair Section */
+    .star-section {
+      padding: 68px 0;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.4vw, 2.75rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin: 0 0 12px;
+      color: var(--ink-dark);
+    }
+
+    .section-intro {
+      color: var(--ink-muted);
+      max-width: 64ch;
+      margin: 0 0 32px;
+    }
+
+    .service-switcher {
+      display: grid;
+      grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .tab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      background: var(--bg-steel);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--ink-dark);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--bg-garage);
+      border-color: var(--bg-garage);
+      color: var(--amber);
+    }
+
+    .tab-panel {
+      background: var(--bg-steel);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .tab-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+      color: var(--ink-dark);
+    }
+
+    .tab-panel p {
+      margin: 0 0 18px;
+      color: var(--ink-muted);
+      max-width: 65ch;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.9375rem;
+      color: var(--ink-dark);
+      font-weight: 500;
+    }
+
+    .checklist svg {
+      color: var(--green-pass);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Reviews & Honesty Split */
+    .trust-section {
+      padding: 68px 0;
+      background: var(--bg-steel);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .trust-summary {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .rating-big {
+      font-family: var(--font-display);
+      font-size: 3.1rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink-dark);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+
+    .review-rows {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .review-item {
+      padding: 20px 0;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .review-item:last-child {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .review-item p {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--ink-dark);
+      max-width: 66ch;
+    }
+
+    .review-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Booking & Tapo St Location */
+    .booking-section {
+      padding: 68px 0;
+      background: var(--bg-white);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .booking-form {
+      background: var(--bg-steel);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 11px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      caret-color: var(--amber-hover);
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--ink-dark);
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .form-status.is-ok {
+      display: block;
+      background: var(--green-bg);
+      border: 1px solid #86EFAC;
+      color: #14532D;
+    }
+
+    .form-status.is-err {
+      display: block;
+      background: #FEF3C7;
+      border: 1px solid #FCD34D;
+      color: #78350F;
+    }
+
+    .shop-card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .shop-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-steel);
+    }
+
+    .shop-table th,
+    .shop-table td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.9375rem;
+    }
+
+    .shop-table tr:last-child th,
+    .shop-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .shop-table th {
+      width: 34%;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .site-footer {
+      background: var(--bg-garage);
+      color: var(--ink-light-muted);
+      padding: 28px 0;
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Tablet breakpoint: <= 1080px */
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .service-switcher,
+      .trust-grid,
+      .booking-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Mobile breakpoint: <= 640px */
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-inner {
+        gap: 8px;
+      }
+
+      .brand {
+        font-size: 1.15rem;
+        gap: 6px;
+      }
+
+      .brand svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .hero {
+        padding: 30px 0 38px;
+      }
+
+      .checklist,
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .btn-primary,
+      .btn-outline-dark,
+      .btn-outline-light {
+        width: 100%;
+      }
+
+      .header-actions .btn-primary {
+        width: auto;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Kean&#x27;s Auto Repair Services Inc. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+        <span>Kean's Auto Repair</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Smog &amp; Repair</a></li>
+        <li><a href="#reviews">Customer Reviews</a></li>
+        <li><a href="#book">Hours &amp; Location</a></li>
+      </ul>
+      <div class="header-actions">
+        <a href="tel:+18055267740" class="btn-primary">Call (805) 526-7740</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">STAR-Certified Smog &amp; Honest Saturday Repair.</h1>
+          <p class="hero-lead">
+            A licensed California BAR STAR Test &amp; Repair station at 2399 Tapo St in Simi Valley. We handle your DMV smog inspection and any mechanical repairs under one roof—with plain-English explanations and zero upselling.
+          </p>
+          <div class="hero-actions">
+            <a href="#book" class="btn-primary">Schedule Smog or Repair</a>
+            <a href="tel:+18055267740" class="btn-outline-dark">Call (805) 526-7740</a>
+          </div>
+          <div class="credential-row">
+            <span class="credential-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              4.5★ (48 Google Reviews)
+            </span>
+            <span class="credential-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+              BAR License #194624
+            </span>
+            <span class="credential-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Clean BBB Record
+            </span>
+          </div>
+        </div>
+
+        <aside class="bay-ledger" aria-label="Shop Hours and STAR Status">
+          <div class="ledger-top">
+            <h2 class="ledger-title">Tapo St. Bay Hours</h2>
+            <span class="star-badge">STAR TEST &amp; REPAIR</span>
+          </div>
+          <figure class="bay-photo">
+            <img src="assets/smog-saturday-bay.webp" alt="Clean California STAR-certified smog check and auto repair bay with emissions testing equipment" loading="eager" width="1792" height="1024">
+            <figcaption class="bay-photo-caption">STAR Test &amp; Repair emissions bay</figcaption>
+          </figure>
+          <table class="hours-table">
+            <tbody>
+              <tr>
+                <th>Monday – Friday</th>
+                <td>8:30 AM – 5:30 PM</td>
+              </tr>
+              <tr>
+                <th>Saturday</th>
+                <td>8:30 AM – 4:30 PM</td>
+              </tr>
+              <tr>
+                <th>Sunday</th>
+                <td>Closed</td>
+              </tr>
+              <tr>
+                <th>Location</th>
+                <td>Tapo St &amp; Cochran St</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="ledger-note">
+            Unlike Test-Only smog stations, our STAR Test &amp; Repair bay can inspect your vehicle, diagnose any emissions code, and complete the repair in the same shop.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="star-section" id="services">
+      <div class="container">
+        <h2 class="section-heading">One Shop for STAR Smog &amp; Full Mechanical Service</h2>
+        <p class="section-intro">
+          Whether you need a DMV renewal smog check on Saturday morning or a thorough check-engine diagnosis, we show you what actually needs attention and what can wait.
+        </p>
+        <div class="service-switcher">
+          <div class="tab-list" role="tablist" aria-label="Kean's Auto Repair Services">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="smog">
+              <span>STAR-Certified Smog Checks</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="diagnostics">
+              <span>Check-Engine &amp; Diagnostics</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="brakes">
+              <span>Brakes, Belts &amp; Auto A/C</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="maintenance">
+              <span>Oil, Tune-Ups &amp; Maintenance</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="tab-panel" id="service-panel" role="tabpanel" aria-live="polite">
+            <h3>STAR-Certified Smog Checks</h3>
+            <p>
+              Official California DMV smog inspections for passenger cars, SUVs, and light trucks—including STAR-directed renewals and title transfers.
+            </p>
+            <ul class="checklist">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Electronic DMV certificate transmission</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>On-site emissions repair if needed</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>BAR License #194624</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Open Saturdays 8:30 AM – 4:30 PM</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-section" id="reviews">
+      <div class="container trust-grid">
+        <div class="trust-summary">
+          <div class="rating-big">4.5 / 5.0</div>
+          <p style="margin: 0 0 14px; font-weight: 600; color: var(--amber-text-on-light);">
+            48 Google Reviews &bull; Zero BBB Complaints
+          </p>
+          <p style="margin: 0 0 20px; color: var(--ink-muted);">
+            Simi Valley drivers come back to Kean's because the mechanic walks through what failed, shows real part pricing, and never pushes unnecessary add-ons.
+          </p>
+          <a href="https://www.google.com/maps/place/Kean%27s+Auto+Repair+Services+Inc/data=!4m7!3m6!1s0x80e829ad43ca832b:0x296b38469789bfd4!8m2!3d34.2787685!4d-118.709292!16s%2Fg%2F1t_tklw_!19sChIJK4PKQ60p6IAR1L-Jl0Y4ayk?authuser=0&hl=en" target="_blank" rel="noopener noreferrer" class="btn-outline-light">
+            Read Reviews on Google Maps
+          </a>
+        </div>
+
+        <div class="review-rows">
+          <article class="review-item">
+            <p>"Explains necessary repairs clearly, shows part costs transparently, and never tries to upsell work your car doesn't need."</p>
+            <div class="review-meta">Simi Valley Driver — Community Review Theme</div>
+          </article>
+          <article class="review-item">
+            <p>"Having a STAR Test &amp; Repair shop open on Saturdays saved me a weekday off work. Passed smog cleanly after they fixed an EVAP leak."</p>
+            <div class="review-meta">Local Vehicle Owner — Smog &amp; Repair Feedback</div>
+          </article>
+          <article class="review-item">
+            <p>"Honest, affordable neighborhood garage near Tapo and Cochran. Fixed our belt and A/C issue quickly at a fair price."</p>
+            <div class="review-meta">Ventura County Customer — Google Review Theme</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-section" id="book">
+      <div class="container booking-grid">
+        <form class="booking-form" id="keans-form" novalidate>
+          <h2 class="section-heading" style="font-size: 2rem; margin-bottom: 8px;">Request an Appointment</h2>
+          <p style="margin: 0 0 20px; color: var(--ink-muted); font-size: 0.95rem;">
+            Prefer to talk to the bay directly? Call <a href="tel:+18055267740" style="font-weight: 600; color: var(--ink-dark);">(805) 526-7740</a>.
+          </p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="k-name">Name</label>
+              <input id="k-name" name="name" type="text" required placeholder="e.g., Sam Rivera">
+            </div>
+            <div class="field">
+              <label for="k-phone">Phone</label>
+              <input id="k-phone" name="phone" type="tel" required placeholder="(805) 555-0144">
+            </div>
+            <div class="field">
+              <label for="k-service">Service Needed</label>
+              <select id="k-service" name="service">
+                <option value="smog">STAR Smog Check</option>
+                <option value="cel">Check-Engine / Diagnostics</option>
+                <option value="repair">Brakes, Belts, or Auto A/C</option>
+                <option value="maint">Oil Change / Tune-Up</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="k-day">Preferred Day</label>
+              <select id="k-day" name="day">
+                <option value="weekday">Monday – Friday (8:30 AM – 5:30 PM)</option>
+                <option value="saturday">Saturday (8:30 AM – 4:30 PM)</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="k-vehicle">Vehicle Year, Make &amp; Model</label>
+              <input id="k-vehicle" name="vehicle" type="text" placeholder="e.g., 2018 Honda Civic">
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Request Bay Slot</button>
+          <div class="form-status" id="keans-status" role="status"></div>
+        </form>
+
+        <div class="shop-card">
+          <h2 class="section-heading" style="font-size: 2rem;">Visit the Shop on Tapo St.</h2>
+          <table class="shop-table">
+            <tbody>
+              <tr>
+                <th>Shop Name</th>
+                <td>Kean's Auto Repair Services Inc</td>
+              </tr>
+              <tr>
+                <th>Address</th>
+                <td>2399 Tapo St, Simi Valley, CA 93063</td>
+              </tr>
+              <tr>
+                <th>Phone</th>
+                <td><a href="tel:+18055267740" style="font-family: var(--font-mono); font-weight: 600;">+1 (805) 526-7740</a></td>
+              </tr>
+              <tr>
+                <th>Mon – Fri</th>
+                <td style="font-family: var(--font-mono);">8:30 AM – 5:30 PM</td>
+              </tr>
+              <tr>
+                <th>Saturday</th>
+                <td style="font-family: var(--font-mono);">8:30 AM – 4:30 PM</td>
+              </tr>
+              <tr>
+                <th>BAR License</th>
+                <td style="font-family: var(--font-mono);">#194624 (STAR Test &amp; Repair)</td>
+              </tr>
+            </tbody>
+          </table>
+          <a href="https://www.google.com/maps/place/Kean%27s+Auto+Repair+Services+Inc/data=!4m7!3m6!1s0x80e829ad43ca832b:0x296b38469789bfd4!8m2!3d34.2787685!4d-118.709292!16s%2Fg%2F1t_tklw_!19sChIJK4PKQ60p6IAR1L-Jl0Y4ayk?authuser=0&hl=en" target="_blank" rel="noopener noreferrer" class="btn-outline-light">
+            Get Directions on Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Kean's Auto Repair Services Inc &bull; 2399 Tapo St, Simi Valley, CA 93063</span>
+      <span>BAR #194624 &bull; <a href="tel:+18055267740" style="color: #FFFFFF; font-family: var(--font-mono);">+1 (805) 526-7740</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const checkIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+    const tabsData = {
+      smog: {
+        title: "STAR-Certified Smog Checks",
+        desc: "Official California DMV smog inspections for passenger cars, SUVs, and light trucks—including STAR-directed renewals and title transfers.",
+        items: [
+          "Electronic DMV certificate transmission",
+          "On-site emissions repair if needed",
+          "BAR License #194624",
+          "Open Saturdays 8:30 AM – 4:30 PM"
+        ]
+      },
+      diagnostics: {
+        title: "Check-Engine & Diagnostics",
+        desc: "Root-cause OBD-II and mechanical testing so you replace the faulty sensor, valve, or wiring—not guess with expensive parts.",
+        items: [
+          "Check-engine light & EVAP leak testing",
+          "Oxygen sensor & catalytic converter checks",
+          "Fuel system & ignition diagnostics",
+          "Transparent part & labor estimates"
+        ]
+      },
+      brakes: {
+        title: "Brakes, Belts & Auto A/C",
+        desc: "Everyday mechanical repairs that keep your commute safe and comfortable in Simi Valley heat.",
+        items: [
+          "Brake pads, rotors & fluid service",
+          "Serpentine & timing belt replacements",
+          "Automotive A/C recharge & leak repair",
+          "Alternators, starters & batteries"
+        ]
+      },
+      maintenance: {
+        title: "Oil, Tune-Ups & Maintenance",
+        desc: "Factory-interval oil changes, fluid flushes, and multi-point inspections without high-pressure service counter upsells.",
+        items: [
+          "Synthetic & conventional oil service",
+          "Spark plugs & ignition tune-ups",
+          "Cooling system & radiator flushes",
+          "Pre-trip safety inspections"
+        ]
+      }
+    };
+
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const panel = document.getElementById('service-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach((b) => b.setAttribute('aria-selected', 'false'));
+        btn.setAttribute('aria-selected', 'true');
+        const d = tabsData[btn.dataset.tab];
+        const listHtml = d.items.map((text) => `<li>${checkIcon}<span>${text}</span></li>`).join('');
+        panel.innerHTML = `
+          <h3>${d.title}</h3>
+          <p>${d.desc}</p>
+          <ul class="checklist">${listHtml}</ul>
+        `;
+      });
+    });
+
+    const form = document.getElementById('keans-form');
+    const statusBox = document.getElementById('keans-status');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('k-name').value.trim();
+      const phone = document.getElementById('k-phone').value.trim();
+      if (!name || !phone) {
+        statusBox.className = 'form-status is-err';
+        statusBox.textContent = 'Please provide your name and phone number, or call (805) 526-7740 to confirm a bay time.';
+        return;
+      }
+      statusBox.className = 'form-status is-ok';
+      statusBox.textContent = `Request noted for ${name} (${phone}). Call (805) 526-7740 if you need an immediate same-day or Saturday slot.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>

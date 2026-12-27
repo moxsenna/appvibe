@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex">
+  <title>Motor City Auto Repair — Dallas, TX | Honest Diagnostics &amp; Mechanical Repair</title>
+  <meta name="description" content="Motor City Auto Repair at 2939 S Ervay St, Dallas, TX. Rated 4.9 stars across 969 Google reviews for honest diagnostics, brakes, A/C, engine &amp; electrical repair. Call (214) 565-5550." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ground: #ECEEF1;
+      --bg-surface: #F7F8FA;
+      --bg-elevated: #FFFFFF;
+      --bg-ink: #16181A;
+      --bg-ink-soft: #22262A;
+      --text-primary: #16181A;
+      --text-secondary: #434850;
+      --text-muted: #5C626B;
+      --text-on-ink: #F4F6F8;
+      --text-on-ink-muted: #B6BAC0;
+      --accent-cobalt: #1D4E89;
+      --accent-cobalt-hover: #153B69;
+      --accent-amber: #A35100;
+      --accent-amber-soft: rgba(163, 81, 0, 0.11);
+      --accent-green: #166534;
+      --accent-green-soft: rgba(22, 101, 52, 0.1);
+      --border-hairline: rgba(22, 24, 26, 0.14);
+      --border-strong: rgba(22, 24, 26, 0.28);
+      --shadow-card: 0 12px 32px -12px rgba(22, 24, 26, 0.12), 0 2px 6px rgba(22, 24, 26, 0.05);
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-ground);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--accent-cobalt);
+      color: #FFFFFF;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-cobalt);
+      outline-offset: 3px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-ground);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(22, 24, 26, 0.25);
+      border-radius: 5px;
+      border: 2px solid var(--bg-ground);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(22, 24, 26, 0.4);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Utility & Nav */
+    .utility-bar {
+      background-color: var(--bg-ink);
+      color: var(--text-on-ink);
+      font-size: 13px;
+      padding: 4px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .utility-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 9px 0;
+      flex-wrap: wrap;
+    }
+
+    .utility-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22C55E;
+      flex-shrink: 0;
+    }
+    .status-dot.closed {
+      background-color: #F59E0B;
+    }
+
+    .utility-address {
+      color: var(--text-on-ink-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.18s ease;
+    }
+    .utility-address:hover {
+      color: #FFFFFF;
+    }
+
+    .utility-phone {
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .utility-phone:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .site-header {
+      background-color: rgba(236, 238, 241, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 68px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      background-color: var(--bg-ink);
+      color: var(--bg-ground);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-city {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover {
+      color: var(--accent-cobalt);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-cobalt);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-cobalt-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background-color: #FFFFFF;
+      border-color: var(--text-primary);
+    }
+
+    .btn-ink {
+      background-color: var(--bg-ink);
+      color: var(--bg-ground);
+    }
+    .btn-ink:hover {
+      background-color: var(--bg-ink-soft);
+    }
+
+    /* Hero / First Viewport */
+    .hero {
+      padding: 44px 0 56px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .hero-grid > *,
+    .standards-grid > *,
+    .location-grid > *,
+    .reviews-grid > * {
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5.6vw, 76px);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin: 0 0 20px;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 56ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions .btn {
+      padding: 14px 22px;
+      font-size: 15px;
+    }
+
+    .proof-ledger {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+    }
+
+    .proof-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border-hairline);
+    }
+    .proof-cell:last-child {
+      border-right: none;
+    }
+
+    .proof-value {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .proof-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* Work-Order Booking Panel */
+    .work-order {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .work-order-header {
+      background-color: var(--bg-ink);
+      color: var(--text-on-ink);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .work-order-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    .work-order-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-on-ink-muted);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .work-order-body {
+      padding: 22px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 15px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent-cobalt);
+      background-color: #FFFFFF;
+    }
+
+    .form-footer {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .ticket-confirmation {
+      display: none;
+      padding: 22px;
+      background-color: var(--accent-green-soft);
+      border-top: 1px solid rgba(22, 101, 52, 0.25);
+    }
+    .ticket-confirmation.visible {
+      display: block;
+    }
+
+    .ticket-confirmation h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      text-transform: uppercase;
+      color: var(--accent-green);
+    }
+
+    .ticket-summary {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin: 12px 0;
+      line-height: 1.6;
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 3.8vw, 48px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 52ch;
+      margin: 10px 0 0;
+    }
+
+    /* Service Filter Pills */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background-color: var(--bg-ink);
+      color: var(--bg-ground);
+      border-color: var(--bg-ink);
+    }
+
+    /* Service Ledger Table / Rows */
+    .service-ledger {
+      border-top: 2px solid var(--text-primary);
+      background-color: var(--bg-elevated);
+      border-left: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 240px 1fr auto;
+      gap: 24px;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.15s ease;
+    }
+
+    .service-row:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .service-row.hidden {
+      display: none;
+    }
+
+    .service-name-col {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .service-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-ground);
+      border: 1px solid var(--border-hairline);
+      display: grid;
+      place-items: center;
+      color: var(--accent-cobalt);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .service-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin: 0 0 4px;
+    }
+
+    .service-cat {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .service-desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 62ch;
+    }
+
+    .service-action {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-cobalt);
+      background: transparent;
+      border: 1px solid var(--accent-cobalt);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .service-action:hover {
+      background-color: var(--accent-cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Why Drivers Choose Us — Two-Column Editorial + Diagnostic Standards */
+    .standards-section {
+      background-color: var(--bg-ink);
+      color: var(--text-on-ink);
+      border-bottom: none;
+    }
+
+    .standards-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .standards-section .section-title {
+      color: #FFFFFF;
+    }
+
+    .standards-section .section-subtitle {
+      color: var(--text-on-ink-muted);
+    }
+
+    .standards-photo-wrap {
+      margin: 28px 0 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-ink-soft);
+    }
+
+    .standards-photo-wrap img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .standards-photo-wrap figcaption {
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-on-ink-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .standards-list {
+      display: grid;
+      gap: 1px;
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .standard-item {
+      background-color: var(--bg-ink-soft);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .standard-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(29, 78, 137, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #93C5FD;
+      display: grid;
+      place-items: center;
+    }
+
+    .standard-item h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+      color: #FFFFFF;
+    }
+
+    .standard-item p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-on-ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Reviews Section */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .review-stars {
+      display: inline-flex;
+      gap: 3px;
+      color: var(--accent-amber);
+    }
+
+    .review-quote {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+
+    .review-meta {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .review-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-cobalt);
+      background: rgba(29, 78, 137, 0.08);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Location & Hours */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .location-panel {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+
+    .hours-table tr {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hours-table td {
+      padding: 11px 0;
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .map-card {
+      background-color: var(--bg-ink);
+      color: var(--text-on-ink);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-blueprint {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      background-color: var(--bg-ink-soft);
+    }
+
+    .map-coords {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #93C5FD;
+      margin-bottom: 8px;
+    }
+
+    .map-address-big {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.08;
+      margin: 0 0 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-ground);
+      padding: 36px 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-sticky-cta {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .standards-grid,
+      .location-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .reviews-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .service-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .service-action {
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .utility-bar {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      .utility-inner {
+        padding: 6px 0;
+        gap: 8px;
+      }
+
+      .utility-address {
+        display: none;
+      }
+
+      .header-inner {
+        height: 60px;
+        gap: 12px;
+      }
+
+      .brand {
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .brand-city {
+        font-size: 11px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .header-actions .btn-secondary {
+        display: none;
+      }
+
+      .header-actions .btn-primary {
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+
+      .hero {
+        padding: 24px 0 40px;
+      }
+
+      .hero-title {
+        font-size: clamp(34px, 9.2vw, 44px);
+        margin-bottom: 14px;
+      }
+
+      .hero-lead {
+        font-size: 15px;
+        margin-bottom: 20px;
+      }
+
+      .hero-actions {
+        margin-bottom: 24px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        padding: 13px 16px;
+        font-size: 15px;
+      }
+
+      .proof-ledger {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .proof-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 12px 16px;
+      }
+      .proof-cell:last-child {
+        border-bottom: none;
+      }
+
+      .work-order-header {
+        padding: 14px 16px;
+      }
+
+      .work-order-body {
+        padding: 16px;
+      }
+
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .form-field input,
+      .form-field select,
+      .form-field textarea {
+        font-size: 16px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .service-row {
+        padding: 18px 16px;
+      }
+
+      .standard-item {
+        grid-template-columns: 36px minmax(0, 1fr);
+        padding: 18px 16px;
+        gap: 12px;
+      }
+
+      .location-panel,
+      .map-card {
+        padding: 20px 16px;
+      }
+
+      .map-address-big {
+        font-size: 26px;
+      }
+
+      body {
+        padding-bottom: 76px;
+      }
+
+      .mobile-sticky-cta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--bg-ink);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        z-index: 50;
+      }
+
+      .mobile-sticky-cta .btn {
+        width: 100%;
+        padding: 11px 10px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Motor City Auto Repair. Forms on this page do not send anything.</div>
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="status-pill" id="shop-status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Mon–Sat 9:00 AM – 6:00 PM · Sun Closed</span>
+        </span>
+        <a class="utility-address" href="https://www.google.com/maps/place/Motor+City+Auto+Repair/data=!4m7!3m6!1s0x864e98f61572afa1:0x4cacca0b5df2004d!8m2!3d32.7619373!4d-96.7774268!16s%2Fg%2F11bz_3ydzv!19sChIJoa9yFfaYToYRTQDyXQvKrEw?authuser=0&hl=en" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          2939 S Ervay St, Dallas, TX 75215
+        </a>
+      </div>
+      <a class="utility-phone tabular" href="tel:+12145655550">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (214) 565-5550
+      </a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Motor City Auto Repair</span>
+          <span class="brand-city">South Ervay · Dallas, TX</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#standards">How We Work</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#location">Location &amp; Hours</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-secondary tabular" href="tel:+12145655550">Call (214) 565-5550</a>
+        <a class="btn btn-primary" href="#work-order-form">Book Diagnostic</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero / First Viewport -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Honest Diagnostics. Built to Fix It Right the First Time.</h1>
+          <p class="hero-lead">
+            Full-service mechanical, electrical, brake, A/C, and check-engine diagnostics on South Ervay Street in Dallas. Trusted by 969 local drivers who want straight answers before a single wrench turns.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary tabular" href="tel:+12145655550">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call Now: (214) 565-5550
+            </a>
+            <a class="btn btn-secondary" href="https://www.google.com/maps/place/Motor+City+Auto+Repair/data=!4m7!3m6!1s0x864e98f61572afa1:0x4cacca0b5df2004d!8m2!3d32.7619373!4d-96.7774268!16s%2Fg%2F11bz_3ydzv!19sChIJoa9yFfaYToYRTQDyXQvKrEw?authuser=0&hl=en" target="_blank" rel="noopener">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              Get Directions to 2939 S Ervay
+            </a>
+          </div>
+
+          <div class="proof-ledger">
+            <div class="proof-cell">
+              <div class="proof-value tabular">4.9 / 5.0</div>
+              <div class="proof-label">Average Google rating from Dallas drivers</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-value tabular">969 Reviews</div>
+              <div class="proof-label">Verified customer reviews on Google Maps</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-value tabular">Mon–Sat</div>
+              <div class="proof-label">9:00 AM – 6:00 PM · Walk-ins &amp; scheduled bays</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working Interactive Work-Order Intake -->
+        <aside class="work-order" id="work-order-form" aria-labelledby="wo-heading">
+          <div class="work-order-header">
+            <h2 class="work-order-title" id="wo-heading">Request Bay &amp; Estimate</h2>
+            <span class="work-order-tag">DALLAS SHOP</span>
+          </div>
+
+          <form class="work-order-body" id="intake-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field full">
+                <label for="service-select">Primary Service Needed</label>
+                <select id="service-select" name="service" required>
+                  <option value="Check Engine Light &amp; Diagnostics">Check Engine Light &amp; Diagnostics</option>
+                  <option value="Brake Pads, Rotors &amp; Inspection">Brake Pads, Rotors &amp; Inspection</option>
+                  <option value="A/C Diagnosis &amp; Recharge">A/C Diagnosis &amp; Recharge</option>
+                  <option value="Engine Overheating / Cooling System">Engine Overheating / Cooling System</option>
+                  <option value="Oil Change &amp; Preventive Maintenance">Oil Change &amp; Preventive Maintenance</option>
+                  <option value="Battery, Alternator &amp; Electrical">Battery, Alternator &amp; Electrical</option>
+                  <option value="Drive Belts, Fuel Pump &amp; Mechanical">Drive Belts, Fuel Pump &amp; Mechanical</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="vehicle-input">Year / Make / Model</label>
+                <input id="vehicle-input" name="vehicle" type="text" placeholder="e.g. 2018 Ford F-150" required />
+              </div>
+
+              <div class="form-field">
+                <label for="phone-input">Your Phone Number</label>
+                <input id="phone-input" name="phone" type="tel" placeholder="(214) 555-0199" required />
+              </div>
+
+              <div class="form-field">
+                <label for="name-input">Your Name</label>
+                <input id="name-input" name="name" type="text" placeholder="First &amp; last name" required />
+              </div>
+
+              <div class="form-field">
+                <label for="day-select">Preferred Drop-Off</label>
+                <select id="day-select" name="day">
+                  <option value="Today / As soon as possible">Today / As soon as possible</option>
+                  <option value="Tomorrow morning (9:00 AM)">Tomorrow morning (9:00 AM)</option>
+                  <option value="This week (Mon–Fri)">This week (Mon–Fri)</option>
+                  <option value="Saturday (9:00 AM – 6:00 PM)">Saturday (9:00 AM – 6:00 PM)</option>
+                </select>
+              </div>
+
+              <div class="form-field full">
+                <label for="symptoms-input">What is the vehicle doing? (Optional)</label>
+                <textarea id="symptoms-input" name="symptoms" rows="2" placeholder="Squeaking brakes, A/C blowing warm, engine light on, overheating..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px 18px; font-size: 15px;">
+                Prepare Work Order &amp; Call Shop
+              </button>
+              <p class="form-note">
+                No payment required online. Need immediate help? Call <a href="tel:+12145655550" style="color: var(--accent-cobalt); font-weight: 600;">(214) 565-5550</a> directly.
+              </p>
+            </div>
+          </form>
+
+          <div class="ticket-confirmation" id="ticket-confirmation" role="status" aria-live="polite">
+            <h3>Work Order Ready</h3>
+            <p style="margin: 0; font-size: 14px; color: var(--text-primary);">
+              Your vehicle summary is ready. Call the bay desk now or save this reference when you arrive at 2939 S Ervay St:
+            </p>
+            <div class="ticket-summary" id="ticket-summary-text"></div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a class="btn btn-primary tabular" href="tel:+12145655550">Call (214) 565-5550 Now</a>
+              <button type="button" class="btn btn-secondary" id="reset-ticket-btn">Edit Details</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services Ledger -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Shop Services &amp; Diagnostics</h2>
+            <p class="section-subtitle">
+              Select any service below to pre-fill your work order with the exact inspection details you need.
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter services by category">
+            <button class="filter-btn active" type="button" data-filter="all">All Services</button>
+            <button class="filter-btn" type="button" data-filter="diagnostics">Diagnostics &amp; Engine</button>
+            <button class="filter-btn" type="button" data-filter="brakes-ac">Brakes &amp; A/C</button>
+            <button class="filter-btn" type="button" data-filter="maintenance">Maintenance</button>
+          </div>
+        </div>
+
+        <div class="service-ledger" id="service-ledger">
+          <article class="service-row" data-category="diagnostics">
+            <div class="service-name-col">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              </div>
+              <div>
+                <h3 class="service-name">Check Engine &amp; Diagnostics</h3>
+                <span class="service-cat">Diagnostics · Electrical</span>
+              </div>
+            </div>
+            <p class="service-desc">
+              Full OBD-II code reading plus live sensor, ignition, fuel trim, and wiring testing—pinpointing the root fault instead of guessing parts.
+            </p>
+            <button class="service-action" type="button" data-service="Check Engine Light &amp; Diagnostics">Select for Estimate</button>
+          </article>
+
+          <article class="service-row" data-category="brakes-ac">
+            <div class="service-name-col">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div>
+                <h3 class="service-name">Brake System Repair</h3>
+                <span class="service-cat">Safety · Pads &amp; Rotors</span>
+              </div>
+            </div>
+            <p class="service-desc">
+              Pad, rotor, shoe, caliper, and brake fluid inspection and replacement for squeaking, grinding, vibration, or soft pedal feel.
+            </p>
+            <button class="service-action" type="button" data-service="Brake Pads, Rotors &amp; Inspection">Select for Estimate</button>
+          </article>
+
+          <article class="service-row" data-category="brakes-ac">
+            <div class="service-name-col">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 7l-5 5-5-5"/><path d="M17 17l-5-5-5 5"/><path d="M2 12h20"/></svg>
+              </div>
+              <div>
+                <h3 class="service-name">A/C Diagnosis &amp; Recharge</h3>
+                <span class="service-cat">Climate · Texas Heat</span>
+              </div>
+            </div>
+            <p class="service-desc">
+              Pressure testing, leak detection, compressor and condenser checks, and refrigerant recharge to keep cabin air cold in Dallas traffic.
+            </p>
+            <button class="service-action" type="button" data-service="A/C Diagnosis &amp; Recharge">Select for Estimate</button>
+          </article>
+
+          <article class="service-row" data-category="diagnostics">
+            <div class="service-name-col">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="service-name">Overheating &amp; Cooling</h3>
+                <span class="service-cat">Engine · Coolant Flush</span>
+              </div>
+            </div>
+            <p class="service-desc">
+              Radiator, thermostat, water pump, hose, and coolant flush service—solving stubborn overheating issues other shops miss.
+            </p>
+            <button class="service-action" type="button" data-service="Engine Overheating / Cooling System">Select for Estimate</button>
+          </article>
+
+          <article class="service-row" data-category="maintenance">
+            <div class="service-name-col">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="service-name">Oil, Filters &amp; Belts</h3>
+                <span class="service-cat">Preventive · Maintenance</span>
+              </div>
+            </div>
+            <p class="service-desc">
+              Engine oil and filter changes, drive belt replacement, fuel pump service, and fluid top-offs to prevent roadside breakdowns.
+            </p>
+            <button class="service-action" type="button" data-service="Oil Change &amp; Preventive Maintenance">Select for Estimate</button>
+          </article>
+
+          <article class="service-row" data-category="maintenance">
+            <div class="service-name-col">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M6 7V4"/><path d="M18 7V4"/><path d="M11 11l-2 4h4l-2 4"/></svg>
+              </div>
+              <div>
+                <h3 class="service-name">Battery &amp; Electrical</h3>
+                <span class="service-cat">Starting · Charging</span>
+              </div>
+            </div>
+            <p class="service-desc">
+              Load testing, battery replacement, starter and alternator diagnostics, and parasitic draw troubleshooting.
+            </p>
+            <button class="service-action" type="button" data-service="Battery, Alternator &amp; Electrical">Select for Estimate</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How We Work (Dark Ink Contrast Band) -->
+    <section class="section standards-section" id="standards">
+      <div class="container standards-grid">
+        <div>
+          <h2 class="section-title">Why 969 Dallas Drivers Trust This Bay</h2>
+          <p class="section-subtitle">
+            When your car is down, you do not need upsells—you need an accurate diagnosis, a clear price, and a shop that stands behind the work.
+          </p>
+          <div style="margin-top: 28px;">
+            <a class="btn btn-primary tabular" href="tel:+12145655550">Speak With the Shop: (214) 565-5550</a>
+          </div>
+          <figure class="standards-photo-wrap">
+            <img src="assets/bay-diagnostics.webp" alt="Technician performing OBD-II engine bay diagnostics in a clean service bay" loading="eager" width="1536" height="1024">
+            <figcaption>Diagnostic &amp; repair bay</figcaption>
+          </figure>
+        </div>
+
+        <div class="standards-list">
+          <div class="standard-item">
+            <div class="standard-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h3>Root-Cause Diagnostics Before Parts</h3>
+              <p>We verify the actual mechanical or electrical failure before recommending replacements, saving you from repeat shop visits.</p>
+            </div>
+          </div>
+
+          <div class="standard-item">
+            <div class="standard-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3>Straightforward Estimates</h3>
+              <p>Clear explanation of what is urgent today versus what can wait—no surprise add-ons when you pick up your keys.</p>
+            </div>
+          </div>
+
+          <div class="standard-item">
+            <div class="standard-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h3>Open Six Days a Week</h3>
+              <p>Monday through Saturday from 9:00 AM to 6:00 PM on South Ervay Street—convenient to Downtown Dallas, Cedars, and Fair Park.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">What Dallas Drivers Say</h2>
+            <p class="section-subtitle">
+              Summary themes from Motor City Auto Repair's 4.9-star Google Maps reputation across 969 customer reviews.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="https://www.google.com/maps/place/Motor+City+Auto+Repair/data=!4m7!3m6!1s0x864e98f61572afa1:0x4cacca0b5df2004d!8m2!3d32.7619373!4d-96.7774268!16s%2Fg%2F11bz_3ydzv!19sChIJoa9yFfaYToYRTQDyXQvKrEw?authuser=0&hl=en" target="_blank" rel="noopener">
+            Read All 969 Google Reviews
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="review-quote" style="margin-top: 12px;">
+                "Solved an overheating issue that two other shops could not figure out. Honest breakdown of the problem and fair pricing from start to finish."
+              </p>
+            </div>
+            <div class="review-meta">
+              <span>Google Maps Reviewer Theme</span>
+              <span class="review-tag">Overheating</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="review-quote" style="margin-top: 12px;">
+                "Straightforward diagnostics and fast turnaround. They showed me what actually needed attention and didn't push unnecessary repairs."
+              </p>
+            </div>
+            <div class="review-meta">
+              <span>Google Maps Reviewer Theme</span>
+              <span class="review-tag">Diagnostics</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="review-quote" style="margin-top: 12px;">
+                "Professional, dependable mechanic work. Easy to reach by phone and clear communication from drop-off to pickup."
+              </p>
+            </div>
+            <div class="review-meta">
+              <span>Google Maps Reviewer Theme</span>
+              <span class="review-tag">Customer Care</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Hours -->
+    <section class="section" id="location" style="border-bottom: 1px solid var(--border-hairline);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Visit the Shop in South Dallas</h2>
+            <p class="section-subtitle">
+              Call ahead to confirm bay availability or drop by during shop hours.
+            </p>
+          </div>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-panel">
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 26px; text-transform: uppercase; margin: 0 0 14px;">Shop Hours</h3>
+              <table class="hours-table">
+                <tbody>
+                  <tr><td>Monday</td><td class="tabular">9:00 AM – 6:00 PM</td></tr>
+                  <tr><td>Tuesday</td><td class="tabular">9:00 AM – 6:00 PM</td></tr>
+                  <tr><td>Wednesday</td><td class="tabular">9:00 AM – 6:00 PM</td></tr>
+                  <tr><td>Thursday</td><td class="tabular">9:00 AM – 6:00 PM</td></tr>
+                  <tr><td>Friday</td><td class="tabular">9:00 AM – 6:00 PM</td></tr>
+                  <tr><td>Saturday</td><td class="tabular">9:00 AM – 6:00 PM</td></tr>
+                  <tr><td>Sunday</td><td class="tabular" style="color: var(--accent-amber);">Closed</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin: 0; font-size: 13px; color: var(--text-muted);">
+              Note: Daily closing time may vary by workload; calling <a href="tel:+12145655550" style="color: var(--accent-cobalt); font-weight: 600;">(214) 565-5550</a> before late-afternoon drop-offs is recommended.
+            </p>
+          </div>
+
+          <div class="map-card">
+            <div class="map-blueprint">
+              <div class="map-coords">32.7619° N, 96.7774° W · SOUTH DALLAS</div>
+              <h3 class="map-address-big">2939 S Ervay St<br />Dallas, TX 75215</h3>
+              <p style="margin: 0; color: var(--text-on-ink-muted); font-size: 15px;">
+                Located on South Ervay Street, minutes from I-30, Downtown Dallas, and Fair Park.
+              </p>
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <a class="btn btn-primary" href="https://www.google.com/maps/place/Motor+City+Auto+Repair/data=!4m7!3m6!1s0x864e98f61572afa1:0x4cacca0b5df2004d!8m2!3d32.7619373!4d-96.7774268!16s%2Fg%2F11bz_3ydzv!19sChIJoa9yFfaYToYRTQDyXQvKrEw?authuser=0&hl=en" target="_blank" rel="noopener">
+                Open in Google Maps
+              </a>
+              <a class="btn btn-secondary tabular" href="tel:+12145655550">
+                Call (214) 565-5550
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Motor City Auto Repair</strong> · 2939 S Ervay St, Dallas, TX 75215 · <a href="tel:+12145655550" style="color: var(--text-primary); font-weight: 600; text-decoration: none;">(214) 565-5550</a>
+      </div>
+      <div>
+        Prototype concept by AppVibe Studio · Verified public business data
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Action Bar -->
+  <div class="mobile-sticky-cta">
+    <a class="btn btn-primary tabular" href="tel:+12145655550">Call (214) 565-5550</a>
+    <a class="btn btn-secondary" href="#work-order-form">Book Diagnostic</a>
+  </div>
+
+  <script>
+    // 1. Live Dallas Central Time open/closed indicator
+    (function updateShopStatus() {
+      try {
+        const now = new Date();
+        const dallasStr = now.toLocaleString('en-US', { timeZone: 'America/Chicago' });
+        const dallas = new Date(dallasStr);
+        const day = dallas.getDay(); // 0 = Sun, 1..6 = Mon..Sat
+        const hour = dallas.getHours();
+        const dot = document.getElementById('status-dot');
+        const text = document.getElementById('status-text');
+        if (day >= 1 && day <= 6 && hour >= 9 && hour < 18) {
+          dot.classList.remove('closed');
+          text.textContent = 'Open Now in Dallas · Closes 6:00 PM';
+        } else {
+          dot.classList.add('closed');
+          text.textContent = day === 0
+            ? 'Closed Sunday · Opens Mon 9:00 AM'
+            : 'After Hours · Open Mon–Sat 9:00 AM – 6:00 PM';
+        }
+      } catch (_) {}
+    })();
+
+    // 2. Service Category Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const serviceRows = document.querySelectorAll('.service-row');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        serviceRows.forEach((row) => {
+          const cat = row.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 3. Pre-fill Work Order from Service Ledger
+    const serviceSelect = document.getElementById('service-select');
+    const vehicleInput = document.getElementById('vehicle-input');
+    document.querySelectorAll('.service-action').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const svc = btn.getAttribute('data-service');
+        for (const opt of serviceSelect.options) {
+          if (opt.text === svc || opt.value === svc) {
+            serviceSelect.value = opt.value;
+            break;
+          }
+        }
+        document.getElementById('work-order-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => vehicleInput.focus(), 350);
+      });
+    });
+
+    // 4. Work Order Form Submission
+    const intakeForm = document.getElementById('intake-form');
+    const confirmation = document.getElementById('ticket-confirmation');
+    const summaryText = document.getElementById('ticket-summary-text');
+    const resetBtn = document.getElementById('reset-ticket-btn');
+
+    intakeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!intakeForm.checkValidity()) {
+        intakeForm.reportValidity();
+        return;
+      }
+      const data = new FormData(intakeForm);
+      const ref = 'MC-' + Math.floor(1000 + Math.random() * 9000);
+      summaryText.innerHTML =
+        `REF: ${ref}<br>` +
+        `CUSTOMER: ${escapeHtml(data.get('name'))} (${escapeHtml(data.get('phone'))})<br>` +
+        `VEHICLE: ${escapeHtml(data.get('vehicle'))}<br>` +
+        `SERVICE: ${escapeHtml(data.get('service'))}<br>` +
+        `DROP-OFF: ${escapeHtml(data.get('day'))}` +
+        (data.get('symptoms') ? `<br>NOTES: ${escapeHtml(data.get('symptoms'))}` : '');
+
+      intakeForm.style.display = 'none';
+      confirmation.classList.add('visible');
+    });
+
+    resetBtn.addEventListener('click', () => {
+      confirmation.classList.remove('visible');
+      intakeForm.style.display = 'block';
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>

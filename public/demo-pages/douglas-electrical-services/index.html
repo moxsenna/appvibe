@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex">
+  <title>Douglas Electrical Services, LLC | Fort Worth Residential &amp; Commercial Electrician</title>
+  <meta name="description" content="Family-owned Fort Worth electrical contractor with 20+ years experience and 4.9-star rating (183 reviews). Residential lighting, panel upgrades, and commercial electrical. Call (817) 657-1341." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f6f7;
+      --surface: #ffffff;
+      --dark: #121518;
+      --dark-elevated: #1b2025;
+      --dark-border: #2c333b;
+      --ink: #121518;
+      --ink-muted: #454d56;
+      --amber: #e0911b;
+      --amber-dark: #a66100;
+      --amber-hover: #c97f10;
+      --border: #d8dde3;
+      --border-strong: #adb6c2;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.22);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      scrollbar-color: var(--amber) var(--dark);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Karla', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--bg);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--amber);
+      color: #121518;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-underline-offset: 3px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--dark);
+      color: #ffffff;
+      border-bottom: 1px solid var(--dark-border);
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 2px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #b7c0ca;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: #d0d7df;
+      white-space: nowrap;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .nav-links a:hover { color: var(--amber); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Karla', sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #121518;
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-dark-outline {
+      background: transparent;
+      color: #ffffff;
+      border-color: #46505c;
+    }
+
+    .btn-dark-outline:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .btn-light-primary {
+      background: var(--dark);
+      color: #ffffff;
+    }
+
+    .btn-light-primary:hover {
+      background: #252b32;
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #46505c;
+      background: var(--dark-elevated);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 76px 0 0 0;
+      background: var(--dark);
+      color: #ffffff;
+      z-index: 95;
+      padding: 24px;
+      border-top: 1px solid var(--dark-border);
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open { display: flex; }
+
+    .mobile-drawer a {
+      font-size: 1.125rem;
+      font-weight: 600;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--dark-border);
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .mobile-drawer a.btn-primary {
+      color: #121518;
+      padding: 14px 20px;
+      border-bottom: none;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--dark);
+      color: #ffffff;
+      padding: 52px 0 64px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-content { min-width: 0; }
+
+    .hero-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.25rem, 4.5vw, 3.85rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin: 0 0 18px;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: 1.125rem;
+      color: #c8d0d9;
+      max-width: 58ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions .btn {
+      padding: 14px 24px;
+      font-size: 1rem;
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .proof-val {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    .proof-label {
+      font-size: 0.85rem;
+      color: #aeb7c2;
+      margin-top: 2px;
+    }
+
+    .hero-media {
+      min-width: 0;
+      position: relative;
+    }
+
+    .hero-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--dark-border);
+      box-shadow: var(--shadow-md);
+      background: var(--dark-elevated);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+
+    .hero-frame-note {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+      color: #d0d7df;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    /* Sections */
+    section { padding: 72px 0; }
+
+    .section-head {
+      max-width: 66ch;
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 0 0 12px;
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      font-size: 1.0625rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Workplaces Split Showcase */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .showcase-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .showcase-panel img {
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .showcase-commercial img {
+      aspect-ratio: 16 / 10;
+    }
+
+    .showcase-residential img {
+      aspect-ratio: 4 / 3;
+      object-position: center 35%;
+    }
+
+    .showcase-body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .showcase-body h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.45rem;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .showcase-body p {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    .capability-list {
+      list-style: none;
+      margin: 8px 0 16px;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .capability-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .capability-list svg {
+      color: var(--amber-dark);
+      flex-shrink: 0;
+    }
+
+    /* Track Record + Testimonials */
+    .ledger-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ledger-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      padding: 28px;
+      background: var(--dark);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      margin-bottom: 48px;
+    }
+
+    .ledger-cell {
+      min-width: 0;
+      padding-right: 12px;
+      border-right: 1px solid var(--dark-border);
+    }
+
+    .ledger-cell:last-child { border-right: none; }
+
+    .ledger-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 2.25rem;
+      line-height: 1;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .ledger-label {
+      font-size: 0.9375rem;
+      color: #d6dde5;
+      font-weight: 600;
+    }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .quote-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .quote-stars {
+      display: inline-flex;
+      gap: 3px;
+      color: var(--amber-dark);
+    }
+
+    .quote-card blockquote {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .quote-author {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* Estimate Section */
+    .estimate-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .contact-item svg {
+      color: var(--amber-dark);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .contact-item a, .contact-item span {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .contact-item a:hover {
+      color: var(--amber-dark);
+      text-decoration: underline;
+    }
+
+    .estimate-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 12px 14px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      caret-color: var(--amber-dark);
+    }
+
+    .field textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .form-status {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .form-status.success {
+      display: block;
+      background: #e5f5ec;
+      border: 1px solid #88c9a3;
+      color: #0e4a29;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #fdece7;
+      border: 1px solid #e09a86;
+      color: #7c220a;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--dark);
+      color: #cfd6de;
+      padding: 48px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .footer-col h4 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      color: #ffffff;
+      font-size: 1.05rem;
+      margin: 0 0 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9375rem;
+    }
+
+    .footer-col a {
+      color: #b7c0ca;
+      text-decoration: none;
+    }
+
+    .footer-col a:hover { color: var(--amber); }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 24px;
+      font-size: 0.875rem;
+      color: #9ba5b1;
+    }
+
+    @keyframes subtleRise {
+      from { opacity: 0.92; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-frame { animation: subtleRise 500ms var(--ease-out) both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-frame { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero-grid,
+      .showcase-grid,
+      .estimate-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ledger-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ledger-cell { border-right: none; }
+      .quotes-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .header-actions .btn-dark-outline { display: none; }
+      .brand-sub { display: none; }
+      .hero-proof,
+      .ledger-strip,
+      .form-row,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero { padding: 32px 0 44px; }
+      section { padding: 48px 0; }
+      .estimate-form { padding: 18px; }
+      .showcase-body { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Douglas Electrical Services. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.webp" alt="Douglas Electrical Services LLC logo" width="44" height="44" />
+        <span class="brand-text">
+          <span class="brand-name">Douglas Electrical Services</span>
+          <span class="brand-sub">Fort Worth, TX · desdfw.com</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">Track Record</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#estimate">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+18176571341" class="btn btn-dark-outline tabular">(817) 657-1341</a>
+        <a href="#estimate" class="btn btn-primary">Request Estimate</a>
+        <button type="button" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" id="menuToggle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#services">Commercial &amp; Residential Services</a>
+    <a href="#about">20+ Years in Fort Worth</a>
+    <a href="#testimonials">Customer Testimonials</a>
+    <a href="#estimate">Request Estimate</a>
+    <a href="tel:+18176571341" class="btn btn-primary tabular" style="margin-top:8px;">Call (817) 657-1341</a>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">Fort Worth’s Trusted Electrical Contractor</h1>
+          <p class="hero-lead">
+            Family owned and operated in Fort Worth with over 20 years of hands-on electrical expertise. Our 15-person crew handles residential lighting, panel upgrades, and full commercial buildouts cleanly and on schedule.
+          </p>
+          <div class="hero-actions">
+            <a href="#estimate" class="btn btn-primary">Request an Estimate</a>
+            <a href="tel:+18176571341" class="btn btn-dark-outline tabular">Call (817) 657-1341</a>
+          </div>
+          <div class="hero-proof">
+            <div>
+              <div class="proof-val tabular">4.9★ (183 Reviews)</div>
+              <div class="proof-label">Verified Fort Worth clients</div>
+            </div>
+            <div>
+              <div class="proof-val tabular">500+ Projects</div>
+              <div class="proof-label">Residential &amp; commercial</div>
+            </div>
+            <div>
+              <div class="proof-val tabular">15 Crew Members</div>
+              <div class="proof-label">20+ years experience</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-frame">
+            <img src="assets/hero-chandeliers.webp" alt="Custom architectural chandelier installation by Douglas Electrical Services" width="1280" height="854" />
+            <div class="hero-frame-note">
+              <span>Douglas Electrical Services, LLC · desdfw.com</span>
+              <span class="tabular">731 N Commerce St, Fort Worth</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">We Tackle Any Residential or Commercial Project</h2>
+          <p class="section-desc">Clean workmanship, fair pricing, and code-compliant installations across Fort Worth and DFW.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-panel showcase-commercial">
+            <img src="assets/commercial.webp" alt="Commercial electrical buildout and workspace lighting" width="1280" height="855" />
+            <div class="showcase-body">
+              <h3>Commercial Electrical</h3>
+              <p>From office buildouts and retail spaces to warehouse distribution and tenant improvements, our 15-person team delivers on-time commercial wiring and lighting.</p>
+              <ul class="capability-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Commercial Tenant Finish-Outs</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>LED Retrofits &amp; High-Bay Lighting</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>3-Phase Panels &amp; Dedicated Circuits</li>
+              </ul>
+              <a href="#estimate" class="btn btn-light-primary" data-scope="Commercial Electrical">Schedule Commercial Walk-Through</a>
+            </div>
+          </article>
+
+          <article class="showcase-panel showcase-residential">
+            <img src="assets/residential-lighting.webp" alt="Custom residential lighting installation" width="699" height="1020" />
+            <div class="showcase-body">
+              <h3>Residential Lighting &amp; Service</h3>
+              <p>Trusted by Fort Worth homeowners for respectful service, clear estimates, and spotless electrical work—from chandelier installs to panel upgrades and home-sale repairs.</p>
+              <ul class="capability-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Custom Lighting &amp; Chandeliers</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Breaker Panels &amp; Troubleshooting</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Pre-Sale Inspection Corrections</li>
+              </ul>
+              <a href="#estimate" class="btn btn-light-primary" data-scope="Residential Electrical">Book Residential Service</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="ledger-section">
+      <div class="container">
+        <div class="ledger-strip">
+          <div class="ledger-cell">
+            <div class="ledger-num tabular">20+</div>
+            <div class="ledger-label">Trusted Years in DFW</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-num tabular">400+</div>
+            <div class="ledger-label">Satisfied Customers</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-num tabular">15</div>
+            <div class="ledger-label">Dedicated Staff Members</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-num tabular">500+</div>
+            <div class="ledger-label">Completed Projects</div>
+          </div>
+        </div>
+
+        <div id="testimonials" class="section-head">
+          <h2 class="section-title">What Fort Worth Customers Say</h2>
+          <p class="section-desc">4.9-star reputation across 183 reviews earned through punctual arrival, fair pricing, and repeat trust.</p>
+        </div>
+
+        <div class="quotes-grid">
+          <article class="quote-card">
+            <div class="quote-stars" aria-label="5 out of 5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <blockquote>&ldquo;They have done 2 jobs for me now. Being a new homeowner it is hard to find a trustworthy company, but I will only use them for any electrical issues I have. Great company.&rdquo;</blockquote>
+            <div class="quote-author">Fort Worth Homeowner</div>
+          </article>
+
+          <article class="quote-card">
+            <div class="quote-stars" aria-label="5 out of 5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <blockquote>&ldquo;The owner Doug is always respectful and professional. Would definitely have them back to my house for all my electrical needs.&rdquo;</blockquote>
+            <div class="quote-author">Repeat Residential Client</div>
+          </article>
+
+          <article class="quote-card">
+            <div class="quote-stars" aria-label="5 out of 5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <blockquote>&ldquo;Awesome experience. On time, great service, clean and fair pricing. I am using them again on our house we are selling. I highly recommend Douglas Electrical Services.&rdquo;</blockquote>
+            <div class="quote-author">Five-Star Google Review</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimate">
+      <div class="container estimate-grid">
+        <div>
+          <h2 class="section-title">Contact Douglas Electrical Services</h2>
+          <p class="section-desc">Request a residential or commercial electrical estimate online, or call our Fort Worth office directly.</p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div>
+                <strong>Direct Phone</strong>
+                <a href="tel:+18176571341" class="tabular">(817) 657-1341</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:doug0609@gmail.com">doug0609@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <strong>Fort Worth Office</strong>
+                <span>731 N Commerce St, Fort Worth, TX 76164</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="estimate-form" id="estimateForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="projectScope">Project Type</label>
+              <select id="projectScope" name="projectScope" required>
+                <option value="Residential Electrical">Residential Lighting / Repair</option>
+                <option value="Commercial Electrical">Commercial Buildout / Wiring</option>
+                <option value="Panel Upgrade">Panel Upgrade / Breaker Service</option>
+                <option value="Inspection / Troubleshooting">Troubleshooting / Inspection</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="clientName">Your Name</label>
+              <input type="text" id="clientName" name="clientName" placeholder="Jordan Taylor" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="clientPhone">Phone Number</label>
+              <input type="tel" id="clientPhone" name="clientPhone" placeholder="(817) 555-0148" required />
+            </div>
+            <div class="field">
+              <label for="clientEmail">Email Address</label>
+              <input type="email" id="clientEmail" name="clientEmail" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="projectDetails">Project Details &amp; Address / Area</label>
+            <textarea id="projectDetails" name="projectDetails" placeholder="Tell us about your lighting, panel, or commercial electrical needs..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:14px 20px; font-size:1rem;">Send Estimate Request</button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Douglas Electrical Services, LLC</h4>
+          <p style="margin:0; color:#b7c0ca; max-width:36ch; font-size:0.9375rem;">
+            Family-owned residential and commercial electricians serving Fort Worth and surrounding communities (`desdfw.com`).
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#services">Residential &amp; Commercial</a></li>
+            <li><a href="#about">Track Record</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#estimate">Request Estimate</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Fort Worth Contact</h4>
+          <ul>
+            <li><a href="tel:+18176571341" class="tabular">(817) 657-1341</a></li>
+            <li><a href="mailto:doug0609@gmail.com">doug0609@gmail.com</a></li>
+            <li>731 N Commerce St, Fort Worth, TX 76164</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Douglas Electrical Services, LLC. All rights reserved.</span>
+        <span>desdfw.com · Fort Worth, TX · 4.9★ (183 Reviews)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('menuToggle');
+      const drawer = document.getElementById('mobileDrawer');
+      toggle.addEventListener('click', () => {
+        const open = drawer.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+        drawer.setAttribute('aria-hidden', String(!open));
+      });
+      drawer.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          drawer.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          drawer.setAttribute('aria-hidden', 'true');
+        });
+      });
+
+      document.querySelectorAll('[data-scope]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const select = document.getElementById('projectScope');
+          if (select) select.value = btn.getAttribute('data-scope');
+        });
+      });
+
+      const form = document.getElementById('estimateForm');
+      const status = document.getElementById('formStatus');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('clientName').value.trim();
+        const phone = document.getElementById('clientPhone').value.trim();
+        const email = document.getElementById('clientEmail').value.trim();
+        const scope = document.getElementById('projectScope').value;
+
+        if (!name || !phone || !email) {
+          status.className = 'form-status error';
+          status.textContent = 'Please enter your name, phone number, and email address so Doug’s team can respond.';
+          return;
+        }
+        status.className = 'form-status success';
+        status.textContent = `Thank you, ${name}. Your ${scope} request is logged—our Fort Worth team will reach out at ${phone}. Need immediate help? Call (817) 657-1341.`;
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

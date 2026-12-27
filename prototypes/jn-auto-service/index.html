@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex">
+  <title>J&amp;N Auto Service — Fort Worth, TX | Honest Independent Auto Repair</title>
+  <meta name="description" content="J&N Auto Service at 1600 Park Pl Ave, Fort Worth, TX 76110. 4.8★ (129 reviews), CARFAX Top-Rated & BBB A+ independent auto repair. Mon–Sat 9 AM–4 PM. Call (817) 923-9211." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #edf1f5;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --navy: #101820;
+      --navy-surface: #18232e;
+      --navy-ink: #f1f5f9;
+      --navy-muted: #cbd5e1;
+      --accent: #b91c1c;
+      --accent-hover: #991b1b;
+      --accent-soft: #fef2f2;
+      --amber: #b45309;
+      --border: #d0d9e2;
+      --border-dark: #2c3a47;
+      --focus-ring: #b91c1c;
+      --radius: 6px;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: #94a3b8 #e2e8f0;
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      background-color: var(--accent);
+      color: #ffffff;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--navy);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .header-cta:hover {
+      background-color: var(--accent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.28);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-alt);
+      border-color: #94a3b8;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5vw, 4.25rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: 1.125rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .trust-item svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Shop Ledger Panel */
+    .hero-aside-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .hero-media {
+      margin: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: var(--navy);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .hero-media-caption {
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--navy-muted);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .ledger-panel {
+      background-color: var(--navy);
+      color: var(--navy-ink);
+      border-radius: 8px;
+      padding: 28px;
+      border: 1px solid var(--border-dark);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .ledger-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-dark);
+      margin-bottom: 18px;
+    }
+
+    .ledger-heading {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .ledger-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.925rem;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ledger-label {
+      color: var(--navy-muted);
+      font-weight: 500;
+    }
+
+    .ledger-value {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: #ffffff;
+      text-align: right;
+    }
+
+    .ledger-note {
+      margin: 18px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.85rem;
+      color: var(--navy-muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+      max-width: 65ch;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0 0 12px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+    }
+
+    /* Services Ledger Table-List */
+    .services-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0 40px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 28px;
+    }
+
+    .service-row {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .service-row:nth-last-child(1),
+    .service-row:nth-last-child(2) {
+      border-bottom: none;
+    }
+
+    .service-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background-color: var(--surface-alt);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .service-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .service-copy {
+      margin: 0;
+      font-size: 0.925rem;
+      color: var(--ink-muted);
+    }
+
+    /* Dark Band: Why J&N */
+    .band-dark {
+      background-color: var(--navy);
+      color: var(--navy-ink);
+      padding: 72px 0;
+    }
+
+    .band-dark .section-title {
+      color: #ffffff;
+    }
+
+    .band-dark .section-desc {
+      color: var(--navy-muted);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      border-top: 1px solid var(--border-dark);
+      padding-top: 32px;
+    }
+
+    .pillar-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: #ffffff;
+    }
+
+    .pillar-copy {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--navy-muted);
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .rating-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    .rating-score {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    .stars-row {
+      display: flex;
+      gap: 4px;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+
+    .rating-meta {
+      margin: 0 0 18px;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .badge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .quotes-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .quote-block {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin: 0;
+    }
+
+    .quote-text {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .quote-source {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Contact & Callback Section */
+    .contact-section {
+      background-color: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      padding: 72px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .form-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .form-sub {
+      margin: 0 0 22px;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
+    }
+
+    .form-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .form-feedback.is-success {
+      display: block;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .form-feedback.is-error {
+      display: block;
+      background-color: var(--accent-soft);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .visit-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    .visit-list {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .visit-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.95rem;
+    }
+
+    .visit-item svg {
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--navy);
+      color: var(--navy-muted);
+      padding: 28px 0;
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-inner a {
+      color: #ffffff;
+    }
+
+    /* Tablet */
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid,
+      .reviews-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pillars-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+      .header-cta {
+        padding: 8px 12px;
+        font-size: 0.8125rem;
+      }
+      .brand {
+        font-size: 1.35rem;
+      }
+      .hero {
+        padding: 36px 0 44px;
+      }
+      .section,
+      .band-dark,
+      .contact-section {
+        padding: 48px 0;
+      }
+      .services-layout {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 4px 18px;
+      }
+      .service-row:nth-last-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
+      .form-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ledger-panel,
+      .rating-box,
+      .form-card,
+      .visit-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of J&amp;N Auto Service. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        J&amp;N Auto Service
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-jn">Why J&amp;N</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#visit">Hours &amp; Visit</a></li>
+        </ul>
+      </nav>
+
+      <a href="tel:+18179239211" class="header-cta tabular">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        (817) 923-9211
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Honest Fort Worth auto repair without the dealership upsell.</h1>
+          <p class="hero-lead">
+            On Park Place Avenue near 8th Ave, Johnny, Jimmy, and the J&amp;N crew keep Fort Worth drivers on the road with straightforward diagnostics, fair pricing, and zero pressure.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:+18179239211" class="btn btn-primary tabular">Call (817) 923-9211</a>
+            <a href="https://www.google.com/maps/place/J%26N+Auto+Service/data=!4m7!3m6!1s0x864e7183ad1e5695:0xad98e4cefcd17fac!8m2!3d32.7260104!4d-97.3440707!16s%2Fg%2F1tdd5nzc!19sChIJlVYerYNxToYRrH_R_M7kmK0?authuser=0&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Directions to 1600 Park Pl Ave
+            </a>
+          </div>
+
+          <div class="trust-strip">
+            <span class="trust-item tabular">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              4.8★ Google (129 reviews)
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              CARFAX Top-Rated Service Center
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              BBB A+ Accredited
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-aside-stack">
+          <figure class="hero-media">
+            <img src="assets/service-bay.webp" alt="Independent mechanic inspecting brake rotors and suspension on a vehicle lift in a clean service bay" loading="eager" decoding="async" />
+            <figcaption class="hero-media-caption">Brake, suspension &amp; mechanical service bay</figcaption>
+          </figure>
+
+          <aside class="ledger-panel" aria-label="Shop hours and location details">
+          <div class="ledger-header">
+            <h2 class="ledger-heading">Shop Ledger</h2>
+            <span class="status-pill">APPT RECOMMENDED</span>
+          </div>
+          <dl class="ledger-rows">
+            <div class="ledger-row">
+              <dt class="ledger-label">Address</dt>
+              <dd class="ledger-value">1600 Park Pl Ave, Fort Worth, TX 76110</dd>
+            </div>
+            <div class="ledger-row">
+              <dt class="ledger-label">Phone</dt>
+              <dd class="ledger-value tabular">+1 817-923-9211</dd>
+            </div>
+            <div class="ledger-row">
+              <dt class="ledger-label">Mon – Sat</dt>
+              <dd class="ledger-value tabular">9:00 AM – 4:00 PM</dd>
+            </div>
+            <div class="ledger-row">
+              <dt class="ledger-label">Sunday</dt>
+              <dd class="ledger-value">Closed</dd>
+            </div>
+            <div class="ledger-row">
+              <dt class="ledger-label">Reputation</dt>
+              <dd class="ledger-value tabular">4.8★ (129) · BBB A+</dd>
+            </div>
+          </dl>
+          <p class="ledger-note">
+            Bays book quickly during the week. Call ahead to confirm same-day availability or reserve a morning drop-off.
+          </p>
+        </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Maintenance and mechanical repairs done right the first time</h2>
+          <p class="section-desc">From routine oil changes and Texas inspections to full engine and brake work, we tell you what your vehicle actually needs—and what can wait.</p>
+        </div>
+
+        <div class="services-layout">
+          <div class="service-row">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="service-name">Oil Changes &amp; Mileage Services</h3>
+              <p class="service-copy">Routine oil and filter service plus 20k/30k/60k factory maintenance intervals and full fluid inspections.</p>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="service-name">Brake Service &amp; Inspection</h3>
+              <p class="service-copy">Pads, rotors, calipers, and brake fluid flushes inspected honestly so you never replace parts prematurely.</p>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="service-name">State &amp; Annual Inspections</h3>
+              <p class="service-copy">Fast, straightforward annual safety and emissions checks to keep your registration current.</p>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M6 7V4"/><path d="M18 7V4"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="service-name">Battery &amp; Charging Systems</h3>
+              <p class="service-copy">Load testing, battery replacement, alternators, and starter diagnostics for reliable Texas-heat starts.</p>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="service-name">Engine Diagnostics &amp; Check Engine Light</h3>
+              <p class="service-copy">Root-cause fault tracing for drivability issues, sensors, misfires, and cooling systems.</p>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="service-name">Major Mechanical &amp; Drivetrain</h3>
+              <p class="service-copy">Engine repairs, suspension, steering, and transmission service—plus candid advice if a dealer warranty covers it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-jn" class="band-dark">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Why Fort Worth families stay with J&amp;N for decades</h2>
+          <p class="section-desc">Independent repair works best when you know the people under the hood and trust their word.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div>
+            <h3 class="pillar-title">Zero Upsell Culture</h3>
+            <p class="pillar-copy">We price the work clearly before we start and never pad an estimate with unnecessary flushes or dealership add-ons.</p>
+          </div>
+          <div>
+            <h3 class="pillar-title">Honest Referrals First</h3>
+            <p class="pillar-copy">If a repair belongs under a factory or CVT warranty at the dealership, Jimmy and Johnny will tell you directly—even if it means sending the job away.</p>
+          </div>
+          <div>
+            <h3 class="pillar-title">Prompt Turnaround</h3>
+            <p class="pillar-copy">Open Monday through Saturday from 9:00 AM to 4:00 PM with focused scheduling so your car isn't sitting on a lot all week.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="section">
+      <div class="container reviews-grid">
+        <div class="rating-box">
+          <p class="rating-score tabular">4.8</p>
+          <div class="stars-row" aria-label="4.8 out of 5 stars">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="rating-meta tabular">Based on 129 Google reviews and verified CARFAX service records.</p>
+          <div class="badge-list">
+            <span>CARFAX Top-Rated Service Center</span>
+            <span>Better Business Bureau A+ Rating</span>
+            <span>Multi-decade Fort Worth neighborhood shop</span>
+          </div>
+        </div>
+
+        <div class="quotes-stack">
+          <blockquote class="quote-block">
+            <p class="quote-text">"Johnny is the best. My family has brought our cars here for years because they never try to sell you something you don't need and the pricing is always fair."</p>
+            <footer class="quote-source">Verified Fort Worth Customer · CARFAX &amp; Local Reviews</footer>
+          </blockquote>
+
+          <blockquote class="quote-block">
+            <p class="quote-text">"Jimmy checked out our transmission issue and straight-up told us to take it to the dealer because it fell under a warranty extension. That kind of honesty is rare."</p>
+            <footer class="quote-source">Verified Customer · Trustindex &amp; Google Reviews</footer>
+          </blockquote>
+
+          <blockquote class="quote-block">
+            <p class="quote-text">"Quick turnaround on routine maintenance and state inspections. Call ahead to grab a slot—there's a reason the neighborhood trusts this shop."</p>
+            <footer class="quote-source">Fort Worth Community Recommendation</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="contact-section">
+      <div class="container contact-grid">
+        <div class="form-card">
+          <h2 class="form-title">Request a Callback or Bay Slot</h2>
+          <p class="form-sub">Need an inspection, oil change, or diagnostic check? Leave your details or call <a href="tel:+18179239211" class="tabular"><strong>(817) 923-9211</strong></a> directly.</p>
+
+          <form id="callback-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="jn-name">Your Name</label>
+                <input id="jn-name" name="name" type="text" placeholder="e.g. Marcus Hill" required />
+              </div>
+              <div class="field">
+                <label for="jn-phone">Phone Number</label>
+                <input id="jn-phone" name="phone" type="tel" placeholder="(817) 555-0142" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="jn-vehicle">Vehicle (Year / Make / Model)</label>
+                <input id="jn-vehicle" name="vehicle" type="text" placeholder="2019 Honda Accord" required />
+              </div>
+              <div class="field">
+                <label for="jn-service">Service Needed</label>
+                <select id="jn-service" name="service">
+                  <option value="Routine Oil / Maintenance">Routine Oil / Maintenance</option>
+                  <option value="State Inspection">State Inspection</option>
+                  <option value="Brakes / Suspension">Brakes / Suspension</option>
+                  <option value="Battery / Electrical">Battery / Electrical</option>
+                  <option value="Engine Diagnostics">Engine Diagnostics</option>
+                  <option value="Other Repair">Other Repair</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="jn-notes">Notes (Optional)</label>
+              <textarea id="jn-notes" name="notes" rows="3" placeholder="Preferred drop-off day (Mon–Sat) or symptoms..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Request Callback</button>
+            <div id="jn-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="visit-card">
+          <h2 class="form-title">Visit J&amp;N Auto Service</h2>
+          <p class="form-sub">Located in Fort Worth's 76110 corridor on Park Place Ave.</p>
+
+          <ul class="visit-list">
+            <li class="visit-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <div>
+                <strong>Address</strong><br />
+                1600 Park Pl Ave, Fort Worth, TX 76110
+              </div>
+            </li>
+            <li class="visit-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <div>
+                <strong>Phone</strong><br />
+                <a href="tel:+18179239211" class="tabular">+1 817-923-9211</a>
+              </div>
+            </li>
+            <li class="visit-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <div>
+                <strong>Hours of Operation</strong><br />
+                <span class="tabular">Monday – Saturday: 9:00 AM – 4:00 PM</span><br />
+                Sunday: Closed
+              </div>
+            </li>
+          </ul>
+
+          <a href="https://www.google.com/maps/place/J%26N+Auto+Service/data=!4m7!3m6!1s0x864e7183ad1e5695:0xad98e4cefcd17fac!8m2!3d32.7260104!4d-97.3440707!16s%2Fg%2F1tdd5nzc!19sChIJlVYerYNxToYRrH_R_M7kmK0?authuser=0&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;">
+            Open in Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>J&amp;N Auto Service · 1600 Park Pl Ave, Fort Worth, TX 76110</span>
+      <span class="tabular">Call <a href="tel:+18179239211">(817) 923-9211</a> · Mon–Sat 9:00 AM–4:00 PM</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('callback-form');
+      var feedback = document.getElementById('jn-feedback');
+      if (!form || !feedback) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('jn-name').value.trim();
+        var phone = document.getElementById('jn-phone').value.trim();
+        var vehicle = document.getElementById('jn-vehicle').value.trim();
+        var service = document.getElementById('jn-service').value;
+
+        feedback.className = 'form-feedback';
+        if (!name || !phone || !vehicle) {
+          feedback.textContent = 'Please enter your name, phone number, and vehicle so we can check bay availability.';
+          feedback.classList.add('is-error');
+          return;
+        }
+
+        feedback.textContent = 'Request prepared for ' + name + ' (' + vehicle + ' — ' + service + '). For immediate bay scheduling, call (817) 923-9211 Mon–Sat 9 AM–4 PM.';
+        feedback.classList.add('is-success');
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

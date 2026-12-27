@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Keith Heating and Air Conditioning | Simi Valley HVAC Since 1995</title>
+  <meta name="description" content="Serving Simi Valley for over 30 years. Keith Heating and Air Conditioning (CSLB #702721) — 4.8★ (53 reviews), BBB A+ rated, open 6:00 AM–8:00 PM weekdays.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-steel: #F5F6F8;
+      --bg-white: #FFFFFF;
+      --bg-iron: #161B22;
+      --bg-iron-soft: #202731;
+      --text-ink: #161B22;
+      --text-muted: #4C5663;
+      --text-on-dark: #F5F6F8;
+      --text-on-dark-muted: #B6C0CC;
+      --accent-copper: #B84A24;
+      --accent-copper-hover: #9B3B1A;
+      --accent-copper-soft: #F9EAE4;
+      --accent-air: #1F5E78;
+      --accent-air-soft: #E5F0F5;
+      --border-steel: #D8DEE6;
+      --border-dark: #2D3643;
+      --focus-ring: #1F5E78;
+      --font-display: 'Bitter', Georgia, serif;
+      --font-body: 'Manrope', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --shadow-sm: 0 2px 8px rgba(22, 27, 34, 0.05);
+      --shadow-md: 0 12px 28px rgba(22, 27, 34, 0.09);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--accent-copper);
+      color: #FFFFFF;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--accent-copper) var(--bg-steel);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--text-ink);
+      background-color: var(--bg-steel);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-steel);
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--text-ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-copper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-ink);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-iron);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background-color 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .header-cta:hover {
+      background-color: var(--accent-copper);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px 24px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-copper);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-copper-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-white);
+      color: var(--text-ink);
+      border-color: var(--border-steel);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 64px;
+      background-color: var(--bg-steel);
+      border-bottom: 1px solid var(--border-steel);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .hero-media {
+      margin: 0;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-steel);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .hero-media figcaption {
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-steel);
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.25rem, 4.3vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      color: var(--text-ink);
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      line-height: 1.62;
+      color: var(--text-muted);
+      max-width: 56ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-credentials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 26px;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .hero-credentials strong {
+      color: var(--text-ink);
+    }
+
+    /* Ledger Card */
+    .ledger-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-steel);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      min-width: 0;
+    }
+
+    .ledger-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-steel);
+    }
+
+    .ledger-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-ink);
+    }
+
+    .ledger-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-air);
+      background-color: var(--accent-air-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    .ledger-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-steel);
+      font-size: 0.9375rem;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ledger-key {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .ledger-val {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      text-align: right;
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-white {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-steel);
+    }
+
+    .section-dark {
+      background-color: var(--bg-iron);
+      color: var(--text-on-dark);
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2rem, 3.2vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      text-wrap: balance;
+    }
+
+    .section-lead {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      max-width: 65ch;
+      margin: 0 0 36px;
+    }
+
+    .section-dark .section-lead {
+      color: var(--text-on-dark-muted);
+    }
+
+    /* Diagnostic Matrix */
+    .matrix-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .matrix-tab {
+      background-color: var(--bg-steel);
+      border: 1.5px solid var(--border-steel);
+      color: var(--text-ink);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .matrix-tab:hover {
+      border-color: var(--accent-copper);
+    }
+
+    .matrix-tab[aria-selected="true"] {
+      background-color: var(--accent-copper);
+      border-color: var(--accent-copper);
+      color: #FFFFFF;
+    }
+
+    .matrix-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px;
+      background-color: var(--bg-steel);
+      border: 1px solid var(--border-steel);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .matrix-col h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin: 0 0 12px;
+      color: var(--text-ink);
+    }
+
+    .matrix-col p {
+      color: var(--text-muted);
+      margin: 0 0 18px;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.96875rem;
+      color: var(--text-ink);
+    }
+
+    .check-icon {
+      color: var(--accent-copper);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .guidance-box {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-steel);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .guidance-box h4 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin: 0 0 8px;
+      color: var(--text-ink);
+    }
+
+    .guidance-box p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .guidance-meta {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--accent-air);
+      background-color: var(--accent-air-soft);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Track Record & Reviews */
+    .trust-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .trust-points {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .trust-point {
+      background-color: var(--bg-iron-soft);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .trust-point h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin: 0 0 6px;
+      color: #FFFFFF;
+    }
+
+    .trust-point p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .review-card {
+      background-color: var(--bg-iron-soft);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .review-stars {
+      display: inline-flex;
+      gap: 3px;
+      color: #F4B942;
+      margin-bottom: 10px;
+    }
+
+    .review-card blockquote {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: #FFFFFF;
+    }
+
+    .review-card cite {
+      font-style: normal;
+      font-size: 0.875rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    /* Booking & Hours */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-steel);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .hours-table th,
+    .hours-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-steel);
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    .hours-table tr:last-child th,
+    .hours-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .hours-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .hours-table td {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--text-ink);
+      text-align: right;
+    }
+
+    .form-box {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-steel);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--text-ink);
+      background-color: var(--bg-steel);
+      border: 1.5px solid var(--border-steel);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      background-color: var(--bg-white);
+      border-color: var(--accent-copper);
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-copper-soft);
+      border: 1px solid var(--accent-copper);
+      color: var(--text-ink);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .form-status.is-visible {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-iron);
+      color: var(--text-on-dark-muted);
+      padding: 36px 0;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.9375rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-on-dark);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid,
+      .matrix-panel,
+      .trust-layout,
+      .booking-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+      .header-inner {
+        gap: 10px;
+      }
+      .brand {
+        font-size: 0.96875rem;
+        gap: 8px;
+      }
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+      }
+      .header-cta {
+        padding: 8px 12px;
+        font-size: 0.8125rem;
+        gap: 6px;
+      }
+      .hero {
+        padding: 36px 0 48px;
+      }
+      .section {
+        padding: 52px 0;
+      }
+      .ledger-card,
+      .matrix-panel,
+      .form-box {
+        padding: 20px;
+      }
+      .form-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .header-cta span {
+        display: none;
+      }
+      .header-cta::after {
+        content: "(805) 522-2272";
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Keith Heating and Air Conditioning. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/>
+            </svg>
+          </span>
+          Keith Heating &amp; Air
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="#diagnostics">Services &amp; Diagnostics</a></li>
+            <li><a href="#track-record">30-Year Track Record</a></li>
+            <li><a href="#schedule">Hours &amp; Estimate</a></li>
+          </ul>
+        </nav>
+
+        <a href="tel:+18055222272" class="header-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Call (805) 522-2272</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">Thirty Years Keeping Simi Valley Comfortable.</h1>
+            <p class="hero-subtitle">
+              Since 1995, Keith Heating and Air Conditioning has delivered straightforward AC repair, furnace service, and full system replacements across Simi Valley—starting at 6:00 AM so you get help before the workday begins.
+            </p>
+            <div class="hero-actions">
+              <a href="#schedule" class="btn btn-primary">Schedule 6 AM&ndash;8 PM Service</a>
+              <a href="tel:+18055222272" class="btn btn-outline">Call (805) 522-2272</a>
+            </div>
+            <div class="hero-credentials">
+              <span><strong>4.8 Stars</strong> (53 Reviews)</span>
+              <span><strong>CSLB #702721</strong></span>
+              <span><strong>BBB A+</strong> Zero Complaints</span>
+            </div>
+          </div>
+
+          <div class="hero-side">
+            <figure class="hero-media">
+              <img src="assets/hvac-technician.webp" alt="HVAC technician checking refrigerant manifold gauges on a residential heat pump unit in early morning light" loading="eager" width="1280" height="720">
+              <figcaption>Early-bird diagnostics &amp; refrigerant verification starting at 6:00 AM.</figcaption>
+            </figure>
+
+            <aside class="ledger-card" aria-label="Contractor Credentials and Dispatch Ledger">
+            <div class="ledger-head">
+              <div class="ledger-title">Verified Local Standing</div>
+              <span class="ledger-tag">Est. 1995</span>
+            </div>
+            <div class="ledger-rows">
+              <div class="ledger-row">
+                <span class="ledger-key">California License</span>
+                <span class="ledger-val">CSLB #702721</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">BBB Standing</span>
+                <span class="ledger-val">A+ &middot; 0 Complaints</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">Customer Rating</span>
+                <span class="ledger-val">4.8&#9733; (53 Reviews)</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">Weekday Dispatch</span>
+                <span class="ledger-val">6:00 AM &ndash; 8:00 PM</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">Saturday Hours</span>
+                <span class="ledger-val">6:00 AM &ndash; 1:00 PM</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">Simi Valley Base</span>
+                <span class="ledger-val">2144 Crosscreek Ave</span>
+              </div>
+            </div>
+            <a href="#schedule" class="btn btn-primary" style="width: 100%;">Request an Estimate</a>
+          </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagnostics" class="section section-white">
+      <div class="container">
+        <h2 class="section-heading">Practical HVAC Diagnostics &amp; Service</h2>
+        <p class="section-lead">
+          Select a system category below to see what our technicians inspect and how we help you decide between a targeted repair and a long-term replacement.
+        </p>
+
+        <div class="matrix-controls" role="tablist" aria-label="HVAC Service Categories">
+          <button type="button" class="matrix-tab" role="tab" aria-selected="true" data-matrix="cooling">Summer Cooling &amp; AC</button>
+          <button type="button" class="matrix-tab" role="tab" aria-selected="false" data-matrix="heating">Winter Heating &amp; Furnaces</button>
+          <button type="button" class="matrix-tab" role="tab" aria-selected="false" data-matrix="replace">System Replacement</button>
+        </div>
+
+        <div class="matrix-panel" id="matrix-panel" role="tabpanel">
+          <div class="matrix-col">
+            <h3>AC Repair &amp; Cooling Performance</h3>
+            <p>Built for Simi Valley's triple-digit summer stretches. We test the full refrigeration and airflow path instead of guessing at parts.</p>
+            <ul class="check-list">
+              <li>
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Condenser fan motors, run capacitors &amp; contactors</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Subcooling &amp; superheat refrigerant verification</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Evaporator coil cleaning &amp; drain line clearing</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Thermostat calibration &amp; duct static checks</span>
+              </li>
+            </ul>
+          </div>
+          <div class="guidance-box">
+            <div>
+              <h4>Straight-Talk Repair vs. Replace Advice</h4>
+              <p>If a reliable repair will give your unit several more seasons, we recommend the repair. When a compressor or coil failure makes replacement the smarter investment, we lay out both numbers side by side.</p>
+            </div>
+            <div class="guidance-meta">
+              Early-bird appointments starting 6:00 AM Mon&ndash;Sat &middot; (805) 522-2272
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="track-record" class="section section-dark">
+      <div class="container">
+        <div class="trust-layout">
+          <div>
+            <h2 class="section-heading" style="color: #FFFFFF;">Three Decades of Neighborhood Trust</h2>
+            <p class="section-lead" style="margin-bottom: 28px;">
+              Homeowners across Simi Valley call Keith Heating and Air Conditioning back year after year because the work is done right the first time.
+            </p>
+            <div class="trust-points">
+              <div class="trust-point">
+                <h3>Early 6:00 AM Dispatch</h3>
+                <p>No waiting around all afternoon. Book a 6:00 AM slot before you head to work, or evening availability until 8:00 PM weekdays.</p>
+              </div>
+              <div class="trust-point">
+                <h3>Licensed Craft Since 1995</h3>
+                <p>Active California CSLB License #702721 with an A+ Better Business Bureau rating and zero formal complaints.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reviews-list">
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <blockquote>"Prompt, honest, and didn't try to sell us a whole new system when a straightforward repair fixed the problem."</blockquote>
+              <cite>Simi Valley Homeowner &middot; AC Diagnostics</cite>
+            </article>
+
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <blockquote>"Arrived right on time at 6:30 AM, diagnosed our furnace issue quickly, and left the hallway spotless."</blockquote>
+              <cite>Simi Valley Homeowner &middot; Heating Repair</cite>
+            </article>
+
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <blockquote>"We have trusted Keith Heating and Air for years—always fair pricing and dependable work."</blockquote>
+              <cite>Long-Term Simi Valley Customer &middot; 4.8&#9733; Average Across 53 Reviews</cite>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="section">
+      <div class="container">
+        <div class="booking-grid">
+          <div>
+            <h2 class="section-heading">Service Hours &amp; Local Contact</h2>
+            <p class="section-lead" style="margin-bottom: 16px;">
+              Serving Simi Valley from 2144 Crosscreek Ave. Call directly for same-day scheduling or request a callback below.
+            </p>
+
+            <table class="hours-table" aria-label="Business Hours">
+              <tbody>
+                <tr>
+                  <th>Monday &ndash; Friday</th>
+                  <td>6:00 AM &ndash; 8:00 PM</td>
+                </tr>
+                <tr>
+                  <th>Saturday</th>
+                  <td>6:00 AM &ndash; 1:00 PM</td>
+                </tr>
+                <tr>
+                  <th>Sunday</th>
+                  <td>Closed</td>
+                </tr>
+                <tr>
+                  <th>Direct Phone</th>
+                  <td><a href="tel:+18055222272">(805) 522-2272</a></td>
+                </tr>
+                <tr>
+                  <th>License</th>
+                  <td>CSLB #702721</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p style="font-size: 0.9375rem; color: var(--text-muted); margin: 0;">
+              Address: 2144 Crosscreek Ave, Simi Valley, CA 93063
+            </p>
+          </div>
+
+          <div class="form-box">
+            <h3 class="section-heading" style="font-size: 1.45rem; margin-bottom: 8px;">Schedule Service or Estimate</h3>
+            <p style="color: var(--text-muted); margin: 0 0 22px; font-size: 0.9375rem;">
+              Share your preferred time window (including early 6:00 AM slots) and we will confirm promptly.
+            </p>
+
+            <form id="keith-form" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="k-name">Full Name</label>
+                  <input id="k-name" name="name" type="text" placeholder="Alex Rivera" required>
+                </div>
+                <div class="field">
+                  <label for="k-phone">Phone Number</label>
+                  <input id="k-phone" name="phone" type="tel" placeholder="(805) 555-0192" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="k-type">Service Type</label>
+                  <select id="k-type" name="type">
+                    <option value="AC Repair">AC Repair</option>
+                    <option value="Heating / Furnace Repair">Heating / Furnace Repair</option>
+                    <option value="Seasonal Maintenance">Seasonal Maintenance</option>
+                    <option value="System Replacement Quote">System Replacement Quote</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="k-window">Preferred Window</label>
+                  <select id="k-window" name="window">
+                    <option value="Early Morning (6:00 AM - 9:00 AM)">Early Morning (6:00 AM &ndash; 9:00 AM)</option>
+                    <option value="Midday (9:00 AM - 2:00 PM)">Midday (9:00 AM &ndash; 2:00 PM)</option>
+                    <option value="Afternoon / Evening (2:00 PM - 8:00 PM)">Afternoon / Evening (2:00 PM &ndash; 8:00 PM)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="k-notes">What's Happening With Your System?</label>
+                <textarea id="k-notes" name="notes" rows="3" placeholder="Briefly describe the issue or unit age..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Request Appointment</button>
+              <div class="form-status" id="k-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color: #FFFFFF;">Keith Heating and Air Conditioning</strong> &middot; 2144 Crosscreek Ave, Simi Valley, CA 93063 &middot; CSLB #702721
+        </div>
+        <div class="footer-links">
+          <a href="tel:+18055222272">(805) 522-2272</a>
+          <a href="https://www.google.com/maps/place/Keith+Heating+and+Air+Conditioning/data=!4m7!3m6!1s0x80e82830cb279241:0x932db5bdccc9e4b1!8m2!3d34.2736207!4d-118.6905712!16s%2Fg%2F1tfbcgj7!19sChIJQZInyzAo6IARseTJzL21LZM?authuser=0&hl=en" target="_blank" rel="noopener noreferrer">Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const matrixData = {
+        cooling: {
+          title: 'AC Repair & Cooling Performance',
+          desc: "Built for Simi Valley's triple-digit summer stretches. We test the full refrigeration and airflow path instead of guessing at parts.",
+          checks: [
+            'Condenser fan motors, run capacitors & contactors',
+            'Subcooling & superheat refrigerant verification',
+            'Evaporator coil cleaning & drain line clearing',
+            'Thermostat calibration & duct static checks'
+          ],
+          adviceTitle: 'Straight-Talk Repair vs. Replace Advice',
+          adviceDesc: 'If a reliable repair will give your unit several more seasons, we recommend the repair. When a compressor or coil failure makes replacement the smarter investment, we lay out both numbers side by side.',
+          meta: 'Early-bird appointments starting 6:00 AM Mon–Sat · (805) 522-2272'
+        },
+        heating: {
+          title: 'Heating & Gas Furnace Service',
+          desc: 'Thorough diagnostics for furnaces and heat pumps so cold Simi Valley mornings stay warm and safe.',
+          checks: [
+            'Hot surface igniters, flame sensors & gas valves',
+            'Heat exchanger & carbon monoxide safety checks',
+            'Blower wheel, limit switch & venting inspection',
+            'Short-cycling & uneven room temperature fixes'
+          ],
+          adviceTitle: 'Safety-First Heating Inspection',
+          adviceDesc: 'Every heating call includes combustion and venting verification before we sign off, ensuring reliable operation through winter nights.',
+          meta: 'CSLB #702721 Licensed · BBB A+ Rated (0 Complaints)'
+        },
+        replace: {
+          title: 'Complete HVAC System Replacement',
+          desc: 'When older equipment reaches end of life, we size and install high-efficiency central AC, furnaces, and heat pumps built to last.',
+          checks: [
+            'Load calculation matched to your Simi Valley home',
+            'High-efficiency condenser, coil & air handler matching',
+            'Ductwork sealing & airflow balancing check',
+            'Clean installation, haul-away & startup testing'
+          ],
+          adviceTitle: 'Clear Written Quotes With Zero Pressure',
+          adviceDesc: 'We walk through equipment options, expected efficiency gains, and total installed cost upfront—backed by 30+ years of local installations.',
+          meta: 'Serving Simi Valley Since 1995 · Call (805) 522-2272'
+        }
+      };
+
+      const tabs = document.querySelectorAll('.matrix-tab');
+      const panel = document.getElementById('matrix-panel');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+          tab.setAttribute('aria-selected', 'true');
+          const d = matrixData[tab.dataset.matrix];
+          if (!d) return;
+          const listHtml = d.checks.map(function (c) {
+            return '<li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>' + c + '</span></li>';
+          }).join('');
+          panel.innerHTML =
+            '<div class="matrix-col"><h3>' + d.title + '</h3><p>' + d.desc + '</p><ul class="check-list">' + listHtml + '</ul></div>' +
+            '<div class="guidance-box"><div><h4>' + d.adviceTitle + '</h4><p>' + d.adviceDesc + '</p></div><div class="guidance-meta">' + d.meta + '</div></div>';
+        });
+      });
+
+      const form = document.getElementById('keith-form');
+      const statusEl = document.getElementById('k-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('k-name').value.trim();
+        const phone = document.getElementById('k-phone').value.trim();
+        const type = document.getElementById('k-type').value;
+        const win = document.getElementById('k-window').value;
+        if (!name || !phone) {
+          statusEl.textContent = 'Please provide your name and phone number so we can confirm your appointment.';
+          statusEl.classList.add('is-visible');
+          return;
+        }
+        statusEl.textContent = 'Thank you, ' + name + '. Your ' + type + ' request (' + win + ') is logged. Call (805) 522-2272 for immediate scheduling.';
+        statusEl.classList.add('is-visible');
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

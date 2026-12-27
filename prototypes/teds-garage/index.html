@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex">
+  <title>Ted's Garage — Auto Repair &amp; STAR Smog in Chula Vista, CA</title>
+  <meta name="description" content="Ted's Garage at 1270 Third Ave, Chula Vista, CA 91911. Family-run NAPA AutoCare Center, ASE-Certified technicians, AAA Approved, and BAR STAR Test &amp; Repair Smog Station. Call (619) 427-1417." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f4f8;
+      --surface: #ffffff;
+      --surface-alt: #e7ecf2;
+      --dark: #10151c;
+      --dark-elevated: #18202b;
+      --dark-border: #2a3544;
+      --ink: #10151c;
+      --ink-secondary: #434e5e;
+      --ink-on-dark: #f8fafc;
+      --ink-on-dark-muted: #c2ccd9;
+      --accent: #1453b8;
+      --accent-hover: #0e4194;
+      --accent-soft: #e8f0fe;
+      --signal: #f59e0b;
+      --signal-ink: #92400e;
+      --open-bg: #dcfce7;
+      --open-ink: #14532d;
+      --closed-bg: #fee2e2;
+      --closed-ink: #7f1d1d;
+      --border: #d0d8e2;
+      --shadow-sm: 0 2px 8px rgba(16, 21, 28, 0.06);
+      --shadow-md: 0 12px 32px rgba(16, 21, 28, 0.12);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+      background-color: var(--bg);
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #9aa7b8;
+      border-radius: 999px;
+      border: 2px solid var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--signal);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(16, 21, 28, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--dark-border);
+      color: var(--ink-on-dark);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .header-nav a {
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-on-dark-muted);
+      transition: color 180ms var(--ease-out);
+    }
+
+    .header-nav a:hover {
+      color: #ffffff;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .header-cta:hover {
+      background: var(--accent-hover);
+    }
+
+    @media (min-width: 820px) {
+      .header-nav {
+        display: flex;
+      }
+      .header-cta {
+        padding: 9px 16px;
+        font-size: 0.9375rem;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--dark);
+      color: var(--ink-on-dark);
+      padding: 28px 0 36px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding: 52px 0 60px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+        gap: 40px;
+        align-items: center;
+      }
+    }
+
+    .status-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-pill.is-open {
+      background: var(--open-bg);
+      color: var(--open-ink);
+    }
+
+    .status-pill.is-closed {
+      background: var(--closed-bg);
+      color: var(--closed-ink);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-on-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rating-star {
+      color: var(--signal);
+      display: inline-flex;
+    }
+
+    .hero-title {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 5.2vw, 3.5rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      margin: 0 0 22px;
+      max-width: 58ch;
+      font-size: clamp(1rem, 1.8vw, 1.125rem);
+      line-height: 1.55;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary-dark {
+      background: var(--dark-elevated);
+      color: #ffffff;
+      border-color: #3a475a;
+    }
+
+    .btn-secondary-dark:hover {
+      background: #222d3b;
+      border-color: #54657d;
+    }
+
+    .btn-secondary-light {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary-light:hover {
+      background: var(--surface-alt);
+    }
+
+    .hero-aside-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .hero-media {
+      margin: 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--dark-border);
+      background: var(--dark-elevated);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .hero-media-caption {
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      color: var(--ink-on-dark-muted);
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 0.875rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .hero-facts span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hero Dispatch Board */
+    .dispatch-panel {
+      background: var(--dark-elevated);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .dispatch-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .dispatch-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: #ffffff;
+    }
+
+    .dispatch-clock {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--signal);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .dispatch-rows {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin: 0;
+    }
+
+    .dispatch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      font-size: 0.875rem;
+    }
+
+    .dispatch-row dt {
+      color: var(--ink-on-dark-muted);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .dispatch-row dd {
+      margin: 0;
+      color: #ffffff;
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dispatch-row dd a {
+      color: #93c5fd;
+      text-decoration: underline;
+    }
+
+    .cert-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .cert-chip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Sections */
+    .section {
+      padding: 48px 0;
+    }
+
+    @media (min-width: 900px) {
+      .section {
+        padding: 68px 0;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+      max-width: 68ch;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 1rem;
+    }
+
+    /* Service Filter & Spec List */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
+    }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .service-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .service-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .service-row:hover {
+      border-color: #9bb0c9;
+      box-shadow: 0 6px 18px rgba(16, 21, 28, 0.08);
+    }
+
+    .service-row[hidden] {
+      display: none;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .service-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .service-desc {
+      margin: 8px 0 0;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--surface-alt);
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .service-book {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: none;
+      border: none;
+      padding: 4px 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .service-book:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Guarantee & STAR Band */
+    .guarantee-band {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .guarantee-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .guarantee-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 40px;
+        align-items: start;
+      }
+    }
+
+    .guarantee-points {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .guarantee-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .guarantee-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .guarantee-item h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .guarantee-item p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Customer Voices */
+    .reviews-panel {
+      background: var(--dark);
+      color: var(--ink-on-dark);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .reviews-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .reviews-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .reviews-score {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--signal);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quote-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .quote-item {
+      margin: 0;
+      padding: 14px 16px;
+      background: var(--dark-elevated);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-sm);
+    }
+
+    .quote-item blockquote {
+      margin: 0 0 8px;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: #f1f5f9;
+    }
+
+    .quote-item figcaption {
+      font-size: 0.8125rem;
+      color: var(--ink-on-dark-muted);
+      font-weight: 500;
+    }
+
+    /* Booking & Location Section */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .booking-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 32px;
+      }
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #b8c4d4;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      transition: border-color 160ms var(--ease-out);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(20, 83, 184, 0.16);
+    }
+
+    .field textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .form-error {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--closed-bg);
+      color: var(--closed-ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .form-success {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--open-bg);
+      color: var(--open-ink);
+      border: 1px solid #86efac;
+    }
+
+    .form-success h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+    }
+
+    .form-success p {
+      margin: 0 0 12px;
+      font-size: 0.9375rem;
+    }
+
+    .location-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .location-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hours-table th,
+    .hours-table td {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--surface-alt);
+      text-align: left;
+    }
+
+    .hours-table th {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hours-table td {
+      text-align: right;
+      color: var(--ink-secondary);
+    }
+
+    .hours-table tr.is-today th,
+    .hours-table tr.is-today td {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .location-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--dark);
+      color: var(--ink-on-dark-muted);
+      padding: 28px 0;
+      border-top: 1px solid var(--dark-border);
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    .footer-inner strong {
+      color: #ffffff;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: #93c5fd;
+      text-decoration: underline;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Ted&#x27;s Garage. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        <span>Ted's Garage</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#credentials">STAR &amp; Warranty</a>
+        <a href="#request">Request Estimate</a>
+        <a href="#location">Hours &amp; Map</a>
+      </nav>
+      <a class="header-cta" href="tel:+16194271417">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>(619) 427-1417</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-strip">
+            <span id="live-status-pill" class="status-pill is-open" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="live-status-text">Checking Chula Vista hours…</span>
+            </span>
+            <span class="rating-pill">
+              <span class="rating-star" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </span>
+              <span>4.8★ (214 Google Reviews)</span>
+            </span>
+          </div>
+
+          <h1 class="hero-title">Honest Auto Repair &amp; STAR Smog on Third Ave.</h1>
+          <p class="hero-lead">
+            Family-run in Chula Vista for generations. ASE-certified diagnostics, NAPA AutoCare nationwide warranty, and California BAR STAR Test &amp; Repair smog service—explained clearly with zero upsell pressure.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#request">Request Estimate or Smog</a>
+            <a class="btn btn-secondary-dark" href="tel:+16194271417">Call (619) 427-1417</a>
+          </div>
+
+          <div class="hero-facts">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              1270 Third Ave, Chula Vista, CA 91911
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Mon–Fri 8:00 AM – 5:00 PM
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-aside-stack">
+          <figure class="hero-media">
+            <img src="assets/smog-inspection.webp" alt="Technician performing a California BAR STAR smog and emissions inspection in a bright garage bay" loading="eager" decoding="async" />
+            <figcaption class="hero-media-caption">BAR STAR smog &amp; diagnostic bay</figcaption>
+          </figure>
+
+          <aside class="dispatch-panel" aria-label="Shop dispatch and certifications">
+          <div class="dispatch-head">
+            <h2 class="dispatch-title">Chula Vista Shop Dispatch</h2>
+            <span id="pt-clock" class="dispatch-clock">PT --:--</span>
+          </div>
+          <dl class="dispatch-rows">
+            <div class="dispatch-row">
+              <dt>Phone</dt>
+              <dd><a href="tel:+16194271417">(619) 427-1417</a></dd>
+            </div>
+            <div class="dispatch-row">
+              <dt>Location</dt>
+              <dd><a href="https://maps.google.com/?q=Ted%27s+Garage+1270+Third+Ave+Chula+Vista+CA+91911" target="_blank" rel="noopener noreferrer">1270 Third Ave, 91911</a></dd>
+            </div>
+            <div class="dispatch-row">
+              <dt>Hours</dt>
+              <dd>Mon–Fri, 8:00 AM – 5:00 PM</dd>
+            </div>
+            <div class="dispatch-row">
+              <dt>Smog License</dt>
+              <dd>BAR STAR Test &amp; Repair</dd>
+            </div>
+            <div class="dispatch-row">
+              <dt>Warranty</dt>
+              <dd>NAPA 24-Mo / 24,000-Mi</dd>
+            </div>
+          </dl>
+          <div class="cert-chips">
+            <span class="cert-chip">BAR STAR</span>
+            <span class="cert-chip">NAPA AUTOCARE</span>
+            <span class="cert-chip">ASE CERTIFIED</span>
+            <span class="cert-chip">AAA APPROVED</span>
+          </div>
+        </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Full-Service Repair &amp; STAR Emissions</h2>
+          <p class="section-desc">
+            Filter by what your vehicle needs. Select any service to pre-fill an estimate or smog drop-off request.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter services by category">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All Services (6)</button>
+          <button class="filter-btn" type="button" data-filter="smog" aria-pressed="false">STAR Smog &amp; Emissions</button>
+          <button class="filter-btn" type="button" data-filter="engine" aria-pressed="false">Diagnostics &amp; Engine</button>
+          <button class="filter-btn" type="button" data-filter="chassis" aria-pressed="false">Brakes &amp; Suspension</button>
+          <button class="filter-btn" type="button" data-filter="maintenance" aria-pressed="false">Maintenance &amp; Inspections</button>
+        </div>
+
+        <div class="service-list" id="service-list">
+          <article class="service-row" data-category="smog">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">BAR STAR Smog Check</h3>
+                <span class="service-badge">STAR CERTIFIED</span>
+              </div>
+              <p class="service-desc">
+                Fast, DMV-compliant regular and STAR-directed smog inspections for California registration renewals and title transfers.
+              </p>
+            </div>
+            <div class="service-footer">
+              <span>Electronic DMV transmission</span>
+              <button class="service-book" type="button" data-service="STAR Smog Check">Request Smog Slot →</button>
+            </div>
+          </article>
+
+          <article class="service-row" data-category="smog engine">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">Emissions &amp; Check Engine Diagnostics</h3>
+                <span class="service-badge">TEST &amp; REPAIR</span>
+              </div>
+              <p class="service-desc">
+                Because Ted's is licensed for both Test &amp; Repair, we can pinpoint why a vehicle failed smog—EVAP leaks, sensors, or ignition—and fix it on-site.
+              </p>
+            </div>
+            <div class="service-footer">
+              <span>ASE Master-grade diagnostics</span>
+              <button class="service-book" type="button" data-service="Emissions / Check Engine Diagnostics">Book Diagnostics →</button>
+            </div>
+          </article>
+
+          <article class="service-row" data-category="engine">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">Engine Repair &amp; Cooling Systems</h3>
+                <span class="service-badge">NAPA 24/24</span>
+              </div>
+              <p class="service-desc">
+                Minor and major engine mechanical work, radiator and cooling system service, timing components, and overheating troubleshooting.
+              </p>
+            </div>
+            <div class="service-footer">
+              <span>24-mo / 24,000-mi warranty</span>
+              <button class="service-book" type="button" data-service="Engine Repair & Cooling System">Request Estimate →</button>
+            </div>
+          </article>
+
+          <article class="service-row" data-category="chassis">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">Brakes, Steering &amp; Suspension</h3>
+                <span class="service-badge">SAFETY</span>
+              </div>
+              <p class="service-desc">
+                Brake pads, rotors, calipers, hydraulic lines, shocks, struts, and steering linkage inspected honestly—we show you what actually needs attention.
+              </p>
+            </div>
+            <div class="service-footer">
+              <span>NAPA quality parts</span>
+              <button class="service-book" type="button" data-service="Brakes, Steering & Suspension">Request Estimate →</button>
+            </div>
+          </article>
+
+          <article class="service-row" data-category="chassis engine">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">Clutch, Transmission &amp; Driveline</h3>
+                <span class="service-badge">DRIVETRAIN</span>
+              </div>
+              <p class="service-desc">
+                Clutch replacement, transmission fluid service, axles, CV joints, and driveline vibration diagnosis for domestic and import vehicles.
+              </p>
+            </div>
+            <div class="service-footer">
+              <span>Upfront written estimates</span>
+              <button class="service-book" type="button" data-service="Clutch & Driveline Service">Request Estimate →</button>
+            </div>
+          </article>
+
+          <article class="service-row" data-category="maintenance">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">Scheduled Maintenance &amp; Pre-Purchase</h3>
+                <span class="service-badge">AAA APPROVED</span>
+              </div>
+              <p class="service-desc">
+                Oil &amp; filter service, factory-scheduled tune-ups, and thorough pre-purchase inspections before you buy a used car in San Diego County.
+              </p>
+            </div>
+            <div class="service-footer">
+              <span>AAA members: 10% off (up to $75)</span>
+              <button class="service-book" type="button" data-service="Scheduled Maintenance / Pre-Purchase Inspection">Book Inspection →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials" class="section guarantee-band">
+      <div class="container guarantee-grid">
+        <div>
+          <h2 class="section-title">Why Chula Vista Drivers Stick With Ted's</h2>
+          <p class="section-desc">
+            A neighborhood shop backed by national certifications—so you get straight answers in person and coverage wherever you drive.
+          </p>
+
+          <div class="guarantee-points">
+            <div class="guarantee-item">
+              <span class="guarantee-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </span>
+              <div>
+                <h3>NAPA AutoCare 24-Month / 24,000-Mile Warranty</h3>
+                <p>Qualifying parts and labor are covered nationwide at thousands of NAPA AutoCare Centers.</p>
+              </div>
+            </div>
+
+            <div class="guarantee-item">
+              <span class="guarantee-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              <div>
+                <h3>BAR STAR Test &amp; Repair Station</h3>
+                <p>Test-only stations send you away if you fail. Ted's can test, diagnose, and repair emissions issues under one roof.</p>
+              </div>
+            </div>
+
+            <div class="guarantee-item">
+              <span class="guarantee-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                </svg>
+              </span>
+              <div>
+                <h3>AAA Approved &amp; ASE-Certified</h3>
+                <p>Eligible AAA members receive 10% off parts and labor (up to $75) on qualifying repairs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="reviews-panel" aria-label="Customer review highlights">
+          <div class="reviews-head">
+            <h3>What Neighbors Say</h3>
+            <span class="reviews-score">4.8★ · 214 Reviews</span>
+          </div>
+          <div class="quote-list">
+            <figure class="quote-item">
+              <blockquote>“Straightforward pricing and zero pressure. They walked me through what actually needed fixing and what could wait.”</blockquote>
+              <figcaption>Consistent review theme · Honest diagnostics &amp; transparent quotes</figcaption>
+            </figure>
+            <figure class="quote-item">
+              <blockquote>“Got my STAR smog check done quickly without hassle, and they caught a small check-engine issue other shops missed.”</blockquote>
+              <figcaption>Consistent review theme · Fast STAR smog &amp; accurate troubleshooting</figcaption>
+            </figure>
+            <figure class="quote-item">
+              <blockquote>“True family-run Chula Vista shop. Our family has trusted Ted's on Third Ave for years.”</blockquote>
+              <figcaption>Consistent review theme · Multi-generational local trust</figcaption>
+            </figure>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="request" class="section">
+      <div class="container booking-grid">
+        <div class="form-card">
+          <div class="section-header" style="margin-bottom: 20px;">
+            <h2 class="section-title">Request an Estimate or Smog Check</h2>
+            <p class="section-desc">
+              Tell us about your vehicle and what you're noticing. Need same-day STAR smog? Call <a href="tel:+16194271417"><strong>(619) 427-1417</strong></a> directly.
+            </p>
+          </div>
+
+          <form id="estimate-form" class="form-grid" novalidate>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="cust-name">Your Name</label>
+                <input id="cust-name" name="name" type="text" autocomplete="name" placeholder="e.g. Carlos Ramirez" required />
+              </div>
+              <div class="field">
+                <label for="cust-phone">Phone Number</label>
+                <input id="cust-phone" name="phone" type="tel" autocomplete="tel" placeholder="(619) 555-0142" required />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="vehicle-info">Vehicle (Year / Make / Model)</label>
+                <input id="vehicle-info" name="vehicle" type="text" placeholder="e.g. 2018 Honda Civic" required />
+              </div>
+              <div class="field">
+                <label for="service-type">Service Needed</label>
+                <select id="service-type" name="service" required>
+                  <option value="STAR Smog Check">STAR Smog Check</option>
+                  <option value="Emissions / Check Engine Diagnostics">Emissions / Check Engine Diagnostics</option>
+                  <option value="Engine Repair & Cooling System">Engine Repair &amp; Cooling System</option>
+                  <option value="Brakes, Steering & Suspension">Brakes, Steering &amp; Suspension</option>
+                  <option value="Clutch & Driveline Service">Clutch &amp; Driveline Service</option>
+                  <option value="Scheduled Maintenance / Pre-Purchase Inspection">Scheduled Maintenance / Pre-Purchase Inspection</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="preferred-day">Preferred Drop-Off (Mon–Fri, 8 AM – 5 PM)</label>
+              <select id="preferred-day" name="preferredDay">
+                <option value="First available weekday morning (8:00 AM)">First available weekday morning (8:00 AM)</option>
+                <option value="Midday drop-off (11:00 AM – 1:00 PM)">Midday drop-off (11:00 AM – 1:00 PM)</option>
+                <option value="Afternoon drop-off (1:00 PM – 3:30 PM)">Afternoon drop-off (1:00 PM – 3:30 PM)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="issue-notes">Symptoms, DMV STAR Notice, or Questions</label>
+              <textarea id="issue-notes" name="notes" placeholder="Share any warning lights, noises, or whether you have a DMV STAR-directed smog notice."></textarea>
+            </div>
+
+            <p id="form-error" class="form-error" hidden></p>
+
+            <button class="btn btn-primary" type="submit">Prepare Request &amp; Review Next Step</button>
+          </form>
+
+          <div id="form-success" class="form-success" hidden aria-live="polite">
+            <h3>Request Ready for Ted's Garage</h3>
+            <p id="success-summary"></p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn-primary" href="tel:+16194271417">Call (619) 427-1417 to Confirm Bay Time</a>
+              <button class="btn btn-secondary-light" type="button" id="reset-form-btn">Edit Request</button>
+            </div>
+          </div>
+        </div>
+
+        <aside id="location" class="location-card" aria-label="Hours and directions">
+          <h3>Hours &amp; Third Ave Location</h3>
+          <p style="margin: 0; color: var(--ink-secondary); font-size: 0.9375rem;">
+            <strong>Ted's Garage</strong><br />
+            1270 Third Ave, Chula Vista, CA 91911<br />
+            <a href="tel:+16194271417">(619) 427-1417</a>
+          </p>
+
+          <table class="hours-table" aria-label="Weekly shop hours">
+            <tbody>
+              <tr data-day="1"><th>Monday</th><td>8:00 AM – 5:00 PM</td></tr>
+              <tr data-day="2"><th>Tuesday</th><td>8:00 AM – 5:00 PM</td></tr>
+              <tr data-day="3"><th>Wednesday</th><td>8:00 AM – 5:00 PM</td></tr>
+              <tr data-day="4"><th>Thursday</th><td>8:00 AM – 5:00 PM</td></tr>
+              <tr data-day="5"><th>Friday</th><td>8:00 AM – 5:00 PM</td></tr>
+              <tr data-day="6"><th>Saturday</th><td>Closed</td></tr>
+              <tr data-day="0"><th>Sunday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+
+          <div class="location-actions">
+            <a class="btn btn-primary" href="https://maps.google.com/?q=Ted%27s+Garage+1270+Third+Ave+Chula+Vista+CA+91911" target="_blank" rel="noopener noreferrer">
+              Open in Google Maps
+            </a>
+            <a class="btn btn-secondary-light" href="tel:+16194271417">
+              Tap to Call (619) 427-1417
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Ted's Garage</strong> · 1270 Third Ave, Chula Vista, CA 91911 · NAPA AutoCare · ASE · BAR STAR Test &amp; Repair
+      </div>
+      <div class="footer-links">
+        <a href="tel:+16194271417">(619) 427-1417</a>
+        <a href="https://maps.google.com/?q=Ted%27s+Garage+1270+Third+Ave+Chula+Vista+CA+91911" target="_blank" rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Live Pacific Time (America/Los_Angeles) status & clock
+      function updatePacificStatus() {
+        var now = new Date();
+        var ptParts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Los_Angeles',
+          weekday: 'short',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        }).formatToParts(now);
+
+        var weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        var weekdayStr = '';
+        var hourNum = 0;
+        var minuteNum = 0;
+        var dayPeriod = 'AM';
+
+        for (var i = 0; i < ptParts.length; i++) {
+          var p = ptParts[i];
+          if (p.type === 'weekday') weekdayStr = p.value;
+          if (p.type === 'hour') hourNum = parseInt(p.value, 10);
+          if (p.type === 'minute') minuteNum = parseInt(p.value, 10);
+          if (p.type === 'dayPeriod') dayPeriod = p.value;
+        }
+
+        var hour24 = hourNum % 12;
+        if (dayPeriod.toUpperCase() === 'PM') hour24 += 12;
+        var totalMins = hour24 * 60 + minuteNum;
+        var dayIndex = weekdayMap[weekdayStr];
+        var isWeekday = dayIndex >= 1 && dayIndex <= 5;
+        var isOpen = isWeekday && totalMins >= 480 && totalMins < 1020; // 8:00 AM - 5:00 PM
+
+        var pill = document.getElementById('live-status-pill');
+        var statusText = document.getElementById('live-status-text');
+        var clockEl = document.getElementById('pt-clock');
+
+        var timeLabel = hourNum + ':' + (minuteNum < 10 ? '0' + minuteNum : minuteNum) + ' ' + dayPeriod.toUpperCase() + ' PT';
+        if (clockEl) {
+          clockEl.textContent = weekdayStr + ' · ' + timeLabel;
+        }
+
+        if (pill && statusText) {
+          pill.classList.toggle('is-open', isOpen);
+          pill.classList.toggle('is-closed', !isOpen);
+          if (isOpen) {
+            statusText.textContent = 'Open Now · Closes 5:00 PM PT';
+          } else if (isWeekday && totalMins < 480) {
+            statusText.textContent = 'Closed · Opens Today 8:00 AM PT';
+          } else if (dayIndex === 5 && totalMins >= 1020) {
+            statusText.textContent = 'Closed · Opens Mon 8:00 AM PT';
+          } else if (dayIndex === 6 || dayIndex === 0) {
+            statusText.textContent = 'Closed Weekend · Opens Mon 8:00 AM PT';
+          } else {
+            statusText.textContent = 'Closed · Opens Tomorrow 8:00 AM PT';
+          }
+        }
+
+        var rows = document.querySelectorAll('.hours-table tr[data-day]');
+        for (var r = 0; r < rows.length; r++) {
+          var rowDay = parseInt(rows[r].getAttribute('data-day'), 10);
+          rows[r].classList.toggle('is-today', rowDay === dayIndex);
+        }
+      }
+
+      updatePacificStatus();
+      setInterval(updatePacificStatus, 30000);
+
+      // Service category filter
+      var filterButtons = document.querySelectorAll('.filter-btn');
+      var serviceRows = document.querySelectorAll('.service-row');
+
+      for (var b = 0; b < filterButtons.length; b++) {
+        filterButtons[b].addEventListener('click', function () {
+          var selected = this.getAttribute('data-filter');
+          for (var j = 0; j < filterButtons.length; j++) {
+            filterButtons[j].setAttribute('aria-pressed', filterButtons[j] === this ? 'true' : 'false');
+          }
+          for (var k = 0; k < serviceRows.length; k++) {
+            var cats = (serviceRows[k].getAttribute('data-category') || '').split(/\s+/);
+            var show = selected === 'all' || cats.indexOf(selected) !== -1;
+            serviceRows[k].hidden = !show;
+          }
+        });
+      }
+
+      // Service row quick-select -> Estimate form
+      var bookButtons = document.querySelectorAll('.service-book');
+      var serviceSelect = document.getElementById('service-type');
+      var requestSection = document.getElementById('request');
+
+      for (var s = 0; s < bookButtons.length; s++) {
+        bookButtons[s].addEventListener('click', function () {
+          var svc = this.getAttribute('data-service');
+          if (serviceSelect && svc) {
+            serviceSelect.value = svc;
+          }
+          if (requestSection) {
+            requestSection.scrollIntoView({ behavior: 'smooth' });
+          }
+          var nameInput = document.getElementById('cust-name');
+          if (nameInput) nameInput.focus({ preventScroll: true });
+        });
+      }
+
+      // Estimate / Smog form handling
+      var form = document.getElementById('estimate-form');
+      var formError = document.getElementById('form-error');
+      var formSuccess = document.getElementById('form-success');
+      var successSummary = document.getElementById('success-summary');
+      var resetBtn = document.getElementById('reset-form-btn');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('cust-name').value.trim();
+          var phone = document.getElementById('cust-phone').value.trim();
+          var vehicle = document.getElementById('vehicle-info').value.trim();
+          var service = document.getElementById('service-type').value;
+          var preferredDay = document.getElementById('preferred-day').value;
+
+          if (!name || !phone || !vehicle) {
+            formError.textContent = 'Please enter your name, phone number, and vehicle year/make/model so our service writer can give you an accurate estimate.';
+            formError.hidden = false;
+            return;
+          }
+
+          formError.hidden = true;
+          form.hidden = true;
+          successSummary.textContent = 'Thanks, ' + name + '. Your ' + service + ' request for your ' + vehicle + ' (' + preferredDay + ') is ready. Call (619) 427-1417 to lock in your bay or smog lane on Third Ave, or mention callback number ' + phone + '.';
+          formSuccess.hidden = false;
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          formSuccess.hidden = true;
+          form.hidden = false;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

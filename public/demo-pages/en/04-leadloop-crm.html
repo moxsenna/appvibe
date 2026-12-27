@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LeadLoop — Multi-agent WhatsApp CRM software and B2B &amp; MSME sales pipeline management for Indonesian businesses." />
+  <title>LeadLoop — WhatsApp CRM &amp; Sales Pipeline Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --slate-bg: #F8FAFC;
+      --slate-soft: #F1F5F9;
+      --dark: #0F172A;
+      --dark-elev: #1E293B;
+      --blue: #2563EB;
+      --blue-dark: #1D4ED8;
+      --blue-tint: #EFF6FF;
+      --emerald: #047857;
+      --emerald-tint: #ECFDF5;
+      --amber-ink: #92400E;
+      --amber-tint: #FEF3C7;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --container: 1260px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scrollbar-color: var(--blue) var(--slate-soft); scrollbar-width: thin; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    ::selection { background: var(--blue); color: #FFFFFF; }
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: var(--slate-soft); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 24px; }
+
+    /* SaaS Top Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 70px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--blue);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-muted);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--blue); background: var(--blue-tint); }
+    .nav-tab[aria-current="page"] { color: var(--blue); background: var(--blue-tint); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-blue { background: var(--blue); color: #FFFFFF; border-color: var(--blue); }
+    .btn-blue:hover { background: var(--blue-dark); }
+    .btn-dark { background: var(--dark); color: #FFFFFF; border-color: var(--dark); }
+    .btn-dark:hover { background: var(--dark-elev); }
+    .btn-outline { background: #FFFFFF; color: var(--ink); border-color: var(--border-strong); }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    .mobile-toggle {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      background: var(--slate-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); z-index: 60; display: none; }
+    .drawer-backdrop.open { display: block; }
+    .mobile-drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(320px, 88vw);
+      background: #FFFFFF;
+      z-index: 70;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-left: 1px solid var(--border);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      visibility: hidden;
+    }
+    .mobile-drawer.open { transform: translateX(0); visibility: visible; }
+    .drawer-btn {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .drawer-btn[aria-current="page"] { background: var(--blue-tint); color: var(--blue); }
+
+    /* Views */
+    .view { display: none; padding-bottom: 64px; }
+    .view.active { display: block; }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--dark);
+    }
+    .hero-h1 { font-size: clamp(2.35rem, 4.3vw, 3.8rem); line-height: 1.07; text-wrap: balance; }
+    .section-h2 { font-size: clamp(1.85rem, 3vw, 2.55rem); line-height: 1.12; text-wrap: balance; }
+    .lead { color: var(--ink-muted); font-size: 16.5px; max-width: 60ch; margin: 12px 0 0; }
+
+    /* Hero Dark Showcase */
+    .hero-band {
+      padding: 52px 0 60px;
+      background: var(--slate-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 38px;
+      align-items: center;
+    }
+    .hero-metrics-inline {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .hero-metrics-inline strong { display: block; font-size: 20px; color: var(--dark); font-family: var(--font-display); }
+    .hero-metrics-inline span { font-size: 13px; color: var(--ink-muted); }
+
+    .hero-device {
+      background: var(--dark);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid #334155;
+    }
+    .device-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      color: #CBD5E1;
+      font-size: 12.5px;
+    }
+    .device-img {
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid #334155;
+    }
+    .device-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Problem -> Solution Rows */
+    .workflow-band { padding: 56px 0; }
+    .workflow-rows {
+      margin-top: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .wf-row {
+      display: grid;
+      grid-template-columns: 240px 1fr 1fr;
+      gap: 20px;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+      background: #FFFFFF;
+      align-items: start;
+    }
+    .wf-row:last-child { border-bottom: 0; }
+    .wf-row:nth-child(even) { background: var(--slate-bg); }
+    .wf-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-tint);
+      color: var(--blue-dark);
+    }
+
+    /* LIVE WORKSPACE APP SHELL */
+    .workspace-shell-wrap {
+      padding: 28px 0 0;
+    }
+    .app-shell {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--slate-bg);
+      box-shadow: var(--shadow);
+      min-height: 640px;
+    }
+    .app-sidebar {
+      background: var(--dark);
+      color: #F8FAFC;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sidebar-brand {
+      padding: 4px 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+    .sidebar-brand strong { display: block; font-size: 16px; color: #FFFFFF; font-family: var(--font-display); }
+    .ws-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: #CBD5E1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .ws-nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+    .ws-nav-btn[aria-current="true"] { background: var(--blue); color: #FFFFFF; }
+
+    .app-main {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+    .app-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ws-pane { display: none; }
+    .ws-pane.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi-box span { display: block; font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+    .kpi-box strong { display: block; font-family: var(--font-display); font-size: 26px; color: var(--dark); margin-top: 4px; }
+
+    .overview-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 18px;
+    }
+    .panel-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .bar-row { margin-top: 12px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+    .bar-track { height: 9px; background: var(--slate-soft); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--blue); border-radius: 999px; }
+
+    /* Kanban */
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .kanban-col {
+      background: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .kanban-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .deal-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .deal-move-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .mini-btn {
+      background: var(--slate-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+    .mini-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Leads Table */
+    .table-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
+    .input, .select, .textarea {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 14px;
+      min-width: 0;
+    }
+    .table-scroll {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table.leads-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 13.5px;
+    }
+    .leads-table th, .leads-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .leads-table th { background: var(--slate-soft); color: var(--ink-muted); font-size: 12px; text-transform: uppercase; }
+    .stage-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-tint);
+      color: var(--blue-dark);
+    }
+    .stage-pill.won { background: var(--emerald-tint); color: var(--emerald); }
+
+    /* WhatsApp Inbox */
+    .wa-inbox-grid {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+      min-height: 460px;
+    }
+    .wa-thread-list {
+      border-right: 1px solid var(--border);
+      background: var(--slate-bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .wa-thread-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      padding: 13px 14px;
+      cursor: pointer;
+    }
+    .wa-thread-btn[aria-current="true"] { background: #FFFFFF; box-shadow: inset 3px 0 0 var(--blue); }
+    .wa-chat-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .wa-chat-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .wa-messages {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      background: #F8FAFC;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .msg-bubble {
+      max-width: 78%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-size: 13.5px;
+    }
+    .msg-bubble.in {
+      align-self: flex-start;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .msg-bubble.out {
+      align-self: flex-end;
+      background: var(--dark);
+      color: #FFFFFF;
+    }
+    .wa-composer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wa-quick-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Pricing & ROI */
+    .page-banner {
+      background: var(--dark);
+      color: #FFFFFF;
+      padding: 36px 0;
+    }
+    .page-banner h1 { color: #FFFFFF; }
+    .page-banner p { color: #CBD5E1; margin: 8px 0 0; max-width: 64ch; }
+
+    .billing-toggle {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 28px 0 24px;
+    }
+    .bill-btn {
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bill-btn[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+
+    .pricing-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .price-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .price-card.featured {
+      border-color: var(--blue);
+      box-shadow: var(--shadow);
+    }
+    .roi-box {
+      margin-top: 34px;
+      background: var(--slate-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: center;
+    }
+    .roi-result-panel {
+      background: var(--dark);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    /* Integrations */
+    .int-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .int-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 75;
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 14px;
+      width: min(480px, 100%);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--dark);
+      color: #F8FAFC;
+      padding: 46px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 26px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #CBD5E1; }
+    .footer-links button { background: transparent; border: 0; padding: 0; color: #CBD5E1; cursor: pointer; text-align: left; }
+    .footer-links button:hover { color: #FFFFFF; text-decoration: underline; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--dark);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      z-index: 80;
+      display: none;
+      box-shadow: var(--shadow);
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1060px) {
+      .hero-grid, .roi-box, .overview-split, .app-shell { grid-template-columns: 1fr; }
+      .app-sidebar { flex-direction: row; overflow-x: auto; align-items: center; padding: 12px; }
+      .sidebar-brand { display: none; }
+      .ws-nav-btn { width: auto; white-space: nowrap; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pricing-3, .int-grid, .wf-row { grid-template-columns: 1fr; }
+      .wa-inbox-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 880px) {
+      .nav-links, .nav-actions { display: none; }
+      .mobile-toggle { display: inline-flex; }
+    }
+    @media (max-width: 620px) {
+      .container { padding-inline: 16px; }
+      .hero-metrics-inline, .kpi-grid, .footer-grid { grid-template-columns: 1fr; }
+      .btn { white-space: normal; text-align: center; max-width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav-row">
+      <div class="nav-left">
+        <button type="button" class="brand-logo" data-view="produk" aria-label="LeadLoop Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+          </span>
+          <span class="brand-name">LeadLoop</span>
+        </button>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <button type="button" class="nav-tab" data-view="produk" aria-current="page">Product</button>
+          <button type="button" class="nav-tab" data-view="workspace">Live Workspace</button>
+          <button type="button" class="nav-tab" data-view="harga">Pricing &amp; ROI Calculator</button>
+          <button type="button" class="nav-tab" data-view="integrasi">Integrations</button>
+        </nav>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline" data-view="harga">Calculate ROI</button>
+        <button type="button" class="btn btn-blue" data-view="workspace">Open Live Workspace</button>
+      </div>
+
+      <button type="button" class="mobile-toggle" id="drawer-open" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border);">
+      <strong style="font-family:var(--font-display);font-size:20px;">LeadLoop</strong>
+      <button type="button" id="drawer-close" aria-label="Close menu" style="background:var(--slate-soft);border:1px solid var(--border);border-radius:8px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <button type="button" class="drawer-btn" data-view="produk" aria-current="page">Product</button>
+    <button type="button" class="drawer-btn" data-view="workspace">Live Workspace</button>
+    <button type="button" class="drawer-btn" data-view="harga">Pricing &amp; ROI Calculator</button>
+    <button type="button" class="drawer-btn" data-view="integrasi">Integrations</button>
+  </aside>
+
+  <main>
+    <!-- VIEW 1: PRODUCT -->
+    <section class="view active" id="view-produk" aria-labelledby="prod-h1">
+      <div class="hero-band">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-h1" id="prod-h1">Unify every sales WhatsApp chat and deal pipeline in one workspace.</h1>
+            <p class="lead">
+              LeadLoop connects your official business WhatsApp number to a Kanban board, SLA follow-up reminders, and per-rep revenue reports—so no ad lead ever gets buried on a personal phone.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;">
+              <button type="button" class="btn btn-blue" data-view="workspace">Try Live Workspace Now</button>
+              <button type="button" class="btn btn-outline" data-view="harga">View Plans &amp; ROI Simulator</button>
+            </div>
+            <div class="hero-metrics-inline tabular">
+              <div>
+                <strong>&lt; 4 Mins</strong>
+                <span>Average first-reply time across active teams</span>
+              </div>
+              <div>
+                <strong>1 WA Number</strong>
+                <span>Auto-routed across up to 30 sales reps</span>
+              </div>
+              <div>
+                <strong>+28%</strong>
+                <span>Conversion lift from scheduled follow-ups</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-device">
+            <div class="device-chrome">
+              <span>app.leadloop.id/pipeline</span>
+              <span style="color:#93C5FD;">WhatsApp Sync Active</span>
+            </div>
+            <div class="device-img">
+              <img src="/images/demo/leadloop-crm-dashboard.webp" alt="LeadLoop dashboard interface showing sales pipeline and WhatsApp inbox" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="workflow-band">
+        <div class="container">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
+            <div>
+              <h2 class="section-h2">Built for How Indonesian Sales Teams Work</h2>
+              <p class="lead">Replaces manual spreadsheets and chat screenshots scattered across WhatsApp groups.</p>
+            </div>
+            <button type="button" class="btn btn-dark" data-view="workspace">Enter Live Workspace</button>
+          </div>
+
+          <div class="workflow-rows">
+            <div class="wf-row">
+              <div><span class="wf-tag">Lead Routing</span></div>
+              <div><strong>Problem: Meta Ads leads pile up on a single CS phone</strong></div>
+              <div style="color:var(--ink-muted);">LeadLoop distributes incoming chats round-robin to online agents and tracks first-reply SLAs automatically.</div>
+            </div>
+            <div class="wf-row">
+              <div><span class="wf-tag">Kanban Pipeline</span></div>
+              <div><strong>Problem: Managers lack visibility into deals closing this month</strong></div>
+              <div style="color:var(--ink-muted);">Every chat links to an IDR-valued deal card across New Lead, Qualified, Proposal, and Closing stages.</div>
+            </div>
+            <div class="wf-row">
+              <div><span class="wf-tag">Secure History</span></div>
+              <div><strong>Problem: Customer data walks out when a sales rep leaves</strong></div>
+              <div style="color:var(--ink-muted);">All WhatsApp chat history, proposal files, and negotiation notes stay permanently in your company account.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:42px;" class="roi-box">
+            <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/10;">
+              <img src="/images/demo/leadloop-crm-hero.webp" alt="LeadLoop CRM conversion analytics view" style="width:100%;height:100%;object-fit:cover;" />
+            </div>
+            <div>
+              <h2 style="font-size:28px;">Test Drive Without Sign-Up</h2>
+              <p style="color:var(--ink-muted);margin:10px 0 18px;">
+                In the <strong>Live Workspace</strong> tab, you can move deal cards across the Kanban board, add new leads, filter the leads table, and reply in the WhatsApp Inbox interactively.
+              </p>
+              <button type="button" class="btn btn-blue" data-view="workspace">Open Live Workspace</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LIVE WORKSPACE -->
+    <section class="view" id="view-workspace" aria-labelledby="ws-h1">
+      <div class="container workspace-shell-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;">
+          <div>
+            <h1 class="section-h2" id="ws-h1" style="font-size:28px;">LeadLoop Live Workspace — PT Niaga Digital</h1>
+            <span style="font-size:13.5px;color:var(--ink-muted);">Every change in Kanban, Leads Table, and WhatsApp Inbox updates KPI figures in real time.</span>
+          </div>
+          <button type="button" class="btn btn-blue" id="open-add-lead">+ Add Lead</button>
+        </div>
+
+        <div class="app-shell">
+          <aside class="app-sidebar" aria-label="Workspace menu">
+            <div class="sidebar-brand">
+              <strong>Active Workspace</strong>
+              <span>B2B Sales Team (6 Agents)</span>
+            </div>
+            <button type="button" class="ws-nav-btn" data-ws="overview" aria-current="true"><span>KPI Overview</span></button>
+            <button type="button" class="ws-nav-btn" data-ws="kanban"><span>Kanban Pipeline</span></button>
+            <button type="button" class="ws-nav-btn" data-ws="leads"><span>Leads Table</span></button>
+            <button type="button" class="ws-nav-btn" data-ws="inbox"><span>WhatsApp Inbox</span><span class="tabular" style="background:var(--emerald);color:#fff;padding:1px 7px;border-radius:999px;font-size:11px;">3</span></button>
+          </aside>
+
+          <div class="app-main">
+            <div class="app-topbar">
+              <strong id="ws-pane-title" style="font-size:18px;color:var(--dark);">Pipeline Performance Overview</strong>
+              <span class="tabular" style="font-size:13px;color:var(--ink-muted);" id="ws-sync-info">6 active leads in pipeline</span>
+            </div>
+
+            <!-- PANE: OVERVIEW -->
+            <div class="ws-pane active" id="ws-overview">
+              <div class="kpi-grid tabular" id="ws-kpis"></div>
+              <div class="overview-split">
+                <div class="panel-card">
+                  <h3 style="font-size:18px;">Value Distribution by Stage</h3>
+                  <div id="ws-stage-bars"></div>
+                </div>
+                <div class="panel-card">
+                  <h3 style="font-size:18px;">Recent Team Activity</h3>
+                  <ul id="ws-activity-log" style="list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:var(--ink-muted);"></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANE: KANBAN -->
+            <div class="ws-pane" id="ws-kanban">
+              <div class="kanban-board" id="kanban-board"></div>
+            </div>
+
+            <!-- PANE: LEADS TABLE -->
+            <div class="ws-pane" id="ws-leads">
+              <div class="table-tools">
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                  <div class="field">
+                    <label for="lead-search">Search name / company</label>
+                    <input id="lead-search" class="input" type="search" placeholder="Search leads..." />
+                  </div>
+                  <div class="field">
+                    <label for="lead-stage-filter">Filter stage</label>
+                    <select id="lead-stage-filter" class="select">
+                      <option value="all">All Stages</option>
+                      <option value="New Lead">New Lead</option>
+                      <option value="Qualified">Qualified</option>
+                      <option value="Proposal">Proposal</option>
+                      <option value="Closing">Closing</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-blue" id="open-add-lead-2">+ Add Lead</button>
+              </div>
+              <div class="table-scroll">
+                <table class="leads-table tabular">
+                  <thead>
+                    <tr>
+                      <th>Lead &amp; Company</th>
+                      <th>Source</th>
+                      <th>Sales Rep</th>
+                      <th>Stage</th>
+                      <th>Est. Value</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leads-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- PANE: WHATSAPP INBOX -->
+            <div class="ws-pane" id="ws-inbox">
+              <div class="wa-inbox-grid">
+                <div class="wa-thread-list" id="wa-thread-list"></div>
+                <div class="wa-chat-pane">
+                  <div class="wa-chat-head">
+                    <div>
+                      <strong id="wa-active-name">Select a conversation</strong>
+                      <span id="wa-active-meta" style="display:block;font-size:12px;color:var(--ink-muted);"></span>
+                    </div>
+                    <span class="stage-pill" id="wa-active-stage">Active</span>
+                  </div>
+                  <div class="wa-messages" id="wa-messages"></div>
+                  <form class="wa-composer" id="wa-reply-form">
+                    <div class="wa-quick-row">
+                      <button type="button" class="mini-btn" data-wa-tpl="Sure! We will send over the PDF proposal summary within 5 minutes.">Template: Send Proposal</button>
+                      <button type="button" class="mini-btn" data-wa-tpl="Would tomorrow at 10:00 WIB work for a quick 15-minute call?">Template: Schedule Call</button>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <label for="wa-reply-input" style="position:absolute;width:1px;height:1px;overflow:hidden;">Write WhatsApp reply</label>
+                      <input id="wa-reply-input" class="input" style="flex:1;" type="text" placeholder="Type a WhatsApp reply to send..." />
+                      <button type="submit" class="btn btn-blue">Send</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PRICING & ROI CALCULATOR -->
+    <section class="view" id="view-harga" aria-labelledby="harga-h1">
+      <div class="page-banner">
+        <div class="container">
+          <h1 class="section-h2" id="harga-h1">Subscription Plans &amp; ROI Calculator</h1>
+          <p>Transparent IDR pricing with zero hidden per-message markups on standard WhatsApp API quotas.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="billing-toggle">
+          <button type="button" class="bill-btn" id="bill-monthly" aria-pressed="true">Monthly Billing</button>
+          <button type="button" class="bill-btn" id="bill-annual" aria-pressed="false">Annual Billing (Save 20%)</button>
+        </div>
+
+        <div class="pricing-3" id="pricing-grid"></div>
+
+        <div class="roi-box">
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <h2 class="section-h2" style="font-size:30px;">Revenue Impact Calculator</h2>
+            <p style="margin:0;color:var(--ink-muted);">Estimate recovered revenue when your team replies in &lt; 5 minutes and never misses a D+2 follow-up.</p>
+
+            <div class="field">
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;">
+                <label for="roi-seats">Number of Sales / CS Staff</label>
+                <span class="tabular" id="roi-seats-val">5 Agents</span>
+              </div>
+              <input id="roi-seats" type="range" min="2" max="30" value="5" style="accent-color:var(--blue);" />
+            </div>
+
+            <div class="field">
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;">
+                <label for="roi-leads">Average WhatsApp Leads / Month</label>
+                <span class="tabular" id="roi-leads-val">400 Leads</span>
+              </div>
+              <input id="roi-leads" type="range" min="100" max="2000" step="50" value="400" style="accent-color:var(--blue);" />
+            </div>
+
+            <div class="field">
+              <label for="roi-ticket">Average Deal Size</label>
+              <select id="roi-ticket" class="select">
+                <option value="1500000">Rp 1.500.000 (Retail / Clinic / Education)</option>
+                <option value="6500000" selected>Rp 6.500.000 (B2B Services / Agency / Corporate)</option>
+                <option value="25000000">Rp 25.000.000 (Property / Manufacturing / Distribution)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="roi-result-panel tabular">
+            <span style="font-size:13px;color:#93C5FD;">Estimated Extra Monthly Revenue</span>
+            <strong id="roi-gain" style="display:block;font-family:var(--font-display);font-size:38px;margin:6px 0 12px;">Rp 0</strong>
+            <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#E2E8F0;">
+              <div style="display:flex;justify-content:space-between;"><span>Recommended Plan</span><strong id="roi-rec-plan">Growth</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Est. Additional Deals</span><strong id="roi-extra-deals">+0 deals/mo</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Return Multiple (ROI)</span><strong id="roi-multiple">0x</strong></div>
+            </div>
+            <button type="button" class="btn btn-blue" style="width:100%;margin-top:18px;" data-view="workspace">Test Workflow in Live Workspace</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: INTEGRATIONS -->
+    <section class="view" id="view-integrasi" aria-labelledby="int-h1">
+      <div class="page-banner">
+        <div class="container">
+          <h1 class="section-h2" id="int-h1">Local &amp; Global Integration Ecosystem</h1>
+          <p>Connect ad channels, Indonesian payment gateways, and accounting software without writing sync scripts from scratch.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;" role="group" aria-label="Filter integration category">
+          <button type="button" class="bill-btn" data-int-cat="All" aria-pressed="true">All (6)</button>
+          <button type="button" class="bill-btn" data-int-cat="Messaging & Ads" aria-pressed="false">Messaging &amp; Ads</button>
+          <button type="button" class="bill-btn" data-int-cat="Payments & ERP" aria-pressed="false">Payments &amp; ERP</button>
+        </div>
+        <div class="int-grid" id="int-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Lead Modal -->
+  <div class="modal-backdrop" id="lead-modal" role="dialog" aria-modal="true" aria-labelledby="modal-lead-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 id="modal-lead-title" style="font-size:22px;">Add New Lead</h2>
+        <button type="button" id="close-lead-modal" aria-label="Close modal" style="background:var(--slate-soft);border:1px solid var(--border);border-radius:8px;width:34px;height:34px;cursor:pointer;">✕</button>
+      </div>
+      <form id="add-lead-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field">
+          <label for="nl-name">Contact Name</label>
+          <input id="nl-name" class="input" type="text" placeholder="e.g., Hendro Kusuma" required />
+        </div>
+        <div class="field">
+          <label for="nl-company">Company Name</label>
+          <input id="nl-company" class="input" type="text" placeholder="e.g., PT Karya Logam" required />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field">
+            <label for="nl-value">Estimated Value (IDR)</label>
+            <input id="nl-value" class="input tabular" type="number" min="500000" step="500000" value="12500000" required />
+          </div>
+          <div class="field">
+            <label for="nl-stage">Initial Stage</label>
+            <select id="nl-stage" class="select">
+              <option value="New Lead">New Lead</option>
+              <option value="Qualified">Qualified</option>
+              <option value="Proposal">Proposal</option>
+              <option value="Closing">Closing</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="nl-pic">Sales Rep (PIC)</label>
+          <select id="nl-pic" class="select">
+            <option value="Rani">Rani</option>
+            <option value="Tegar">Tegar</option>
+            <option value="Dewi">Dewi</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-blue" style="margin-top:6px;">Save to Pipeline</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--font-display);font-size:22px;">LeadLoop</strong>
+          <p style="margin:8px 0 0;font-size:14px;color:#CBD5E1;max-width:34ch;">
+            WhatsApp CRM and B2B sales pipeline platform for commercial teams prioritizing response speed and revenue visibility.
+          </p>
+        </div>
+        <div>
+          <strong style="display:block;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Navigation</strong>
+          <ul class="footer-links">
+            <li><button type="button" data-view="produk">Product</button></li>
+            <li><button type="button" data-view="workspace">Live Workspace</button></li>
+            <li><button type="button" data-view="harga">Pricing &amp; ROI Calculator</button></li>
+            <li><button type="button" data-view="integrasi">Integrations</button></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">PT Loop Teknologi Contact</strong>
+          <ul class="footer-links tabular">
+            <li>Menara Karya 14F, Kuningan, South Jakarta</li>
+            <li>Email: halo@leadloop.id</li>
+            <li>Business WhatsApp: +62 811-1890-4420</li>
+          </ul>
+        </div>
+      </div>
+      <div style="padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#94A3B8;">
+        <span>&copy; 2026 PT Loop Teknologi Indonesia — LeadLoop CRM.</span>
+        <span>ISO 27001 Ready · Official WhatsApp BSP Partner</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STAGES = ['New Lead', 'Qualified', 'Proposal', 'Closing'];
+
+      let leads = [
+        { id: 'L1', name: 'Bima Hartanto', company: 'CV Karya Boga Mandiri', source: 'Meta Ads', pic: 'Rani', stage: 'New Lead', value: 8500000, phone: '+62 812-3401-9910' },
+        { id: 'L2', name: 'Sinta Permatasari', company: 'Senyum Dental Clinic', source: 'Organic WhatsApp', pic: 'Tegar', stage: 'Qualified', value: 14200000, phone: '+62 811-9822-3104' },
+        { id: 'L3', name: 'Arif Wicaksono', company: 'PT Logistik Cepat', source: 'Web Form', pic: 'Dewi', stage: 'Proposal', value: 32000000, phone: '+62 813-7721-5509' },
+        { id: 'L4', name: 'Nadia Kusuma', company: 'Sekolah Alam Cendekia', source: 'Referral', pic: 'Rani', stage: 'Proposal', value: 19500000, phone: '+62 815-4410-8821' },
+        { id: 'L5', name: 'Faisal Rahman', company: 'Distributor Surya Baja', source: 'TikTok Ads', pic: 'Tegar', stage: 'Closing', value: 48000000, phone: '+62 812-8870-1230' },
+        { id: 'L6', name: 'Clara Wijaya', company: 'Atelier Ruang Interior', source: 'Meta Ads', pic: 'Dewi', stage: 'Closing', value: 24000000, phone: '+62 818-2219-4400' }
+      ];
+
+      const threads = [
+        {
+          id: 'L1',
+          name: 'Bima Hartanto · CV Karya Boga',
+          stage: 'New Lead',
+          messages: [
+            { dir: 'in', text: 'Hi LeadLoop team, we have 4 catering branches and 6 WA admins. Can we share one number?', time: '09:14' },
+            { dir: 'out', text: 'Hi Pak Bima! Absolutely. One Official WhatsApp number can be routed automatically across 6 admins with per-branch response reports.', time: '09:16' }
+          ]
+        },
+        {
+          id: 'L3',
+          name: 'Arif Wicaksono · PT Logistik Cepat',
+          stage: 'Proposal',
+          messages: [
+            { dir: 'in', text: 'Can annual invoices include a 11% VAT tax invoice and 14-day corporate payment terms?', time: '10:02' },
+            { dir: 'out', text: 'Yes Pak Arif, all annual Growth & Enterprise plans include official e-Faktur tax invoices and support Virtual Account bank transfers.', time: '10:05' }
+          ]
+        },
+        {
+          id: 'L2',
+          name: 'Sinta Permatasari · Senyum Clinic',
+          stage: 'Qualified',
+          messages: [
+            { dir: 'in', text: 'We want automated D-1 patient check-up reminders via WA—is that included?', time: '11:20' }
+          ]
+        }
+      ];
+
+      const activities = [
+        'Tegar moved Faisal Rahman (PT Surya Baja) to Closing.',
+        'Rani sent a proposal draft to Nadia Kusuma via WhatsApp Inbox.',
+        'New lead from Meta Ads: Bima Hartanto (CV Karya Boga).'
+      ];
+
+      let activeWsPane = 'overview';
+      let activeThreadId = 'L1';
+      let billingAnnual = false;
+      let intCategory = 'All';
+
+      const formatIDR = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      // Navigation & Mobile Drawer
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const openBtn = document.getElementById('drawer-open');
+      const closeBtn = document.getElementById('drawer-close');
+      function setDrawer(open) {
+        drawer.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        openBtn.setAttribute('aria-expanded', String(open));
+        if (open) closeBtn.focus();
+      }
+      openBtn.addEventListener('click', () => setDrawer(true));
+      closeBtn.addEventListener('click', () => setDrawer(false));
+      backdrop.addEventListener('click', () => setDrawer(false));
+
+      function switchView(v) {
+        if (!['produk', 'workspace', 'harga', 'integrasi'].includes(v)) return;
+        document.querySelectorAll('.view').forEach((el) => el.classList.toggle('active', el.id === 'view-' + v));
+        document.querySelectorAll('[data-view]').forEach((b) => {
+          if (b.classList.contains('nav-tab') || b.classList.contains('drawer-btn')) {
+            b.setAttribute('aria-current', b.dataset.view === v ? 'page' : 'false');
+          }
+        });
+        setDrawer(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('[data-view]').forEach((el) => el.addEventListener('click', () => switchView(el.dataset.view)));
+
+      // Workspace Pane Switching
+      const paneTitles = {
+        overview: 'Pipeline Performance Overview',
+        kanban: 'Sales Kanban Pipeline',
+        leads: 'Lead Directory & Search',
+        inbox: 'Unified WhatsApp Inbox'
+      };
+      document.querySelectorAll('.ws-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeWsPane = btn.dataset.ws;
+          document.querySelectorAll('.ws-nav-btn').forEach((b) => b.setAttribute('aria-current', String(b === btn)));
+          document.querySelectorAll('.ws-pane').forEach((p) => p.classList.toggle('active', p.id === 'ws-' + activeWsPane));
+          document.getElementById('ws-pane-title').textContent = paneTitles[activeWsPane] || '';
+        });
+      });
+
+      function renderWorkspaceAll() {
+        const totalPipeline = leads.reduce((a, b) => a + b.value, 0);
+        const wonLeads = leads.filter((l) => l.stage === 'Closing');
+        const wonVal = wonLeads.reduce((a, b) => a + b.value, 0);
+        const winRate = leads.length ? Math.round((wonLeads.length / leads.length) * 100) : 0;
+
+        document.getElementById('ws-sync-info').textContent = `${leads.length} active leads · Total ${formatIDR(totalPipeline)}`;
+
+        document.getElementById('ws-kpis').innerHTML = `
+          <div class="kpi-box"><span>Total Pipeline Value</span><strong>${formatIDR(totalPipeline)}</strong></div>
+          <div class="kpi-box"><span>Closed Value</span><strong style="color:var(--emerald);">${formatIDR(wonVal)}</strong></div>
+          <div class="kpi-box"><span>Win Rate</span><strong>${winRate}%</strong></div>
+          <div class="kpi-box"><span>Avg. Reply SLA</span><strong>3m 42s</strong></div>
+        `;
+
+        document.getElementById('ws-stage-bars').innerHTML = STAGES.map((st) => {
+          const stLeads = leads.filter((l) => l.stage === st);
+          const sum = stLeads.reduce((a, b) => a + b.value, 0);
+          const pct = totalPipeline ? Math.round((sum / totalPipeline) * 100) : 0;
+          return `
+            <div class="bar-row tabular">
+              <div class="bar-head"><span>${st} (${stLeads.length})</span><strong>${formatIDR(sum)}</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('ws-activity-log').innerHTML = activities.slice(0, 5).map((act) => `
+          <li style="padding-bottom:8px;border-bottom:1px solid var(--border);">${act}</li>
+        `).join('');
+
+        // Render Kanban
+        document.getElementById('kanban-board').innerHTML = STAGES.map((st, sIdx) => {
+          const colLeads = leads.filter((l) => l.stage === st);
+          return `
+            <div class="kanban-col">
+              <div class="kanban-head">
+                <span>${st}</span>
+                <span class="tabular" style="color:var(--ink-muted);">${colLeads.length}</span>
+              </div>
+              ${colLeads.map((l) => `
+                <article class="deal-card">
+                  <strong style="font-size:14px;">${l.name}</strong>
+                  <span style="font-size:12.5px;color:var(--ink-muted);">${l.company}</span>
+                  <strong class="tabular" style="font-size:13.5px;color:var(--blue);">${formatIDR(l.value)}</strong>
+                  <span style="font-size:11.5px;color:var(--ink-muted);">PIC: ${l.pic} · ${l.source}</span>
+                  <div class="deal-move-row">
+                    <button type="button" class="mini-btn" data-move="${l.id}" data-dir="-1" ${sIdx === 0 ? 'disabled' : ''}>← Back</button>
+                    <button type="button" class="mini-btn" data-move="${l.id}" data-dir="1" ${sIdx === STAGES.length - 1 ? 'disabled' : ''}>Advance →</button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('[data-move]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const lead = leads.find((x) => x.id === btn.dataset.move);
+            if (!lead) return;
+            const idx = STAGES.indexOf(lead.stage);
+            const nextIdx = idx + Number(btn.dataset.dir);
+            if (nextIdx >= 0 && nextIdx < STAGES.length) {
+              lead.stage = STAGES[nextIdx];
+              activities.unshift(`${lead.pic} moved ${lead.name} to ${lead.stage}.`);
+              renderWorkspaceAll();
+              showToast(`${lead.name} moved to ${lead.stage}.`);
+            }
+          });
+        });
+
+        renderLeadsTable();
+      }
+
+      function renderLeadsTable() {
+        const q = document.getElementById('lead-search').value.trim().toLowerCase();
+        const stFilter = document.getElementById('lead-stage-filter').value;
+        const filtered = leads.filter((l) => {
+          const mQ = !q || l.name.toLowerCase().includes(q) || l.company.toLowerCase().includes(q);
+          const mS = stFilter === 'all' || l.stage === stFilter;
+          return mQ && mS;
+        });
+        document.getElementById('leads-tbody').innerHTML = filtered.map((l) => `
+          <tr>
+            <td><strong>${l.name}</strong><br /><span style="font-size:12px;color:var(--ink-muted);">${l.company}</span></td>
+            <td>${l.source}</td>
+            <td>${l.pic}</td>
+            <td><span class="stage-pill ${l.stage === 'Closing' ? 'won' : ''}">${l.stage}</span></td>
+            <td><strong>${formatIDR(l.value)}</strong></td>
+          </tr>
+        `).join('') || '<tr><td colspan="5">No leads match your filter.</td></tr>';
+      }
+
+      document.getElementById('lead-search').addEventListener('input', renderLeadsTable);
+      document.getElementById('lead-stage-filter').addEventListener('change', renderLeadsTable);
+
+      // WhatsApp Inbox
+      function renderInbox() {
+        document.getElementById('wa-thread-list').innerHTML = threads.map((th) => {
+          const last = th.messages[th.messages.length - 1];
+          return `
+            <button type="button" class="wa-thread-btn" data-thread="${th.id}" aria-current="${String(th.id === activeThreadId)}">
+              <strong style="display:block;font-size:13.5px;color:var(--dark);">${th.name}</strong>
+              <span style="display:block;font-size:12px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${last ? last.text : ''}</span>
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('[data-thread]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeThreadId = btn.dataset.thread;
+            renderInbox();
+          });
+        });
+
+        const current = threads.find((t) => t.id === activeThreadId) || threads[0];
+        document.getElementById('wa-active-name').textContent = current.name;
+        document.getElementById('wa-active-meta').textContent = 'Official WhatsApp Business · Synced to Pipeline';
+        document.getElementById('wa-active-stage').textContent = current.stage;
+
+        const msgBox = document.getElementById('wa-messages');
+        msgBox.innerHTML = current.messages.map((m) => `
+          <div class="msg-bubble ${m.dir}">
+            <div>${m.text}</div>
+            <div class="tabular" style="font-size:11px;opacity:0.75;margin-top:4px;text-align:right;">${m.time} ${m.dir === 'out' ? '· Sent' : ''}</div>
+          </div>
+        `).join('');
+        msgBox.scrollTop = msgBox.scrollHeight;
+      }
+
+      document.querySelectorAll('[data-wa-tpl]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('wa-reply-input').value = btn.dataset.waTpl;
+          document.getElementById('wa-reply-input').focus();
+        });
+      });
+
+      document.getElementById('wa-reply-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('wa-reply-input');
+        const text = input.value.trim();
+        if (!text) return;
+        const current = threads.find((t) => t.id === activeThreadId) || threads[0];
+        const now = new Date();
+        const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        current.messages.push({ dir: 'out', text, time: hhmm });
+        activities.unshift(`WhatsApp reply sent to ${current.name}.`);
+        input.value = '';
+        renderInbox();
+        renderWorkspaceAll();
+        showToast('WhatsApp message sent.');
+      });
+
+      // Add Lead Modal
+      const leadModal = document.getElementById('lead-modal');
+      function toggleLeadModal(open) {
+        leadModal.classList.toggle('open', open);
+        if (open) document.getElementById('nl-name').focus();
+      }
+      document.getElementById('open-add-lead').addEventListener('click', () => toggleLeadModal(true));
+      document.getElementById('open-add-lead-2').addEventListener('click', () => toggleLeadModal(true));
+      document.getElementById('close-lead-modal').addEventListener('click', () => toggleLeadModal(false));
+      leadModal.addEventListener('click', (e) => { if (e.target === leadModal) toggleLeadModal(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && leadModal.classList.contains('open')) toggleLeadModal(false); });
+
+      document.getElementById('add-lead-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('nl-name').value.trim();
+        const company = document.getElementById('nl-company').value.trim();
+        const value = Number(document.getElementById('nl-value').value) || 5000000;
+        const stage = document.getElementById('nl-stage').value;
+        const pic = document.getElementById('nl-pic').value;
+        const id = 'L' + (leads.length + 1);
+        leads.unshift({ id, name, company, source: 'Manual Entry', pic, stage, value, phone: '+62 812-xxxx-xxxx' });
+        activities.unshift(`New lead added: ${name} (${company}) worth ${formatIDR(value)}.`);
+        toggleLeadModal(false);
+        e.target.reset();
+        renderWorkspaceAll();
+        showToast(name + ' added to pipeline.');
+      });
+
+      // Pricing & ROI
+      const PLANS = [
+        { name: 'Starter', monthly: 299000, desc: 'For small teams up to 3 CS/Sales agents.', features: ['1 Official WhatsApp Number', 'Up to 3 Agent Seats', 'Standard Kanban Pipeline', 'CSV Report Export'] },
+        { name: 'Growth', monthly: 699000, featured: true, desc: 'Most popular for active sales teams.', features: ['2 Official WhatsApp Numbers', 'Up to 10 Agent Seats', 'Auto-Assign & SLA Reminders', 'Meta Ads & Sheets Integration'] },
+        { name: 'Enterprise', monthly: 1650000, desc: 'For multi-branch & ERP operations.', features: ['Custom WA Numbers & Seats (25+)', 'Webhook API & Accurate Integration', 'Dedicated Onboarding Manager', 'VAT Tax Invoice & 99.9% SLA'] }
+      ];
+
+      function renderPricing() {
+        document.getElementById('pricing-grid').innerHTML = PLANS.map((p) => {
+          const price = billingAnnual ? Math.round(p.monthly * 0.8) : p.monthly;
+          return `
+            <article class="price-card ${p.featured ? 'featured' : ''}">
+              <div>
+                <h3 style="font-size:24px;">${p.name}</h3>
+                <p style="margin:6px 0 14px;font-size:14px;color:var(--ink-muted);">${p.desc}</p>
+                <div class="tabular">
+                  <strong style="font-family:var(--font-display);font-size:32px;color:var(--dark);">${formatIDR(price)}</strong>
+                  <span style="font-size:13px;color:var(--ink-muted);"> / month ${billingAnnual ? '(billed annually)' : ''}</span>
+                </div>
+                <ul style="padding-left:18px;margin:16px 0 0;display:flex;flex-direction:column;gap:7px;font-size:14px;">
+                  ${p.features.map((f) => `<li>${f}</li>`).join('')}
+                </ul>
+              </div>
+              <button type="button" class="btn ${p.featured ? 'btn-blue' : 'btn-outline'}" data-view="workspace">Try in Live Workspace</button>
+            </article>
+          `;
+        }).join('');
+        document.querySelectorAll('#pricing-grid [data-view]').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
+      }
+
+      document.getElementById('bill-monthly').addEventListener('click', () => {
+        billingAnnual = false;
+        document.getElementById('bill-monthly').setAttribute('aria-pressed', 'true');
+        document.getElementById('bill-annual').setAttribute('aria-pressed', 'false');
+        renderPricing();
+      });
+      document.getElementById('bill-annual').addEventListener('click', () => {
+        billingAnnual = true;
+        document.getElementById('bill-monthly').setAttribute('aria-pressed', 'false');
+        document.getElementById('bill-annual').setAttribute('aria-pressed', 'true');
+        renderPricing();
+      });
+
+      function computeROI() {
+        const seats = Number(document.getElementById('roi-seats').value);
+        const leadVol = Number(document.getElementById('roi-leads').value);
+        const ticket = Number(document.getElementById('roi-ticket').value);
+        document.getElementById('roi-seats-val').textContent = seats + ' Agents';
+        document.getElementById('roi-leads-val').textContent = leadVol + ' Leads';
+
+        const extraDeals = Math.max(1, Math.round(leadVol * 0.025));
+        const gain = extraDeals * ticket;
+        const planName = seats <= 3 ? 'Starter' : (seats <= 10 ? 'Growth' : 'Enterprise');
+        const planCost = seats <= 3 ? 299000 : (seats <= 10 ? 699000 : 1650000);
+        const mult = Math.round(gain / planCost);
+
+        document.getElementById('roi-gain').textContent = formatIDR(gain);
+        document.getElementById('roi-rec-plan').textContent = planName + ' (' + formatIDR(planCost) + '/mo)';
+        document.getElementById('roi-extra-deals').textContent = '+' + extraDeals + ' deals/mo';
+        document.getElementById('roi-multiple').textContent = mult + 'x subscription cost';
+      }
+      ['roi-seats', 'roi-leads', 'roi-ticket'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', computeROI);
+        document.getElementById(id).addEventListener('change', computeROI);
+      });
+
+      // Integrations
+      const INTEGRATIONS = [
+        { name: 'WhatsApp Business Cloud API', cat: 'Messaging & Ads', desc: 'Official green-tick connection with zero ban risk and notification template support.' },
+        { name: 'Meta Lead Ads & Click-to-WA', cat: 'Messaging & Ads', desc: 'Automatically pull leads from Instagram & Facebook ads along with their source campaign.' },
+        { name: 'TikTok Lead Generation', cat: 'Messaging & Ads', desc: 'Sync TikTok Instant Forms straight into the New Lead column on your Kanban board.' },
+        { name: 'Midtrans & Xendit Payment Link', cat: 'Payments & ERP', desc: 'Generate QRIS/VA payment links inside chat and auto-move deals to Closing once paid.' },
+        { name: 'Accurate Online & Mekari Jurnal', cat: 'Payments & ERP', desc: 'Push sales invoice data from the Closing stage directly into your bookkeeping.' },
+        { name: 'Google Sheets & Webhook REST', cat: 'Payments & ERP', desc: 'Two-way sync with team spreadsheets or send JSON payloads to internal systems.' }
+      ];
+
+      function renderIntegrations() {
+        const list = INTEGRATIONS.filter((i) => intCategory === 'All' || i.cat === intCategory);
+        document.getElementById('int-grid').innerHTML = list.map((i) => `
+          <article class="int-card">
+            <span class="wf-tag">${i.cat}</span>
+            <h3 style="font-size:20px;margin:10px 0 6px;">${i.name}</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-muted);">${i.desc}</p>
+          </article>
+        `).join('');
+      }
+      document.querySelectorAll('[data-int-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          intCategory = btn.dataset.intCat;
+          document.querySelectorAll('[data-int-cat]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderIntegrations();
+        });
+      });
+
+      // Init
+      renderWorkspaceAll();
+      renderInbox();
+      renderPricing();
+      computeROI();
+      renderIntegrations();
+    })();
+  </script>
+</body>
+</html>

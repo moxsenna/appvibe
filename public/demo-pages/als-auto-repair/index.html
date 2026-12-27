@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Al's Auto Repair Shop | West Dallas &amp; Oak Cliff Goodyear Dealer</title>
+  <meta name="description" content="Al's Auto Repair Shop at 2111 Fort Worth Ave #1812, Dallas, TX 75211. 4.8★ across 308 reviews. Honest diagnostics, Goodyear tires, brakes, A/C, and same-day maintenance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #F1F3F6;
+      --bg-surface: #FFFFFF;
+      --bg-asphalt: #0F141D;
+      --bg-asphalt-elevated: #18202D;
+      --bg-subtle: #E5E9F0;
+      --border-light: #D1D7E0;
+      --border-dark: #2B3648;
+      --text-primary: #0F141D;
+      --text-secondary: #3E4A5C;
+      --text-on-dark: #F8FAFC;
+      --text-on-dark-muted: #B6C2D2;
+      --cobalt: #003E80;
+      --cobalt-hover: #002F63;
+      --gold: #F2B705;
+      --gold-hover: #FFCA28;
+      --green-open: #15803D;
+      --green-open-bg: #DCFCE7;
+      --green-open-dark-bg: #0D3320;
+      --green-open-dark-text: #4ADE80;
+      --amber-closed-dark-bg: #3B230E;
+      --amber-closed-dark-text: #FBBF24;
+      --red-error: #B91C1C;
+      --red-error-bg: #FEE2E2;
+      --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 6px 20px rgba(15, 20, 29, 0.06);
+      --shadow-elevated: 0 14px 36px rgba(15, 20, 29, 0.14);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--cobalt) var(--bg-subtle);
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      caret-color: var(--cobalt);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--gold);
+      color: var(--bg-asphalt);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 32px;
+      }
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(15, 20, 29, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-dark);
+      color: var(--text-on-dark);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background-color: var(--gold);
+      color: var(--bg-asphalt);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .header-nav {
+        display: flex;
+      }
+    }
+
+    .header-nav a {
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-on-dark-muted);
+      transition: color 180ms var(--ease-out-expo);
+    }
+
+    .header-nav a:hover {
+      color: var(--text-on-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .status-pill--dark-open {
+      background-color: var(--green-open-dark-bg);
+      color: var(--green-open-dark-text);
+      border-color: rgba(74, 222, 128, 0.25);
+    }
+
+    .status-pill--dark-closed {
+      background-color: var(--amber-closed-dark-bg);
+      color: var(--amber-closed-dark-text);
+      border-color: rgba(251, 191, 36, 0.25);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: currentColor;
+      flex-shrink: 0;
+    }
+
+    .header-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      background-color: var(--gold);
+      color: var(--bg-asphalt);
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
+    }
+
+    .header-call:hover {
+      background-color: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 520px) {
+      .header-status-wrap {
+        display: none;
+      }
+      .header-call {
+        padding: 7px 10px;
+        font-size: 0.8125rem;
+      }
+    }
+
+    /* Buttons */
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background-color 180ms var(--ease-out-expo), border-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo), box-shadow 180ms var(--ease-out-expo);
+    }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: var(--bg-asphalt);
+      box-shadow: 0 6px 18px rgba(242, 183, 5, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(242, 183, 5, 0.3);
+    }
+
+    .btn-primary--cobalt {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(0, 62, 128, 0.2);
+    }
+
+    .btn-primary--cobalt:hover {
+      background-color: var(--cobalt-hover);
+      box-shadow: 0 10px 24px rgba(0, 62, 128, 0.28);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-asphalt-elevated);
+      color: var(--text-on-dark);
+      border-color: var(--border-dark);
+    }
+
+    .btn-secondary:hover {
+      background-color: #212C3D;
+      border-color: #465772;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-on-dark);
+      border-color: rgba(182, 194, 210, 0.35);
+    }
+
+    .btn-ghost:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: var(--text-on-dark);
+    }
+
+    .btn-outline-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-light);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      transition: border-color 180ms var(--ease-out-expo), background-color 180ms var(--ease-out-expo);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--cobalt);
+      background-color: #F8FAFC;
+    }
+
+    /* Hero */
+    .hero {
+      background-color: var(--bg-asphalt);
+      color: var(--text-on-dark);
+      padding-block: 36px 44px;
+      border-bottom: 3px solid var(--gold);
+      background-image: radial-gradient(circle at 82% 18%, rgba(0, 62, 128, 0.34), transparent 52%);
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding-block: 56px 64px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+        gap: 40px;
+        align-items: center;
+      }
+    }
+
+    .hero-title {
+      margin: 0 0 16px;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5.4vw, 4.35rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      text-wrap: balance;
+      color: #FFFFFF;
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      max-width: 58ch;
+      font-size: clamp(1rem, 1.4vw, 1.125rem);
+      line-height: 1.6;
+      color: var(--text-on-dark-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        flex: 1 1 100%;
+      }
+      .hero-actions .btn-ghost {
+        flex: 1 1 100%;
+      }
+    }
+
+    .hero-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.875rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    .hero-trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .hero-trust-item strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* Dispatch Board */
+    .dispatch-panel {
+      background-color: var(--bg-asphalt-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .dispatch-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .dispatch-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #FFFFFF;
+    }
+
+    .stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--gold);
+    }
+
+    .dispatch-rows {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .dispatch-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background-color: rgba(15, 20, 29, 0.6);
+      border: 1px solid rgba(43, 54, 72, 0.85);
+    }
+
+    .dispatch-row svg {
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .dispatch-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-on-dark-muted);
+      margin-bottom: 2px;
+    }
+
+    .dispatch-value {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      word-break: break-word;
+    }
+
+    .dispatch-value a {
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .dispatch-value a:hover {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: 56px;
+    }
+
+    @media (min-width: 960px) {
+      .section {
+        padding-block: 76px;
+      }
+    }
+
+    .section--white {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+      max-width: 68ch;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-light);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out-expo), border-color 160ms var(--ease-out-expo), color 160ms var(--ease-out-expo);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    /* Service Bay Ledger */
+    .service-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .service-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      transition: border-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
+    }
+
+    .service-item:hover {
+      border-color: var(--cobalt);
+      transform: translateY(-2px);
+    }
+
+    .service-item[hidden] {
+      display: none;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-name {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .service-tag {
+      flex-shrink: 0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--bg-subtle);
+      color: var(--cobalt);
+      white-space: nowrap;
+    }
+
+    .service-summary {
+      margin: 8px 0 0;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--bg-subtle);
+    }
+
+    .service-turnaround {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .prefill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--cobalt);
+      background-color: transparent;
+      color: var(--cobalt);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out-expo), color 160ms var(--ease-out-expo);
+    }
+
+    .prefill-btn:hover {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Reviews Grid */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .reviews-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .review-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .review-theme {
+      margin: 0 0 8px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .review-quote {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .review-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--cobalt);
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Estimate & Location Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 32px;
+      }
+    }
+
+    .panel-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 640px) {
+      .panel-card {
+        padding: 30px;
+      }
+    }
+
+    .panel-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .bay-photo-card {
+      margin: 22px 0 0;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-page);
+    }
+
+    .bay-photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .bay-photo-card figcaption {
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .panel-subtitle {
+      margin: 0 0 22px;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 560px) {
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      font-size: 0.9375rem;
+      transition: border-color 160ms var(--ease-out-expo), box-shadow 160ms var(--ease-out-expo);
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #5C687A;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px rgba(0, 62, 128, 0.14);
+    }
+
+    .field.is-highlighted select {
+      border-color: var(--cobalt);
+      background-color: #EFF6FF;
+    }
+
+    .form-error {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--red-error-bg);
+      color: var(--red-error);
+      border: 1px solid rgba(185, 28, 28, 0.25);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .form-success {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--green-open-bg);
+      color: #14532D;
+      border: 1px solid rgba(21, 128, 61, 0.3);
+    }
+
+    .form-success h3 {
+      margin: 0 0 6px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+
+    .form-success p {
+      margin: 0 0 12px;
+      font-size: 0.9375rem;
+    }
+
+    /* Hours & Map Block */
+    .hours-list {
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .hours-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.9375rem;
+    }
+
+    .hours-day {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .hours-time {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .live-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      font-size: 0.875rem;
+    }
+
+    .live-badge-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+    }
+
+    .live-badge-light--open {
+      color: var(--green-open);
+    }
+
+    .live-badge-light--closed {
+      color: #9A3412;
+    }
+
+    .location-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-asphalt);
+      color: var(--text-on-dark-muted);
+      padding-block: 36px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--text-on-dark);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Al&#x27;s Auto Repair Shop. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        <span class="brand-name">Al's Auto Repair</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#estimate">Request Estimate</a>
+        <a href="#location">Hours &amp; Map</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-status-wrap">
+          <span class="status-pill status-pill--dark-open" id="header-status-pill" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="header-status-text">Checking Dallas hours…</span>
+          </span>
+        </div>
+        <a href="tel:+12149464100" class="header-call tabular">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>(214) 946-4100</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Honest West Dallas auto repair &amp; Goodyear tires.</h1>
+          <p class="hero-lead">
+            Straight answers, written estimates before any wrench turns, and fast same-day service for domestic and import vehicles at 2111 Fort Worth Ave in West Dallas / Oak Cliff.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:+12149464100" class="btn-primary tabular">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>Call (214) 946-4100</span>
+            </a>
+            <a href="#estimate" class="btn-secondary">Request Estimate</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=2111+Fort+Worth+Ave+%231812,+Dallas,+TX+75211" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Directions</span>
+            </a>
+          </div>
+          <div class="hero-trust-strip">
+            <span class="hero-trust-item"><strong>4.8★</strong> (308 local reviews)</span>
+            <span class="hero-trust-item"><strong>Goodyear</strong> Authorized Tire Dealer</span>
+            <span class="hero-trust-item"><strong>Same-Day</strong> Diagnostics &amp; Maintenance</span>
+          </div>
+        </div>
+
+        <aside class="dispatch-panel" aria-label="Shop Dispatch Summary">
+          <div class="dispatch-top">
+            <div class="dispatch-rating tabular">
+              <span class="stars" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <span>4.8 · 308 Reviews</span>
+            </div>
+            <span class="status-pill status-pill--dark-open" id="hero-status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="hero-status-text">Dallas Status</span>
+            </span>
+          </div>
+
+          <div class="dispatch-rows">
+            <div class="dispatch-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <div>
+                <span class="dispatch-label">West Dallas / Oak Cliff Bay</span>
+                <span class="dispatch-value">
+                  <a href="https://www.google.com/maps/search/?api=1&query=2111+Fort+Worth+Ave+%231812,+Dallas,+TX+75211" target="_blank" rel="noopener noreferrer">
+                    2111 Fort Worth Ave #1812, Dallas, TX 75211
+                  </a>
+                </span>
+              </div>
+            </div>
+
+            <div class="dispatch-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <div>
+                <span class="dispatch-label">Shop Hours (Central Time)</span>
+                <span class="dispatch-value tabular">Mon–Fri 8:00 AM – 6:00 PM · Sat 8:00 AM – 2:00 PM</span>
+              </div>
+            </div>
+
+            <div class="dispatch-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <div>
+                <span class="dispatch-label">Direct Service Desk (Walk-ins &amp; Appointments)</span>
+                <span class="dispatch-value tabular"><a href="tel:+12149464100">+1 (214) 946-4100</a></span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Full-service mechanical &amp; tire bay</h2>
+          <p class="section-desc">
+            Filter by what your vehicle needs, then pre-fill an estimate request in one click or call the bay directly for same-day availability.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter services by category">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+            All Services <span class="filter-count tabular">(8)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="tires" aria-pressed="false">
+            Tires &amp; Alignment <span class="filter-count tabular">(2)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="brakes" aria-pressed="false">
+            Brakes &amp; Suspension <span class="filter-count tabular">(2)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="engine" aria-pressed="false">
+            Diagnostics &amp; Engine <span class="filter-count tabular">(2)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="maintenance" aria-pressed="false">
+            Maintenance &amp; A/C <span class="filter-count tabular">(2)</span>
+          </button>
+        </div>
+
+        <div class="service-grid" id="service-grid">
+          <article class="service-item" data-category="tires">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">Goodyear Tires, Mounting &amp; Balancing</h3>
+                <span class="service-tag">Tires</span>
+              </div>
+              <p class="service-summary">Authorized Goodyear dealer offering new tire sales, flat repairs, precision road-force balancing, and seasonal rotations.</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-turnaround">Typical: Same-day</span>
+              <button type="button" class="prefill-btn" data-service="Goodyear Tires, Mounting & Balancing">Pre-fill estimate &rarr;</button>
+            </div>
+          </article>
+
+          <article class="service-item" data-category="tires">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">Wheel Alignment &amp; Steering Check</h3>
+                <span class="service-tag">Alignment</span>
+              </div>
+              <p class="service-summary">Corrects pulling, crooked steering wheels, and uneven tread wear across domestic and import sedans, SUVs, and light trucks.</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-turnaround">Typical: 60–90 min</span>
+              <button type="button" class="prefill-btn" data-service="Wheel Alignment & Steering Check">Pre-fill estimate &rarr;</button>
+            </div>
+          </article>
+
+          <article class="service-item" data-category="brakes">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">Brake Pads, Rotors &amp; Shoes</h3>
+                <span class="service-tag">Brakes</span>
+              </div>
+              <p class="service-summary">Full brake inspection, pad and rotor replacement, caliper service, and brake fluid flushes with transparent thickness measurements.</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-turnaround">Typical: Same-day</span>
+              <button type="button" class="prefill-btn" data-service="Brake Pads, Rotors & Shoes">Pre-fill estimate &rarr;</button>
+            </div>
+          </article>
+
+          <article class="service-item" data-category="brakes">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">Suspension, Control Arms &amp; Shocks</h3>
+                <span class="service-tag">Suspension</span>
+              </div>
+              <p class="service-summary">Diagnoses clunks, vibrations, and worn control arms, ball joints, struts, and tie rods to restore confident handling on Dallas roads.</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-turnaround">Typical: Same-day / Next-day</span>
+              <button type="button" class="prefill-btn" data-service="Suspension, Control Arms & Shocks">Pre-fill estimate &rarr;</button>
+            </div>
+          </article>
+
+          <article class="service-item" data-category="engine">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">Check Engine Light &amp; Electrical Diagnostics</h3>
+                <span class="service-tag">Diagnostics</span>
+              </div>
+              <p class="service-summary">Root-cause OBD-II and electrical troubleshooting so you fix the actual fault rather than guessing with parts.</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-turnaround">Typical: Same-day</span>
+              <button type="button" class="prefill-btn" data-service="Check Engine Light & Electrical Diagnostics">Pre-fill estimate &rarr;</button>
+            </div>
+          </article>
+
+          <article class="service-item" data-category="engine">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">Alternators, Starters, Timing Belts &amp; Fuel Pumps</h3>
+                <span class="service-tag">Engine</span>
+              </div>
+              <p class="service-summary">Complete charging, starting, fuel delivery, exhaust/muffler, and major engine component repairs backed by clear upfront pricing.</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-turnaround">Typical: 1–2 days</span>
+              <button type="button" class="prefill-btn" data-service="Alternators, Starters, Timing Belts & Fuel Pumps">Pre-fill estimate &rarr;</button>
+            </div>
+          </article>
+
+          <article class="service-item" data-category="maintenance">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">A/C Recharge, Radiator &amp; Coolant Flush</h3>
+                <span class="service-tag">Heating &amp; A/C</span>
+              </div>
+              <p class="service-summary">Texas-heat A/C leak detection, refrigerant recharge, compressor service, radiator repair, and cooling system flushes.</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-turnaround">Typical: Same-day</span>
+              <button type="button" class="prefill-btn" data-service="A/C Recharge, Radiator & Coolant Flush">Pre-fill estimate &rarr;</button>
+            </div>
+          </article>
+
+          <article class="service-item" data-category="maintenance">
+            <div>
+              <div class="service-top">
+                <h3 class="service-name">Oil Changes, Batteries &amp; Scheduled Check-Ups</h3>
+                <span class="service-tag">Maintenance</span>
+              </div>
+              <p class="service-summary">Routine oil and filter service, battery testing and replacement, fluid top-offs, and multi-point safety inspections without upsell pressure.</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-turnaround">Typical: 45–60 min</span>
+              <button type="button" class="prefill-btn" data-service="Oil Changes, Batteries & Scheduled Check-Ups">Pre-fill estimate &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">4.8★ across 308 neighborhood reviews</h2>
+          <p class="section-desc">
+            West Dallas and Oak Cliff drivers keep coming back to Al's Auto Repair Shop for three consistent reasons reported across local reviews.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-block">
+            <div>
+              <h3 class="review-theme">Honest estimates, zero upsell</h3>
+              <p class="review-quote">
+                Customers consistently note that Al's gives straight, transparent pricing and tells you what actually needs fixing now versus what can safely wait.
+              </p>
+            </div>
+            <div class="review-meta">
+              <span>Theme: Integrity &amp; Fair Pricing</span>
+              <span class="tabular">4.8★ Rated</span>
+            </div>
+          </article>
+
+          <article class="review-block">
+            <div>
+              <h3 class="review-theme">Fast, same-day turnaround</h3>
+              <p class="review-quote">
+                Routine maintenance, tire work, and minor diagnostics are frequently completed the same day—calling ahead helps secure a bay when the lot is busy.
+              </p>
+            </div>
+            <div class="review-meta">
+              <span>Theme: Speed &amp; Efficiency</span>
+              <span class="tabular">Mon–Sat Bays</span>
+            </div>
+          </article>
+
+          <article class="review-block">
+            <div>
+              <h3 class="review-theme">Clear explanations before repair</h3>
+              <p class="review-quote">
+                Reviewers highlight friendly, accommodating mechanics who walk you through what failed and why before moving forward with any work.
+              </p>
+            </div>
+            <div class="review-meta">
+              <span>Theme: Customer Service</span>
+              <span class="tabular">308+ Reviews</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="estimate">
+      <div class="container split-grid">
+        <div class="panel-card">
+          <h2 class="panel-title">Request an estimate</h2>
+          <p class="panel-subtitle">
+            Tell us what your vehicle is doing. Need an immediate bay check? Call <a href="tel:+12149464100" class="tabular"><strong>(214) 946-4100</strong></a>.
+          </p>
+
+          <form id="estimate-form" class="form-grid" novalidate>
+            <div class="field" id="service-field-wrap">
+              <label for="service-select">Service Needed</label>
+              <select id="service-select" name="service" required>
+                <option value="">Select a service…</option>
+                <option value="Goodyear Tires, Mounting & Balancing">Goodyear Tires, Mounting &amp; Balancing</option>
+                <option value="Wheel Alignment & Steering Check">Wheel Alignment &amp; Steering Check</option>
+                <option value="Brake Pads, Rotors & Shoes">Brake Pads, Rotors &amp; Shoes</option>
+                <option value="Suspension, Control Arms & Shocks">Suspension, Control Arms &amp; Shocks</option>
+                <option value="Check Engine Light & Electrical Diagnostics">Check Engine Light &amp; Electrical Diagnostics</option>
+                <option value="Alternators, Starters, Timing Belts & Fuel Pumps">Alternators, Starters, Timing Belts &amp; Fuel Pumps</option>
+                <option value="A/C Recharge, Radiator & Coolant Flush">A/C Recharge, Radiator &amp; Coolant Flush</option>
+                <option value="Oil Changes, Batteries & Scheduled Check-Ups">Oil Changes, Batteries &amp; Scheduled Check-Ups</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="vehicle-input">Vehicle Year, Make &amp; Model</label>
+              <input id="vehicle-input" name="vehicle" type="text" placeholder="e.g. 2019 Toyota Camry or 2017 Ford F-150" required>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="name-input">Your Name</label>
+                <input id="name-input" name="name" type="text" placeholder="First &amp; last name" required>
+              </div>
+              <div class="field">
+                <label for="phone-input">Phone Number</label>
+                <input id="phone-input" name="phone" type="tel" placeholder="(214) 555-0199" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="notes-input">Symptoms or Notes (Optional)</label>
+              <textarea id="notes-input" name="notes" rows="3" placeholder="Squeaking when braking, A/C blowing warm, tire size, preferred drop-off day…"></textarea>
+            </div>
+
+            <div id="form-feedback" aria-live="polite"></div>
+
+            <button type="submit" class="btn-primary btn-primary--cobalt">Prepare Estimate Request</button>
+          </form>
+        </div>
+
+        <aside class="panel-card" id="location">
+          <h2 class="panel-title">Hours &amp; West Dallas Location</h2>
+          <p class="panel-subtitle">
+            2111 Fort Worth Ave #1812, Dallas, TX 75211 · West Dallas / Oak Cliff
+          </p>
+
+          <div class="live-banner">
+            <span class="live-badge-light live-badge-light--open" id="location-status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="location-status-text">Checking Dallas status…</span>
+            </span>
+            <span class="tabular" id="dallas-clock" style="font-family: var(--font-mono); color: var(--text-secondary);">--:-- CT</span>
+          </div>
+
+          <ul class="hours-list">
+            <li>
+              <span class="hours-day">Monday – Friday</span>
+              <span class="hours-time tabular">8:00 AM – 6:00 PM</span>
+            </li>
+            <li>
+              <span class="hours-day">Saturday</span>
+              <span class="hours-time tabular">8:00 AM – 2:00 PM</span>
+            </li>
+            <li>
+              <span class="hours-day">Sunday</span>
+              <span class="hours-time tabular">Closed</span>
+            </li>
+          </ul>
+
+          <div class="location-actions">
+            <a href="tel:+12149464100" class="btn-primary tabular">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>Tap to Call (214) 946-4100</span>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=2111+Fort+Worth+Ave+%231812,+Dallas,+TX+75211" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Open in Google Maps</span>
+            </a>
+          </div>
+
+          <figure class="bay-photo-card">
+            <img src="assets/tires-alignment.webp" alt="Automotive technician tightening lug nuts with a torque wrench on a vehicle raised on a service lift" loading="eager" width="1536" height="1024">
+            <figcaption>Tire &amp; brake service bay</figcaption>
+          </figure>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: #FFFFFF;">Al's Auto Repair Shop</strong> · Goodyear Tire Dealer · 2111 Fort Worth Ave #1812, Dallas, TX 75211
+      </div>
+      <div class="footer-links">
+        <a href="tel:+12149464100" class="tabular">(214) 946-4100</a>
+        <a href="#services">Services</a>
+        <a href="#estimate">Estimate</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=2111+Fort+Worth+Ave+%231812,+Dallas,+TX+75211" target="_blank" rel="noopener noreferrer">Google Maps</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Live Dallas, TX (America/Chicago) shop status
+      function updateDallasStatus() {
+        var now = new Date();
+        var dallasFormatter = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Chicago',
+          weekday: 'short',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        });
+        var parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Chicago',
+          weekday: 'short',
+          hour: 'numeric',
+          minute: 'numeric',
+          hour12: false
+        }).formatToParts(now);
+
+        var weekday = '';
+        var hour = 0;
+        var minute = 0;
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === 'weekday') weekday = parts[i].value;
+          if (parts[i].type === 'hour') hour = parseInt(parts[i].value, 10);
+          if (parts[i].type === 'minute') minute = parseInt(parts[i].value, 10);
+        }
+        if (hour === 24) hour = 0;
+        var mins = hour * 60 + minute;
+
+        var isOpen = false;
+        var statusLabel = '';
+
+        if (weekday === 'Sun') {
+          isOpen = false;
+          statusLabel = 'Closed · Opens Mon 8:00 AM';
+        } else if (weekday === 'Sat') {
+          if (mins >= 8 * 60 && mins < 14 * 60) {
+            isOpen = true;
+            statusLabel = 'Open Now · Closes 2:00 PM';
+          } else if (mins < 8 * 60) {
+            isOpen = false;
+            statusLabel = 'Closed · Opens Today 8:00 AM';
+          } else {
+            isOpen = false;
+            statusLabel = 'Closed · Opens Mon 8:00 AM';
+          }
+        } else {
+          if (mins >= 8 * 60 && mins < 18 * 60) {
+            isOpen = true;
+            statusLabel = 'Open Now · Closes 6:00 PM';
+          } else if (mins < 8 * 60) {
+            isOpen = false;
+            statusLabel = 'Closed · Opens Today 8:00 AM';
+          } else if (weekday === 'Fri') {
+            isOpen = false;
+            statusLabel = 'Closed · Opens Sat 8:00 AM';
+          } else {
+            isOpen = false;
+            statusLabel = 'Closed · Opens Tomorrow 8:00 AM';
+          }
+        }
+
+        var clockEl = document.getElementById('dallas-clock');
+        if (clockEl) {
+          clockEl.textContent = dallasFormatter.format(now) + ' CT';
+        }
+
+        var darkPills = [
+          { pill: document.getElementById('header-status-pill'), text: document.getElementById('header-status-text') },
+          { pill: document.getElementById('hero-status-pill'), text: document.getElementById('hero-status-text') }
+        ];
+        darkPills.forEach(function (item) {
+          if (!item.pill || !item.text) return;
+          item.text.textContent = statusLabel;
+          item.pill.classList.toggle('status-pill--dark-open', isOpen);
+          item.pill.classList.toggle('status-pill--dark-closed', !isOpen);
+        });
+
+        var locBadge = document.getElementById('location-status-badge');
+        var locText = document.getElementById('location-status-text');
+        if (locBadge && locText) {
+          locText.textContent = statusLabel;
+          locBadge.classList.toggle('live-badge-light--open', isOpen);
+          locBadge.classList.toggle('live-badge-light--closed', !isOpen);
+        }
+      }
+
+      updateDallasStatus();
+      setInterval(updateDallasStatus, 30000);
+
+      // 2. Service Category Filter
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var serviceItems = document.querySelectorAll('.service-item');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          serviceItems.forEach(function (item) {
+            var cat = item.getAttribute('data-category');
+            item.hidden = !(selected === 'all' || cat === selected);
+          });
+        });
+      });
+
+      // 3. Pre-fill Estimate Form from Service Bay
+      var serviceSelect = document.getElementById('service-select');
+      var serviceWrap = document.getElementById('service-field-wrap');
+      var vehicleInput = document.getElementById('vehicle-input');
+      var estimateSection = document.getElementById('estimate');
+
+      document.querySelectorAll('.prefill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var serviceName = btn.getAttribute('data-service');
+          if (serviceSelect) {
+            serviceSelect.value = serviceName;
+          }
+          if (serviceWrap) {
+            serviceWrap.classList.add('is-highlighted');
+            setTimeout(function () {
+              serviceWrap.classList.remove('is-highlighted');
+            }, 1600);
+          }
+          if (estimateSection) {
+            estimateSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          if (vehicleInput) {
+            setTimeout(function () {
+              vehicleInput.focus({ preventScroll: true });
+            }, 350);
+          }
+        });
+      });
+
+      // 4. Estimate Form Validation & Confirmation
+      var form = document.getElementById('estimate-form');
+      var feedback = document.getElementById('form-feedback');
+
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var service = (document.getElementById('service-select').value || '').trim();
+          var vehicle = (document.getElementById('vehicle-input').value || '').trim();
+          var name = (document.getElementById('name-input').value || '').trim();
+          var phone = (document.getElementById('phone-input').value || '').trim();
+
+          if (!service || !vehicle || !name || !phone) {
+            feedback.innerHTML = '<div class="form-error">Please select a service and enter your vehicle, name, and phone number so we can prepare your estimate.</div>';
+            return;
+          }
+
+          feedback.innerHTML =
+            '<div class="form-success">' +
+              '<h3>Estimate summary ready for ' + escapeHtml(vehicle) + '</h3>' +
+              '<p>Service: <strong>' + escapeHtml(service) + '</strong>. For the fastest bay quote and same-day scheduling, call Al\'s Auto Repair directly at <a href="tel:+12149464100" class="tabular"><strong>(214) 946-4100</strong></a> and mention your ' + escapeHtml(vehicle) + '.</p>' +
+            '</div>';
+        });
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

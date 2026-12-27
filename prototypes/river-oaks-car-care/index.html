@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>River Oaks Car Care — Auto Repair, Electrical &amp; Engine Diagnostics | Fort Worth, TX</title>
+  <meta name="description" content="River Oaks Car Care at 3015 N Main St, Fort Worth, TX 76106. 4.9-star full-service auto repair with specialized electrical and engine diagnostic expertise. Call (817) 624-6257 or text (817) 242-9645.">
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Karla";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("assets/fonts/karla-latin.woff2") format("woff2");
+    }
+
+    :root {
+      --charcoal-950: #0f141b;
+      --charcoal-900: #161e28;
+      --charcoal-800: #232e3c;
+      --porcelain-50: #f6f8fb;
+      --porcelain-100: #eaf0f6;
+      --porcelain-200: #d4dfe9;
+      --ink-900: #111822;
+      --ink-700: #2d3b4d;
+      --ink-500: #4c5d73;
+      --cobalt-600: #1a56db;
+      --cobalt-700: #1443ad;
+      --cobalt-tint: #ebf2ff;
+      --white: #ffffff;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --shadow-card: 0 6px 20px rgba(15, 20, 27, 0.08);
+      --shadow-elevated: 0 16px 36px rgba(15, 20, 27, 0.16);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--charcoal-800) var(--porcelain-100);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Karla", system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--ink-900);
+      background-color: var(--porcelain-50);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--cobalt-600);
+      color: var(--white);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cobalt-600);
+      outline-offset: 3px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.2em;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--white);
+      color: var(--ink-900);
+      border-bottom: 1px solid var(--porcelain-200);
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      min-width: 0;
+      padding-block: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background-color: var(--charcoal-950);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .brand-mark img {
+      width: 26px;
+      height: 26px;
+      filter: invert(1);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 1.0625rem;
+      letter-spacing: -0.015em;
+      color: var(--ink-900);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--ink-500);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink-700);
+      white-space: nowrap;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .nav-links a:hover {
+      color: var(--cobalt-600);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--ink-900);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--porcelain-200);
+      background-color: var(--porcelain-50);
+      white-space: nowrap;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .header-phone:hover {
+      border-color: var(--cobalt-600);
+      background-color: var(--cobalt-tint);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--cobalt-600);
+      color: var(--white);
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--cobalt-600);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--cobalt-700);
+      border-color: var(--cobalt-700);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: transparent;
+      color: var(--white);
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--white);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      background-color: var(--charcoal-950);
+      color: var(--white);
+      padding: 52px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.15rem, 4.1vw, 3.35rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      text-wrap: balance;
+      color: var(--white);
+    }
+
+    .hero-lead {
+      font-size: 1.125rem;
+      line-height: 1.55;
+      color: #d0dae5;
+      max-width: 56ch;
+      margin: 0 0 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary {
+      padding: 14px 22px;
+      font-size: 1rem;
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .proof-item {
+      min-width: 0;
+    }
+
+    .proof-val {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--white);
+    }
+
+    .proof-desc {
+      font-size: 0.875rem;
+      color: #9fb0c4;
+      margin-top: 2px;
+    }
+
+    /* Portrait Diptych for real 287x510 shop photos */
+    .hero-diptych {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .portrait-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background-color: var(--charcoal-900);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      aspect-ratio: 9 / 14;
+      object-fit: cover;
+    }
+
+    .portrait-cap {
+      padding: 10px 12px;
+      font-size: 0.8125rem;
+      color: #c7d3e0;
+      background-color: var(--charcoal-900);
+    }
+
+    /* Sections */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-white {
+      background-color: var(--white);
+    }
+
+    .section-head {
+      max-width: 64ch;
+      margin-bottom: 34px;
+    }
+
+    .section-title {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink-900);
+      margin: 0 0 12px;
+      text-wrap: balance;
+    }
+
+    .section-sub {
+      font-size: 1.0625rem;
+      color: var(--ink-500);
+      margin: 0;
+    }
+
+    /* 3-Column Diagnostic & Repair Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .pillar {
+      background-color: var(--white);
+      border: 1px solid var(--porcelain-200);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pillar-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pillar-icon {
+      color: var(--cobalt-600);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pillar h3 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--ink-900);
+    }
+
+    .pillar p {
+      margin: 0;
+      color: var(--ink-500);
+      font-size: 0.975rem;
+    }
+
+    /* Shop Bay Gallery (Portrait-safe) */
+    .bay-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .bay-card {
+      margin: 0;
+      background-color: var(--porcelain-50);
+      border: 1px solid var(--porcelain-200);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .bay-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    .bay-card figcaption {
+      padding: 12px 14px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-700);
+    }
+
+    /* Booking & Direct Contact Split */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .booking-card {
+      background-color: var(--white);
+      border: 1px solid var(--porcelain-200);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .booking-card h3 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      margin: 0 0 8px;
+      color: var(--ink-900);
+    }
+
+    .booking-card > p {
+      margin: 0 0 22px;
+      color: var(--ink-500);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--ink-900);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.4;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--porcelain-200);
+      background-color: var(--porcelain-50);
+      color: var(--ink-900);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      background-color: var(--white);
+      border-color: var(--cobalt-600);
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    .contact-panel {
+      background-color: var(--charcoal-950);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      min-width: 0;
+    }
+
+    .contact-panel h3 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 1.375rem;
+      margin: 0 0 18px;
+    }
+
+    .contact-rows {
+      display: grid;
+      gap: 16px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .contact-row a {
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact-row a:hover {
+      text-decoration: underline;
+    }
+
+    .site-footer {
+      background-color: var(--charcoal-950);
+      color: #9fb0c4;
+      padding-block: 34px;
+      font-size: 0.875rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .site-header {
+        min-height: 72px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .pillars-grid,
+      .booking-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .bay-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding-inline: 16px;
+      }
+      .header-phone {
+        display: none;
+      }
+      .hero {
+        padding-block: 36px 44px;
+      }
+      .hero-proof,
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .bay-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .booking-card,
+      .contact-panel {
+        padding: 20px;
+      }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of RIVER OAKS CAR CARE. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">
+          <img src="assets/logo.svg" alt="River Oaks Car Care mark" width="26" height="26">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">River Oaks Car Care</span>
+          <span class="brand-sub">Fort Worth, TX &middot; 4.9&#9733; (432)</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#services">Electrical &amp; Diagnostics</a></li>
+          <li><a href="#shop">Inside the Shop</a></li>
+          <li><a href="#book">Schedule Service</a></li>
+          <li><a href="#contact">Call &amp; Text</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+18176246257" class="header-phone tabular">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (817) 624-6257
+        </a>
+        <a href="#book" class="btn-primary">Book Service</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Expert Auto Repair, Electrical &amp; Engine Diagnostics in Fort Worth</h1>
+          <p class="hero-lead">
+            Full-service automotive repair with specialized electrical troubleshooting and engine diagnostics that pinpoint issues other shops miss &mdash; backed by 432 five-star local reviews.
+          </p>
+          <div class="hero-actions">
+            <a href="#book" class="btn-primary">Request Diagnostic / Repair</a>
+            <a href="tel:+18176246257" class="btn-secondary tabular">Call (817) 624-6257</a>
+            <a href="sms:+18172429645" class="btn-secondary tabular">Text (817) 242-9645</a>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-item">
+              <div class="proof-val tabular">4.9 / 5.0</div>
+              <div class="proof-desc">432 verified customer reviews</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-val">Electrical Specialists</div>
+              <div class="proof-desc">Wiring, modules &amp; parasitic draws</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-val tabular">3015 N Main St</div>
+              <div class="proof-desc">Fort Worth, TX 76106</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-diptych">
+          <div class="portrait-frame">
+            <img src="assets/shop-diagnostics.webp" alt="River Oaks Car Care technician performing engine diagnostics" width="287" height="510">
+            <div class="portrait-cap">Engine Diagnostics Bay</div>
+          </div>
+          <div class="portrait-frame">
+            <img src="assets/shop-electrical.webp" alt="River Oaks Car Care specialist inspecting automotive electrical wiring" width="287" height="510">
+            <div class="portrait-cap">Electrical &amp; Maintenance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Comprehensive Automotive Repair With a Personal Touch</h2>
+          <p class="section-sub">We diagnose the root cause first so you never pay for guesswork parts.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar">
+            <div class="pillar-head">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </span>
+              <h3>Electrical Repairs</h3>
+            </div>
+            <p>Specialized electrical diagnostics for alternators, starters, CAN-bus faults, parasitic battery drains, and complex wiring harness repairs.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-head">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              </span>
+              <h3>Engine Diagnostics</h3>
+            </div>
+            <p>Precise oscilloscope, smoke-test, and scan-tool diagnostics to isolate misfires, drivability problems, and check-engine codes other shops miss.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-head">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </span>
+              <h3>Full-Service Repairs &amp; Maintenance</h3>
+            </div>
+            <p>Timing components, throttle bodies, cooling systems, brakes, suspension, and scheduled maintenance tailored to your vehicle.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Inside Our North Main Street Bays</h2>
+          <p class="section-sub">Real diagnostics, timing work, and electrical service happening in our Fort Worth shop.</p>
+        </div>
+
+        <div class="bay-grid">
+          <figure class="bay-card">
+            <img src="assets/shop-garage.webp" alt="River Oaks Car Care service garage" width="287" height="510" loading="lazy">
+            <figcaption>Full-Service Garage Bays</figcaption>
+          </figure>
+          <figure class="bay-card">
+            <img src="assets/shop-timing.webp" alt="Precision timing guide and engine service" width="382" height="510" loading="lazy">
+            <figcaption>Timing &amp; Engine Mechanical</figcaption>
+          </figure>
+          <figure class="bay-card">
+            <img src="assets/shop-throttle.webp" alt="Throttle body and intake inspection" width="287" height="510" loading="lazy">
+            <figcaption>Fuel, Air &amp; Throttle Service</figcaption>
+          </figure>
+          <figure class="bay-card">
+            <img src="assets/shop-bay.webp" alt="Technician working in River Oaks Car Care bay" width="287" height="510" loading="lazy">
+            <figcaption>Direct Technician Accountability</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="book" class="section">
+      <div class="container booking-grid">
+        <div class="booking-card">
+          <h3>Schedule an Appointment or Diagnostic</h3>
+          <p>Send your vehicle details below, or call/text us directly for same-day bay availability.</p>
+
+          <form id="ro-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="ro-name">Your Name *</label>
+                <input id="ro-name" type="text" required placeholder="Maria Gonzalez">
+              </div>
+              <div class="field">
+                <label for="ro-phone">Phone Number *</label>
+                <input id="ro-phone" type="tel" required placeholder="(817) 555-0192">
+              </div>
+              <div class="field">
+                <label for="ro-email">Email Address</label>
+                <input id="ro-email" type="email" placeholder="you@example.com">
+              </div>
+              <div class="field">
+                <label for="ro-service">Primary Need</label>
+                <select id="ro-service">
+                  <option>Engine Diagnostics / Check Engine Light</option>
+                  <option>Electrical Troubleshooting</option>
+                  <option>Full-Service Maintenance &amp; Repair</option>
+                  <option>Timing / Mechanical Inspection</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="ro-vehicle">Vehicle Year / Make / Model &amp; Symptoms</label>
+                <textarea id="ro-vehicle" rows="3" placeholder="e.g., 2018 Ford F-150 — intermittent no-start or battery drain"></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button type="submit" class="btn-primary">Send Request</button>
+              <a href="tel:+18176246257" style="font-weight:700;color:var(--cobalt-700);text-decoration:underline;">Call (817) 624-6257</a>
+            </div>
+            <div id="ro-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside id="contact" class="contact-panel">
+          <h3>Call, Text, or Visit Our Shop</h3>
+          <div class="contact-rows">
+            <div class="contact-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div>
+                <div style="font-size:0.8125rem;color:#9fb0c4;">Call Shop (817-624-OAKS)</div>
+                <a href="tel:+18176246257" class="tabular">(817) 624-6257</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <div>
+                <div style="font-size:0.8125rem;color:#9fb0c4;">Text Message</div>
+                <a href="sms:+18172429645" class="tabular">(817) 242-9645</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <div>
+                <div style="font-size:0.8125rem;color:#9fb0c4;">Email</div>
+                <a href="mailto:anthonynarez@sbcglobal.net">anthonynarez@sbcglobal.net</a>
+              </div>
+            </div>
+            <div class="contact-row" style="border-bottom:none;padding-bottom:0;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <div style="font-size:0.8125rem;color:#9fb0c4;">Location</div>
+                <span>3015 N Main St, Fort Worth, TX 76106</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>River Oaks Car Care</strong> &middot; 3015 N Main St, Fort Worth, TX 76106</div>
+      <div><a href="tel:+18176246257" class="tabular">(817) 624-6257</a> &middot; <a href="mailto:anthonynarez@sbcglobal.net">anthonynarez@sbcglobal.net</a></div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('ro-form');
+      const status = document.getElementById('ro-status');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('ro-name').value.trim();
+        const phone = document.getElementById('ro-phone').value.trim();
+        if (!name || !phone) {
+          status.style.color = '#991b1b';
+          status.textContent = 'Please enter your name and phone number so we can confirm your appointment.';
+          return;
+        }
+        status.style.color = '#14532d';
+        status.textContent = 'Request received! Call (817) 624-6257 or text (817) 242-9645 if you need immediate tow/bay coordination.';
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

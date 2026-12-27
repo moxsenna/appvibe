@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex">
+  <title>Temp Pro Mechanical Inc | Fort Worth Residential &amp; Commercial HVAC</title>
+  <meta name="description" content="5.0-star licensed HVAC contractor in Fort Worth, TX (TACLA53150E). Residential AC &amp; heating, commercial RTUs, and water source heat pumps. Call (972) 504-2079." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-alt: #e8eef5;
+      --ink: #0b1b2b;
+      --ink-muted: #3b5268;
+      --navy: #0c2238;
+      --cobalt: #0055b8;
+      --cobalt-hover: #004394;
+      --copper: #c84b1d;
+      --copper-soft: #faeae4;
+      --border: #cfdbe8;
+      --border-strong: #9fb4ca;
+      --focus: #0055b8;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.12);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      scrollbar-color: var(--cobalt) var(--surface-alt);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--bg);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--cobalt);
+      color: #ffffff;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      transition: color 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--cobalt);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--cobalt-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .btn-copper {
+      background: var(--copper);
+      color: #ffffff;
+    }
+
+    .btn-copper:hover {
+      background: #aa3e16;
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 76px 0 0 0;
+      background: var(--surface);
+      z-index: 95;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      font-size: 1.125rem;
+      font-weight: 600;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .mobile-drawer a.btn-primary {
+      color: #ffffff;
+      padding: 14px 20px;
+      border-bottom: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 56px;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-content {
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.25rem, 4.4vw, 3.85rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin: 0 0 20px;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 60ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions .btn {
+      padding: 14px 24px;
+      font-size: 1rem;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .trust-item {
+      min-width: 0;
+    }
+
+    .trust-val {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-label {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .hero-media {
+      min-width: 0;
+      position: relative;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero-stage {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .hero-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .hero-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-caption-thumb {
+      width: 64px;
+      height: 48px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .hero-caption-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hero-caption-copy strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .hero-caption-copy span {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      max-width: 68ch;
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 0 0 12px;
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      font-size: 1.0625rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Alternating Division Rows (Anti-slop: no uniform icon-card grid) */
+    .divisions {
+      display: grid;
+      gap: 28px;
+    }
+
+    .division-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .division-row.reverse .division-media {
+      order: 2;
+    }
+
+    .division-media {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .division-media.single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .division-media img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .division-body {
+      min-width: 0;
+    }
+
+    .division-body h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .division-body p {
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+      max-width: 60ch;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+    }
+
+    .spec-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .spec-list svg {
+      flex-shrink: 0;
+      color: var(--cobalt);
+    }
+
+    /* Why Fort Worth Chooses Temp Pro + Offers */
+    .advantage-section {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .advantage-section .section-title {
+      color: #ffffff;
+    }
+
+    .advantage-section .section-desc {
+      color: #b7c8db;
+    }
+
+    .advantage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .advantage-item {
+      background: #132d48;
+      border: 1px solid #244464;
+      border-radius: var(--radius-md);
+      padding: 26px;
+      min-width: 0;
+    }
+
+    .advantage-item h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.25rem;
+      margin: 14px 0 8px;
+      color: #ffffff;
+    }
+
+    .advantage-item p {
+      margin: 0;
+      color: #c6d6e6;
+      font-size: 0.95rem;
+    }
+
+    .promo-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 24px;
+      align-items: center;
+      background: #173654;
+      border: 1px solid #2b5177;
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+    }
+
+    .promo-strip h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      margin: 0 0 6px;
+      color: #ffffff;
+    }
+
+    .promo-strip p {
+      margin: 0;
+      color: #c6d6e6;
+    }
+
+    .promo-actions {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Service Areas */
+    .area-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .area-search {
+      width: 100%;
+      max-width: 360px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .area-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .area-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .area-pill.highlight {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    /* Booking Section */
+    .booking-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-stack {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .contact-row svg {
+      flex-shrink: 0;
+      color: var(--cobalt);
+      margin-top: 2px;
+    }
+
+    .contact-row strong {
+      display: block;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .contact-row a, .contact-row span {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .contact-row a:hover {
+      color: var(--cobalt);
+      text-decoration: underline;
+    }
+
+    .booking-form {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 12px 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      caret-color: var(--cobalt);
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .form-status {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .form-status.success {
+      display: block;
+      background: #e3f4ea;
+      border: 1px solid #8ecaa7;
+      color: #0e4a29;
+    }
+
+    .form-status.error {
+      display: block;
+      background: var(--copper-soft);
+      border: 1px solid #e0987e;
+      color: #7c2408;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--ink);
+      color: #d6e2ee;
+      padding: 48px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #21374d;
+    }
+
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      color: #ffffff;
+      margin: 0 0 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .footer-col a {
+      color: #b7c8db;
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 24px;
+      font-size: 0.875rem;
+      color: #9bb1c7;
+    }
+
+    @keyframes subtleLift {
+      from { opacity: 0.92; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-stage {
+      animation: subtleLift 500ms var(--ease-out) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-stage { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Tablet <= 1080px */
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero-grid,
+      .division-row,
+      .booking-grid,
+      .promo-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .division-row.reverse .division-media { order: 0; }
+      .advantage-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .promo-actions { justify-content: flex-start; }
+    }
+
+    /* Mobile <= 640px */
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .header-actions .btn-secondary { display: none; }
+      .brand-sub { display: none; }
+      .trust-strip,
+      .advantage-grid,
+      .form-row,
+      .spec-list,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .division-row { padding: 18px; }
+      .booking-form { padding: 18px; }
+      .hero { padding: 28px 0 40px; }
+      section { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Temp Pro Mechanical. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.webp" alt="Temp Pro Mechanical Inc logo" width="44" height="44" />
+        <span class="brand-text">
+          <span class="brand-name">Temp Pro Mechanical</span>
+          <span class="brand-sub mono">TACLA53150E · Fort Worth, TX</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#areas">Service Areas</a></li>
+          <li><a href="#book">Financing &amp; Specials</a></li>
+          <li><a href="#book">Book Online</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+19725042079" class="btn btn-secondary tabular">(972) 504-2079</a>
+        <a href="#book" class="btn btn-primary">Book Online</a>
+        <button type="button" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" id="menuToggle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#services">Residential &amp; Commercial Services</a>
+    <a href="#why-us">Why Fort Worth Chooses Us</a>
+    <a href="#areas">DFW Service Areas</a>
+    <a href="#book">Specials &amp; Financing</a>
+    <a href="#book">Book Online</a>
+    <a href="tel:+19725042079" class="btn btn-primary tabular" style="margin-top:8px;">Call (972) 504-2079</a>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">Comfort You Can Trust Across Fort Worth</h1>
+          <p class="hero-lead">
+            Licensed residential HVAC, commercial rooftop units, and water source heat pumps installed and serviced on time. Honest diagnostics on AC repair versus replacement—backed by 24/7 emergency dispatch.
+          </p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-primary">Book Service Online</a>
+            <a href="tel:+19725042079" class="btn btn-secondary tabular">Call (972) 504-2079</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item">
+              <div class="trust-val tabular">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#c84b1d" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                5.0★ (202 Reviews)
+              </div>
+              <div class="trust-label">Verified Fort Worth customers</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-val mono">TACLA53150E</div>
+              <div class="trust-label">Texas licensed &amp; insured</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-val tabular">24/7 Emergency</div>
+              <div class="trust-label">Mon–Fri 8am–5pm standard</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-stage">
+            <img src="assets/hero-tech.webp" alt="Temp Pro Mechanical licensed HVAC technician" width="1067" height="1185" />
+          </div>
+          <div class="hero-caption-bar">
+            <img src="assets/team-trucks.webp" alt="Temp Pro Mechanical service fleet in Fort Worth" class="hero-caption-thumb" width="64" height="48" />
+            <div class="hero-caption-copy">
+              <strong>Fort Worth Fleet · Ready for Dispatch</strong>
+              <span>3643 Lawnwood St, Fort Worth, TX 76111</span>
+            </div>
+            <a href="#book" class="btn btn-copper" style="padding:9px 14px; font-size:0.875rem;">Schedule</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Comprehensive HVAC Services for Homes &amp; Facilities</h2>
+          <p class="section-desc">From emergency AC repairs and ductless mini-splits to commercial rooftop installations and water source heat pump loops.</p>
+        </div>
+
+        <div class="divisions">
+          <article class="division-row">
+            <div class="division-media">
+              <img src="assets/ac-tuneup.webp" alt="Technician performing seasonal AC tune-up" width="1080" height="1080" />
+              <img src="assets/ac-repair.webp" alt="Honest AC repair vs replacement diagnostics" width="1080" height="1080" />
+            </div>
+            <div class="division-body">
+              <h3>Residential HVAC &amp; Ductless Systems</h3>
+              <p>We tell it like it is on repair versus new equipment. Whether your home needs a fast condenser repair, a seasonal efficiency tune-up, ductless mini-split zoning, or cleaner indoor air, our crew arrives stocked to finish the job.</p>
+              <ul class="spec-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>AC &amp; Heating Diagnostics</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Ductless Mini-Splits</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Seasonal Tune-Ups</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Air Quality &amp; Duct Care</li>
+              </ul>
+              <a href="#book" class="btn btn-primary" data-service="Residential HVAC">Book Residential Service</a>
+            </div>
+          </article>
+
+          <article class="division-row reverse">
+            <div class="division-media">
+              <img src="assets/commercial-rtu.webp" alt="Temp Pro Mechanical installing commercial rooftop HVAC unit" width="1080" height="1080" />
+              <img src="assets/install-van.webp" alt="Temp Pro Mechanical installation team and van" width="1080" height="1080" />
+            </div>
+            <div class="division-body">
+              <h3>Commercial HVAC &amp; Rooftop Units</h3>
+              <p>Minimize facility downtime with commercial-grade installations, crane-rigged RTU replacements, and preventative maintenance plans engineered for Fort Worth retail, office, warehouse, and multi-family properties.</p>
+              <ul class="spec-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>RTU Installs &amp; Retrofits</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Preventative Contracts</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Rapid Downtime Response</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Load &amp; Airflow Balancing</li>
+              </ul>
+              <a href="#book" class="btn btn-primary" data-service="Commercial HVAC">Request Commercial Quote</a>
+            </div>
+          </article>
+
+          <article class="division-row">
+            <div class="division-media single">
+              <img src="assets/ductless.webp" alt="High-efficiency heat pump and ductless climate hardware" width="1080" height="1080" />
+            </div>
+            <div class="division-body">
+              <h3>Water Source Heat Pumps</h3>
+              <p>Specialized diagnostics, heat exchanger service, and unit replacements for commercial buildings and high-rise condos running closed-loop water source heat pump systems across Dallas–Fort Worth.</p>
+              <ul class="spec-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Loop Flow &amp; Valve Service</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Compressor &amp; Coil Repair</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Full Unit Replacements</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Energy Efficiency Tuning</li>
+              </ul>
+              <a href="#book" class="btn btn-primary" data-service="Water Source Heat Pumps">Schedule WSHP Inspection</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-us" class="advantage-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Why Fort Worth Chooses Temp Pro Mechanical</h2>
+          <p class="section-desc">202 five-star reviews built on licensed craftsmanship, transparent pricing, and showing up when North Texas heat hits.</p>
+        </div>
+
+        <div class="advantage-grid">
+          <div class="advantage-item">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6db3ff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <h3>Expert Licensed Technicians</h3>
+            <p>Every technician operates under Texas License TACLA53150E with clear, upfront repair-vs-replace recommendations.</p>
+          </div>
+          <div class="advantage-item">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6db3ff" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <h3>Fast &amp; Reliable Dispatch</h3>
+            <p>24/7 emergency service when systems fail after hours, plus punctual Mon–Fri 8:00 AM–5:00 PM scheduled windows.</p>
+          </div>
+          <div class="advantage-item">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6db3ff" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <h3>Energy Efficiency Focus</h3>
+            <p>Tailored sizing, clean ductwork, and high-SEER2 upgrades that lower summer utility bills across residential and commercial spaces.</p>
+          </div>
+        </div>
+
+        <div class="promo-strip">
+          <div>
+            <h3>10% Veterans Discount &amp; Flexible Financing Options</h3>
+            <p>Thanking our veterans with 10% off service, plus straightforward monthly financing options for new system installations.</p>
+          </div>
+          <div class="promo-actions">
+            <a href="#book" class="btn btn-copper">Claim Discount or Financing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="areas">
+      <div class="container">
+        <div class="area-controls">
+          <div class="section-head" style="margin-bottom:0;">
+            <h2 class="section-title">Proudly Serving Fort Worth &amp; Surrounding Areas</h2>
+            <p class="section-desc">Check your city below or call <a href="tel:+19725042079" class="tabular" style="font-weight:600; color:var(--cobalt);">(972) 504-2079</a> for immediate dispatch.</p>
+          </div>
+          <input type="search" id="areaSearch" class="area-search" placeholder="Filter DFW cities (e.g. Keller, Arlington)..." aria-label="Filter service areas" />
+        </div>
+        <div class="area-pills" id="areaPills">
+          <span class="area-pill highlight">Fort Worth</span>
+          <span class="area-pill">Arlington</span>
+          <span class="area-pill">Haltom City</span>
+          <span class="area-pill">North Richland Hills</span>
+          <span class="area-pill">Keller</span>
+          <span class="area-pill">Southlake</span>
+          <span class="area-pill">Colleyville</span>
+          <span class="area-pill">Grapevine</span>
+          <span class="area-pill">Bedford</span>
+          <span class="area-pill">Hurst</span>
+          <span class="area-pill">Euless</span>
+          <span class="area-pill">Benbrook</span>
+          <span class="area-pill">Burleson</span>
+          <span class="area-pill">Mansfield</span>
+          <span class="area-pill">Weatherford</span>
+          <span class="area-pill">Aledo</span>
+          <span class="area-pill">Saginaw</span>
+          <span class="area-pill">Watauga</span>
+          <span class="area-pill">White Settlement</span>
+          <span class="area-pill">Lake Worth</span>
+          <span class="area-pill">Azle</span>
+          <span class="area-pill">Roanoke</span>
+          <span class="area-pill">Trophy Club</span>
+          <span class="area-pill">Flower Mound</span>
+          <span class="area-pill">Irving</span>
+          <span class="area-pill">Grand Prairie</span>
+          <span class="area-pill">Cleburne</span>
+          <span class="area-pill">Lewisville</span>
+          <span class="area-pill">Frisco</span>
+          <span class="area-pill">Plano</span>
+          <span class="area-pill">Dallas</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="book" class="booking-section">
+      <div class="container booking-grid">
+        <div>
+          <h2 class="section-title">Book Online or Reach Dispatch Directly</h2>
+          <p class="section-desc">Pick a service and time that works for you. For urgent breakdowns, call our Fort Worth line directly.</p>
+
+          <div class="contact-stack">
+            <div class="contact-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div>
+                <strong>Phone &amp; 24/7 Emergency</strong>
+                <a href="tel:+19725042079" class="tabular">(972) 504-2079</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:yesenia@temppromechanical.com">yesenia@temppromechanical.com</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <strong>Fort Worth Shop</strong>
+                <span>3643 Lawnwood St, Fort Worth, TX 76111</span>
+              </div>
+            </div>
+            <div class="contact-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <div>
+                <strong>Standard Hours &amp; License</strong>
+                <span class="tabular">Mon–Fri 8:00 am – 5:00 pm · License # TACLA53150E</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="booking-form" id="bookingForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="serviceType">Service Needed</label>
+              <select id="serviceType" name="serviceType" required>
+                <option value="Residential HVAC">Residential HVAC (AC / Heating)</option>
+                <option value="Commercial HVAC">Commercial HVAC / RTU</option>
+                <option value="Water Source Heat Pumps">Water Source Heat Pumps</option>
+                <option value="Ductless / Air Quality">Ductless Mini-Split / Duct Cleaning</option>
+                <option value="Financing / Veterans Discount">Financing / 10% Veterans Discount</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="urgency">Urgency</label>
+              <select id="urgency" name="urgency" required>
+                <option value="Standard (Mon–Fri 8am–5pm)">Standard (Mon–Fri 8am–5pm)</option>
+                <option value="24/7 Emergency Dispatch">24/7 Emergency Dispatch</option>
+                <option value="Estimate / Replacement Quote">Estimate / Replacement Quote</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="customerName">Full Name</label>
+              <input type="text" id="customerName" name="customerName" placeholder="Alex Rivera" required />
+            </div>
+            <div class="field">
+              <label for="customerPhone">Phone Number</label>
+              <input type="tel" id="customerPhone" name="customerPhone" placeholder="(972) 555-0192" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="customerEmail">Email Address</label>
+              <input type="email" id="customerEmail" name="customerEmail" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="customerCity">City or ZIP Code</label>
+              <input type="text" id="customerCity" name="customerCity" placeholder="Fort Worth, 76111" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">How Can We Help?</label>
+            <textarea id="notes" name="notes" placeholder="Describe the issue, unit type, or preferred appointment window..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:14px 20px; font-size:1rem;">Request Appointment</button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Temp Pro Mechanical Inc</h4>
+          <p style="margin:0 0 12px; color:#b7c8db; font-size:0.9rem; max-width:34ch;">
+            Trusted residential and commercial HVAC service across Fort Worth and DFW.
+          </p>
+          <div class="mono" style="font-size:0.85rem; color:#8cb3da;">License # TACLA53150E</div>
+        </div>
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#services">Residential HVAC</a></li>
+            <li><a href="#services">Commercial HVAC</a></li>
+            <li><a href="#services">Water Source Heat Pumps</a></li>
+            <li><a href="#book">Specials &amp; Financing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Service &amp; Hours</h4>
+          <ul>
+            <li class="tabular">Mon–Fri: 8:00 am – 5:00 pm</li>
+            <li>Sat–Sun: 24/7 Emergency Only</li>
+            <li><a href="#areas">Fort Worth &amp; DFW Areas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+19725042079" class="tabular">(972) 504-2079</a></li>
+            <li><a href="mailto:yesenia@temppromechanical.com">yesenia@temppromechanical.com</a></li>
+            <li>3643 Lawnwood St, Fort Worth, TX 76111</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Temp Pro Mechanical Inc. All rights reserved.</span>
+        <span>Fort Worth, Texas · 5.0★ (202 Reviews)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('menuToggle');
+      const drawer = document.getElementById('mobileDrawer');
+      toggle.addEventListener('click', () => {
+        const open = drawer.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+        drawer.setAttribute('aria-hidden', String(!open));
+      });
+      drawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          drawer.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          drawer.setAttribute('aria-hidden', 'true');
+        });
+      });
+
+      document.querySelectorAll('[data-service]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const select = document.getElementById('serviceType');
+          if (select) select.value = btn.getAttribute('data-service');
+        });
+      });
+
+      const areaSearch = document.getElementById('areaSearch');
+      const pills = Array.from(document.querySelectorAll('#areaPills .area-pill'));
+      areaSearch.addEventListener('input', () => {
+        const q = areaSearch.value.trim().toLowerCase();
+        pills.forEach(p => {
+          p.style.display = p.textContent.toLowerCase().includes(q) ? 'inline-flex' : 'none';
+        });
+      });
+
+      const form = document.getElementById('bookingForm');
+      const status = document.getElementById('formStatus');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('customerName').value.trim();
+        const phone = document.getElementById('customerPhone').value.trim();
+        const email = document.getElementById('customerEmail').value.trim();
+        const city = document.getElementById('customerCity').value.trim();
+        const service = document.getElementById('serviceType').value;
+
+        if (!name || !phone || !email || !city) {
+          status.className = 'form-status error';
+          status.textContent = 'Please complete your name, phone, email, and city so our dispatcher can reach you.';
+          return;
+        }
+        status.className = 'form-status success';
+        status.textContent = `Request received for ${service}, ${name}. Our Fort Worth dispatch team will confirm at ${phone}. For immediate emergencies, call (972) 504-2079.`;
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex">
+  <title>Worth Automotive And Exhaust — Fort Worth, TX | Exhaust, Welding & Auto Repair</title>
+  <meta name="description" content="Worth Automotive And Exhaust at 6100 E Rosedale St, Fort Worth, TX 76112. Custom exhaust, muffler repair, welding, brakes, alignments & general auto repair. 4.5★ (227 reviews). Call (214) 757-9811." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #101214;
+      --surface: #171a1e;
+      --surface-elevated: #1f242a;
+      --surface-hover: #262c34;
+      --border: #2e343d;
+      --border-strong: #414956;
+      --ink: #f4f1ea;
+      --ink-secondary: #c1c7d0;
+      --ink-muted: #98a0ac;
+      --accent: #ff6a1a;
+      --accent-hover: #ff803b;
+      --accent-ink: #101214;
+      --accent-tint: rgba(255, 106, 26, 0.14);
+      --open: #2ee59d;
+      --open-tint: rgba(46, 229, 157, 0.12);
+      --closed: #f5b749;
+      --closed-tint: rgba(245, 183, 73, 0.14);
+      --danger: #ff6b6b;
+      --font-display: "Barlow Condensed", sans-serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--border-strong) var(--bg);
+      scrollbar-width: thin;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 85% -10%, rgba(255, 106, 26, 0.11), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 10% 15%, rgba(65, 73, 86, 0.18), transparent 55%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* Top Utility & Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(16, 18, 20, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.01em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      transition: background-color 160ms ease, transform 160ms var(--ease-out-expo);
+    }
+
+    .header-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-out-expo);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 10px 24px -10px rgba(255, 106, 26, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--ink-muted);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.65rem, 5.4vw, 4.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      text-wrap: balance;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+
+    .hero-title .accent-word {
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+      margin: 0 0 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trust-pill strong {
+      color: var(--ink);
+    }
+
+    /* Shop Status Card (Right Hero Column) */
+    .bay-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .bay-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: var(--open-tint);
+      color: var(--open);
+      border: 1px solid rgba(46, 229, 157, 0.28);
+    }
+
+    .status-badge.is-closed {
+      background: var(--closed-tint);
+      color: var(--closed);
+      border-color: rgba(245, 183, 73, 0.3);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 3px rgba(46, 229, 157, 0.2);
+    }
+
+    .status-badge.is-closed .status-dot {
+      box-shadow: 0 0 0 3px rgba(245, 183, 73, 0.2);
+    }
+
+    .local-clock {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bay-card-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .bay-info-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bay-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .bay-info-item svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    .bay-info-label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .bay-info-val {
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bay-hours-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 16px;
+      font-size: 0.86rem;
+      margin-top: 4px;
+    }
+
+    .bay-hours-grid dt {
+      color: var(--ink-secondary);
+    }
+
+    .bay-hours-grid dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .bay-card-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    /* Section Commons */
+    .section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+      line-height: 1.04;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      margin: 0;
+    }
+
+    .section-desc {
+      max-width: 56ch;
+      color: var(--ink-secondary);
+      margin: 10px 0 0;
+      font-size: 0.98rem;
+    }
+
+    /* Service Filter & Catalog */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-elevated);
+      color: var(--ink);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .filter-count {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 180ms ease, transform 200ms var(--ease-out-expo), background-color 180ms ease;
+    }
+
+    .service-item:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+      transform: translateY(-2px);
+    }
+
+    .service-item[hidden] {
+      display: none;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-tint);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .service-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .service-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.42rem;
+      line-height: 1.12;
+      margin: 10px 0 6px;
+      text-transform: uppercase;
+    }
+
+    .service-copy {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .service-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .service-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Why Drivers Choose Worth (Editorial Split) */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .approach-photo-wrap {
+      margin: 22px 0 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .approach-photo-wrap img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .approach-photo-wrap figcaption {
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      border-top: 1px solid var(--border);
+    }
+
+    .pillar-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pillar-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .pillar-row svg {
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pillar-row h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .pillar-row p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .review-stars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent);
+    }
+
+    .review-quote {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .review-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .review-author {
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* Estimate Request Section */
+    .estimate-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .estimate-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      transition: border-color 150ms ease;
+    }
+
+    .field textarea {
+      min-height: 98px;
+      resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .field-error {
+      font-size: 0.8rem;
+      color: var(--danger);
+      min-height: 1.1em;
+    }
+
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .form-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .form-confirmation {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--open-tint);
+      border: 1px solid rgba(46, 229, 157, 0.35);
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+
+    .form-confirmation[hidden] {
+      display: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 40px 0;
+      background: #0b0c0e;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 0.9fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .footer-heading {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .footer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .approach-grid,
+      .estimate-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .services-grid,
+      .reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 32px 0 44px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .services-grid,
+      .reviews-grid,
+      .form-grid,
+      .footer-inner,
+      .bay-card-actions {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .estimate-panel {
+        padding: 20px;
+      }
+
+      .filter-count {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Worth Automotive And Exhaust. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Worth Automotive And Exhaust home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Worth Automotive &amp; Exhaust</span>
+          <span class="brand-sub">6100 E Rosedale St · Fort Worth, TX</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-worth">Why Worth</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#estimate">Estimate</a></li>
+        </ul>
+        <a class="header-cta" href="tel:+12147579811">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          (214) 757-9811
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">
+            Honest <span class="accent-word">Exhaust</span>, Welding &amp; Auto Repair in East Fort Worth
+          </h1>
+          <p class="hero-lead">
+            From custom muffler fabrication and leak welding to synthetic oil changes, brakes, and alignments, Worth Automotive And Exhaust gives Fort Worth drivers straight answers, fair pricing, and work that holds up.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#estimate">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              Request an Estimate
+            </a>
+            <a class="btn btn-secondary" href="tel:+12147579811">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Call (214) 757-9811
+            </a>
+          </div>
+          <div class="hero-trust">
+            <span class="trust-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" color="#ff6a1a" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <strong>4.5★</strong> (227 Google Reviews)
+            </span>
+            <span class="trust-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+              No-upsell estimates before work starts
+            </span>
+            <span class="trust-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Fast turnaround on Rosedale St
+            </span>
+          </div>
+        </div>
+
+        <aside class="bay-card" aria-label="Shop status, hours, and directions">
+          <div class="bay-status-row">
+            <span id="live-status-badge" class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="live-status-text">Checking Fort Worth hours…</span>
+            </span>
+            <span id="fort-worth-clock" class="local-clock">--:-- CT</span>
+          </div>
+
+          <h2 class="bay-card-title">East Fort Worth Service Bays</h2>
+
+          <ul class="bay-info-list">
+            <li class="bay-info-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <div>
+                <span class="bay-info-label">Shop Address</span>
+                <span class="bay-info-val">6100 E Rosedale St, Fort Worth, TX 76112</span>
+              </div>
+            </li>
+            <li class="bay-info-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <div style="width: 100%;">
+                <span class="bay-info-label">Hours of Operation (Fort Worth)</span>
+                <dl class="bay-hours-grid">
+                  <dt>Mon – Fri</dt>
+                  <dd>8:00 AM – 6:00 PM</dd>
+                  <dt>Saturday</dt>
+                  <dd>8:00 AM – 3:00 PM</dd>
+                  <dt>Sunday</dt>
+                  <dd>Closed</dd>
+                </dl>
+              </div>
+            </li>
+          </ul>
+
+          <div class="bay-card-actions">
+            <a class="btn btn-primary" href="tel:+12147579811">
+              Call Shop
+            </a>
+            <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Worth+Automotive+And+Exhaust+6100+E+Rosedale+St+Fort+Worth+TX+76112" target="_blank" rel="noopener noreferrer">
+              Google Maps
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Exhaust, Welding &amp; Full-Service Repair</h2>
+            <p class="section-desc">
+              Filter by what your vehicle needs today. Call ahead or request a bay estimate to skip peak-hour wait times.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter services by category">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All Services</button>
+          <button class="filter-btn" type="button" data-filter="exhaust" aria-pressed="false">Exhaust &amp; Muffler</button>
+          <button class="filter-btn" type="button" data-filter="welding" aria-pressed="false">Welding &amp; Fabrication</button>
+          <button class="filter-btn" type="button" data-filter="chassis" aria-pressed="false">Brakes &amp; Alignment</button>
+          <button class="filter-btn" type="button" data-filter="maintenance" aria-pressed="false">General Repair &amp; Oil</button>
+          <span id="service-count" class="filter-count">Showing 6 of 6 services</span>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+          <article class="service-item" data-category="exhaust">
+            <div>
+              <div class="service-top">
+                <span class="service-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12h6l3-5 4 10 3-5h2"/>
+                  </svg>
+                </span>
+                <span class="service-tag">Exhaust &amp; Muffler</span>
+              </div>
+              <h3 class="service-name">Muffler &amp; Exhaust Replacement</h3>
+              <p class="service-copy">
+                Quiet down rattles, replace rusted-out mufflers, fix exhaust leaks, and restore factory or performance flow on cars, trucks, and SUVs.
+              </p>
+            </div>
+            <div class="service-footer">
+              <span>Same-day bay checks</span>
+              <a class="service-link" href="#estimate" data-preselect="Exhaust &amp; Muffler">Quote this &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-item" data-category="welding">
+            <div>
+              <div class="service-top">
+                <span class="service-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
+                </span>
+                <span class="service-tag">Welding &amp; Fab</span>
+              </div>
+              <h3 class="service-name">Custom Exhaust Welding</h3>
+              <p class="service-copy">
+                Precision pipe bending, custom hangers, flange repairs, catalytic converter work, and clean structural exhaust welds built for Texas roads.
+              </p>
+            </div>
+            <div class="service-footer">
+              <span>Custom &amp; OEM fitment</span>
+              <a class="service-link" href="#estimate" data-preselect="Welding &amp; Fabrication">Quote this &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-item" data-category="maintenance">
+            <div>
+              <div class="service-top">
+                <span class="service-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                  </svg>
+                </span>
+                <span class="service-tag">Maintenance</span>
+              </div>
+              <h3 class="service-name">Full Synthetic Oil Changes</h3>
+              <p class="service-copy">
+                Quick, straightforward synthetic oil and filter service with multi-point fluid checks—frequently praised by Fort Worth regulars for speed and value.
+              </p>
+            </div>
+            <div class="service-footer">
+              <span>Quick turnaround</span>
+              <a class="service-link" href="#estimate" data-preselect="Oil Change &amp; Maintenance">Quote this &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-item" data-category="chassis">
+            <div>
+              <div class="service-top">
+                <span class="service-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    <line x1="12" y1="3" x2="12" y2="9"/>
+                  </svg>
+                </span>
+                <span class="service-tag">Brakes &amp; Safety</span>
+              </div>
+              <h3 class="service-name">Brake Pads, Rotors &amp; Calipers</h3>
+              <p class="service-copy">
+                Squealing, grinding, or soft pedals diagnosed honestly—replacing only the worn brake hardware you actually need.
+              </p>
+            </div>
+            <div class="service-footer">
+              <span>Honest inspection</span>
+              <a class="service-link" href="#estimate" data-preselect="Brakes &amp; Alignment">Quote this &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-item" data-category="chassis">
+            <div>
+              <div class="service-top">
+                <span class="service-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <line x1="12" y1="2" x2="12" y2="22"/>
+                  </svg>
+                </span>
+                <span class="service-tag">Alignment &amp; Steering</span>
+              </div>
+              <h3 class="service-name">Wheel Alignments &amp; Suspension</h3>
+              <p class="service-copy">
+                Fix pulling steering wheels, uneven tire wear, shocks, struts, and ball joints so your vehicle tracks straight down I-30 and Rosedale.
+              </p>
+            </div>
+            <div class="service-footer">
+              <span>Tire-saving accuracy</span>
+              <a class="service-link" href="#estimate" data-preselect="Brakes &amp; Alignment">Quote this &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-item" data-category="maintenance">
+            <div>
+              <div class="service-top">
+                <span class="service-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2"/>
+                    <path d="M16 7V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v3"/>
+                  </svg>
+                </span>
+                <span class="service-tag">Diagnostics &amp; Inspections</span>
+              </div>
+              <h3 class="service-name">Engine Diagnostics &amp; Inspections</h3>
+              <p class="service-copy">
+                Check engine light troubleshooting, emissions/exhaust code pinpointing, and general vehicle inspections without dealership markups.
+              </p>
+            </div>
+            <div class="service-footer">
+              <span>Clear root-cause readout</span>
+              <a class="service-link" href="#estimate" data-preselect="General Diagnostics &amp; Repair">Quote this &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-worth" class="section">
+      <div class="container approach-grid">
+        <div>
+          <h2 class="section-title">Why Fort Worth Drivers Stick With Worth</h2>
+          <p class="section-desc">
+            Across 227 customer reviews, drivers keep coming back to Mo, Max, and the bay crew for one reason: you get told what your car actually needs, what it costs, and when it will be ready.
+          </p>
+          <figure class="approach-photo-wrap">
+            <img src="assets/exhaust-welding.webp" alt="Fabricator TIG welding a custom stainless steel exhaust under a vehicle on a lift" loading="eager" width="1536" height="1024">
+            <figcaption>Custom stainless exhaust &amp; TIG welding bay</figcaption>
+          </figure>
+        </div>
+
+        <ul class="pillar-list">
+          <li class="pillar-row">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <div>
+              <h3>Quotes Match the Final Bill</h3>
+              <p>Straightforward diagnostics with zero pressure to buy add-ons or parts your vehicle doesn't need.</p>
+            </div>
+          </li>
+          <li class="pillar-row">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <div>
+              <h3>Respects Your Schedule</h3>
+              <p>Fast turnaround on oil changes, exhaust fixes, and routine work—and calling ahead locks in the smoothest bay slot.</p>
+            </div>
+          </li>
+          <li class="pillar-row">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+            <div>
+              <h3>Real Exhaust &amp; Welding Craft</h3>
+              <p>Many general shops farm out exhaust fabrication. Here, custom pipe work, hangers, and muffler welds happen right on Rosedale St.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Rated 4.5★ Across 227 Local Reviews</h2>
+            <p class="section-desc">
+              Consistent themes from verified Fort Worth customers: honest explanations from Mo &amp; Max, fair pricing, and fast service.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Worth+Automotive+And+Exhaust+6100+E+Rosedale+St+Fort+Worth+TX+76112" target="_blank" rel="noopener noreferrer">
+            Read Reviews on Maps
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="review-quote" style="margin-top: 12px;">
+                "Mo and Max are straight shooters. They put my truck on the lift, showed me the exact exhaust leak, and charged me what they quoted—no surprise add-ons."
+              </p>
+            </div>
+            <div class="review-meta">
+              <span class="review-author">Exhaust &amp; Welding Customer</span>
+              <span>Fort Worth, TX</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="review-quote" style="margin-top: 12px;">
+                "Fastest full synthetic oil change I've had in East Fort Worth, and way more reasonable than the chain shops. Calling ahead made it effortless."
+              </p>
+            </div>
+            <div class="review-meta">
+              <span class="review-author">Routine Maintenance</span>
+              <span>Fort Worth, TX</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="review-quote" style="margin-top: 12px;">
+                "Brought my car in for brakes and an alignment. They explained what could wait and what needed fixing right away. Honest shop you can trust."
+              </p>
+            </div>
+            <div class="review-meta">
+              <span class="review-author">Brakes &amp; Alignment</span>
+              <span>Fort Worth, TX</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimate" class="section">
+      <div class="container estimate-grid">
+        <div>
+          <h2 class="section-title">Request a Bay Estimate</h2>
+          <p class="section-desc">
+            Share your vehicle and what you're hearing or feeling. Because our bays stay busy, sending details or calling ahead helps us give you an accurate time window.
+          </p>
+          <ul class="bay-info-list" style="margin-top: 24px;">
+            <li class="bay-info-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <div>
+                <span class="bay-info-label">Need a same-day lift check?</span>
+                <a class="bay-info-val" href="tel:+12147579811">Tap to call (214) 757-9811</a>
+              </div>
+            </li>
+            <li class="bay-info-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <div>
+                <span class="bay-info-label">Easy access off E Rosedale St</span>
+                <a class="bay-info-val" href="https://www.google.com/maps/search/?api=1&query=Worth+Automotive+And+Exhaust+6100+E+Rosedale+St+Fort+Worth+TX+76112" target="_blank" rel="noopener noreferrer">Open 6100 E Rosedale St in Google Maps</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="estimate-panel">
+          <form id="estimate-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="cust-name">Your Name</label>
+              <input id="cust-name" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Reyes" required />
+              <span class="field-error" id="err-name" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="cust-phone">Phone Number</label>
+              <input id="cust-phone" name="phone" type="tel" autocomplete="tel" placeholder="(817) 555-0148" required />
+              <span class="field-error" id="err-phone" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="cust-vehicle">Vehicle (Year / Make / Model)</label>
+              <input id="cust-vehicle" name="vehicle" type="text" placeholder="e.g. 2018 Ford F-150" required />
+              <span class="field-error" id="err-vehicle" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="cust-service">Service Needed</label>
+              <select id="cust-service" name="service" required>
+                <option value="Exhaust &amp; Muffler">Exhaust &amp; Muffler</option>
+                <option value="Welding &amp; Fabrication">Welding &amp; Fabrication</option>
+                <option value="Oil Change &amp; Maintenance">Oil Change &amp; Maintenance</option>
+                <option value="Brakes &amp; Alignment">Brakes &amp; Alignment</option>
+                <option value="General Diagnostics &amp; Repair">General Diagnostics &amp; Repair</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="cust-notes">Symptoms or Request Details</label>
+              <textarea id="cust-notes" name="notes" placeholder="Describe the noise, leak, warning light, or custom exhaust setup you're looking for..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <p class="form-note">No payment required. We'll follow up with bay availability.</p>
+              <button class="btn btn-primary" type="submit">Send Estimate Request</button>
+            </div>
+          </form>
+
+          <div id="form-confirmation" class="form-confirmation" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <h3 class="footer-heading">Worth Automotive And Exhaust</h3>
+          <ul class="footer-list">
+            <li>6100 E Rosedale St, Fort Worth, TX 76112</li>
+            <li><a href="tel:+12147579811">(214) 757-9811</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Worth+Automotive+And+Exhaust+6100+E+Rosedale+St+Fort+Worth+TX+76112" target="_blank" rel="noopener noreferrer">Get Directions on Google Maps</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Hours</h3>
+          <ul class="footer-list">
+            <li>Mon – Fri: 8:00 AM – 6:00 PM</li>
+            <li>Saturday: 8:00 AM – 3:00 PM</li>
+            <li>Sunday: Closed</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Specialties</h3>
+          <ul class="footer-list">
+            <li>Custom Exhaust &amp; Muffler Repair</li>
+            <li>Exhaust Welding &amp; Fabrication</li>
+            <li>Synthetic Oil, Brakes &amp; Alignments</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Worth Automotive And Exhaust · Fort Worth, Texas</span>
+        <span>4.5★ Rated · 227 Customer Reviews</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Live Fort Worth (America/Chicago) shop status
+      function updateShopStatus() {
+        const badge = document.getElementById("live-status-badge");
+        const textEl = document.getElementById("live-status-text");
+        const clockEl = document.getElementById("fort-worth-clock");
+        if (!badge || !textEl || !clockEl) return;
+
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Chicago",
+          weekday: "short",
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(now);
+
+        const getPart = (type) => parts.find((p) => p.type === type)?.value || "";
+        const weekday = getPart("weekday");
+        const hour24 = parseInt(getPart("hour"), 10);
+        const minute = parseInt(getPart("minute"), 10);
+        const totalMinutes = hour24 * 60 + minute;
+
+        const displayTime = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Chicago",
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true
+        }).format(now);
+
+        clockEl.textContent = displayTime + " CT";
+
+        const isWeekday = ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(weekday);
+        const isSaturday = weekday === "Sat";
+
+        let isOpen = false;
+        let statusCopy = "";
+
+        if (isWeekday) {
+          if (totalMinutes >= 8 * 60 && totalMinutes < 18 * 60) {
+            isOpen = true;
+            statusCopy = "Open Now · Until 6:00 PM";
+          } else if (totalMinutes < 8 * 60) {
+            statusCopy = "Opens Today at 8:00 AM";
+          } else {
+            statusCopy = weekday === "Fri" ? "Closed · Opens Sat 8:00 AM" : "Closed · Opens 8:00 AM";
+          }
+        } else if (isSaturday) {
+          if (totalMinutes >= 8 * 60 && totalMinutes < 15 * 60) {
+            isOpen = true;
+            statusCopy = "Open Now · Until 3:00 PM";
+          } else if (totalMinutes < 8 * 60) {
+            statusCopy = "Opens Today at 8:00 AM";
+          } else {
+            statusCopy = "Closed · Opens Mon 8:00 AM";
+          }
+        } else {
+          statusCopy = "Closed · Opens Mon 8:00 AM";
+        }
+
+        badge.classList.toggle("is-closed", !isOpen);
+        textEl.textContent = statusCopy;
+      }
+
+      updateShopStatus();
+      setInterval(updateShopStatus, 60000);
+
+      // 2. Interactive Service Filter
+      const filterButtons = document.querySelectorAll(".filter-btn[data-filter]");
+      const serviceItems = document.querySelectorAll(".service-item[data-category]");
+      const countEl = document.getElementById("service-count");
+
+      function applyServiceFilter(filter) {
+        let visibleCount = 0;
+        serviceItems.forEach((item) => {
+          const match = filter === "all" || item.dataset.category === filter;
+          item.hidden = !match;
+          if (match) visibleCount += 1;
+        });
+
+        filterButtons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", btn.dataset.filter === filter ? "true" : "false");
+        });
+
+        if (countEl) {
+          countEl.textContent = `Showing ${visibleCount} of ${serviceItems.length} services`;
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => applyServiceFilter(btn.dataset.filter));
+      });
+
+      // Preselect service in estimate form when clicking "Quote this"
+      const serviceSelect = document.getElementById("cust-service");
+      document.querySelectorAll("[data-preselect]").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (serviceSelect) {
+            serviceSelect.value = link.dataset.preselect;
+          }
+        });
+      });
+
+      // 3. Estimate Form Validation & Submission
+      const form = document.getElementById("estimate-form");
+      const confirmation = document.getElementById("form-confirmation");
+
+      if (form && confirmation) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById("cust-name");
+          const phoneInput = document.getElementById("cust-phone");
+          const vehicleInput = document.getElementById("cust-vehicle");
+          const errName = document.getElementById("err-name");
+          const errPhone = document.getElementById("err-phone");
+          const errVehicle = document.getElementById("err-vehicle");
+
+          errName.textContent = "";
+          errPhone.textContent = "";
+          errVehicle.textContent = "";
+          confirmation.hidden = true;
+
+          let valid = true;
+          const nameVal = nameInput.value.trim();
+          const phoneDigits = phoneInput.value.replace(/\D/g, "");
+          const vehicleVal = vehicleInput.value.trim();
+
+          if (nameVal.length < 2) {
+            errName.textContent = "Please enter your name so we know who to ask for.";
+            valid = false;
+          }
+          if (phoneDigits.length < 7) {
+            errPhone.textContent = "Enter a valid callback phone number.";
+            valid = false;
+          }
+          if (vehicleVal.length < 3) {
+            errVehicle.textContent = "Include your vehicle year, make, and model.";
+            valid = false;
+          }
+
+          if (!valid) return;
+
+          const chosenService = serviceSelect ? serviceSelect.value : "Auto Repair";
+          confirmation.innerHTML =
+            `<strong>Estimate request logged for ${nameVal} (${vehicleVal}).</strong><br>` +
+            `Service: ${chosenService}. For immediate bay availability or same-day exhaust work, call <a href="tel:+12147579811" style="color: var(--open); font-weight: 700;">(214) 757-9811</a>.`;
+          confirmation.hidden = false;
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

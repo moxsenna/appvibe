@@ -1,5 +1,7 @@
 import type { PortfolioItem } from "@/types/portfolio";
 import { same } from "@/i18n/localized";
+import { usLeadPortfolioItems } from "@/data/portfolio-us-leads";
+import { usRedesignPortfolioItems } from "@/data/portfolio-us-redesigns";
 
 export const portfolioItems: PortfolioItem[] = [
   {
@@ -2866,4 +2868,6 @@ export const portfolioItems: PortfolioItem[] = [
       },
     ],
   },
+  ...usLeadPortfolioItems,
+  ...usRedesignPortfolioItems,
 ];

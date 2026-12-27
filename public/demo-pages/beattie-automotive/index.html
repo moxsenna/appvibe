@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex">
+  <title>Beattie Automotive | Simi Valley Auto Repair, Smog Check &amp; Brake/Lamp Inspection</title>
+  <meta name="description" content="5.0-star family-owned auto repair shop in Simi Valley, CA with 38+ years experience. ASE Master Technician, State Smog Check, and Brake &amp; Lamp Inspection Station. Call (805) 379-0186." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f2ef;
+      --surface: #ffffff;
+      --surface-muted: #e5e7e2;
+      --asphalt: #181a1d;
+      --asphalt-card: #22252a;
+      --ink: #181a1d;
+      --ink-muted: #474d54;
+      --crimson: #b81d24;
+      --crimson-hover: #96161c;
+      --olive: #234732;
+      --border: #d1d5cd;
+      --border-strong: #9fa69c;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.12);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      scrollbar-color: var(--crimson) var(--surface-muted);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Work Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--bg);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--crimson);
+      color: #ffffff;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 3px;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-underline-offset: 3px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .nav-links a:hover { color: var(--crimson); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 76px 0 0 0;
+      background: var(--surface);
+      z-index: 95;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open { display: flex; }
+
+    .mobile-drawer a {
+      font-size: 1.125rem;
+      font-weight: 600;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .mobile-drawer a.btn-primary {
+      color: #ffffff;
+      padding: 14px 20px;
+      border-bottom: none;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 44px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-content { min-width: 0; }
+
+    .hero-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.45rem, 4.8vw, 4.15rem);
+      line-height: 0.98;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0 0 18px;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions .btn {
+      padding: 14px 24px;
+      font-size: 1rem;
+    }
+
+    .cred-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cred-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .cred-label {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .hero-media {
+      min-width: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero-photo-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      background: var(--asphalt);
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .ase-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .ase-strip img {
+      width: 72px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .ase-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ase-copy strong {
+      display: block;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .ase-copy span {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sections */
+    section { padding: 72px 0; }
+
+    .section-head {
+      max-width: 66ch;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      line-height: 1.04;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0 0 10px;
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      font-size: 1.0625rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Inspection & Repair Bays */
+    .bays-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px;
+      margin-bottom: 48px;
+    }
+
+    .bay-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+      min-width: 0;
+    }
+
+    .bay-panel img {
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      object-fit: cover;
+    }
+
+    .bay-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .bay-body h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.75rem;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .bay-body p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    /* Filterable Services Matrix */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .services-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .service-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .service-item svg {
+      color: var(--crimson);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .service-item strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .service-item span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* Dark Ventura County & Transparency Band */
+    .county-band {
+      background: var(--asphalt);
+      color: #ffffff;
+    }
+
+    .county-band .section-title { color: #ffffff; }
+    .county-band .section-desc { color: #c5cbd2; }
+
+    .county-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .county-card {
+      background: var(--asphalt-card);
+      border: 1px solid #333840;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      min-width: 0;
+    }
+
+    .county-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.55rem;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+      color: #ffffff;
+    }
+
+    .county-card p {
+      margin: 0;
+      color: #c5cbd2;
+      font-size: 0.94rem;
+    }
+
+    .cities-line {
+      background: var(--asphalt-card);
+      border: 1px solid #333840;
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      font-size: 0.95rem;
+      color: #d7dce2;
+    }
+
+    /* Appointment Section */
+    .appt-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .appt-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .shop-info-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .shop-info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .shop-info-row svg {
+      color: var(--crimson);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .shop-info-row strong {
+      display: block;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .shop-info-row a, .shop-info-row span {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 0.9375rem;
+    }
+
+    .shop-info-row a:hover {
+      color: var(--crimson);
+      text-decoration: underline;
+    }
+
+    .appt-form {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 12px 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      caret-color: var(--crimson);
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .form-status {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .form-status.success {
+      display: block;
+      background: #e4f3ea;
+      border: 1px solid #88c69f;
+      color: #104927;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #fdeceb;
+      border: 1px solid #e09a97;
+      color: #7c1814;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--asphalt);
+      color: #cfd5dc;
+      padding: 48px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #30343b;
+    }
+
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      text-transform: uppercase;
+      color: #ffffff;
+      font-size: 1.15rem;
+      margin: 0 0 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9375rem;
+    }
+
+    .footer-col a {
+      color: #b7bec7;
+      text-decoration: none;
+    }
+
+    .footer-col a:hover { color: #ffffff; text-decoration: underline; }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 24px;
+      font-size: 0.875rem;
+      color: #9ba3ad;
+    }
+
+    @keyframes subtleSlide {
+      from { opacity: 0.92; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-photo-wrap { animation: subtleSlide 500ms var(--ease-out) both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-photo-wrap { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero-grid,
+      .bays-grid,
+      .appt-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .services-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .county-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .header-actions .btn-secondary { display: none; }
+      .brand-sub { display: none; }
+      .cred-bar,
+      .bay-panel,
+      .services-matrix,
+      .form-row,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero { padding: 30px 0 42px; }
+      section { padding: 48px 0; }
+      .appt-form { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Beattie Automotive. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.webp" alt="Beattie Automotive logo" width="46" height="46" />
+        <span class="brand-text">
+          <span class="brand-name">Beattie Automotive</span>
+          <span class="brand-sub">Simi Valley, CA · Foreign &amp; Domestic</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#bays">Smog &amp; Inspection</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#coverage">Ventura County</a></li>
+          <li><a href="#appointment">Call Ahead &amp; Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+18053790186" class="btn btn-secondary tabular">(805) 379-0186</a>
+        <a href="#appointment" class="btn btn-primary">Call Ahead / Book</a>
+        <button type="button" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" id="menuToggle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#bays">Smog Check &amp; Brake/Lamp</a>
+    <a href="#services">All Auto Repair Services</a>
+    <a href="#coverage">Ventura County Coverage</a>
+    <a href="#appointment">Book / Call Ahead</a>
+    <a href="tel:+18053790186" class="btn btn-primary tabular" style="margin-top:8px;">Call (805) 379-0186</a>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">Simi Valley Auto Repair &amp; Smog Check</h1>
+          <p class="hero-lead">
+            Family owned and operated for over 38 years. Led by an ASE Master Technician, our clean, modern Simi Valley shop handles foreign and domestic repairs, state-certified Smog Checks, and Brake &amp; Lamp safety inspections.
+          </p>
+          <div class="hero-actions">
+            <a href="#appointment" class="btn btn-primary">Call Ahead / Schedule</a>
+            <a href="tel:+18053790186" class="btn btn-secondary tabular">Call (805) 379-0186</a>
+          </div>
+          <div class="cred-bar">
+            <div>
+              <div class="cred-val tabular">5.0★ (131 Reviews)</div>
+              <div class="cred-label">Referral &amp; repeat driven</div>
+            </div>
+            <div>
+              <div class="cred-val tabular">38+ Years</div>
+              <div class="cred-label">ASE Master Technician</div>
+            </div>
+            <div>
+              <div class="cred-val tabular">Mon–Fri 8am–5pm</div>
+              <div class="cred-label">State Smog &amp; Brake/Lamp</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-photo-wrap">
+            <img src="assets/hero-shop.webp" alt="Beattie Automotive repair facility in Simi Valley, CA" width="1280" height="831" />
+          </div>
+          <div class="ase-strip">
+            <img src="assets/ase-badge.webp" alt="ASE Master Technician certified" width="72" height="48" />
+            <div class="ase-copy">
+              <strong>ASE Master Technician · State Inspection Station</strong>
+              <span>2020-A Donville Ave, Simi Valley, CA 93065</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bays">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">State-Certified Inspection &amp; Full Mechanical Bays</h2>
+          <p class="section-desc">Everything from quick California Smog &amp; Brake/Lamp certifications to complete engine and transmission replacements.</p>
+        </div>
+
+        <div class="bays-grid">
+          <article class="bay-panel">
+            <img src="assets/smog-check.webp" alt="California State Certified Smog Check and Brake &amp; Lamp station" width="998" height="1280" />
+            <div class="bay-body">
+              <h3>Smog Check &amp; Brake/Lamp Station</h3>
+              <p>State-certified emission testing plus official Brake &amp; Lamp vehicle safety inspection and certification center for all makes and models.</p>
+              <a href="#appointment" class="btn btn-primary" data-cat="Smog Check / Brake & Lamp" style="align-self:flex-start; margin-top:6px;">Book Inspection</a>
+            </div>
+          </article>
+
+          <article class="bay-panel">
+            <img src="assets/bay-1.webp" alt="Foreign and domestic diagnostic and repair bay" width="1280" height="1280" />
+            <div class="bay-body">
+              <h3>Foreign &amp; Domestic Auto Repair</h3>
+              <p>Equipped with current diagnostic technology to pinpoint minor or major faults accurately—backed by transparent, regional-standard pricing.</p>
+              <a href="#appointment" class="btn btn-secondary" data-cat="Diagnostics / Mechanical Repair" style="align-self:flex-start; margin-top:6px;">Schedule Repair</a>
+            </div>
+          </article>
+        </div>
+
+        <div id="services" class="section-head" style="margin-bottom:20px;">
+          <h2 class="section-title">Complete Shop Services</h2>
+          <p class="section-desc">Filter by category to check every repair, maintenance, and certification service performed in-house.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter auto services">
+          <button type="button" class="filter-btn active" data-filter="all">All Services</button>
+          <button type="button" class="filter-btn" data-filter="inspection">Smog &amp; Safety</button>
+          <button type="button" class="filter-btn" data-filter="maintenance">Maintenance &amp; A/C</button>
+          <button type="button" class="filter-btn" data-filter="major">Major Repair &amp; Powertrain</button>
+        </div>
+
+        <div class="services-matrix" id="serviceMatrix">
+          <div class="service-item" data-group="inspection">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>Smog Check</strong><span>State-certified emissions testing</span></div>
+          </div>
+          <div class="service-item" data-group="inspection">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>Brake &amp; Lamp Certification</strong><span>Official vehicle safety inspection center</span></div>
+          </div>
+          <div class="service-item" data-group="inspection">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>Vehicle Safety Checks</strong><span>Pre-trip &amp; multi-point inspections</span></div>
+          </div>
+          <div class="service-item" data-group="maintenance">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>Oil &amp; Brake Checks</strong><span>Preventative fluid &amp; pad service</span></div>
+          </div>
+          <div class="service-item" data-group="maintenance">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>A/C Recharge &amp; Repair</strong><span>Leak testing, compressor &amp; refrigerant</span></div>
+          </div>
+          <div class="service-item" data-group="maintenance">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>Tire Purchase &amp; Installation</strong><span>Mounting, balancing &amp; rotation</span></div>
+          </div>
+          <div class="service-item" data-group="maintenance">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>Battery &amp; Radiator Service</strong><span>Charging system &amp; cooling flushes</span></div>
+          </div>
+          <div class="service-item" data-group="maintenance">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>Wipers &amp; Breakdown Service</strong><span>Quick turnaround &amp; road-ready fixes</span></div>
+          </div>
+          <div class="service-item" data-group="major">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>Advanced Diagnostics</strong><span>Check-engine &amp; electrical fault isolation</span></div>
+          </div>
+          <div class="service-item" data-group="major">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>New Engine Replacements</strong><span>Complete R&amp;R by ASE Master Tech</span></div>
+          </div>
+          <div class="service-item" data-group="major">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>New Transmission Replacements</strong><span>Automatic &amp; manual drivetrain service</span></div>
+          </div>
+          <div class="service-item" data-group="major">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>Intoxalock Installation</strong><span>Certified install &amp; scheduled calibration</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coverage" class="county-band">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Honest Pricing &amp; Ventura County Coverage</h2>
+          <p class="section-desc">5.0-star reputation across 131 reviews built on transparent estimates and repeat customer referrals.</p>
+        </div>
+
+        <div class="county-grid">
+          <div class="county-card">
+            <h3>ASE Master Oversight</h3>
+            <p>Our ASE Master Technician oversees and finalizes every repair in the shop—your car and safety come first.</p>
+          </div>
+          <div class="county-card">
+            <h3>Transparent Regional Rates</h3>
+            <p>Rates follow industry and regional standards, competing fairly with shops across Thousand Oaks, Westlake, and Simi Valley.</p>
+          </div>
+          <div class="county-card">
+            <h3>5 Days a Week</h3>
+            <p>Open Monday through Friday, 8:00 AM to 5:00 PM. Call ahead to reserve a bay for Smog, Brake &amp; Lamp, or diagnostics.</p>
+          </div>
+        </div>
+
+        <div class="cities-line">
+          <strong>Serving Ventura County &amp; Conejo Valley:</strong> Simi Valley · Thousand Oaks · Moorpark · Westlake Village · Agoura Hills · Newbury Park · Oak Park · Calabasas · Camarillo · Somis
+        </div>
+      </div>
+    </section>
+
+    <section id="appointment" class="appt-section">
+      <div class="container appt-grid">
+        <div>
+          <h2 class="section-title">Call Ahead or Schedule Service</h2>
+          <p class="section-desc">Stop by 2020-A Donville Ave in Simi Valley, call our front desk, or book your bay online.</p>
+
+          <div class="shop-info-list">
+            <div class="shop-info-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div>
+                <strong>Shop Phone Lines</strong>
+                <a href="tel:+18053790186" class="tabular">(805) 379-0186</a> &nbsp;&middot;&nbsp; <a href="tel:+18058421032" class="tabular">(805) 842-1032</a>
+              </div>
+            </div>
+            <div class="shop-info-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <div>
+                <strong>Email (24-Hour Response)</strong>
+                <a href="mailto:robert.beattieauto@gmail.com">robert.beattieauto@gmail.com</a>
+              </div>
+            </div>
+            <div class="shop-info-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <strong>Shop Address</strong>
+                <span>2020-A Donville Ave, Simi Valley, CA 93065</span>
+              </div>
+            </div>
+            <div class="shop-info-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <div>
+                <strong>Opening Hours</strong>
+                <span class="tabular">Mon – Fri: 8:00 am – 5:00 pm · Sat, Sun: Closed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="appt-form" id="apptForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="serviceCat">Service Needed</label>
+              <select id="serviceCat" name="serviceCat" required>
+                <option value="Smog Check / Brake & Lamp">Smog Check / Brake &amp; Lamp Inspection</option>
+                <option value="Diagnostics / Mechanical Repair">Diagnostics / Mechanical Repair</option>
+                <option value="Oil, Brakes, Tires or A/C">Oil, Brakes, Tires or A/C</option>
+                <option value="Engine / Transmission Replacement">Engine / Transmission Replacement</option>
+                <option value="Intoxalock Install / Calibration">Intoxalock Install / Calibration</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vehicleInfo">Vehicle (Year / Make / Model)</label>
+              <input type="text" id="vehicleInfo" name="vehicleInfo" placeholder="2019 Honda Accord" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="driverName">Your Name</label>
+              <input type="text" id="driverName" name="driverName" placeholder="Chris Bennett" required />
+            </div>
+            <div class="field">
+              <label for="driverPhone">Phone Number</label>
+              <input type="tel" id="driverPhone" name="driverPhone" placeholder="(805) 555-0174" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="driverEmail">Email Address</label>
+            <input type="email" id="driverEmail" name="driverEmail" placeholder="you@example.com" required />
+          </div>
+
+          <div class="field">
+            <label for="driverNotes">Symptoms or Preferred Drop-Off Day</label>
+            <textarea id="driverNotes" name="driverNotes" placeholder="Tell us what your vehicle needs or your preferred weekday (Mon–Fri 8am–5pm)..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:14px 20px; font-size:1rem;">Request Bay Appointment</button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Beattie Automotive</h4>
+          <p style="margin:0; color:#b7bec7; max-width:36ch; font-size:0.9375rem;">
+            Foreign &amp; domestic auto repair, state-certified Smog Check, and Brake &amp; Lamp safety inspection in Simi Valley, CA.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Hours &amp; Location</h4>
+          <ul>
+            <li class="tabular">Mon–Fri: 8:00 am – 5:00 pm</li>
+            <li>Sat–Sun: Closed</li>
+            <li>2020-A Donville Ave, Simi Valley, CA 93065</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Shop</h4>
+          <ul>
+            <li><a href="tel:+18053790186" class="tabular">(805) 379-0186</a></li>
+            <li><a href="tel:+18058421032" class="tabular">(805) 842-1032</a></li>
+            <li><a href="mailto:robert.beattieauto@gmail.com">robert.beattieauto@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Beattie Automotive. All rights reserved.</span>
+        <span>Simi Valley, CA · 5.0★ (131 Reviews) · Over 38 Years Experience</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('menuToggle');
+      const drawer = document.getElementById('mobileDrawer');
+      toggle.addEventListener('click', () => {
+        const open = drawer.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+        drawer.setAttribute('aria-hidden', String(!open));
+      });
+      drawer.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          drawer.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          drawer.setAttribute('aria-hidden', 'true');
+        });
+      });
+
+      document.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const select = document.getElementById('serviceCat');
+          if (select) select.value = btn.getAttribute('data-cat');
+        });
+      });
+
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const items = document.querySelectorAll('#serviceMatrix .service-item');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.getAttribute('data-filter');
+          items.forEach(el => {
+            el.style.display = (f === 'all' || el.getAttribute('data-group') === f) ? 'flex' : 'none';
+          });
+        });
+      });
+
+      const form = document.getElementById('apptForm');
+      const status = document.getElementById('formStatus');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('driverName').value.trim();
+        const phone = document.getElementById('driverPhone').value.trim();
+        const email = document.getElementById('driverEmail').value.trim();
+        const vehicle = document.getElementById('vehicleInfo').value.trim();
+        const service = document.getElementById('serviceCat').value;
+
+        if (!name || !phone || !email || !vehicle) {
+          status.className = 'form-status error';
+          status.textContent = 'Please provide your vehicle, name, phone, and email so our shop can confirm your bay.';
+          return;
+        }
+        status.className = 'form-status success';
+        status.textContent = `Appointment request logged for your ${vehicle} (${service}). Our Simi Valley desk will call ${phone} or reply within 24 hours. Need same-day smog? Call (805) 379-0186.`;
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Paradise Heating &amp; Air Conditioning | Simi Valley 24-Hour HVAC</title>
+  <meta name="description" content="5.0-star rated HVAC repair, installation, and 24-hour emergency cooling &amp; heating service in Simi Valley, CA. CSLB #887536. Call (805) 625-0004.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ice: #F4F8FB;
+      --bg-white: #FFFFFF;
+      --bg-slate: #0B1622;
+      --bg-slate-elevated: #122233;
+      --text-ink: #0F1D2C;
+      --text-muted: #465A6E;
+      --text-on-dark: #F4F8FB;
+      --text-on-dark-muted: #A9BED1;
+      --accent-cool: #0B7A8B;
+      --accent-cool-hover: #08606E;
+      --accent-cool-soft: #E1F2F5;
+      --accent-ember: #B83B14;
+      --accent-ember-soft: #FCECE6;
+      --border-light: #D5E2EC;
+      --border-dark: #23384E;
+      --focus-ring: #0EA5B7;
+      --font-display: 'Bricolage Grotesque', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --shadow-sm: 0 2px 8px rgba(11, 22, 34, 0.06);
+      --shadow-md: 0 12px 28px rgba(11, 22, 34, 0.12);
+      --shadow-dark: 0 16px 36px rgba(4, 10, 17, 0.35);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--accent-cool);
+      color: #FFFFFF;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--accent-cool) var(--bg-ice);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-ink);
+      background-color: var(--bg-ice);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-slate);
+      color: var(--text-on-dark);
+      border-bottom: 1px solid var(--border-dark);
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--text-on-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-cool);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-on-dark-muted);
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-on-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--accent-ember);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .header-phone:hover {
+      background-color: #9E310F;
+      transform: translateY(-1px);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px 24px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-cool);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-cool-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-dark {
+      background-color: transparent;
+      color: var(--text-on-dark);
+      border-color: #3B5570;
+    }
+
+    .btn-secondary-dark:hover {
+      background-color: var(--bg-slate-elevated);
+      border-color: #5C7C9C;
+    }
+
+    /* Hero */
+    .hero {
+      background-color: var(--bg-slate);
+      color: var(--text-on-dark);
+      padding: 48px 0 64px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .hero-media {
+      margin: 0;
+      background-color: var(--bg-slate-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-dark);
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .hero-media figcaption {
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-on-dark-muted);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.25rem, 4.4vw, 3.65rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 0 0 20px;
+      color: #FFFFFF;
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--text-on-dark-muted);
+      max-width: 56ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-proof-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9375rem;
+      color: var(--text-on-dark);
+    }
+
+    .proof-mono {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: #7FD4E0;
+      font-weight: 500;
+    }
+
+    /* Hero Triage Panel */
+    .triage-panel {
+      background-color: var(--bg-slate-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-dark);
+      min-width: 0;
+    }
+
+    .triage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .triage-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+      color: #FFFFFF;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #8CE8C3;
+      background-color: rgba(20, 92, 68, 0.45);
+      border: 1px solid #2A7D5E;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #4AE0A6;
+    }
+
+    .triage-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .triage-btn {
+      background-color: var(--bg-slate);
+      border: 1px solid var(--border-dark);
+      color: var(--text-on-dark-muted);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .triage-btn:hover {
+      border-color: #497594;
+      color: #FFFFFF;
+    }
+
+    .triage-btn[aria-pressed="true"] {
+      background-color: rgba(11, 122, 139, 0.22);
+      border-color: #1BB4C9;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .triage-output {
+      background-color: var(--bg-slate);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .triage-output-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: #FFFFFF;
+      margin: 0 0 6px;
+    }
+
+    .triage-output-desc {
+      font-size: 0.875rem;
+      color: var(--text-on-dark-muted);
+      margin: 0 0 10px;
+    }
+
+    .triage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: #7FD4E0;
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-white {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: var(--text-ink);
+      text-wrap: balance;
+    }
+
+    .section-lead {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      max-width: 65ch;
+      margin: 0 0 40px;
+    }
+
+    /* Services Specification Split */
+    .services-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .service-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .service-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 16px 20px;
+      background-color: var(--bg-ice);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .service-tab:hover {
+      border-color: var(--accent-cool);
+    }
+
+    .service-tab[aria-selected="true"] {
+      background-color: var(--bg-slate);
+      border-color: var(--bg-slate);
+      color: #FFFFFF;
+    }
+
+    .service-detail {
+      background-color: var(--bg-ice);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      min-width: 0;
+    }
+
+    .service-detail h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text-ink);
+    }
+
+    .service-detail p {
+      color: var(--text-muted);
+      margin: 0 0 24px;
+      max-width: 62ch;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .spec-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 0.9375rem;
+      color: var(--text-ink);
+    }
+
+    .spec-icon {
+      color: var(--accent-cool);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .service-note {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--accent-cool);
+      background-color: var(--accent-cool-soft);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      margin: 0;
+    }
+
+    /* Reviews Section */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .review-featured {
+      background-color: var(--bg-slate);
+      color: var(--text-on-dark);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      min-width: 0;
+    }
+
+    .stars-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #F5B82E;
+      margin-bottom: 18px;
+    }
+
+    .review-quote-lg {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      line-height: 1.38;
+      font-weight: 600;
+      margin: 0 0 24px;
+      color: #FFFFFF;
+    }
+
+    .review-author {
+      font-size: 0.9375rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    .review-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .review-row {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-row p {
+      margin: 0 0 12px;
+      color: var(--text-ink);
+      font-size: 0.96875rem;
+    }
+
+    .review-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Contact & Dispatch Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.96875rem;
+    }
+
+    .info-table th {
+      width: 38%;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding-right: 16px;
+    }
+
+    .info-table td {
+      color: var(--text-ink);
+      font-weight: 500;
+    }
+
+    .mono-val {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+    }
+
+    .form-card {
+      background-color: var(--bg-ice);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      min-width: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--text-ink);
+      background-color: var(--bg-white);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      transition: border-color 0.16s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent-cool);
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-cool-soft);
+      border: 1px solid var(--accent-cool);
+      color: var(--text-ink);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .form-feedback.is-visible {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-slate);
+      color: var(--text-on-dark-muted);
+      padding: 40px 0;
+      font-size: 0.9375rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-on-dark);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid,
+      .services-layout,
+      .reviews-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+      .header-inner {
+        gap: 10px;
+      }
+      .brand {
+        font-size: 0.96875rem;
+        gap: 8px;
+      }
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+      }
+      .header-phone {
+        padding: 8px 12px;
+        font-size: 0.8125rem;
+        gap: 6px;
+      }
+      .hero {
+        padding: 36px 0 48px;
+      }
+      .section {
+        padding: 52px 0;
+      }
+      .triage-panel,
+      .service-detail,
+      .review-featured,
+      .form-card {
+        padding: 20px;
+      }
+      .triage-options,
+      .spec-list,
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .header-phone span {
+        display: none;
+      }
+      .header-phone::after {
+        content: "(805) 625-0004";
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Paradise Heating &amp; Air Conditioning. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+            </svg>
+          </span>
+          Paradise Heating &amp; Air
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#reviews">5.0-Star Reviews</a></li>
+            <li><a href="#coverage">Hours &amp; Coverage</a></li>
+            <li><a href="#dispatch">Request Service</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a href="tel:+18056250004" class="header-phone">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>Call (805) 625-0004</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">Simi Valley's 24-Hour Cooling &amp; Heating Rescue.</h1>
+            <p class="hero-subtitle">
+              When your AC quits during a 102&deg;F Simi Valley afternoon or your furnace stalls overnight, Paradise Heating &amp; Air Conditioning dispatches licensed technicians Monday through Saturday, 24 hours a day—with straight pricing and zero upsell pressure.
+            </p>
+            <div class="hero-actions">
+              <a href="#dispatch" class="btn btn-primary">Dispatch a Technician</a>
+              <a href="tel:+18056250004" class="btn btn-secondary-dark">Call (805) 625-0004</a>
+            </div>
+
+            <div class="hero-proof-bar">
+              <div class="proof-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#F5B82E" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <span><strong>5.0 Stars</strong> (58 Google Reviews)</span>
+              </div>
+              <div class="proof-item">
+                <span class="proof-mono">CSLB #887536</span>
+                <span>&middot; BBB A+ Rated</span>
+              </div>
+              <div class="proof-item">
+                <span class="proof-mono">Mon&ndash;Sat 24h</span>
+                <span>&middot; 45 W Easy St, Simi Valley</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-side">
+            <figure class="hero-media">
+              <img src="assets/hvac-condenser.webp" alt="Modern residential outdoor air conditioning condenser unit installed beside a sunny California stucco home" loading="eager" width="1280" height="720">
+              <figcaption>Residential condenser service &amp; high-efficiency installation across Simi Valley.</figcaption>
+            </figure>
+
+            <aside class="triage-panel" aria-label="Quick System Triage">
+            <div class="triage-header">
+              <h2 class="triage-title">Quick System Triage</h2>
+              <span class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                Open 24h Mon&ndash;Sat
+              </span>
+            </div>
+
+            <div class="triage-options" role="group" aria-label="Select HVAC issue">
+              <button type="button" class="triage-btn" data-triage="ac" aria-pressed="true">AC Blowing Warm Air</button>
+              <button type="button" class="triage-btn" data-triage="heat" aria-pressed="false">Furnace Won't Ignite</button>
+              <button type="button" class="triage-btn" data-triage="noise" aria-pressed="false">Loud Unit / Weak Flow</button>
+              <button type="button" class="triage-btn" data-triage="install" aria-pressed="false">New System Quote</button>
+            </div>
+
+            <div class="triage-output" id="triage-output" aria-live="polite">
+              <p class="triage-output-title">Emergency AC Diagnostic &amp; Refrigerant Check</p>
+              <p class="triage-output-desc">We inspect capacitors, evaporator coils, condenser fans, and refrigerant pressure on the first visit—most Simi Valley cooling repairs are completed same day.</p>
+              <div class="triage-meta">
+                <span>Dispatch: Same-Day / 24h</span>
+                <span>Upfront Flat Quote</span>
+              </div>
+            </div>
+
+            <a href="#dispatch" class="btn btn-primary" style="width: 100%;">Book This Service Now</a>
+          </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section section-white">
+      <div class="container">
+        <h2 class="section-heading">Residential &amp; Commercial HVAC Services</h2>
+        <p class="section-lead">
+          Every truck leaves our Easy Street shop stocked for common Simi Valley breakdowns so you are not waiting days for a basic part.
+        </p>
+
+        <div class="services-layout">
+          <div class="service-nav" role="tablist" aria-label="HVAC Service Categories">
+            <button type="button" class="service-tab" role="tab" aria-selected="true" data-service="cooling">
+              <span>24-Hour AC Repair &amp; Cooling</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button type="button" class="service-tab" role="tab" aria-selected="false" data-service="heating">
+              <span>Furnace &amp; Heating Service</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button type="button" class="service-tab" role="tab" aria-selected="false" data-service="install">
+              <span>High-Efficiency Installations</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button type="button" class="service-tab" role="tab" aria-selected="false" data-service="tuneup">
+              <span>Seasonal Tune-Ups &amp; Thermostats</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <div class="service-detail" id="service-detail" role="tabpanel">
+            <h3>24-Hour AC Repair &amp; Cooling</h3>
+            <p>Fast diagnostics and repair for central air conditioners, heat pumps, and ductless mini-splits built to handle peak Ventura County summer heat.</p>
+            <ul class="spec-list">
+              <li class="spec-item">
+                <svg class="spec-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Capacitor, contactor &amp; compressor diagnostics</span>
+              </li>
+              <li class="spec-item">
+                <svg class="spec-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Refrigerant leak detection &amp; recharge</span>
+              </li>
+              <li class="spec-item">
+                <svg class="spec-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Frozen coil &amp; condensate drain clearing</span>
+              </li>
+              <li class="spec-item">
+                <svg class="spec-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Blower motor &amp; airflow balancing</span>
+              </li>
+            </ul>
+            <p class="service-note">Honest repair-first promise: we explain the exact failed part before turning a wrench.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="section">
+      <div class="container">
+        <h2 class="section-heading">Why Simi Valley Rates Paradise 5.0 Stars</h2>
+        <p class="section-lead">
+          Across 58 local reviews, homeowners point to three things: fast response during heat waves, clean work inside the home, and pricing without surprise add-ons.
+        </p>
+
+        <div class="reviews-grid">
+          <article class="review-featured">
+            <div>
+              <div class="stars-row" aria-label="5 out of 5 stars">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <blockquote class="review-quote-lg">
+                "Our AC died right in the middle of a Simi Valley heat wave. They came out the same day, showed us the failed part, fixed it for a fair price, and never once tried to upsell a new unit."
+              </blockquote>
+            </div>
+            <div class="review-author">
+              <strong>Simi Valley Homeowner</strong> &middot; Emergency AC Repair &middot; 5.0&#9733; Verified Review Theme
+            </div>
+          </article>
+
+          <div class="review-stack">
+            <article class="review-row">
+              <p>"Knowledgeable, fast, and spotless around the house. Took the time to explain how to keep our filters and coils clear between seasonal checks."</p>
+              <div class="review-meta">
+                <span>Residential Maintenance</span>
+                <span>5.0&#9733; Rating</span>
+              </div>
+            </article>
+            <article class="review-row">
+              <p>"Transparent quote from the first phone call. Replaced our aging condenser and air handler cleanly on schedule with zero hidden fees."</p>
+              <div class="review-meta">
+                <span>Full System Replacement</span>
+                <span>5.0&#9733; Rating</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coverage" class="section section-white">
+      <div class="container">
+        <div class="contact-grid" id="dispatch">
+          <div>
+            <h2 class="section-heading">Hours, Licensing &amp; Dispatch</h2>
+            <p class="section-lead" style="margin-bottom: 16px;">
+              Based on Easy Street in Simi Valley. Call directly for immediate 24-hour dispatch Monday through Saturday, or send your system details for a fast callback.
+            </p>
+
+            <table class="info-table">
+              <tbody>
+                <tr>
+                  <th>Phone</th>
+                  <td><a href="tel:+18056250004" class="mono-val">(805) 625-0004</a></td>
+                </tr>
+                <tr>
+                  <th>Shop Address</th>
+                  <td>45 W Easy St, Simi Valley, CA 93065</td>
+                </tr>
+                <tr>
+                  <th>Operating Hours</th>
+                  <td>
+                    <div>Mon &ndash; Sat: <span class="mono-val">Open 24 Hours</span></div>
+                    <div>Sunday: Closed</div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>California License</th>
+                  <td><span class="mono-val">CSLB #887536</span> (Active &amp; Insured)</td>
+                </tr>
+                <tr>
+                  <th>BBB Standing</th>
+                  <td>A+ Rating &middot; Zero Unresolved Complaints</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="form-card">
+            <h3 class="section-heading" style="font-size: 1.5rem; margin-bottom: 8px;">Request Dispatch or Estimate</h3>
+            <p style="color: var(--text-muted); margin: 0 0 22px; font-size: 0.9375rem;">
+              Tell us what your system is doing and we will call back promptly to confirm an arrival window.
+            </p>
+
+            <form id="paradise-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="p-name">Your Name</label>
+                  <input id="p-name" name="name" type="text" placeholder="Jordan Miller" required>
+                </div>
+                <div class="field">
+                  <label for="p-phone">Phone Number</label>
+                  <input id="p-phone" name="phone" type="tel" placeholder="(805) 555-0148" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="p-service">Service Needed</label>
+                <select id="p-service" name="service">
+                  <option value="24-Hour AC Repair">24-Hour AC Repair</option>
+                  <option value="Furnace / Heating Repair">Furnace / Heating Repair</option>
+                  <option value="System Installation Quote">System Installation / Replacement Quote</option>
+                  <option value="Routine Tune-Up &amp; Thermostat">Routine Tune-Up &amp; Thermostat</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="p-notes">System Symptoms or Address Note</label>
+                <textarea id="p-notes" name="notes" rows="3" placeholder="Example: Upstairs AC blowing warm air since this afternoon, near Madera Rd."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Send Service Request</button>
+              <div class="form-feedback" id="p-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color: #FFFFFF;">Paradise Heating &amp; Air Conditioning</strong> &middot; 45 W Easy St, Simi Valley, CA 93065 &middot; CSLB #887536
+        </div>
+        <div class="footer-links">
+          <a href="tel:+18056250004">(805) 625-0004</a>
+          <a href="https://www.google.com/maps/place/Paradise+Heating+%26+Air+Conditioning/data=!4m7!3m6!1s0x80e82fd9e6fb3f41:0x41dd2fb22e7d0b19!8m2!3d34.2796387!4d-118.7982571!16s%2Fg%2F11kpvqj_9k!19sChIJQT_75tkv6IARGQt9LrIv3UE?authuser=0&hl=en" target="_blank" rel="noopener noreferrer">Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const triageData = {
+        ac: {
+          title: 'Emergency AC Diagnostic & Refrigerant Check',
+          desc: 'We inspect capacitors, evaporator coils, condenser fans, and refrigerant pressure on the first visit—most Simi Valley cooling repairs are completed same day.',
+          meta: ['Dispatch: Same-Day / 24h', 'Upfront Flat Quote']
+        },
+        heat: {
+          title: 'Furnace Ignition & Heat Exchanger Inspection',
+          desc: 'Full safety check on igniters, flame sensors, gas valves, and limit switches so your home heats reliably without short-cycling.',
+          meta: ['Safety & CO Check Included', 'Mon–Sat 24h Coverage']
+        },
+        noise: {
+          title: 'Airflow, Blower & Ductwork Diagnostics',
+          desc: 'Pinpoints rattling fan blades, failing blower motors, or static pressure restrictions that drive up utility bills.',
+          meta: ['Static Pressure Test', 'Zero Unnecessary Upsells']
+        },
+        install: {
+          title: 'High-Efficiency System Sizing & Quote',
+          desc: 'Load-calculated replacement options for central AC, heat pumps, and ductless mini-splits tailored to your home square footage.',
+          meta: ['CSLB #887536 Licensed', 'Clear Itemized Estimate']
+        }
+      };
+
+      const triageBtns = document.querySelectorAll('.triage-btn');
+      const triageOut = document.getElementById('triage-output');
+
+      triageBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          triageBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          const data = triageData[btn.dataset.triage];
+          if (!data) return;
+          triageOut.innerHTML =
+            '<p class="triage-output-title">' + data.title + '</p>' +
+            '<p class="triage-output-desc">' + data.desc + '</p>' +
+            '<div class="triage-meta"><span>' + data.meta[0] + '</span><span>' + data.meta[1] + '</span></div>';
+        });
+      });
+
+      const serviceData = {
+        cooling: {
+          title: '24-Hour AC Repair & Cooling',
+          desc: 'Fast diagnostics and repair for central air conditioners, heat pumps, and ductless mini-splits built to handle peak Ventura County summer heat.',
+          specs: [
+            'Capacitor, contactor & compressor diagnostics',
+            'Refrigerant leak detection & recharge',
+            'Frozen coil & condensate drain clearing',
+            'Blower motor & airflow balancing'
+          ],
+          note: 'Honest repair-first promise: we explain the exact failed part before turning a wrench.'
+        },
+        heating: {
+          title: 'Furnace & Heating Service',
+          desc: 'Dependable repair and safety inspections for gas furnaces, electric air handlers, and heat pump heating modes across Simi Valley.',
+          specs: [
+            'Hot surface igniter & flame sensor service',
+            'Heat exchanger & carbon monoxide safety checks',
+            'Gas valve & pressure switch calibration',
+            'Thermostat wiring & zoning troubleshooting'
+          ],
+          note: 'Thorough safety testing on every heating call—no shortcuts on combustion or venting.'
+        },
+        install: {
+          title: 'High-Efficiency Installations',
+          desc: 'Complete HVAC system replacements sized properly for your floor plan, ductwork, and Simi Valley summer cooling loads.',
+          specs: [
+            'Central AC & high-SEER2 condenser upgrades',
+            'Heat pump & ductless mini-split systems',
+            'Full air handler & furnace replacements',
+            'Clean haul-away & startup commissioning'
+          ],
+          note: 'Licensed CSLB #887536 installation with clear written scope and warranty registration.'
+        },
+        tuneup: {
+          title: 'Seasonal Tune-Ups & Thermostats',
+          desc: 'Preventative maintenance before peak summer and winter weather to catch worn parts early and keep monthly energy bills predictable.',
+          specs: [
+            'Outdoor condenser coil wash & fin inspection',
+            'Electrical amp-draw & capacitor testing',
+            'Smart thermostat installation & programming',
+            'Filter & return-air static pressure check'
+          ],
+          note: 'Recommended every spring and fall to prevent surprise heat-wave breakdowns.'
+        }
+      };
+
+      const serviceTabs = document.querySelectorAll('.service-tab');
+      const servicePanel = document.getElementById('service-detail');
+
+      serviceTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          serviceTabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+          tab.setAttribute('aria-selected', 'true');
+          const s = serviceData[tab.dataset.service];
+          if (!s) return;
+          const items = s.specs.map(function (item) {
+            return '<li class="spec-item">' +
+              '<svg class="spec-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' +
+              '<span>' + item + '</span></li>';
+          }).join('');
+          servicePanel.innerHTML =
+            '<h3>' + s.title + '</h3>' +
+            '<p>' + s.desc + '</p>' +
+            '<ul class="spec-list">' + items + '</ul>' +
+            '<p class="service-note">' + s.note + '</p>';
+        });
+      });
+
+      const form = document.getElementById('paradise-form');
+      const feedback = document.getElementById('p-feedback');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('p-name').value.trim();
+        const phone = document.getElementById('p-phone').value.trim();
+        const service = document.getElementById('p-service').value;
+        if (!name || !phone) {
+          feedback.textContent = 'Please enter your name and phone number so our dispatcher can reach you.';
+          feedback.classList.add('is-visible');
+          return;
+        }
+        feedback.textContent = 'Request received for ' + name + ' (' + service + '). For immediate 24-hour dispatch, call (805) 625-0004.';
+        feedback.classList.add('is-visible');
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

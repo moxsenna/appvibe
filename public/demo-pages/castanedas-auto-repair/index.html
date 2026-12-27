@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex">
+  <title>Castaneda's Auto Repair — Chula Vista, CA | 44 Broadway</title>
+  <meta name="description" content="Honest diagnostics, brake repair, engine tune-ups, and transmission service in Chula Vista. Run by Luis Castaneda at 44 Broadway (alley bay). 4.7★ (74 reviews) & BBB A+." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-floor: #F3F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-slate: #16191D;
+      --bg-slate-elevated: #20252B;
+      --ink-primary: #14181D;
+      --ink-secondary: #3E4854;
+      --ink-on-dark: #F3F5F7;
+      --ink-on-dark-muted: #B6C0CC;
+      --accent: #C84B1F;
+      --accent-hover: #A93B14;
+      --accent-text: #A23712;
+      --accent-soft: #FCECE6;
+      --border-light: #D5DCE3;
+      --border-dark: #2E353E;
+      --ok: #1D6E42;
+      --ok-soft: #E5F4EB;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'Source Sans 3', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --shadow-lift: 0 12px 28px -8px rgba(20, 24, 29, 0.14), 0 4px 10px -4px rgba(20, 24, 29, 0.08);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--accent) var(--bg-floor);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink-primary);
+      background-color: var(--bg-floor);
+      caret-color: var(--accent);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-floor);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8B96A3;
+      border-radius: 999px;
+      border: 2px solid var(--bg-floor);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 8px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-slate);
+      color: var(--ink-on-dark);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding-block: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-on-dark-muted);
+      transition: color 180ms ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 180ms ease, transform 180ms var(--ease-out-expo);
+    }
+
+    .header-cta:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 14px 24px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 200ms var(--ease-out-expo), box-shadow 200ms var(--ease-out-expo);
+      box-shadow: 0 6px 16px -4px rgba(20, 24, 29, 0.25);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -6px rgba(20, 24, 29, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: transparent;
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 14px 22px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--ink-primary);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, transform 200ms var(--ease-out-expo);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: 40px 48px;
+      background-color: var(--bg-floor);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.65rem, 5.2vw, 4.35rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      margin: 0 0 18px 0;
+      text-wrap: balance;
+    }
+
+    .hero-copy {
+      font-size: 1.15rem;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+      margin: 0 0 28px 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-proof-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .proof-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .proof-item svg {
+      color: var(--accent-text);
+      flex-shrink: 0;
+    }
+
+    /* Bay Ticket Panel */
+    .hero-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .hero-photo-frame {
+      margin: 0;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--ink-primary);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lift);
+      overflow: hidden;
+    }
+
+    .hero-photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .hero-photo-caption {
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bay-ticket {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--ink-primary);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lift);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .bay-ticket-head {
+      background-color: var(--bg-slate);
+      color: var(--ink-on-dark);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bay-ticket-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--ok-soft);
+      color: var(--ok);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .bay-ticket-body {
+      padding: 20px;
+    }
+
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.95rem;
+    }
+
+    .ticket-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .ticket-key {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .ticket-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ink-primary);
+      text-align: right;
+    }
+
+    .alley-callout {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background-color: var(--accent-soft);
+      border: 1px solid #E9B9A8;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+    }
+
+    .alley-callout strong {
+      color: var(--accent-text);
+    }
+
+    /* Section Spacing */
+    section {
+      padding: 72px 16px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      margin: 0 0 12px 0;
+      text-wrap: balance;
+    }
+
+    .section-lead {
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      max-width: 65ch;
+      margin: 0 0 36px 0;
+    }
+
+    /* Interactive Service Diagnostic Ledger */
+    .services-section {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .ledger-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .service-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      background-color: var(--bg-floor);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease, transform 160ms var(--ease-out-expo);
+    }
+
+    .service-tab:hover {
+      border-color: var(--ink-secondary);
+      transform: translateX(3px);
+    }
+
+    .service-tab[aria-selected="true"] {
+      background-color: var(--bg-slate);
+      color: #FFFFFF;
+      border-color: var(--bg-slate);
+    }
+
+    .service-tab[aria-selected="true"] svg {
+      color: var(--accent);
+    }
+
+    .service-detail {
+      background-color: var(--bg-floor);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .service-detail-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 0 0 10px 0;
+      line-height: 1.08;
+    }
+
+    .service-detail-desc {
+      color: var(--ink-secondary);
+      margin: 0 0 20px 0;
+      max-width: 65ch;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .check-list svg {
+      color: var(--accent-text);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .honesty-note {
+      padding: 14px 16px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+    }
+
+    .honesty-note strong {
+      color: var(--ink-primary);
+    }
+
+    /* Dark Band: Alley Access & Hours */
+    .alley-section {
+      background-color: var(--bg-slate);
+      color: var(--ink-on-dark);
+    }
+
+    .alley-section .section-lead {
+      color: var(--ink-on-dark-muted);
+    }
+
+    .alley-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 16px;
+      background-color: var(--bg-slate-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+    }
+
+    .step-item h3 {
+      margin: 0 0 4px 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .step-item p {
+      margin: 0;
+      color: var(--ink-on-dark-muted);
+      font-size: 0.95rem;
+    }
+
+    .map-card {
+      background-color: var(--bg-slate-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      min-width: 0;
+    }
+
+    .map-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .hours-table td {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-on-dark);
+    }
+
+    .hours-table td:first-child {
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* Reviews Section */
+    .reviews-section {
+      background-color: var(--bg-floor);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .reviews-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.45fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .rating-anchor {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--ink-primary);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+
+    .rating-score {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink-primary);
+      margin: 0 0 8px 0;
+    }
+
+    .rating-meta {
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin: 0 0 16px 0;
+    }
+
+    .bbb-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background-color: var(--bg-floor);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .quote-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quote-row {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .quote-row blockquote {
+      margin: 0 0 10px 0;
+      font-size: 1.04rem;
+      color: var(--ink-primary);
+    }
+
+    .quote-row cite {
+      font-style: normal;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    /* Intake Form */
+    .intake-section {
+      background-color: var(--bg-surface);
+    }
+
+    .intake-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .intake-form {
+      background-color: var(--bg-floor);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 11px 13px;
+      background-color: var(--bg-surface);
+      border: 1px solid #B5C0CC;
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      transition: border-color 160ms ease;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      grid-column: 1 / -1;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background-color: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid #A7D7BA;
+    }
+
+    .form-status.error {
+      display: block;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid #E9B9A8;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-slate);
+      color: var(--ink-on-dark-muted);
+      padding-block: 36px;
+      border-top: 2px solid var(--border-dark);
+      font-size: 0.94rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-inner strong {
+      color: var(--ink-on-dark);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid,
+      .ledger-layout,
+      .alley-grid,
+      .reviews-split,
+      .intake-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: 16px;
+      }
+      .header-inner {
+        gap: 8px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+      }
+      .brand-name {
+        font-size: 1.05rem;
+      }
+      .header-cta {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+        gap: 5px;
+      }
+      .header-cta svg {
+        display: none;
+      }
+      .hero {
+        padding: 32px 16px 40px;
+      }
+      section {
+        padding: 52px 16px;
+      }
+      .check-list,
+      .intake-form {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Castaneda&#x27;s Auto Repair. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        <span class="brand-name">Castaneda's Auto Repair</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#alley-access">Alley Drop-Off</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#estimate">Request Estimate</a></li>
+        </ul>
+      </nav>
+
+      <a href="tel:+16194225882" class="header-cta tabular">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        (619) 422-5882
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Honest Chula Vista diagnostics without the dealership markup.</h1>
+          <p class="hero-copy">
+            Run by Luis Castaneda and crew at 44 Broadway. We give you a straight-up diagnosis, upfront pricing, and clean bay workmanship, including telling you when a repair isn't worth spending your money on.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:+16194225882" class="btn-primary tabular">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Call (619) 422-5882
+            </a>
+            <a href="#alley-access" class="btn-secondary">Find the Alley Bay</a>
+          </div>
+          <div class="hero-proof-strip">
+            <span class="proof-item tabular">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              4.7★ Google Rating (74 Reviews)
+            </span>
+            <span class="proof-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              BBB A+ Accredited
+            </span>
+            <span class="proof-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Mon–Fri 8:00 AM – 5:00 PM
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-aside">
+          <figure class="hero-photo-frame">
+            <img src="assets/brake-repair.webp" alt="Mechanic inspecting brake pads and ventilated brake rotors in a clean repair bay" width="1536" height="1024" loading="eager" decoding="async" />
+            <figcaption class="hero-photo-caption">
+              <span>BRAKE &amp; DIAGNOSTIC BAY</span>
+              <span>44 BROADWAY ALLEY</span>
+            </figcaption>
+          </figure>
+
+          <aside class="bay-ticket" aria-label="Shop intake details">
+          <div class="bay-ticket-head">
+            <h2 class="bay-ticket-title">Bay &amp; Drop-Off Sheet</h2>
+            <span class="status-pill">MON–FRI 8–5</span>
+          </div>
+          <div class="bay-ticket-body">
+            <div class="ticket-row">
+              <span class="ticket-key">Shop Address</span>
+              <span class="ticket-val">44 Broadway, Chula Vista, CA 91910</span>
+            </div>
+            <div class="ticket-row">
+              <span class="ticket-key">Direct Line</span>
+              <span class="ticket-val tabular">+1 (619) 422-5882</span>
+            </div>
+            <div class="ticket-row">
+              <span class="ticket-key">Lead Mechanic</span>
+              <span class="ticket-val">Luis Castaneda</span>
+            </div>
+            <div class="ticket-row">
+              <span class="ticket-key">Weekend Hours</span>
+              <span class="ticket-val">Closed Sat &amp; Sun</span>
+            </div>
+            <div class="alley-callout">
+              <strong>First-time visitor tip:</strong> Our bays are tucked in the alleyway just off Broadway. Pull into the alley entrance; we keep the lane clear for drop-off.
+            </div>
+          </div>
+        </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services-section">
+      <div class="container">
+        <h2 class="section-heading">What we inspect and repair</h2>
+        <p class="section-lead">Select a system below to see how Luis and the shop handle diagnostics, parts, and honest go/no-go recommendations.</p>
+
+        <div class="ledger-layout">
+          <div class="service-tabs" role="tablist" aria-label="Auto repair services">
+            <button class="service-tab" role="tab" aria-selected="true" data-service="diagnostics">
+              <span>Engine Diagnostics &amp; Tune-Ups</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="service-tab" role="tab" aria-selected="false" data-service="brakes">
+              <span>Brake Repair &amp; Hydraulics</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="service-tab" role="tab" aria-selected="false" data-service="transmission">
+              <span>Transmission &amp; Driveline</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="service-tab" role="tab" aria-selected="false" data-service="maintenance">
+              <span>General Maintenance &amp; Fluids</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <div class="service-detail" id="service-detail" role="tabpanel" aria-live="polite">
+            <h3 class="service-detail-title" id="detail-title">Engine Diagnostics &amp; Tune-Ups</h3>
+            <p class="service-detail-desc" id="detail-desc">
+              Check engine lights, rough idle, misfires, and hard starts diagnosed at the root cause, not by throwing parts at a code reader.
+            </p>
+            <ul class="check-list" id="detail-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>OBD-II live data &amp; smoke leak testing</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Spark plugs, coils &amp; fuel delivery</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Timing, belts &amp; cooling checks</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>All domestic, Asian &amp; daily commuters</span>
+              </li>
+            </ul>
+            <div class="honesty-note" id="detail-note">
+              <strong>Shop policy:</strong> Before we turn a wrench, you get a clear call with the exact finding and price. If a repair costs more than the car's value, we tell you upfront.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="alley-access" class="alley-section">
+      <div class="container alley-grid">
+        <div>
+          <h2 class="section-heading">Finding the Broadway alley bay</h2>
+          <p class="section-lead">
+            44 Broadway is tucked off the main street in a clean, organized alley bay. Here is how South Bay drivers pull right in for morning drop-off.
+          </p>
+
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-badge">01</span>
+              <div>
+                <h3>Head to 44 Broadway in Chula Vista</h3>
+                <p>Look just off Broadway near the commercial strip; do not worry if you don't see a giant street-facing showroom.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-badge">02</span>
+              <div>
+                <h3>Turn into the alleyway beside #44</h3>
+                <p>The service bays sit directly inside the alley. Pull up to the open bay and Luis or a technician will greet you.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-badge">03</span>
+              <div>
+                <h3>Call ahead for tight schedules</h3>
+                <p>We work Monday through Friday, 8:00 AM to 5:00 PM. Calling (619) 422-5882 first ensures a bay is ready for your drop-off.</p>
+              </div>
+            </li>
+          </ol>
+
+          <a href="https://www.google.com/maps/place/Castaneda%27s+Auto+Repair/data=!4m7!3m6!1s0x80d95209e6cdb7f5:0xcbcf63abb284e100!8m2!3d32.6466416!4d-117.09584!16s%2Fg%2F1tf3zngn!19sChIJ9bfN5glS2YARAOGEsqtjz8s?authuser=0&hl=en" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Open Directions in Google Maps
+          </a>
+        </div>
+
+        <div class="map-card">
+          <svg viewBox="0 0 420 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic diagram showing Broadway and the alley turn-in to Castaneda's Auto Repair at 44 Broadway">
+            <rect width="420" height="230" rx="6" fill="#16191D"/>
+            <rect x="24" y="26" width="372" height="44" rx="4" fill="#2A313A"/>
+            <line x1="36" y1="48" x2="384" y2="48" stroke="#6E7B8B" stroke-width="2" stroke-dasharray="10 8"/>
+            <text x="40" y="42" fill="#F3F5F7" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">BROADWAY (CHULA VISTA)</text>
+            <rect x="190" y="70" width="48" height="130" fill="#2A313A"/>
+            <path d="M214 54 L214 135" stroke="#C84B1F" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="214,144 207,131 221,131" fill="#C84B1F"/>
+            <rect x="248" y="128" width="132" height="66" rx="4" fill="#C84B1F"/>
+            <text x="260" y="154" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-size="18" font-weight="700">CASTANEDA'S</text>
+            <text x="260" y="174" fill="#FCECE6" font-family="IBM Plex Mono, monospace" font-size="11">44 BROADWAY BAY</text>
+            <text x="86" y="138" fill="#B6C0CC" font-family="IBM Plex Mono, monospace" font-size="11">ALLEY ACCESS</text>
+          </svg>
+
+          <table class="hours-table" aria-label="Hours of operation">
+            <tbody>
+              <tr><td>Monday – Friday</td><td>8:00 AM – 5:00 PM</td></tr>
+              <tr><td>Saturday</td><td>Closed</td></tr>
+              <tr><td>Sunday</td><td>Closed</td></tr>
+              <tr><td>Phone</td><td>(619) 422-5882</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="reviews-section">
+      <div class="container reviews-split">
+        <div class="rating-anchor">
+          <p class="rating-score tabular">4.7★</p>
+          <p class="rating-meta tabular">74 Verified Google Reviews &amp; BBB A+ Rating</p>
+          <p style="margin: 0 0 18px 0; color: var(--ink-secondary); font-size: 0.96rem;">
+            Chula Vista and South Bay drivers consistently call out Luis for clean bays, fair pricing, and zero pressure.
+          </p>
+          <div class="bbb-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            BBB A+ Rated Local Shop
+          </div>
+        </div>
+
+        <div class="quote-stack">
+          <article class="quote-row">
+            <blockquote>"Luis is straight-up honest. He walked me through what actually needed fixing, skipped the unnecessary upcharges, and had my car ready when promised."</blockquote>
+            <cite>Chula Vista Local Driver · Google &amp; Carfax Review Theme</cite>
+          </article>
+          <article class="quote-row">
+            <blockquote>"Tucked in the alley off Broadway, and the cleanest independent shop I have stepped into. Clear communication from drop-off to pickup."</blockquote>
+            <cite>South Bay Commuter · Verified Customer Feedback</cite>
+          </article>
+          <article class="quote-row">
+            <blockquote>"They told me honestly when an older car wasn't worth pouring money into. That kind of integrity earns a customer for life."</blockquote>
+            <cite>San Diego / Chula Vista Forum Recommendation</cite>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimate" class="intake-section">
+      <div class="container intake-grid">
+        <div>
+          <h2 class="section-heading">Ask about your vehicle before you drive in</h2>
+          <p class="section-lead">
+            Tell us what your car is doing and when you can drop it off at 44 Broadway. For immediate bay availability, call <a href="tel:+16194225882" class="tabular"><strong>(619) 422-5882</strong></a> Monday–Friday, 8:00 AM–5:00 PM.
+          </p>
+        </div>
+
+        <form class="intake-form" id="intake-form" novalidate>
+          <div class="form-field">
+            <label for="driver-name">Your Name</label>
+            <input id="driver-name" name="name" type="text" placeholder="e.g. Carlos M." required />
+          </div>
+          <div class="form-field">
+            <label for="driver-phone">Phone Number</label>
+            <input id="driver-phone" name="phone" type="tel" placeholder="(619) 555-0148" required />
+          </div>
+          <div class="form-field">
+            <label for="vehicle-info">Vehicle Year / Make / Model</label>
+            <input id="vehicle-info" name="vehicle" type="text" placeholder="e.g. 2016 Honda Accord" required />
+          </div>
+          <div class="form-field">
+            <label for="service-type">Primary Concern</label>
+            <select id="service-type" name="service">
+              <option value="Engine Diagnostics">Engine Diagnostics / Check Engine</option>
+              <option value="Brake Repair">Brakes / Squealing / Vibration</option>
+              <option value="Transmission">Transmission / Shifting</option>
+              <option value="General Maintenance">Routine Maintenance / Oil &amp; Fluids</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="issue-notes">What is the car doing?</label>
+            <textarea id="issue-notes" name="notes" rows="3" placeholder="Describe any noises, warning lights, or preferred drop-off day..."></textarea>
+          </div>
+          <div class="form-field full">
+            <button type="submit" class="btn-primary">Prepare Drop-Off Request</button>
+          </div>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Castaneda's Auto Repair</strong> · 44 Broadway, Chula Vista, CA 91910 (Alley Bay)
+      </div>
+      <div class="tabular">
+        Mon–Fri 8:00 AM – 5:00 PM &nbsp;|&nbsp; <a href="tel:+16194225882">(619) 422-5882</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const servicesData = {
+      diagnostics: {
+        title: "Engine Diagnostics & Tune-Ups",
+        desc: "Check engine lights, rough idle, misfires, and hard starts diagnosed at the root cause—not by throwing parts at a code reader.",
+        items: [
+          "OBD-II live data & smoke leak testing",
+          "Spark plugs, coils & fuel delivery",
+          "Timing, belts & cooling checks",
+          "All domestic, Asian & daily commuters"
+        ],
+        note: "Before we turn a wrench, you get a clear call with the exact finding and price. If a repair costs more than the car's value, we tell you upfront."
+      },
+      brakes: {
+        title: "Brake Repair & Hydraulics",
+        desc: "Squealing, grinding, soft pedals, or steering wheel shake inspected with exact pad and rotor measurements.",
+        items: [
+          "Brake pads, rotors & caliper service",
+          "Brake fluid flush & line inspection",
+          "ABS sensor & wheel speed diagnostics",
+          "Clear wear measurements before replacement"
+        ],
+        note: "We only recommend rotors or calipers when measurements require it—never as an automatic add-on."
+      },
+      transmission: {
+        title: "Transmission & Driveline",
+        desc: "Delayed shifts, slipping gears, or driveline leaks evaluated thoroughly so you know your real options.",
+        items: [
+          "Transmission fluid & filter service",
+          "Shift solenoid & sensor diagnostics",
+          "CV axles, mounts & driveline leaks",
+          "Honest repair-vs-replace guidance"
+        ],
+        note: "Major driveline work starts with a candid conversation about vehicle mileage, cost, and expected life."
+      },
+      maintenance: {
+        title: "General Maintenance & Fluids",
+        desc: "Keep your daily driver reliable with clean, methodical service in an organized shop.",
+        items: [
+          "Oil & filter service with full inspection",
+          "Coolant, power steering & differential fluids",
+          "Battery, alternator & starter testing",
+          "Pre-trip safety & suspension checks"
+        ],
+        note: "Drop off in the morning off Broadway and we keep you updated by phone—no surprises at pickup."
+      }
+    };
+
+    const tabs = document.querySelectorAll(".service-tab");
+    const detailTitle = document.getElementById("detail-title");
+    const detailDesc = document.getElementById("detail-desc");
+    const detailList = document.getElementById("detail-list");
+    const detailNote = document.getElementById("detail-note");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.setAttribute("aria-selected", "false"));
+        tab.setAttribute("aria-selected", "true");
+        const key = tab.dataset.service;
+        const data = servicesData[key];
+        detailTitle.textContent = data.title;
+        detailDesc.textContent = data.desc;
+        detailList.innerHTML = data.items
+          .map(
+            (item) => `<li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>${item}</span>
+            </li>`
+          )
+          .join("");
+        detailNote.innerHTML = `<strong>Shop policy:</strong> ${data.note}`;
+      });
+    });
+
+    const form = document.getElementById("intake-form");
+    const formStatus = document.getElementById("form-status");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("driver-name").value.trim();
+      const phone = document.getElementById("driver-phone").value.trim();
+      const vehicle = document.getElementById("vehicle-info").value.trim();
+
+      if (!name || !phone || !vehicle) {
+        formStatus.className = "form-status error";
+        formStatus.textContent = "Please fill in your name, phone number, and vehicle so Luis knows what to expect.";
+        return;
+      }
+
+      formStatus.className = "form-status success";
+      formStatus.textContent = `Ready for ${vehicle}: call (619) 422-5882 to confirm your Mon–Fri drop-off bay at 44 Broadway.`;
+    });
+  </script>
+</body>
+</html>

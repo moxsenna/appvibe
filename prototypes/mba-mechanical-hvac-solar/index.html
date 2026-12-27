@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>MBA Mechanical Inc. | Commercial &amp; Residential HVAC + Solar in Simi Valley, CA</title>
+  <meta name="description" content="Serving Greater Los Angeles and Ventura County for over 20 years. Certified Carrier Experts, Quietcool Whole House Fans, Commercial &amp; Residential HVAC + Solar. 5.0★ (24 reviews). Call (805) 520-0603.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-alabaster: #F2F5F8;
+      --bg-surface: #FFFFFF;
+      --bg-graphite: #0F172A;
+      --bg-graphite-soft: #1E293B;
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --ink-on-dark: #F8FAFC;
+      --ink-on-dark-muted: #CBD5E1;
+      --accent-solar: #B45309;
+      --accent-solar-hover: #92400E;
+      --accent-solar-tint: #FEF3C7;
+      --accent-mech: #0369A1;
+      --accent-mech-tint: #E0F2FE;
+      --border-slate: #CBD5E1;
+      --border-dark: #334155;
+      --focus-ring: #0369A1;
+      --font-display: 'Bricolage Grotesque', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.14);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--accent-solar);
+      color: #FFFFFF;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--accent-mech) var(--bg-alabaster);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-primary);
+      background-color: var(--bg-alabaster);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-slate);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      text-decoration: none;
+      padding: 6px 2px;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-mech);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-slate);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .phone-link:hover {
+      border-color: var(--accent-mech);
+      background: var(--accent-mech-tint);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent-solar);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-solar-hover);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-alabaster);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-slate);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-slate);
+      padding: 14px 0 20px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer-list a {
+      display: block;
+      padding: 10px 12px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+
+    .mobile-drawer-list a:hover {
+      background: var(--bg-alabaster);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-graphite);
+      color: var(--ink-on-dark);
+      padding: 44px 0 54px;
+      border-bottom: 4px solid var(--accent-solar);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-content {
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 4.7vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      color: #FFFFFF;
+    }
+
+    .hero-lead {
+      font-size: 1.1rem;
+      line-height: 1.58;
+      color: var(--ink-on-dark-muted);
+      max-width: 58ch;
+      margin: 0 0 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions .btn-primary {
+      padding: 14px 24px;
+      font-size: 16px;
+    }
+
+    .btn-dark-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-graphite-soft);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .btn-dark-outline:hover {
+      border-color: #FBBF24;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 14px;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .hero-proof span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-proof strong {
+      color: #FFFFFF;
+    }
+
+    .hero-media {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-dark);
+      background: var(--bg-graphite-soft);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .hero-badges-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--bg-graphite-soft);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .hero-badges-bar img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-surface {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-slate);
+      border-bottom: 1px solid var(--border-slate);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .section-intro {
+      margin: 0;
+      max-width: 56ch;
+      color: var(--ink-secondary);
+      font-size: 1.05rem;
+    }
+
+    /* Dual Commercial & Residential Split */
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .sector-block {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-slate);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .sector-block h3 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+
+    .sector-block p {
+      margin: 0 0 18px;
+      color: var(--ink-secondary);
+    }
+
+    .sector-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sector-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-slate);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .sector-list svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent-mech);
+    }
+
+    /* Portfolio Gallery */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .portfolio-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-slate);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    .portfolio-caption {
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* Credentials & School Districts */
+    .credentials-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .credentials-copy {
+      min-width: 0;
+    }
+
+    .credentials-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 0 0 16px;
+    }
+
+    .credentials-copy p {
+      margin: 0 0 16px;
+      color: var(--ink-secondary);
+      max-width: 62ch;
+    }
+
+    .award-card {
+      background: var(--bg-graphite);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .award-card img {
+      max-height: 54px;
+      width: auto;
+      object-fit: contain;
+      align-self: flex-start;
+    }
+
+    .award-card blockquote {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: var(--ink-on-dark);
+    }
+
+    .award-card footer {
+      font-size: 13px;
+      color: var(--ink-on-dark-muted);
+      font-weight: 600;
+    }
+
+    /* Contact & Job Walk Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .channels-panel {
+      background: var(--bg-graphite);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .channels-panel h2 {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 0 0 12px;
+    }
+
+    .channels-panel p {
+      color: var(--ink-on-dark-muted);
+      margin: 0 0 22px;
+    }
+
+    .channels-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .channel-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-graphite-soft);
+      border: 1px solid var(--border-dark);
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .channel-item:hover {
+      border-color: #FBBF24;
+    }
+
+    .channel-item small {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .channel-item strong {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      word-break: break-word;
+    }
+
+    .intake-form {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-slate);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      min-width: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--ink-primary);
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-slate);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent-mech);
+      background: #FFFFFF;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.is-visible {
+      display: block;
+      background: var(--accent-mech-tint);
+      color: var(--ink-primary);
+      border: 1px solid var(--accent-mech);
+    }
+
+    .site-footer {
+      background: #090E1A;
+      color: var(--ink-on-dark-muted);
+      padding: 36px 0;
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero-grid,
+      .sectors-grid,
+      .credentials-band,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-actions .phone-link {
+        display: none;
+      }
+
+      .hero {
+        padding: 28px 0 36px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .portfolio-grid,
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sector-block,
+      .intake-form,
+      .channels-panel {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of MBA Mechanical Inc. HVAC + Solar. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#top" class="brand" aria-label="MBA Mechanical Inc. Home">
+          <img src="assets/logo.svg" alt="MBA Mechanical Inc." width="160" height="36">
+        </a>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#services">HVAC + Solar</a></li>
+            <li><a href="#portfolio">Projects</a></li>
+            <li><a href="#credentials">Credentials</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a href="tel:+18055200603" class="phone-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            (805) 520-0603
+          </a>
+          <a href="#contact" class="btn-primary">Schedule Job Walk</a>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            Menu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="container">
+        <ul class="mobile-drawer-list">
+          <li><a href="#services">Commercial &amp; Residential HVAC + Solar</a></li>
+          <li><a href="#portfolio">SoCal Project Portfolio</a></li>
+          <li><a href="#credentials">Carrier Experts &amp; School Districts</a></li>
+          <li><a href="#contact">Schedule a Job Walk</a></li>
+        </ul>
+        <a href="tel:+18055200603" class="btn-primary" style="width: 100%; justify-content: center;">Call Office: (805) 520-0603</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h1 class="hero-title">Commercial &amp; Residential HVAC + Solar for SoCal.</h1>
+            <p class="hero-lead">Serving Simi Valley, Ventura County, and Greater Los Angeles for over 20 years. Family-run mechanical specialists delivering high-efficiency Carrier systems, solar-ready heat pumps, Quietcool whole-house fans, and commercial maintenance.</p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn-primary">Schedule a Job Walk</a>
+              <a href="tel:+18055200603" class="btn-dark-outline">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                (805) 520-0603
+              </a>
+            </div>
+            <div class="hero-proof">
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <strong>5.0★</strong> (24 Google Reviews)
+              </span>
+              <span><strong>20+ Years</strong> Ventura &amp; LA</span>
+              <span><strong>Top HVAC Provider 2024</strong></span>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-frame">
+              <img src="assets/hero-service.webp" alt="MBA Mechanical HVAC + Solar installation in Southern California" width="852" height="479">
+              <div class="hero-badges-bar">
+                <img src="assets/carrier-experts.webp" alt="Certified Carrier Experts" width="1201" height="677">
+                <img src="assets/business-review.webp" alt="Construction Business Review Top HVAC Services Provider 2024" width="464" height="109">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Integrated HVAC, Solar &amp; Clean Air</h2>
+          <p class="section-intro">From commercial school district campuses to custom Ventura County residences, our team engineers systems for lower kWh demand and cleaner indoor air.</p>
+        </div>
+
+        <div class="sectors-grid">
+          <div class="sector-block">
+            <h3>Commercial &amp; Institutional</h3>
+            <p>Trusted by top school districts in Los Angeles and commercial property managers for round-the-clock reliability and preventative contracts.</p>
+            <ul class="sector-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Package Units, Split Systems &amp; Exhaust Fans</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Ductless Mini-Split Systems &amp; Zoning</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Preventative Maintenance Contracts &amp; Virtual Job Walks</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="sector-block">
+            <h3>Residential HVAC + Solar Efficiency</h3>
+            <p>Upgrade aging equipment to solar-ready, high-SEER Carrier systems paired with whole-house ventilation and medical-grade filtration.</p>
+            <ul class="sector-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Solar-Ready High-Efficiency Heat Pumps &amp; A/C</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Quietcool Whole House Fans (Cut Electricity Costs)</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Ionizers, UV Lights &amp; MERV 13 Air Purifiers</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio">
+          <figure class="portfolio-item" style="margin:0;">
+            <img src="assets/project-1.webp" alt="Commercial HVAC rooftop installation in Southern California" width="960" height="1280" loading="lazy">
+            <figcaption class="portfolio-caption">Commercial Rooftop Package Unit</figcaption>
+          </figure>
+          <figure class="portfolio-item" style="margin:0;">
+            <img src="assets/project-2.webp" alt="Precision ductwork and air handler assembly" width="960" height="1280" loading="lazy">
+            <figcaption class="portfolio-caption">Custom Ductwork &amp; Air Balance</figcaption>
+          </figure>
+          <figure class="portfolio-item" style="margin:0;">
+            <img src="assets/project-3.webp" alt="High-efficiency Carrier condenser installation" width="960" height="1280" loading="lazy">
+            <figcaption class="portfolio-caption">Carrier High-Efficiency Condenser</figcaption>
+          </figure>
+          <figure class="portfolio-item" style="margin:0;">
+            <img src="assets/project-4.webp" alt="Residential and commercial mechanical retrofit" width="960" height="1280" loading="lazy">
+            <figcaption class="portfolio-caption">Ventura County Mechanical Retrofit</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="credentials">
+      <div class="container">
+        <div class="credentials-band">
+          <div class="credentials-copy">
+            <h2>Family Run, Thoughtfully Organized &amp; Award Winning</h2>
+            <p>For over two decades, MBA Mechanical Inc. has built lifelong customer relationships across Simi Valley, Ventura County, and Greater Los Angeles by delivering superior mechanical craft without shortcuts.</p>
+            <p>Whether you need an urgent weekend service call, a virtual job walk for a commercial facility, or a clean-air residential upgrade, our tight-knit crew responds fast.</p>
+            <a href="#contact" class="btn-primary">Book a Virtual Job Walk</a>
+          </div>
+
+          <div class="award-card">
+            <img src="assets/business-review.webp" alt="Top HVAC Services Provider 2024" width="464" height="109" loading="lazy">
+            <blockquote>“Building relationships with customers for life by delivering the highest customer service and quality HVAC work available on the market.”</blockquote>
+            <footer>5.0★ Rating (24 Reviews) · Certified Carrier Experts Dealer · Simi Valley, CA</footer>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="channels-panel">
+            <h2>Direct Office, Text &amp; Weekend Dispatch</h2>
+            <p>Reach our Simi Valley office by phone, SMS, or email, or submit your project details to schedule a virtual job walk or service call.</p>
+            <div class="channels-list">
+              <a href="tel:+18055200603" class="channel-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>
+                  <small>Call Main Office</small>
+                  <strong>+1 (805) 520-0603</strong>
+                </span>
+              </a>
+              <a href="sms:+18054046011" class="channel-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>
+                  <small>Text Our Office</small>
+                  <strong>+1 (805) 404-6011</strong>
+                </span>
+              </a>
+              <a href="tel:+18053047128" class="channel-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>
+                  <small>Weekend Service Call</small>
+                  <strong>+1 (805) 304-7128</strong>
+                </span>
+              </a>
+              <a href="mailto:admin@mbamechanical.com" class="channel-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>
+                  <small>Email Office</small>
+                  <strong>admin@mbamechanical.com</strong>
+                </span>
+              </a>
+              <div class="channel-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>
+                  <small>Simi Valley Office</small>
+                  <strong>3853 Avenida Simi, Simi Valley, CA 93063</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <form class="intake-form" id="intakeForm" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="mba-name">Full Name</label>
+                <input id="mba-name" name="name" type="text" required placeholder="Alex Morgan" autocomplete="name">
+              </div>
+              <div class="form-field">
+                <label for="mba-phone">Phone Number</label>
+                <input id="mba-phone" name="phone" type="tel" required placeholder="(805) 555-0138" autocomplete="tel">
+              </div>
+              <div class="form-field">
+                <label for="mba-email">Email Address</label>
+                <input id="mba-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+              </div>
+              <div class="form-field">
+                <label for="mba-type">Property &amp; Scope</label>
+                <select id="mba-type" name="type">
+                  <option value="Residential HVAC + Solar">Residential HVAC + Solar</option>
+                  <option value="Commercial / School District HVAC">Commercial / School District HVAC</option>
+                  <option value="Quietcool Whole House Fan">Quietcool Whole House Fan</option>
+                  <option value="Preventative Maintenance Contract">Preventative Maintenance Contract</option>
+                  <option value="Air Purifier / UV / MERV-13">Air Purifier / UV / MERV-13</option>
+                  <option value="Service Call / Repair">Service Call / Repair</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label for="mba-notes">Project or Service Notes</label>
+                <textarea id="mba-notes" name="notes" rows="4" placeholder="Share your city, equipment type, or whether you would like a virtual job walk."></textarea>
+              </div>
+              <div class="form-field full">
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 14px;">Request Appointment or Job Walk</button>
+              </div>
+            </div>
+            <div class="form-status" id="intakeStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>MBA Mechanical Inc.</strong> · HVAC + Solar · 3853 Avenida Simi, Simi Valley, CA 93063
+        </div>
+        <div class="footer-links">
+          <a href="tel:+18055200603">(805) 520-0603</a>
+          <a href="mailto:admin@mbamechanical.com">admin@mbamechanical.com</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var open = drawer.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var form = document.getElementById('intakeForm');
+      var status = document.getElementById('intakeStatus');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('mba-name').value.trim();
+          var phone = document.getElementById('mba-phone').value.trim();
+          var scope = document.getElementById('mba-type').value;
+          if (!name || !phone) {
+            status.textContent = 'Please enter your name and phone number so our Simi Valley office can schedule your call or job walk.';
+            status.classList.add('is-visible');
+            return;
+          }
+          status.textContent = 'Request received for ' + name + ' (' + scope + '). Need immediate assistance? Call (805) 520-0603 or text (805) 404-6011.';
+          status.classList.add('is-visible');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

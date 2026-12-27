@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mitra Legal Partners — Corporate law firm, commercial contracts, IP protection, and OSS RBA compliance at Treasury Tower SCBD, Jakarta." />
+  <title>Mitra Legal Partners — Corporate Law &amp; Advisory | SCBD Jakarta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F9F7F2;
+      --paper: #FFFFFF;
+      --navy: #132238;
+      --navy-deep: #0B1626;
+      --ink: #1E293B;
+      --muted: #475569;
+      --bronze: #8A6427;
+      --bronze-ink: #6D4D1A;
+      --line: #DFD8C8;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+      --radius: 4px;
+      --shadow: 0 18px 42px rgba(19, 34, 56, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--bronze) var(--bg);
+      scrollbar-width: thin;
+    }
+
+    ::selection {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--bronze-ink);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Masthead */
+    .ml-top-bar {
+      background: var(--navy);
+      color: #E2E8F0;
+      font-size: 12.5px;
+      padding: 8px 24px;
+    }
+
+    .ml-top-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ml-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(249, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ml-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ml-brand {
+      text-decoration: none;
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .ml-brand strong {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .ml-brand span {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze-ink);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .ml-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ml-nav-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 9px 13px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ml-nav-btn:hover { color: var(--navy); }
+
+    .ml-nav-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--bronze);
+    }
+
+    .ml-btn-navy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ml-btn-navy:hover { background: var(--navy-deep); }
+
+    .ml-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--paper);
+      color: var(--navy);
+      border: 1px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ml-btn-outline:hover { background: #EFECE3; }
+
+    .ml-burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Drawer */
+    .ml-drawer-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(19, 34, 56, 0.5);
+      display: none;
+    }
+    .ml-drawer-bg.open { display: block; }
+
+    .ml-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      width: min(320px, 86vw);
+      background: var(--bg);
+      border-left: 1px solid var(--line);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(100%);
+      transition: transform 0.22s ease-out;
+    }
+    .ml-drawer.open { transform: translateX(0); }
+
+    .ml-drawer-link {
+      text-align: left;
+      padding: 12px 14px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .ml-drawer-link.active {
+      background: var(--paper);
+      border-color: var(--bronze);
+    }
+
+    /* Main */
+    .ml-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 88px;
+    }
+
+    .ml-view { display: none; }
+    .ml-view.active { display: block; }
+
+    /* Hero */
+    .ml-hero {
+      padding: 48px 0 56px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ml-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.3rem, 4.3vw, 3.85rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin: 0 0 18px;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+
+    .ml-hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 54ch;
+      margin: 0 0 26px;
+    }
+
+    .ml-hero-frame {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .ml-hero-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .ml-stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .ml-stat-strip strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--navy);
+    }
+
+    .ml-stat-strip span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .ml-section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ml-section:last-child { border-bottom: none; }
+
+    .ml-sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      color: var(--navy);
+      margin: 0 0 10px;
+      line-height: 1.12;
+      font-weight: 600;
+    }
+
+    .ml-sec-sub {
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 0 0 28px;
+    }
+
+    /* Packages Grid */
+    .ml-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .ml-filter-btn {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .ml-filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .ml-pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .ml-pkg-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ml-pkg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+
+    .ml-pkg-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      color: var(--navy);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .ml-pkg-fee {
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--bronze-ink);
+      white-space: nowrap;
+    }
+
+    /* Advocates */
+    .ml-team-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 36px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 24px;
+    }
+
+    .ml-team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .ml-lawyer-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ml-monogram {
+      width: 48px;
+      height: 48px;
+      background: var(--navy);
+      color: #F9F7F2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Journal */
+    .ml-journal-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .ml-article-tab {
+      width: 100%;
+      text-align: left;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 18px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .ml-article-tab.active {
+      border-color: var(--navy);
+      background: #F1EDE2;
+    }
+
+    .ml-article-reader {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 30px;
+    }
+
+    /* Triage & Consultation */
+    .ml-triage-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .ml-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 26px;
+    }
+
+    .ml-field { margin-bottom: 16px; }
+
+    .ml-field label, .ml-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .ml-input, .ml-select, .ml-textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid #C6BEAC;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .ml-input::placeholder, .ml-textarea::placeholder { color: var(--muted); }
+
+    .ml-chk-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .ml-chk-list label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13.5px;
+      cursor: pointer;
+      color: #F9F7F2;
+    }
+
+    .ml-chk-list input {
+      margin-top: 3px;
+      accent-color: #D6A85A;
+    }
+
+    .ml-brief-box {
+      background: var(--navy);
+      color: #F9F7F2;
+      padding: 26px;
+    }
+
+    .ml-receipt {
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 2px solid var(--bronze);
+      display: none;
+    }
+    .ml-receipt.show { display: block; }
+
+    .ml-footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      padding: 36px 24px;
+      font-size: 13.5px;
+    }
+
+    .ml-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .ml-hero, .ml-team-hero, .ml-journal-layout, .ml-triage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .ml-nav, .ml-header-cta { display: none; }
+      .ml-burger { display: inline-flex; }
+    }
+
+    @media (max-width: 640px) {
+      .ml-main, .ml-header-inner, .ml-top-bar { padding-left: 16px; padding-right: 16px; }
+      .ml-pkg-grid, .ml-team-grid, .ml-stat-strip, .ml-trio, [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ml-top-bar">
+    <div class="ml-top-inner">
+      <span>Treasury Tower Fl. 28, District 8 SCBD, South Jakarta</span>
+      <span class="tabular">PERADI Registered Corporate Practice · 45-Min Consultation</span>
+    </div>
+  </div>
+
+  <header class="ml-header">
+    <div class="ml-header-inner">
+      <a href="#firma" class="ml-brand" data-nav="firma">
+        <strong>Mitra Legal Partners</strong>
+        <span>Corporate &amp; Commercial Counsel</span>
+      </a>
+
+      <nav class="ml-nav" aria-label="Mitra Legal main navigation">
+        <button type="button" class="ml-nav-btn active" data-view="firma">The Firm</button>
+        <button type="button" class="ml-nav-btn" data-view="layanan">Services &amp; Fees</button>
+        <button type="button" class="ml-nav-btn" data-view="tim">Legal Team</button>
+        <button type="button" class="ml-nav-btn" data-view="jurnal">Legal Journal</button>
+        <button type="button" class="ml-nav-btn" data-view="triage">Triage &amp; Consultation</button>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="ml-btn-navy ml-header-cta" data-view="triage">Book 45-Min Session</button>
+        <button type="button" class="ml-burger" id="ml-burger-open" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ml-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ml-drawer-bg" id="ml-drawer-bg"></div>
+  <aside class="ml-drawer" id="ml-drawer" aria-label="Mitra Legal mobile menu" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);">
+      <strong style="font-family:var(--font-serif);font-size:20px;color:var(--navy);">Mitra Legal</strong>
+      <button type="button" class="ml-burger" style="display:inline-flex;" id="ml-burger-close" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <button type="button" class="ml-drawer-link active" data-view="firma">The Firm</button>
+    <button type="button" class="ml-drawer-link" data-view="layanan">Services &amp; Fees (8)</button>
+    <button type="button" class="ml-drawer-link" data-view="tim">Legal Team (4)</button>
+    <button type="button" class="ml-drawer-link" data-view="jurnal">Legal Journal (3)</button>
+    <button type="button" class="ml-drawer-link" data-view="triage">Triage &amp; Consultation</button>
+  </aside>
+
+  <main class="ml-main">
+    <!-- VIEW 1: FIRMA -->
+    <section class="ml-view active" id="view-firma" aria-label="Mitra Legal Firm Home">
+      <div class="ml-hero">
+        <div>
+          <h1>Corporate legal counsel that is clear, measurable, and ready for business teams to execute.</h1>
+          <p>Mitra Legal Partners advises startup founders, growing SME directors, and multi-sector corporations on commercial agreements, OSS RBA compliance, trademark protection, and investment transactions.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="ml-btn-navy" data-view="triage">Matter Triage &amp; Booking</button>
+            <button type="button" class="ml-btn-outline" data-view="layanan">View 8 Packages &amp; Fees</button>
+          </div>
+          <div class="ml-stat-strip">
+            <div><strong class="tabular">320+</strong><span>Business entities advised since 2017</span></div>
+            <div><strong class="tabular">100% Transparent</strong><span>Flat Fee &amp; Monthly Retainer structures</span></div>
+            <div><strong class="tabular">24–72 Hours</strong><span>First draft SLA for standard contracts</span></div>
+          </div>
+        </div>
+
+        <figure class="ml-hero-frame" style="margin:0;">
+          <img src="/images/demo/mitra-legal-office.webp" alt="Consultation room and law library of Mitra Legal Partners at Treasury Tower SCBD" loading="eager" />
+          <figcaption style="padding-top:10px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;">
+            <span>Boardroom · Treasury Tower Fl. 28</span>
+            <span>SCBD Lot 28, Jakarta</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section class="ml-section">
+        <h2 class="ml-sec-title">Core Practice Pillars</h2>
+        <p class="ml-sec-sub">We separate routine legal work suited for fixed fees from strategic transaction counsel so your company's legal budget stays predictable.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;" class="ml-trio">
+          <article class="ml-panel">
+            <h3 style="font-family:var(--font-serif);font-size:22px;color:var(--navy);margin:0 0 8px;">Corporate &amp; Shareholding</h3>
+            <p style="margin:0;color:var(--muted);font-size:14.5px;">Local PT / PMA incorporation, Shareholders' Agreements (SHA), and articles of association amendments via partner notaries.</p>
+          </article>
+          <article class="ml-panel">
+            <h3 style="font-family:var(--font-serif);font-size:22px;color:var(--navy);margin:0 0 8px;">Commercial Contracts &amp; IP</h3>
+            <p style="margin:0;color:var(--muted);font-size:14.5px;">Vendor, distribution, software licensing, and NDA agreements, plus trademark and copyright filings at DJKI.</p>
+          </article>
+          <article class="ml-panel">
+            <h3 style="font-family:var(--font-serif);font-size:22px;color:var(--navy);margin:0 0 8px;">Retainer &amp; Compliance Audits</h3>
+            <p style="margin:0;color:var(--muted);font-size:14.5px;">Monthly legal counsel with a 24-hour SLA, KBLI/NIB OSS RBA updates, and Omnibus Law labor compliance audits.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="ml-section">
+        <div class="ml-team-hero">
+          <img src="/images/demo/mitra-legal-hero.webp" alt="Contract review documentation at Mitra Legal Partners" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="eager" />
+          <div>
+            <h2 class="ml-sec-title" style="font-size:28px;">“Every clause should protect cash flow—not merely copy boilerplate from a template.”</h2>
+            <p style="color:var(--muted);margin:10px 0 18px;">All of our packages state written turnaround SLAs and never charge surprise hourly fees for quick emails or clarifications.</p>
+            <button type="button" class="ml-btn-outline" data-view="tim">Meet Our 4 Senior Advocates</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: LAYANAN & TARIF -->
+    <section class="ml-view" id="view-layanan" aria-label="Mitra Legal Services and Fees">
+      <div class="ml-section" style="padding-top:36px;">
+        <h1 class="ml-sec-title">Services &amp; Transparent Fees (8 Packages)</h1>
+        <p class="ml-sec-sub">Every fee below lists its turnaround SLA and formal scope. Click any package to map your initial documents in Consultation Triage.</p>
+
+        <div class="ml-filters" role="group" aria-label="Filter legal service categories">
+          <button type="button" class="ml-filter-btn active" data-lcat="all">All Packages (8)</button>
+          <button type="button" class="ml-filter-btn" data-lcat="Corporate &amp; Licensing">Corporate &amp; Licensing</button>
+          <button type="button" class="ml-filter-btn" data-lcat="Contracts &amp; IP">Contracts &amp; IP</button>
+          <button type="button" class="ml-filter-btn" data-lcat="Retainer">Retainer &amp; Transactions</button>
+        </div>
+
+        <div class="ml-pkg-grid" id="ml-pkg-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: TIM ADVOKAT -->
+    <section class="ml-view" id="view-tim" aria-label="Mitra Legal Team">
+      <div class="ml-section" style="padding-top:36px;">
+        <h1 class="ml-sec-title">Advocates &amp; IP Consultants</h1>
+        <p class="ml-sec-sub">PERADI-licensed advocates and registered Intellectual Property Consultants who handle every client dossier directly without delegating to junior interns.</p>
+
+        <div class="ml-team-hero">
+          <img src="/images/demo/mitra-legal-team.webp" alt="Mitra Legal Partners advocates discussing in SCBD meeting room" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="eager" />
+          <div>
+            <h2 style="font-family:var(--font-serif);margin:0 0 10px;font-size:26px;color:var(--navy);">Senior Counsel on Every Dossier</h2>
+            <p style="margin:0;color:var(--muted);">Each mandate is led by at least one Partner and one Senior Associate matched to the matter—whether corporate, commercial contracts, IP, or employment.</p>
+          </div>
+        </div>
+
+        <div class="ml-team-grid" id="ml-team-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: JURNAL HUKUM -->
+    <section class="ml-view" id="view-jurnal" aria-label="Business Law Journal">
+      <div class="ml-section" style="padding-top:36px;">
+        <h1 class="ml-sec-title">Legal Journal &amp; Practical Guides</h1>
+        <p class="ml-sec-sub">Up-to-date Indonesian regulatory briefings written in operational language for company founders and directors.</p>
+
+        <div class="ml-journal-layout">
+          <div id="ml-journal-tabs" role="tablist" aria-label="Legal journal articles list"></div>
+          <article class="ml-article-reader" id="ml-journal-reader" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: TRIAGE & KONSULTASI -->
+    <section class="ml-view" id="view-triage" aria-label="Legal Needs Triage and Consultation">
+      <div class="ml-section" style="padding-top:36px;">
+        <h1 class="ml-sec-title">Legal Needs Triage &amp; Consultation Booking</h1>
+        <p class="ml-sec-sub">Select your topic, company stage, and urgency to receive a fee structure recommendation (Flat Fee vs Retainer) and an initial document checklist before your 45-minute session.</p>
+
+        <div class="ml-triage-grid">
+          <form class="ml-panel" id="ml-triage-form">
+            <div class="ml-field">
+              <label for="ml-topic">1. Legal Matter Topic</label>
+              <select class="ml-select" id="ml-topic">
+                <option value="corporate">PT/PMA Incorporation, SHA &amp; OSS RBA Licensing</option>
+                <option value="kontrak">Commercial &amp; Vendor Contract Drafting / Review</option>
+                <option value="haki">Trademark Registration &amp; IP Protection</option>
+                <option value="retainer">Monthly SME / Startup Retainer &amp; Employment</option>
+                <option value="transaksi">Due Diligence &amp; Investment Term Sheet</option>
+              </select>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="ml-field">
+                <label for="ml-stage">2. Company Stage</label>
+                <select class="ml-select" id="ml-stage">
+                  <option value="umkm">SME / Early-Stage Startup</option>
+                  <option value="growth">Growth / Branch Expansion</option>
+                  <option value="corp">Corporation / PMA</option>
+                </select>
+              </div>
+              <div class="ml-field">
+                <label for="ml-urgency">3. Urgency Level</label>
+                <select class="ml-select" id="ml-urgency">
+                  <option value="normal">Standard (5–7 business days)</option>
+                  <option value="priority">Priority (48–72 hours)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="ml-field">
+                <label for="ml-format">4. 45-Min Session Format</label>
+                <select class="ml-select" id="ml-format">
+                  <option value="In-Person (Treasury Tower SCBD Fl. 28)">In-Person (Treasury Tower SCBD)</option>
+                  <option value="Video Conference (Google Meet)">Video Conference (Google Meet)</option>
+                </select>
+              </div>
+              <div class="ml-field">
+                <label for="ml-slot">5. Preferred Time Slot</label>
+                <select class="ml-select" id="ml-slot">
+                  <option value="Tomorrow · 10:00–10:45 WIB">Tomorrow · 10:00–10:45 WIB</option>
+                  <option value="Tomorrow · 14:00–14:45 WIB">Tomorrow · 14:00–14:45 WIB</option>
+                  <option value="Day After · 11:00–11:45 WIB">Day After · 11:00–11:45 WIB</option>
+                  <option value="Day After · 16:00–16:45 WIB">Day After · 16:00–16:45 WIB</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="ml-field">
+                <label for="ml-client">Name &amp; Title</label>
+                <input class="ml-input" id="ml-client" type="text" required placeholder="e.g., Dimas Pratama — Director" />
+              </div>
+              <div class="ml-field">
+                <label for="ml-contact">Company Email / WhatsApp</label>
+                <input class="ml-input" id="ml-contact" type="text" required placeholder="dimas@company.id / 0812..." />
+              </div>
+            </div>
+
+            <div class="ml-field">
+              <label for="ml-brief">Matter / Mandate Summary</label>
+              <textarea class="ml-textarea" id="ml-brief" rows="3" placeholder="Briefly describe the contract context, founder split, or business licensing goal."></textarea>
+            </div>
+
+            <button type="submit" class="ml-btn-navy" style="width:100%;">Confirm 45-Min Session</button>
+          </form>
+
+          <div class="ml-brief-box" aria-live="polite">
+            <h2 id="ml-rec-scheme" style="font-family:var(--font-serif);margin:0 0 6px;font-size:26px;color:#FFFFFF;">Recommendation: Fixed-Scope Flat Fee</h2>
+            <div class="tabular" id="ml-rec-fee" style="font-size:18px;font-weight:700;color:#E5C17B;margin-bottom:14px;">Rp 6.500.000 – Rp 12.000.000</div>
+            <p id="ml-rec-desc" style="margin:0 0 18px;font-size:14px;color:#E2E8F0;"></p>
+
+            <strong style="display:block;font-size:13.5px;margin-bottom:10px;color:#FFFFFF;">Initial Document Checklist (Check what you have ready):</strong>
+            <ul class="ml-chk-list" id="ml-doc-checklist"></ul>
+
+            <div class="ml-receipt" id="ml-receipt"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ml-footer">
+    <div class="ml-footer-inner">
+      <div>
+        <strong style="font-family:var(--font-serif);font-size:18px;color:#FFFFFF;">Mitra Legal Partners</strong>
+        <div>Treasury Tower Fl. 28, District 8 SCBD Lot 28, South Jakarta 12190</div>
+      </div>
+      <div class="tabular">
+        <div>Advocate Secretariat: (021) 5082-1940 · counsel@mitralegal.id</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PACKAGES = [
+        { id: 'pt-lokal', cat: 'Corporate & Licensing', topic: 'corporate', title: 'Local PT Incorporation + Deed & MoLHR Decree', fee: 'Rp 6.500.000', sla: '5–7 Business Days', items: ['PT name availability check & reservation', 'Notarial Deed of Establishment & AHU Decree', 'Corporate NPWP & Low/Medium-Risk OSS RBA NIB'] },
+        { id: 'pt-pma', cat: 'Corporate & Licensing', topic: 'corporate', title: 'PT PMA Incorporation & Investment Compliance', fee: 'Rp 16.500.000', sla: '10–14 Business Days', items: ['KBLI mapping & BKPM minimum capital advisory', 'Bilingual Deed + MoLHR Decree', 'OSS RBA account activation & initial LKPM filing'] },
+        { id: 'oss-audit', cat: 'Corporate & Licensing', topic: 'corporate', title: 'Multi-Sector OSS RBA & NIB Compliance Audit', fee: 'Rp 5.200.000', sla: '4 Business Days', items: ['Alignment review of KBLI 2020 with active operations', 'Branch data & standard certificate updates', 'Regional licensing risk memo'] },
+        { id: 'merek-haki', cat: 'Contracts & IP', topic: 'haki', title: 'Trademark Registration (DJKI)', fee: 'Rp 3.800.000 / class', sla: '3-Day Filing', items: ['Trademark similarity search in the DJKI database', 'Official application filing & BRM receipt', 'Advisory if an initial office action / notice is issued'] },
+        { id: 'sha-founders', cat: 'Contracts & IP', topic: 'corporate', title: 'Shareholders’ Agreement (SHA / Founders)', fee: 'Rp 12.000.000', sla: '7 Business Days', items: ['Vesting, good/bad leaver, & anti-dilution clauses', 'Board veto rights, dividend policy, & deadlock resolution', '2 rounds of founder negotiation revisions'] },
+        { id: 'kontrak-vendor', cat: 'Contracts & IP', topic: 'kontrak', title: 'Vendor / Distributor Contract Drafting & Review', fee: 'Rp 4.500.000', sla: '3–5 Business Days', items: ['Tightening delivery SLAs, penalties, & payment terms', 'Confidentiality (NDA) & limitation of liability clauses', 'Comparative redline + 1-page risk summary'] },
+        { id: 'retainer-umkm', cat: 'Retainer', topic: 'retainer', title: 'Monthly SME & Startup Retainer', fee: 'Rp 7.500.000 / mo', sla: '24-Hour Response SLA', items: ['Review of up to 6 commercial contracts per month', 'Employment counsel (PKWT/PKWTT) & internal SOPs', 'Direct access to partner advocates via dedicated channel'] },
+        { id: 'ldd-invest', cat: 'Retainer', topic: 'transaksi', title: 'Pre-Investment Legal Due Diligence & Term Sheet', fee: 'Rp 24.000.000', sla: '10–14 Business Days', items: ['Corporate, licensing, IP, & active litigation audit', 'Investor Term Sheet / Convertible Note review', 'Data-room ready red-amber-green findings report'] }
+      ];
+
+      const TEAM = [
+        { init: 'BP', name: 'Raden Bagus Prasetyo, S.H., LL.M.', role: 'Managing Partner · Corporate & M&A', bar: 'PERADI #08.11420 · UI & Leiden University', bio: '15 years advising on equity restructuring, cross-border PMA incorporations, and retail & tech acquisitions.', topic: 'corporate' },
+        { init: 'NK', name: 'Nadia Kusumawardhani, S.H., M.Kn.', role: 'Partner · Commercial Contracts & Licensing', bar: 'PERADI #12.04891 · Universitas Gadjah Mada', bio: 'Leads supply chain agreements, franchising, and OSS RBA licensing audits for national distribution companies.', topic: 'kontrak' },
+        { init: 'BW', name: 'Bramantyo Wibowo, S.H.', role: 'Senior Associate · IP & Technology', bar: 'Registered IP Consultant #0741-2019 · Unpad', bio: 'Focuses on trademark portfolio strategy, SaaS software licensing, and Personal Data Protection Law (UU PDP) compliance.', topic: 'haki' },
+        { init: 'SR', name: 'Siti Rahmawati, S.H., M.H.', role: 'Senior Associate · Employment & Compliance', bar: 'PERADI #16.09234 · Universitas Airlangga', bio: 'Handles PKWT/PKWTT employment contracts, company regulations, and industrial relations mediation.', topic: 'retainer' }
+      ];
+
+      const ARTICLES = [
+        {
+          id: 'sha',
+          title: '5 Essential Clauses in a Shareholders’ Agreement Before Investors Come In',
+          date: 'Corporate Journal · 7 Min Read',
+          body: `
+            <h2 style="font-family:var(--font-serif);margin:0 0 12px;font-size:28px;color:var(--navy);">5 Essential Clauses in a Shareholders’ Agreement Before Investors Come In</h2>
+            <p style="color:var(--muted);">Many Indonesian startups rely solely on a standard notarial Deed of Establishment when launching. Trouble surfaces when a co-founder departs in year two while still holding 30% fully vested equity.</p>
+            <h3 style="font-family:var(--font-serif);color:var(--navy);margin:20px 0 8px;">1. Reverse Vesting &amp; 12-Month Cliff</h3>
+            <p>Ensures founder equity vests gradually (e.g., 4 years with a 1-year cliff). If a founder leaves before vesting completes, the company can repurchase unvested shares at par value.</p>
+            <h3 style="font-family:var(--font-serif);color:var(--navy);margin:20px 0 8px;">2. Reserved Matters</h3>
+            <p>Separates day-to-day board operations from strategic decisions such as new share issuances, debt above a set threshold, or core asset disposals.</p>
+            <h3 style="font-family:var(--font-serif);color:var(--navy);margin:20px 0 8px;">3. Deadlock Resolution</h3>
+            <p>Establishes a structured path forward whenever two 50:50 shareholders fail to reach a quorum at a general meeting.</p>
+          `
+        },
+        {
+          id: 'merek',
+          title: 'Why DJKI Trademark Applications Get Rejected &amp; How to Avoid It',
+          date: 'IP Journal · 5 Min Read',
+          body: `
+            <h2 style="font-family:var(--font-serif);margin:0 0 12px;font-size:28px;color:var(--navy);">Why DJKI Trademark Applications Get Rejected &amp; How to Avoid It</h2>
+            <p style="color:var(--muted);">Indonesia’s trademark system follows the <em>first-to-file</em> principle. Filing early alone is not enough if your mark conflicts with Articles 20 and 21 of the Trademark Law.</p>
+            <h3 style="font-family:var(--font-serif);color:var(--navy);margin:20px 0 8px;">1. Purely Descriptive Words</h3>
+            <p>Brand names that merely describe the product (e.g., "Good Coffee" in Class 30 or 43) almost certainly draw a provisional refusal for lacking distinctiveness.</p>
+            <h3 style="font-family:var(--font-serif);color:var(--navy);margin:20px 0 8px;">2. Phonetic Similarity</h3>
+            <p>Changing a single letter of a well-known mark in the same class is still deemed substantially similar in sound.</p>
+          `
+        },
+        {
+          id: 'oss',
+          title: 'KBLI 2020 &amp; OSS RBA Audit Guide When Opening a New Branch',
+          date: 'Compliance Journal · 6 Min Read',
+          body: `
+            <h2 style="font-family:var(--font-serif);margin:0 0 12px;font-size:28px;color:var(--navy);">KBLI 2020 &amp; OSS RBA Audit Guide When Opening a New Branch</h2>
+            <p style="color:var(--muted);">When a company opens a second outlet or adds a new service line, mismatches between the purpose clause in the PT Deed and project data in OSS RBA often delay location permits and bank credit.</p>
+            <h3 style="font-family:var(--font-serif);color:var(--navy);margin:20px 0 8px;">Pre-Expansion Checks</h3>
+            <p>Verify that your 5-digit KBLI codes on the NIB match the risk tier (Low, Medium-Low, Medium-High, or High) and that branch KKPR status is cleared before signing a long-term lease.</p>
+          `
+        }
+      ];
+
+      const TRIAGE_MAP = {
+        corporate: {
+          scheme: 'Corporate Flat Fee / Incorporation & SHA Package',
+          fee: 'Rp 6.500.000 – Rp 16.500.000',
+          desc: 'Best handled on a deliverable-based flat fee (Deed, AHU Decree, OSS RBA, or final SHA draft) with zero hourly billing.',
+          docs: ['ID (KTP) & Tax ID (NPWP) of all founders / shareholders', 'Summary of equity split & board structure', 'Planned primary business KBLI codes', 'Draft Term Sheet / initial agreement (if available)']
+        },
+        kontrak: {
+          scheme: 'Per-Agreement Flat Fee or Review Package',
+          fee: 'Rp 4.500.000 / document',
+          desc: 'Includes risk redlining, commercial clause alignment, and 2 rounds of counterparty negotiation.',
+          docs: ['Counterparty contract draft (Word/PDF format)', 'Key commercial terms (contract value, payment milestones, warranties)', 'Legal entity details of the parties (latest NIB/Deed)', 'Target signing deadline']
+        },
+        haki: {
+          scheme: 'DJKI Trademark Registration Flat Fee',
+          fee: 'Rp 3.800.000 / goods or services class',
+          desc: 'Includes pre-filing similarity search and status monitoring through certificate issuance.',
+          docs: ['High-resolution logo artwork (PNG/JPG)', 'List of goods/services marketed', 'Company Deed & NIB (if filed under a PT) or personal ID', 'Signed Trademark Ownership Declaration on duty stamp']
+        },
+        retainer: {
+          scheme: 'Monthly Corporate Retainer',
+          fee: 'Rp 7.500.000 / month (3-month min. term)',
+          desc: 'Ideal for active companies needing routine contract reviews, HR SOPs, and weekly board counsel.',
+          docs: ['Copy of Deed of Establishment & latest amendments', 'Sample active employment contracts (PKWT/PKWTT)', 'List of active vendor/client agreements', 'Estimated monthly document volume']
+        },
+        transaksi: {
+          scheme: 'Due Diligence & Structured Transaction Mandate',
+          fee: 'Rp 24.000.000+',
+          desc: 'Comprehensive counsel ahead of fundraising, acquisition, or institutional investor compliance audits.',
+          docs: ['Current capitalization table (Cap Table)', 'All material loan, lease, & licensing agreements', 'IP asset register & labor compliance records', 'Copy of Term Sheet from prospective investor']
+        }
+      };
+
+      const views = document.querySelectorAll('.ml-view');
+      const navBtns = document.querySelectorAll('.ml-nav-btn');
+      const drawerLinks = document.querySelectorAll('.ml-drawer-link');
+      const drawer = document.getElementById('ml-drawer');
+      const drawerBg = document.getElementById('ml-drawer-bg');
+      const burgerOpen = document.getElementById('ml-burger-open');
+      const burgerClose = document.getElementById('ml-burger-close');
+
+      function switchView(id) {
+        views.forEach((v) => v.classList.toggle('active', v.id === 'view-' + id));
+        navBtns.forEach((b) => b.classList.toggle('active', b.dataset.view === id));
+        drawerLinks.forEach((l) => l.classList.toggle('active', l.dataset.view === id));
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        drawerBg.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        burgerOpen.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        drawerBg.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        burgerOpen.setAttribute('aria-expanded', 'false');
+      }
+
+      document.querySelectorAll('[data-view]').forEach((el) => el.addEventListener('click', () => switchView(el.dataset.view)));
+      document.querySelector('[data-nav="firma"]').addEventListener('click', (e) => { e.preventDefault(); switchView('firma'); });
+      burgerOpen.addEventListener('click', openDrawer);
+      burgerClose.addEventListener('click', closeDrawer);
+      drawerBg.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+      // Packages
+      const pkgGrid = document.getElementById('ml-pkg-grid');
+      let activeCat = 'all';
+
+      function renderPackages() {
+        const list = activeCat === 'all' ? PACKAGES : PACKAGES.filter((p) => p.cat === activeCat);
+        pkgGrid.innerHTML = list.map((p) => `
+          <article class="ml-pkg-card">
+            <div class="ml-pkg-head">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">${p.cat.toUpperCase()} · SLA ${p.sla}</div>
+                <h2 class="ml-pkg-title">${p.title}</h2>
+              </div>
+              <div class="ml-pkg-fee tabular">${p.fee}</div>
+            </div>
+            <ul style="margin:6px 0 10px;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:6px;">
+              ${p.items.map((i) => `<li>${i}</li>`).join('')}
+            </ul>
+            <button type="button" class="ml-btn-outline" style="margin-top:auto;" data-pick-topic="${p.topic}" data-pick-note="${p.title}">Consult on This Package</button>
+          </article>
+        `).join('');
+      }
+
+      document.querySelectorAll('.ml-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.lcat;
+          document.querySelectorAll('.ml-filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderPackages();
+        });
+      });
+
+      // Team
+      document.getElementById('ml-team-grid').innerHTML = TEAM.map((t) => `
+        <article class="ml-lawyer-card">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span class="ml-monogram">${t.init}</span>
+            <div>
+              <h2 style="font-family:var(--font-serif);margin:0;font-size:21px;color:var(--navy);">${t.name}</h2>
+              <div style="font-size:13.5px;font-weight:600;color:var(--bronze-ink);">${t.role}</div>
+            </div>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;">${t.bar}</div>
+          <p style="margin:0;font-size:14.5px;color:var(--ink);">${t.bio}</p>
+          <button type="button" class="ml-btn-outline" style="margin-top:auto;" data-pick-topic="${t.topic}" data-pick-note="Schedule a consultation with ${t.name}">Book with ${t.name.split(',')[0]}</button>
+        </article>
+      `).join('');
+
+      document.addEventListener('click', (e) => {
+        const pick = e.target.closest('[data-pick-topic]');
+        if (pick) {
+          document.getElementById('ml-topic').value = pick.dataset.pickTopic;
+          document.getElementById('ml-brief').value = pick.dataset.pickNote || '';
+          updateTriage();
+          switchView('triage');
+        }
+      });
+
+      // Journal
+      const jTabs = document.getElementById('ml-journal-tabs');
+      const jReader = document.getElementById('ml-journal-reader');
+      let activeArt = ARTICLES[0].id;
+
+      function renderJournal() {
+        jTabs.innerHTML = ARTICLES.map((a) => `
+          <button type="button" class="ml-article-tab ${a.id === activeArt ? 'active' : ''}" role="tab" aria-selected="${a.id === activeArt}" data-art="${a.id}">
+            <div style="font-size:12px;font-weight:700;color:var(--bronze-ink);margin-bottom:4px;">${a.date}</div>
+            <strong style="font-family:var(--font-serif);font-size:18px;color:var(--navy);line-height:1.25;display:block;">${a.title}</strong>
+          </button>
+        `).join('');
+
+        const cur = ARTICLES.find((a) => a.id === activeArt);
+        jReader.innerHTML = cur.body;
+      }
+
+      jTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-art]');
+        if (!btn) return;
+        activeArt = btn.dataset.art;
+        renderJournal();
+      });
+
+      // Triage
+      const topicSel = document.getElementById('ml-topic');
+      const stageSel = document.getElementById('ml-stage');
+      const urgencySel = document.getElementById('ml-urgency');
+
+      function updateTriage() {
+        const cfg = TRIAGE_MAP[topicSel.value];
+        const isPriority = urgencySel.value === 'priority';
+        document.getElementById('ml-rec-scheme').textContent = 'Recommendation: ' + cfg.scheme + (isPriority ? ' (Priority Track)' : '');
+        document.getElementById('ml-rec-fee').textContent = cfg.fee + (isPriority ? ' · +25% 48–72h Priority' : '');
+        document.getElementById('ml-rec-desc').textContent = cfg.desc;
+        document.getElementById('ml-doc-checklist').innerHTML = cfg.docs.map((d, idx) => `
+          <li>
+            <label for="ml-doc-${idx}">
+              <input type="checkbox" id="ml-doc-${idx}" />
+              <span>${d}</span>
+            </label>
+          </li>
+        `).join('');
+      }
+
+      [topicSel, stageSel, urgencySel].forEach((el) => el.addEventListener('change', updateTriage));
+
+      document.getElementById('ml-triage-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const client = document.getElementById('ml-client').value.trim();
+        const contact = document.getElementById('ml-contact').value.trim();
+        const format = document.getElementById('ml-format').value;
+        const slot = document.getElementById('ml-slot').value;
+        const readyCount = document.querySelectorAll('#ml-doc-checklist input:checked').length;
+        const totalDocs = document.querySelectorAll('#ml-doc-checklist input').length;
+        const dossierId = 'ML-' + Math.floor(1000 + Math.random() * 9000);
+        const receipt = document.getElementById('ml-receipt');
+
+        receipt.innerHTML = `
+          <div class="tabular" style="font-size:12px;font-weight:700;color:var(--bronze-ink);">CONSULTATION MANDATE SCHEDULED · ${dossierId}</div>
+          <strong style="display:block;font-family:var(--font-serif);font-size:18px;color:var(--navy);margin:4px 0;">Thank you, ${client}.</strong>
+          <div style="font-size:13.5px;color:var(--muted);">
+            45-min session: <strong style="color:var(--navy);">${format}</strong> (${slot}).<br />
+            Initial document readiness: <strong class="tabular" style="color:var(--navy);">${readyCount}/${totalDocs} files</strong> · Calendar invite sent to <strong>${contact}</strong>.
+          </div>
+        `;
+        receipt.classList.add('show');
+      });
+
+      renderPackages();
+      renderJournal();
+      updateTriage();
+    })();
+  </script>
+</body>
+</html>

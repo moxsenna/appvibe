@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Fort Worth Mechanical Group — Residential &amp; Commercial HVAC | TACLA69547C</title>
+  <meta name="description" content="Fort Worth Mechanical Group (Walker HVAC LLC, TACLA69547C). 4.9-star Trane &amp; AAON residential and commercial HVAC replacement, chillers, RTUs, and instant online AC quotes in Fort Worth, TX.">
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url("assets/fonts/archivo-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("assets/fonts/source-sans-3-latin.woff2") format("woff2");
+    }
+
+    :root {
+      --navy-950: #09131d;
+      --navy-900: #0f1e2e;
+      --navy-800: #172b40;
+      --slate-50: #f3f6fa;
+      --slate-100: #e7edf4;
+      --slate-200: #d1dce8;
+      --ink-900: #0e1824;
+      --ink-700: #2b3a4b;
+      --ink-500: #4c5e73;
+      --copper-600: #b5490b;
+      --copper-700: #943906;
+      --copper-tint: #fdf1e8;
+      --white: #ffffff;
+      --ring: #cf5c19;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-card: 0 6px 20px rgba(9, 19, 30, 0.08);
+      --shadow-elevated: 0 14px 36px rgba(9, 19, 30, 0.14);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--navy-800) var(--slate-100);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--ink-900);
+      background-color: var(--slate-50);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--copper-600);
+      color: var(--white);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 3px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.2em;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--navy-950);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      min-width: 0;
+      padding-block: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      background-color: var(--white);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+    }
+
+    .brand-logo-wrap img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--white);
+    }
+
+    .brand-lic {
+      font-size: 0.75rem;
+      color: #a9bdd1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #d6e1ec;
+      transition: color 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--white);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      white-space: nowrap;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .header-phone:hover {
+      border-color: var(--copper-600);
+      background-color: rgba(207, 92, 25, 0.14);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--copper-600);
+      color: var(--white);
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--copper-600);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--copper-700);
+      border-color: var(--copper-700);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: transparent;
+      color: var(--white);
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--white);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      background-color: var(--navy-900);
+      color: var(--white);
+      padding: 52px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-family: "Archivo", sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.15rem, 4.1vw, 3.35rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      text-wrap: balance;
+      color: var(--white);
+    }
+
+    .hero-lead {
+      font-size: 1.125rem;
+      line-height: 1.55;
+      color: #d2deea;
+      max-width: 58ch;
+      margin: 0 0 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions .btn-primary {
+      padding: 14px 24px;
+      font-size: 1rem;
+    }
+
+    .hero-actions .btn-secondary {
+      padding: 14px 22px;
+      font-size: 1rem;
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .proof-item {
+      min-width: 0;
+    }
+
+    .proof-val {
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .proof-desc {
+      font-size: 0.875rem;
+      color: #a9bdd1;
+      margin-top: 2px;
+    }
+
+    .hero-media {
+      min-width: 0;
+    }
+
+    .hero-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background-color: var(--navy-950);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .hero-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      font-size: 0.875rem;
+      color: #c5d4e3;
+      background-color: var(--navy-950);
+    }
+
+    /* Manufacturer & Trust Strip */
+    .trust-strip {
+      background-color: var(--white);
+      padding: 22px 0;
+    }
+
+    .trust-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .trust-label {
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--ink-700);
+    }
+
+    .trust-logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .trust-logos img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Sections */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-alt {
+      background-color: var(--white);
+    }
+
+    .section-head {
+      max-width: 66ch;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-family: "Archivo", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink-900);
+      margin: 0 0 12px;
+      text-wrap: balance;
+    }
+
+    .section-sub {
+      font-size: 1.0625rem;
+      color: var(--ink-500);
+      margin: 0;
+    }
+
+    /* Dual-Track Services */
+    .track-tabs {
+      display: inline-flex;
+      gap: 8px;
+      background-color: var(--slate-100);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      margin-bottom: 28px;
+    }
+
+    .track-tab {
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      padding: 9px 18px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-700);
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .track-tab[aria-selected="true"] {
+      background-color: var(--navy-900);
+      color: var(--white);
+    }
+
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .track-panel {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .track-panel.is-highlighted {
+      border-color: var(--copper-600);
+    }
+
+    .track-panel h3 {
+      font-family: "Archivo", sans-serif;
+      font-weight: 800;
+      font-size: 1.375rem;
+      margin: 0 0 8px;
+      color: var(--ink-900);
+    }
+
+    .track-panel p {
+      color: var(--ink-500);
+      margin: 0 0 20px;
+    }
+
+    .service-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--slate-100);
+      font-size: 0.975rem;
+      color: var(--ink-700);
+    }
+
+    .service-list li strong {
+      color: var(--ink-900);
+      font-weight: 700;
+    }
+
+    .service-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--copper-600);
+    }
+
+    /* Field Work Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .gallery-item {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .gallery-cap {
+      padding: 14px 16px;
+    }
+
+    .gallery-cap h3 {
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 4px;
+      color: var(--ink-900);
+    }
+
+    .gallery-cap p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--ink-500);
+    }
+
+    /* Instant Quote & Contact Split */
+    .quote-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .quote-card {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .quote-card h3 {
+      font-family: "Archivo", sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      margin: 0 0 8px;
+      color: var(--ink-900);
+    }
+
+    .quote-card > p {
+      margin: 0 0 22px;
+      color: var(--ink-500);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--ink-900);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.4;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+      background-color: var(--slate-50);
+      color: var(--ink-900);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      background-color: var(--white);
+      border-color: var(--navy-900);
+    }
+
+    .estimate-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--copper-tint);
+      border: 1px solid rgba(207, 92, 25, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .estimate-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-700);
+    }
+
+    .estimate-value {
+      font-family: "Archivo", sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--copper-700);
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #14532d;
+      min-height: 1.4em;
+    }
+
+    .contact-panel {
+      background-color: var(--navy-900);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      min-width: 0;
+    }
+
+    .contact-panel h3 {
+      font-family: "Archivo", sans-serif;
+      font-weight: 800;
+      font-size: 1.375rem;
+      margin: 0 0 18px;
+    }
+
+    .contact-rows {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .contact-row a {
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact-row a:hover {
+      text-decoration: underline;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      color: #d6e1ec;
+    }
+
+    .hours-table td {
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--navy-950);
+      color: #a9bdd1;
+      padding-block: 36px;
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .footer-legal {
+      max-width: 62ch;
+    }
+
+    .footer-legal strong {
+      color: var(--white);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .site-header {
+        min-height: 72px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .tracks-grid,
+      .quote-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding-inline: 16px;
+      }
+      .header-phone {
+        display: none;
+      }
+      .hero {
+        padding-block: 36px 44px;
+      }
+      .hero-proof {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      .gallery-grid,
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .track-panel,
+      .quote-card,
+      .contact-panel {
+        padding: 20px;
+      }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Fort Worth Mechanical Group. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo-wrap">
+          <img src="assets/logo.webp" alt="Fort Worth Mechanical Group logo" width="120" height="67">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Fort Worth Mechanical Group</span>
+          <span class="brand-lic">Walker HVAC LLC &middot; TACLA69547C</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#services">HVAC &amp; Mechanical</a></li>
+          <li><a href="#projects">Recent Installations</a></li>
+          <li><a href="#instant-quote">Instant AC Quote</a></li>
+          <li><a href="#contact">Hours &amp; Dispatch</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+18178017084" class="header-phone tabular">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (817) 801-7084
+        </a>
+        <a href="#instant-quote" class="btn-primary">Instant Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Residential &amp; Commercial HVAC Engineering in Fort Worth</h1>
+          <p class="hero-lead">
+            Licensed Texas mechanical contractors (TACLA69547C) delivering Trane and AAON replacements, commercial chillers, RTUs, and transparent instant home AC quotes across Tarrant County.
+          </p>
+          <div class="hero-actions">
+            <a href="#instant-quote" class="btn-primary">Get Instant Home AC Quote</a>
+            <a href="tel:+18178017084" class="btn-secondary tabular">Call Dispatch: (817) 801-7084</a>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-item">
+              <div class="proof-val tabular">4.9 / 5.0</div>
+              <div class="proof-desc">170 verified Fort Worth reviews</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-val tabular">TACLA69547C</div>
+              <div class="proof-desc">TDLR licensed &amp; insured</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-val">On-Call Weekends</div>
+              <div class="proof-desc">Mon–Fri 8:30am–5:30pm</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-frame">
+            <img src="assets/project-1.webp" alt="Commercial and residential HVAC mechanical installation in Fort Worth" width="1280" height="960">
+            <div class="hero-caption">
+              <span>Fort Worth Mechanical Group &mdash; Field Installation</span>
+              <span class="tabular">4801 N Sylvania Ave</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Authorized equipment and accreditation">
+      <div class="container trust-inner">
+        <span class="trust-label">Authorized Equipment &amp; Accredited Mechanical Contractor</span>
+        <div class="trust-logos">
+          <img src="assets/trane-logo.webp" alt="Trane Authorized Dealer" width="160" height="71">
+          <img src="assets/aaon-logo.webp" alt="AAON Commercial HVAC" width="140" height="65">
+          <img src="assets/bbb-badge.webp" alt="Better Business Bureau Accredited" width="88" height="68">
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Built for Home Comfort and Commercial Mechanical Loads</h2>
+          <p class="section-sub">
+            Whether replacing a 3-ton residential split system or commissioning rooftop VAV units and air-cooled chillers, every job is scoped with no-pressure pricing and financing options.
+          </p>
+        </div>
+
+        <div class="track-tabs" role="tablist" aria-label="Service focus">
+          <button class="track-tab" role="tab" aria-selected="true" data-track="all">All Capabilities</button>
+          <button class="track-tab" role="tab" aria-selected="false" data-track="residential">Residential HVAC</button>
+          <button class="track-tab" role="tab" aria-selected="false" data-track="commercial">Commercial Mechanical</button>
+        </div>
+
+        <div class="tracks-grid">
+          <article class="track-panel is-highlighted" data-panel="residential">
+            <h3>Residential HVAC Service &amp; Replacement</h3>
+            <p>Full-system Trane replacements, ductless mini splits, and Priority Circle seasonal maintenance for Fort Worth homes.</p>
+            <ul class="service-list">
+              <li>
+                <svg class="service-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Home Replacement Systems:</strong> High-efficiency SEER2 heat pumps and gas-electric split systems with flexible financing.</span>
+              </li>
+              <li>
+                <svg class="service-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>HVAC Split Systems &amp; Mini Splits:</strong> Zoned comfort for additions, garages, and older Fort Worth residences.</span>
+              </li>
+              <li>
+                <svg class="service-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Priority Circle Maintenance Agreements:</strong> Scheduled spring/fall coil, refrigerant, and electrical inspections.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="track-panel" data-panel="commercial">
+            <h3>Commercial HVAC &amp; Mechanical Systems</h3>
+            <p>Heavy commercial service, retrofits, and preventative agreements for warehouses, offices, and industrial facilities.</p>
+            <ul class="service-list">
+              <li>
+                <svg class="service-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>VAV &amp; CAV Rooftop Units (RTUs):</strong> AAON and Trane commercial packaged unit diagnostics, crane swaps, and controls.</span>
+              </li>
+              <li>
+                <svg class="service-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Air-Cooled Chillers &amp; Split Systems:</strong> Load-matched mechanical cooling for multi-zone commercial plants.</span>
+              </li>
+              <li>
+                <svg class="service-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>DOAS, MAUs &amp; Exhaust Systems:</strong> Dedicated outdoor air, make-up air, and commercial ventilation balancing.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Recent Fort Worth Installations</h2>
+          <p class="section-sub">Real equipment installs and mechanical service work completed by our North Sylvania Ave crew.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item" style="margin:0;">
+            <img src="assets/project-2.webp" alt="Fort Worth Mechanical Group condenser installation" width="1280" height="960" loading="lazy">
+            <figcaption class="gallery-cap">
+              <h3>High-Efficiency Split Replacement</h3>
+              <p>Precision line-set brazing, pad leveling, and airflow commissioning.</p>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" style="margin:0;">
+            <img src="assets/project-3.webp" alt="Commercial HVAC ductwork and mechanical piping" width="1280" height="960" loading="lazy">
+            <figcaption class="gallery-cap">
+              <h3>Commercial Mechanical Retrofit</h3>
+              <p>Clean plenum transitions and insulated supply/return trunk work.</p>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" style="margin:0;">
+            <img src="assets/project-4.webp" alt="Rooftop and residential HVAC equipment setup" width="1280" height="960" loading="lazy">
+            <figcaption class="gallery-cap">
+              <h3>Preventative Service &amp; Controls</h3>
+              <p>Verified static pressure, subcooling, and Priority Circle readiness.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="instant-quote" class="section">
+      <div class="container quote-grid">
+        <div class="quote-card">
+          <h3>Instant AC Quote &amp; Service Request</h3>
+          <p>Estimate your system scope and send a direct request to our Fort Worth dispatch desk.</p>
+
+          <form id="quote-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="q-type">Property Type</label>
+                <select id="q-type" name="type">
+                  <option value="residential">Residential Home</option>
+                  <option value="commercial">Commercial / Mechanical</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="q-scope">System Scope</label>
+                <select id="q-scope" name="scope">
+                  <option value="replace">Full AC / Heat Pump Replacement</option>
+                  <option value="minisplit">Ductless Mini Split</option>
+                  <option value="rtu">Commercial RTU / Chiller / DOAS</option>
+                  <option value="agreement">Priority Circle Maintenance</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="q-first">First Name *</label>
+                <input id="q-first" name="firstName" type="text" required placeholder="Alex">
+              </div>
+              <div class="field">
+                <label for="q-last">Last Name *</label>
+                <input id="q-last" name="lastName" type="text" required placeholder="Walker">
+              </div>
+              <div class="field field-full">
+                <label for="q-email">Email Address *</label>
+                <input id="q-email" name="email" type="email" required placeholder="you@example.com">
+              </div>
+              <div class="field field-full">
+                <label for="q-member">Are you a Service Agreement or Priority Circle customer?</label>
+                <select id="q-member" name="member">
+                  <option value="no">No — New Customer</option>
+                  <option value="yes">Yes — Priority Circle / Service Agreement</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="estimate-box" aria-live="polite">
+              <div>
+                <div class="estimate-label">Estimated Scope &amp; Next Step</div>
+                <div id="estimate-note" style="font-size:0.875rem;color:var(--ink-500);">Includes load calculation &amp; financing options</div>
+              </div>
+              <div id="estimate-range" class="estimate-value tabular">Free On-Site Load Quote</div>
+            </div>
+
+            <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button type="submit" class="btn-primary">Send Quote Request</button>
+              <a href="tel:+18178017084" style="font-weight:700;color:var(--navy-900);text-decoration:underline;">Or call (817) 801-7084</a>
+            </div>
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside id="contact" class="contact-panel">
+          <h3>Dispatch &amp; Operating Hours</h3>
+          <div class="contact-rows">
+            <div class="contact-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div>
+                <div style="font-size:0.8125rem;color:#a9bdd1;">Phone</div>
+                <a href="tel:+18178017084" class="tabular">(817) 801-7084</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <div>
+                <div style="font-size:0.8125rem;color:#a9bdd1;">Email</div>
+                <a href="mailto:info@ftwmg.com">info@ftwmg.com</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <div style="font-size:0.8125rem;color:#a9bdd1;">Shop Address</div>
+                <span>4801 N Sylvania Ave, Fort Worth, TX 76137</span>
+              </div>
+            </div>
+          </div>
+
+          <table class="hours-table" aria-label="Operating hours">
+            <tbody>
+              <tr><td>Monday – Friday</td><td>8:30 AM – 5:30 PM</td></tr>
+              <tr><td>Weekends</td><td>On Call</td></tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-legal">
+        <strong>Walker HVAC LLC DBA Fort Worth Mechanical Group</strong> &middot; License: <span class="tabular">TACLA69547C</span><br>
+        Regulated by the Texas Department of Licensing and Regulation (TDLR), P.O. Box 12157, Austin, TX 78711 &middot; (800) 803-9202 / (512) 463-6599 &middot; www.tdlr.texas.gov/complaints
+      </div>
+      <div>4801 N Sylvania Ave, Fort Worth, TX 76137</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.track-tab');
+      const panels = document.querySelectorAll('.track-panel');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.track;
+          tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+          panels.forEach((p) => {
+            if (target === 'all' || p.dataset.panel === target) {
+              p.style.display = 'block';
+            } else {
+              p.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      const qType = document.getElementById('q-type');
+      const qScope = document.getElementById('q-scope');
+      const qMember = document.getElementById('q-member');
+      const estRange = document.getElementById('estimate-range');
+      const estNote = document.getElementById('estimate-note');
+
+      function updateEstimate() {
+        const scope = qScope.value;
+        const member = qMember.value === 'yes';
+        if (scope === 'replace') {
+          estRange.textContent = member ? 'Priority Financing + Member Discount' : 'No-Pressure Trane Quote';
+          estNote.textContent = 'Includes Manual J sizing & financing rate options';
+        } else if (scope === 'minisplit') {
+          estRange.textContent = 'Single or Multi-Zone Spec';
+          estNote.textContent = 'Ideal for additions, workshops, and zoned rooms';
+        } else if (scope === 'rtu') {
+          estRange.textContent = 'Commercial Site Walk';
+          estNote.textContent = 'VAV/CAV RTUs, air-cooled chillers, DOAS & exhaust';
+        } else {
+          estRange.textContent = 'Priority Circle Plan';
+          estNote.textContent = 'Bi-annual tune-ups + priority weekend dispatch';
+        }
+      }
+      [qType, qScope, qMember].forEach((el) => el.addEventListener('change', updateEstimate));
+
+      const form = document.getElementById('quote-form');
+      const status = document.getElementById('form-status');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const first = document.getElementById('q-first').value.trim();
+        const last = document.getElementById('q-last').value.trim();
+        const email = document.getElementById('q-email').value.trim();
+        if (!first || !last || !email || !email.includes('@')) {
+          status.style.color = '#991b1b';
+          status.textContent = 'Please enter your first name, last name, and a valid email address.';
+          return;
+        }
+        status.style.color = '#14532d';
+        status.textContent = 'Thanks for submitting! Our Fort Worth dispatch team will reach out shortly, or call (817) 801-7084.';
+        form.reset();
+        updateEstimate();
+      });
+    })();
+  </script>
+</body>
+</html>

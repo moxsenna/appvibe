@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>All Aire Heating &amp; Cooling | Chula Vista HVAC &amp; Refrigeration Since 2007</title>
+  <meta name="description" content="Veteran-owned, family-operated HVAC &amp; commercial refrigeration in Chula Vista &amp; South Bay San Diego. 5.0★ (191 reviews), CA Lic. #891635 C-20, 15% military discount. Call (619) 730-8566.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ice: #F4F7FA;
+      --bg-surface: #FFFFFF;
+      --bg-navy: #0B192C;
+      --bg-navy-deep: #07111F;
+      --bg-navy-panel: #122640;
+      --ink-primary: #0B192C;
+      --ink-secondary: #3E5066;
+      --ink-on-dark: #F4F7FA;
+      --ink-on-dark-muted: #B8C7D9;
+      --accent-cobalt: #0369A1;
+      --accent-cobalt-hover: #075985;
+      --accent-cobalt-tint: #E0F2FE;
+      --accent-signal: #C2410C;
+      --accent-signal-hover: #9A3412;
+      --accent-signal-tint: #FFEDD5;
+      --border-light: #D5E0EB;
+      --border-dark: #1E3A5F;
+      --focus-ring: #0284C7;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'Source Sans 3', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.14);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--accent-signal);
+      color: #FFFFFF;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--accent-cobalt) var(--bg-ice);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-primary);
+      background-color: var(--bg-ice);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      text-decoration: none;
+      padding: 6px 2px;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cobalt);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      text-decoration: none;
+      padding: 8px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: var(--bg-ice);
+      white-space: nowrap;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .phone-link:hover {
+      border-color: var(--accent-cobalt);
+      background: var(--accent-cobalt-tint);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent-signal);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-signal-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-cobalt);
+      background: var(--accent-cobalt-tint);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-ice);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 16px 0 20px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-list {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer-list a {
+      display: block;
+      padding: 10px 12px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+
+    .mobile-drawer-list a:hover {
+      background: var(--bg-ice);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-navy);
+      color: var(--ink-on-dark);
+      padding: 44px 0 52px;
+      border-bottom: 4px solid var(--accent-cobalt);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-content {
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.2vw, 4.35rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin: 0 0 18px;
+      color: #FFFFFF;
+    }
+
+    .hero-lead {
+      font-size: 1.125rem;
+      line-height: 1.55;
+      color: var(--ink-on-dark-muted);
+      max-width: 58ch;
+      margin: 0 0 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions .btn-primary {
+      padding: 14px 24px;
+      font-size: 16px;
+    }
+
+    .hero-actions .btn-dark-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-navy-panel);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .hero-actions .btn-dark-outline:hover {
+      border-color: #38BDF8;
+      background: #173152;
+    }
+
+    .proof-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 14px;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .proof-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proof-item strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .hero-media {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-dark);
+      background: var(--bg-navy-deep);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .hero-caption-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--bg-navy-panel);
+      border-top: 1px solid var(--border-dark);
+      font-size: 13px;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .hero-caption-bar strong {
+      color: #FFFFFF;
+    }
+
+    .badge-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-signal);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-surface {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.02;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .section-intro {
+      margin: 0;
+      max-width: 56ch;
+      color: var(--ink-secondary);
+      font-size: 1.05rem;
+    }
+
+    /* Capability Rows (Non-cookie-cutter editorial layout) */
+    .capability-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .capability-row {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .capability-photo {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background: var(--bg-ice);
+    }
+
+    .capability-photo img {
+      width: 100%;
+      aspect-ratio: 6 / 5;
+      object-fit: cover;
+    }
+
+    .capability-body {
+      min-width: 0;
+    }
+
+    .capability-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .capability-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    .spec-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-cobalt);
+      background: var(--accent-cobalt-tint);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .capability-body p {
+      margin: 0 0 14px;
+      color: var(--ink-secondary);
+      max-width: 68ch;
+    }
+
+    .capability-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .capability-tags li {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      background: var(--bg-ice);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+    }
+
+    /* Heritage + Military Discount Band */
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .heritage-media {
+      min-width: 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-md);
+      background: var(--bg-ice);
+    }
+
+    .heritage-media img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .heritage-copy {
+      min-width: 0;
+    }
+
+    .heritage-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.02;
+      margin: 0 0 16px;
+    }
+
+    .heritage-copy p {
+      margin: 0 0 16px;
+      color: var(--ink-secondary);
+      max-width: 64ch;
+    }
+
+    .discount-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      margin: 24px 0;
+    }
+
+    .discount-banner strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .discount-banner span {
+      font-size: 14px;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .gallery-thumb {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background: var(--bg-ice);
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    /* Reviews + Brands */
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .rating-summary {
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .rating-score {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 0.95;
+      font-variant-numeric: tabular-nums;
+      margin: 0 0 8px;
+    }
+
+    .rating-stars {
+      display: inline-flex;
+      gap: 4px;
+      color: #FBBF24;
+      margin-bottom: 12px;
+    }
+
+    .rating-summary p {
+      color: var(--ink-on-dark-muted);
+      margin: 0 0 18px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .review-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-item blockquote {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+      color: var(--ink-primary);
+    }
+
+    .review-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    /* Quote Section */
+    .quote-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-panel {
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-panel h2 {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.02;
+      margin: 0 0 12px;
+    }
+
+    .contact-panel p {
+      color: var(--ink-on-dark-muted);
+      margin: 0 0 22px;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-navy-panel);
+      border: 1px solid var(--border-dark);
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .contact-method:hover {
+      border-color: #38BDF8;
+    }
+
+    .contact-method small {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .contact-method strong {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .quote-form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      min-width: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--ink-primary);
+      background: var(--bg-ice);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent-cobalt);
+      background: #FFFFFF;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--accent-signal);
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.is-visible {
+      display: block;
+      background: var(--accent-cobalt-tint);
+      color: var(--ink-primary);
+      border: 1px solid var(--accent-cobalt);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-navy-deep);
+      color: var(--ink-on-dark-muted);
+      padding: 36px 0;
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero-grid,
+      .heritage-grid,
+      .reviews-layout,
+      .quote-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .capability-row {
+        grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-actions .phone-link {
+        display: none;
+      }
+
+      .hero {
+        padding: 28px 0 36px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .capability-row {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px;
+      }
+
+      .gallery-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .quote-form-card,
+      .contact-panel {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of All Aire Heating &amp; Cooling. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#top" class="brand" aria-label="All Aire Heating & Cooling Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">All Aire</span>
+            <span class="brand-sub">CA Lic. #891635 · C-20</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#refrigeration">Refrigeration</a></li>
+            <li><a href="#heritage">Veteran Owned</a></li>
+            <li><a href="#reviews">5.0★ Reviews</a></li>
+            <li><a href="#quote">Free Estimate</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a href="tel:+16197308566" class="phone-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            (619) 730-8566
+          </a>
+          <a href="#quote" class="btn-primary">Free Estimate</a>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+            Menu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="container">
+        <ul class="mobile-drawer-list">
+          <li><a href="#services">HVAC &amp; Inverter Systems</a></li>
+          <li><a href="#refrigeration">Commercial &amp; Marine Refrigeration</a></li>
+          <li><a href="#heritage">Veteran Owned · 15% Military Discount</a></li>
+          <li><a href="#reviews">5.0★ Customer Reviews (191)</a></li>
+          <li><a href="#quote">Request a Free Estimate</a></li>
+        </ul>
+        <a href="tel:+16197308566" class="btn-secondary" style="width: 100%; justify-content: center;">Call (619) 730-8566 · Hablamos Español</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h1 class="hero-title">South Bay HVAC &amp; Commercial Refrigeration Built to Last.</h1>
+            <p class="hero-lead">Family-owned and Veteran-operated in Chula Vista since 2007. From 14–26 SEER residential inverters to commercial walk-in coolers and marine refrigeration, we deliver direct communication and lasting repairs.</p>
+            <div class="hero-actions">
+              <a href="#quote" class="btn-primary">Get a Free Estimate</a>
+              <a href="tel:+16197308566" class="btn-dark-outline">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                (619) 730-8566
+              </a>
+            </div>
+            <div class="proof-strip">
+              <span class="proof-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <strong>5.0★</strong> (191 Google Reviews)
+              </span>
+              <span class="proof-item"><strong>Veteran Owned</strong> · 15% Military Discount</span>
+              <span class="proof-item"><strong>Hablamos Español</strong> · Chula Vista &amp; South Bay</span>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-frame">
+              <img src="assets/hero-banner.webp" alt="All Aire Heating & Cooling technician servicing South Bay HVAC equipment" width="1280" height="665">
+              <div class="hero-caption-bar">
+                <span><strong>CA Lic. #891635 C-20</strong> · Residential &amp; Commercial</span>
+                <span class="badge-inline">Since 2007</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Heating, Cooling &amp; Refrigeration</h2>
+          <p class="section-intro">Every system is sized, balanced, and serviced for coastal South Bay humidity and peak summer loads—with transparent upfront quotes.</p>
+        </div>
+
+        <div class="capability-list">
+          <article class="capability-row">
+            <div class="capability-photo">
+              <img src="assets/service-ac.webp" alt="Inverter air conditioning installation and repair" width="309" height="265" loading="lazy">
+            </div>
+            <div class="capability-body">
+              <div class="capability-head">
+                <h3>Inverter A/C &amp; Solar Ventilation</h3>
+                <span class="spec-pill">14 SEER – 26 SEER</span>
+              </div>
+              <p>High-efficiency inverter air conditioning installation, emergency repair, and solar-powered ventilation &amp; UV/HEPA filtration for residential homes and commercial properties.</p>
+              <ul class="capability-tags">
+                <li>14–26 SEER Inverters</li>
+                <li>Chillers &amp; Cooling Towers</li>
+                <li>UV / HEPA Filtration</li>
+                <li>Solar Ventilation</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="capability-row" id="refrigeration">
+            <div class="capability-photo">
+              <img src="assets/service-refrig.webp" alt="Commercial ice machines and walk-in refrigeration service" width="309" height="265" loading="lazy">
+            </div>
+            <div class="capability-body">
+              <div class="capability-head">
+                <h3>Commercial &amp; Marine Refrigeration</h3>
+                <span class="spec-pill">Walk-Ins &amp; Ice Machines</span>
+              </div>
+              <p>Emergency repair, preventative maintenance, and installation for Hoshizaki, Scotsman, Manitowoc, Ice-O-Matic, and Follett ice machines, walk-in coolers, freezers, and marine units.</p>
+              <ul class="capability-tags">
+                <li>Walk-In Coolers &amp; Freezers</li>
+                <li>Hoshizaki &amp; Manitowoc</li>
+                <li>Cold Room Gaskets</li>
+                <li>Marine Refrigeration</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="capability-row">
+            <div class="capability-photo">
+              <img src="assets/service-heating.webp" alt="Gas and electric heating furnace installation and repair" width="309" height="265" loading="lazy">
+            </div>
+            <div class="capability-body">
+              <div class="capability-head">
+                <h3>Gas &amp; Electric Heating</h3>
+                <span class="spec-pill">80% &amp; 96% AFUE</span>
+              </div>
+              <p>High-efficiency 80% and 96% furnaces, commercial and residential package units, natural gas and propane conversions, and water heater service.</p>
+              <ul class="capability-tags">
+                <li>High-Efficiency Furnaces</li>
+                <li>Package Units</li>
+                <li>Gas &amp; Propane Conversion</li>
+                <li>Water Heaters</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="capability-row">
+            <div class="capability-photo">
+              <img src="assets/service-duct.webp" alt="Air duct installation, air balancing, and multi-zoning" width="309" height="265" loading="lazy">
+            </div>
+            <div class="capability-body">
+              <div class="capability-head">
+                <h3>Air Ducts &amp; Multi-Zoning</h3>
+                <span class="spec-pill">Air Balance &amp; Controls</span>
+              </div>
+              <p>Residential and commercial ductwork fabrication, static pressure air balancing, variable speed drives, and multi-zoning thermostat controls (Ecobee, Nest, commercial VFD).</p>
+              <ul class="capability-tags">
+                <li>Duct Fabrication &amp; Repair</li>
+                <li>Air Balancing</li>
+                <li>Multi-Zoning Systems</li>
+                <li>Smart Thermostats</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="heritage">
+      <div class="container">
+        <div class="heritage-grid">
+          <div class="heritage-media">
+            <img src="assets/about-photo.webp" alt="All Aire Heating & Cooling family-owned team in Chula Vista" width="456" height="575" loading="lazy">
+          </div>
+          <div class="heritage-copy">
+            <h2>Veteran Owned. Family Operated Since 2007.</h2>
+            <p>All Aire Heating &amp; Cooling operates year-round across Chula Vista and the South Bay Area. We pay attention to mechanical detail and communicate directly—saving you time, energy costs, and repeat callbacks.</p>
+            <p>We service every major brand including York, Gree, Air Temp, Ecobee, and Nest, with financing options available and bilingual service in English and Spanish.</p>
+
+            <div class="discount-banner">
+              <div>
+                <strong>15% Military &amp; Veteran Discount</strong>
+                <span>Proudly serving San Diego’s active-duty military and veteran families.</span>
+              </div>
+              <a href="#quote" class="btn-primary">Claim Discount</a>
+            </div>
+
+            <div class="gallery-strip" aria-label="Field installations">
+              <div class="gallery-thumb"><img src="assets/gallery-1.webp" alt="Commercial rooftop HVAC unit installation" width="397" height="349" loading="lazy"></div>
+              <div class="gallery-thumb"><img src="assets/gallery-2.webp" alt="Residential inverter condenser installation" width="841" height="349" loading="lazy"></div>
+              <div class="gallery-thumb"><img src="assets/gallery-3.webp" alt="Commercial refrigeration equipment service" width="397" height="474" loading="lazy"></div>
+              <div class="gallery-thumb"><img src="assets/gallery-4.webp" alt="Clean ductwork and air handler setup" width="960" height="1280" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">191 Five-Star Reviews in South Bay</h2>
+          <p class="section-intro">Homeowners, restaurant operators, and property managers across Chula Vista trust All Aire for honest diagnostics and clean work.</p>
+        </div>
+
+        <div class="reviews-layout">
+          <div class="rating-summary">
+            <div class="rating-score">5.0</div>
+            <div class="rating-stars" aria-label="5 out of 5 stars">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p>191 verified Google reviews across Chula Vista, Bonita, National City, Imperial Beach, and greater San Diego.</p>
+            <a href="#quote" class="btn-primary" style="width: 100%;">Request Your Estimate</a>
+          </div>
+
+          <div class="review-list">
+            <article class="review-item">
+              <blockquote>“Showed up fast when our commercial walk-in cooler went down before dinner service. Diagnosed the compressor issue on the spot and saved our inventory.”</blockquote>
+              <div class="review-meta">
+                <span>Commercial Refrigeration · Chula Vista</span>
+                <span>Verified Google Review</span>
+              </div>
+            </article>
+            <article class="review-item">
+              <blockquote>“Honest pricing, bilingual crew, and zero upsell pressure. Our new high-SEER inverter system cooled the whole house quietly through the August heatwave.”</blockquote>
+              <div class="review-meta">
+                <span>Inverter A/C Install · South Bay</span>
+                <span>Verified Google Review</span>
+              </div>
+            </article>
+            <article class="review-item">
+              <blockquote>“As a military family, the 15% discount and straightforward communication made a huge difference. Everything was left spotless.”</blockquote>
+              <div class="review-meta">
+                <span>Heating &amp; Ductwork · Bonita</span>
+                <span>Verified Google Review</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="quote">
+      <div class="container">
+        <div class="quote-layout">
+          <div class="contact-panel">
+            <h2>Request a Free Estimate</h2>
+            <p>Call directly for urgent HVAC or refrigeration dispatch, or send your equipment details below for a fast written quote.</p>
+            <div class="contact-methods">
+              <a href="tel:+16197308566" class="contact-method">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>
+                  <small>Direct Dispatch &amp; Quotes (English / Español)</small>
+                  <strong>(619) 730-8566</strong>
+                </span>
+              </a>
+              <a href="mailto:allaireofsd@yahoo.com" class="contact-method">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>
+                  <small>Email Estimates</small>
+                  <strong>allaireofsd@yahoo.com</strong>
+                </span>
+              </a>
+              <div class="contact-method">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>
+                  <small>Chula Vista Headquarters</small>
+                  <strong>1854 Marielle Pl, Chula Vista, CA 91913</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <form class="quote-form-card" id="quoteForm" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="aa-name">Full Name</label>
+                <input id="aa-name" name="name" type="text" required placeholder="Carlos Ramirez" autocomplete="name">
+              </div>
+              <div class="form-field">
+                <label for="aa-phone">Phone Number</label>
+                <input id="aa-phone" name="phone" type="tel" required placeholder="(619) 555-0142" autocomplete="tel">
+              </div>
+              <div class="form-field">
+                <label for="aa-email">Email Address</label>
+                <input id="aa-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+              </div>
+              <div class="form-field">
+                <label for="aa-service">Service Needed</label>
+                <select id="aa-service" name="service">
+                  <option value="Inverter A/C Repair or Install">Inverter A/C Repair or Install</option>
+                  <option value="Commercial / Marine Refrigeration">Commercial / Marine Refrigeration</option>
+                  <option value="Gas or Electric Heating">Gas or Electric Heating</option>
+                  <option value="Air Ducts &amp; Multi-Zoning">Air Ducts &amp; Multi-Zoning</option>
+                  <option value="Solar Ventilation / Air Filtration">Solar Ventilation / Air Filtration</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label for="aa-notes">System Details or Symptoms</label>
+                <textarea id="aa-notes" name="notes" rows="3" placeholder="Tell us your unit type, issue, or preferred callback language (English/Español)."></textarea>
+              </div>
+              <div class="form-field full">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="aa-military" name="military">
+                  <span>Apply 15% Active Military / Veteran Discount</span>
+                </label>
+              </div>
+              <div class="form-field full">
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 14px;">Submit Free Estimate Request</button>
+              </div>
+            </div>
+            <div class="form-status" id="quoteStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>All Aire Heating &amp; Cooling</strong> · CA Lic. #891635 (C-20) · 1854 Marielle Pl, Chula Vista, CA 91913
+        </div>
+        <div class="footer-links">
+          <a href="tel:+16197308566">(619) 730-8566</a>
+          <a href="mailto:allaireofsd@yahoo.com">allaireofsd@yahoo.com</a>
+          <a href="#services">Services</a>
+          <a href="#quote">Free Estimate</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var open = drawer.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var form = document.getElementById('quoteForm');
+      var status = document.getElementById('quoteStatus');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('aa-name').value.trim();
+          var phone = document.getElementById('aa-phone').value.trim();
+          var service = document.getElementById('aa-service').value;
+          var mil = document.getElementById('aa-military').checked;
+          if (!name || !phone) {
+            status.textContent = 'Please enter your name and phone number so our Chula Vista team can reach you.';
+            status.classList.add('is-visible');
+            return;
+          }
+          status.textContent = 'Estimate request received for ' + name + ' (' + service + ')' + (mil ? ' with 15% Military Discount noted' : '') + '. Need immediate dispatch? Call (619) 730-8566.';
+          status.classList.add('is-visible');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

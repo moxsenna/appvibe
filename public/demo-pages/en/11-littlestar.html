@@ -1,0 +1,1853 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Little Star Child Development Center — Evidence-based child development center with 6 active branches in Bandung, Cimahi, Buahbatu, BSD, Bintaro, and Bekasi." />
+  <title>Little Star Child Development Center — Child Development Center (6 Branches)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --surface: #FFFFFF;
+      --surface-warm: #FEF7E6;
+      --surface-blue: #EFF6FF;
+      --surface-sage: #ECFDF5;
+      --ink: #0F172A;
+      --ink-soft: #334155;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --line-warm: #FDE68A;
+      --cobalt: #1E40AF;
+      --cobalt-hover: #1E3A8A;
+      --marigold: #9A4206;
+      --marigold-bg: #FEF3C7;
+      --sage: #15803D;
+      --sage-bg: #DCFCE7;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 4px 16px -4px rgba(30, 64, 175, 0.07);
+      --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::selection { background: #DBEAFE; color: #1E3A8A; }
+    input, select, textarea { caret-color: var(--cobalt); font-family: inherit; }
+    :focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #F8FAFC; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; border: 2px solid #F8FAFC; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: min(1200px, calc(100% - 32px)); margin-inline: auto; }
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--ink);
+    }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; text-underline-offset: 3px; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Top utility bar */
+    .top-strip {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-size: 13px;
+      padding: 8px 0;
+    }
+    .top-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+    .branch-quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #17338D;
+      border: 1px solid #3B82F6;
+      color: #FFFFFF;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .branch-quick-pill select {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .branch-quick-pill select option { color: var(--ink); background: #FFFFFF; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 247, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface-blue);
+      border: 1px solid #BFDBFE;
+      display: grid;
+      place-items: center;
+      flex: none;
+      color: var(--cobalt);
+    }
+    .brand-text strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { background: var(--surface-blue); color: var(--cobalt); }
+    .nav-tab.active {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(30, 64, 175, 0.4);
+    }
+    .btn-primary:hover { background: var(--cobalt-hover); }
+    .btn-sage {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+    .btn-sage:hover { background: #166534; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: #CBD5E1;
+    }
+    .btn-outline:hover { background: var(--surface-blue); border-color: var(--cobalt); color: var(--cobalt); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 10px; }
+
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      place-items: center;
+    }
+
+    /* Mobile drawer */
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+    }
+    .nav-drawer.open { display: flex; justify-content: flex-end; }
+    .nav-drawer-panel {
+      width: min(330px, 88vw);
+      height: 100%;
+      background: var(--bg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      box-shadow: -12px 0 32px rgba(15, 23, 42, 0.16);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 6px;
+    }
+    .drawer-link {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .drawer-link.active {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+    }
+
+    /* View panels */
+    .view-panel { display: none; padding-bottom: 64px; }
+    .view-panel.active { display: block; animation: viewIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 40px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      font-weight: 800;
+      max-width: 16ch;
+      text-wrap: balance;
+    }
+    .hero-lead {
+      margin-top: 16px;
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 58ch;
+    }
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .hero-branch-selector {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .hero-branch-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cobalt);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .branch-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .branch-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      transition: all 0.15s ease;
+    }
+    .branch-pill:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .branch-pill.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .hero-branch-detail {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      gap: 14px;
+    }
+    .hero-photo-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      background: var(--surface-warm);
+      aspect-ratio: 16 / 10;
+    }
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-trust-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .trust-note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .trust-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .trust-icon.sage { background: var(--sage-bg); color: var(--sage); }
+    .trust-icon.amber { background: var(--marigold-bg); color: var(--marigold); }
+    .trust-note b { display: block; font-size: 14px; color: var(--ink); }
+    .trust-note span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+
+    /* Sections */
+    .section { padding: 48px 0 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      max-width: 24ch;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 52ch;
+      font-size: 15px;
+    }
+
+    /* Evidence-led approach split */
+    .approach-panel {
+      background: var(--surface-warm);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .approach-steps {
+      display: grid;
+      gap: 12px;
+    }
+    .step-row {
+      background: var(--surface);
+      border: 1px solid #FDE68A;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .step-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--marigold-bg);
+      color: var(--marigold);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .step-row strong { display: block; font-size: 15px; color: var(--ink); }
+    .step-row p { font-size: 13.5px; color: var(--ink-soft); margin-top: 2px; }
+
+    /* Program list */
+    .program-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .program-nav {
+      display: grid;
+      gap: 10px;
+    }
+    .program-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+    .program-btn:hover { border-color: var(--cobalt); background: var(--surface-blue); }
+    .program-btn.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .program-btn strong { display: block; font-size: 15px; font-weight: 700; }
+    .program-btn span { display: block; font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+    .program-detail-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+    .program-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface-blue);
+      color: var(--cobalt);
+      border: 1px solid #BFDBFE;
+    }
+    .meta-tag.sage { background: var(--sage-bg); color: var(--sage); border-color: #BBF7D0; }
+    .meta-tag.amber { background: var(--marigold-bg); color: var(--marigold); border-color: #FDE68A; }
+
+    .program-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .checklist svg { flex: none; margin-top: 3px; color: var(--sage); }
+
+    /* Branches & Therapists */
+    .branch-tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .branch-tab-card {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      transition: all 0.16s ease;
+    }
+    .branch-tab-card:hover { border-color: var(--cobalt); }
+    .branch-tab-card.active {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+    }
+    .branch-tab-card strong { display: block; font-size: 15px; }
+    .branch-tab-card span { display: block; font-size: 12px; opacity: 0.85; margin-top: 2px; }
+
+    .branch-workspace {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .branch-info-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+    }
+    .info-rows {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .info-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .therapist-list {
+      display: grid;
+      gap: 12px;
+    }
+    .therapist-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .therapist-card img {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: top;
+      flex: none;
+      border: 1px solid var(--line);
+    }
+    .therapist-card h4 { font-size: 16px; font-weight: 700; }
+    .therapist-role { font-size: 13px; color: var(--cobalt); font-weight: 600; margin-top: 2px; }
+    .therapist-str { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Interactive 3-step screening */
+    .screening-shell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .step-indicator {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .step-indicator.current {
+      background: var(--surface-blue);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+    .step-indicator.done {
+      background: var(--sage-bg);
+      border-color: #86EFAC;
+      color: var(--sage);
+    }
+    .age-band-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .age-card {
+      text-align: left;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      transition: all 0.16s ease;
+    }
+    .age-card:hover { border-color: var(--cobalt); }
+    .age-card.selected {
+      background: var(--surface-blue);
+      border-color: var(--cobalt);
+      box-shadow: 0 8px 20px -6px rgba(30, 64, 175, 0.18);
+    }
+    .age-card strong { display: block; font-size: 18px; color: var(--ink); font-family: var(--font-display); }
+    .age-card span { display: block; font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+
+    .obs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .obs-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .obs-item input { width: 18px; height: 18px; accent-color: var(--cobalt); margin-top: 2px; flex: none; }
+    .obs-item span { font-size: 14px; color: var(--ink); }
+
+    .screening-result-box {
+      background: var(--surface-sage);
+      border: 1px solid #86EFAC;
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    /* Booking & FAQ */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 16px;
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 14.5px;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #64748B; }
+    .receipt-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .faq-list { display: grid; gap: 10px; margin-top: 16px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 15px 18px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-body {
+      padding: 0 18px 16px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      border-top: 1px solid #F1F5F9;
+      padding-top: 12px;
+    }
+
+    footer {
+      background: var(--ink);
+      color: #E2E8F0;
+      padding: 40px 0 28px;
+      margin-top: 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 24px;
+    }
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #334155;
+      font-size: 13px;
+      color: #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .approach-panel, .program-layout, .branch-workspace, .booking-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .branch-tabs-grid { grid-template-columns: repeat(3, 1fr); }
+      .nav-tabs, .header-cta-desktop { display: none; }
+      .nav-toggle { display: grid; }
+    }
+    @media (max-width: 640px) {
+      .branch-tabs-grid { grid-template-columns: repeat(2, 1fr); }
+      .age-band-grid, .obs-grid, .program-two-col, .field-row, .stepper, .hero-trust-strip {
+        grid-template-columns: 1fr;
+      }
+      .top-strip { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">
+        <span>Integrated Child Development Center · Mon–Sat 08:00–17:30 WIB</span>
+      </div>
+      <div class="branch-quick-pill">
+        <span>Active Branch:</span>
+        <select id="global-branch-select" aria-label="Select active Little Star branch">
+          <option value="bandung">Bandung (Dago)</option>
+          <option value="cimahi">Cimahi</option>
+          <option value="buahbatu">Buahbatu</option>
+          <option value="bsd">BSD City</option>
+          <option value="bintaro">Bintaro Jaya</option>
+          <option value="bekasi">Bekasi</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand" data-nav-view="beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Little Star</strong>
+          <span>Child Development Center · 6 Branches</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button type="button" class="nav-tab active" data-nav-view="beranda">Home</button>
+        <button type="button" class="nav-tab" data-nav-view="program">Therapy Programs</button>
+        <button type="button" class="nav-tab" data-nav-view="cabang">6 Branches &amp; Therapists</button>
+        <button type="button" class="nav-tab" data-nav-view="skrining">Milestone Screening</button>
+        <button type="button" class="nav-tab" data-nav-view="booking">Book Assessment</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm header-cta-desktop" data-nav-view="booking">Schedule Assessment</button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+    <div class="nav-drawer-panel" role="dialog" aria-label="Navigation menu">
+      <div class="drawer-head">
+        <strong>Little Star Center</strong>
+        <button type="button" class="btn btn-outline btn-sm" id="nav-drawer-close" aria-label="Close menu">Close</button>
+      </div>
+      <button type="button" class="drawer-link active" data-nav-view="beranda">Home</button>
+      <button type="button" class="drawer-link" data-nav-view="program">Therapy Programs</button>
+      <button type="button" class="drawer-link" data-nav-view="cabang">6 Branches &amp; Therapists</button>
+      <button type="button" class="drawer-link" data-nav-view="skrining">Milestone Screening</button>
+      <button type="button" class="drawer-link" data-nav-view="booking">Book Assessment</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- VIEW 1: BERANDA -->
+    <section id="view-beranda" class="view-panel active">
+      <div class="container hero">
+        <div class="hero-grid">
+          <div>
+            <h1>Calm, measurable, evidence-based child development support.</h1>
+            <p class="hero-lead">
+              Every child grows at their own pace. Our speech therapists, occupational therapists, sensory integration specialists, pediatric physiotherapists, and child psychologists across 6 Little Star branches help parents map their child's needs through an objective initial assessment.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-nav-view="skrining">Start Milestone Screening (3 Min)</button>
+              <button type="button" class="btn btn-outline" data-nav-view="program">Explore 5 Therapy Programs</button>
+            </div>
+
+            <div class="hero-branch-selector">
+              <div class="hero-branch-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Select your nearest branch for address &amp; direct WhatsApp admin:</span>
+              </div>
+              <div class="branch-pills" id="hero-branch-pills"></div>
+              <div class="hero-branch-detail" id="hero-branch-detail"></div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-photo-frame">
+              <img src="/images/demo/littlestar-hero.webp" alt="Child development therapy room at Little Star Child Development Center" loading="eager" />
+            </div>
+            <div class="hero-trust-strip">
+              <div class="trust-note">
+                <span class="trust-icon sage" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </span>
+                <div>
+                  <b>Structured 1-on-1 Evaluation</b>
+                  <span>Written progress reports every 12 sessions, not just verbal updates.</span>
+                </div>
+              </div>
+              <div class="trust-note">
+                <span class="trust-icon amber" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <div>
+                  <b>Parent Collaboration</b>
+                  <span>Practical home-program guides so progress continues at home.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="approach-panel">
+          <div>
+            <h2>Our clinical pathway is transparent from day one.</h2>
+            <p style="margin-top:12px; color:var(--ink-soft);">
+              We never recommend a therapy package before understanding your child's full profile. Parents have the right to know session goals, milestone indicators, and the plan toward your child's independence.
+            </p>
+            <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" data-nav-view="booking">Register Initial Observation</button>
+              <button type="button" class="btn btn-outline btn-sm" data-nav-view="cabang">Meet the Therapy Team</button>
+            </div>
+          </div>
+          <div class="approach-steps">
+            <div class="step-row">
+              <span class="step-badge">Stage 1</span>
+              <div>
+                <strong>Screening &amp; Branch Routing</strong>
+                <p>Parents share a brief concern and choose the nearest branch; branch admins arrange an observation slot without long queues.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">Stage 2</span>
+              <div>
+                <strong>Multi-Aspect Assessment (60 Min)</strong>
+                <p>Direct observation of communication, sensory regulation, fine/gross motor skills, and a developmental history interview with parents.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">Stage 3</span>
+              <div>
+                <strong>Individualized Program Plan (IPP)</strong>
+                <p>Proportionate therapy frequency recommendations (1–3x/week) with measurable targets reviewed every quarter.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Sensory-friendly therapy spaces &amp; licensed clinical team</h2>
+          </div>
+          <p>Each branch features child-safety certified sensory integration gyms and comfortable parent counseling rooms.</p>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+          <article style="background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden;">
+            <img src="/images/demo/klinik-service-wellness.webp" alt="Little Star family consultation room" style="width:100%; height:180px; object-fit:cover; display:block;" loading="eager" />
+            <div style="padding:16px;">
+              <h3 style="font-size:17px;">Observation &amp; Counseling Rooms</h3>
+              <p style="font-size:13.5px; color:var(--ink-soft); margin-top:6px;">Warm lighting, gentle acoustic dampening, and stroller-friendly waiting areas across all 6 branches.</p>
+            </div>
+          </article>
+          <article style="background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden;">
+            <img src="/images/demo/doctor-amanda.webp" alt="Dr. Amanda Wijaya, M.Psi., Child Psychologist" style="width:100%; height:180px; object-fit:cover; object-position:top; display:block;" loading="eager" />
+            <div style="padding:16px;">
+              <h3 style="font-size:17px;">Active Psychologists &amp; Therapists</h3>
+              <p style="font-size:13.5px; color:var(--ink-soft); margin-top:6px;">24+ practitioners with active STR &amp; SIPP licenses holding regular cross-disciplinary case conferences.</p>
+            </div>
+          </article>
+          <article style="background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; background-color:var(--surface-blue); border-color:#BFDBFE;">
+            <div>
+              <h3 style="font-size:18px; color:var(--cobalt);">Not sure which service your child needs most?</h3>
+              <p style="font-size:14px; color:var(--ink-soft); margin-top:8px;">Use our 3-step milestone screening guide to see observation focuses tailored to your child's age (1–3 yrs, 4–6 yrs, or 7+ yrs).</p>
+            </div>
+            <button type="button" class="btn btn-primary" style="margin-top:16px;" data-nav-view="skrining">Open Milestone Screening →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PROGRAM TERAPI -->
+    <section id="view-program" class="view-panel">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Little Star Clinical Therapy Programs</h2>
+          </div>
+          <p>Select any of our 5 core services to view session format, target age range, observation indicators, and assessment flow.</p>
+        </div>
+
+        <div class="program-layout">
+          <div class="program-nav" id="program-nav" role="tablist" aria-label="Therapy programs list"></div>
+          <div class="program-detail-card" id="program-detail-card" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 6 CABANG & TERAPIS -->
+    <section id="view-cabang" class="view-panel">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>6-Branch Directory &amp; Therapy Team</h2>
+          </div>
+          <p>Choose a branch to view its full address, operating hours, on-site practitioners, and direct WhatsApp button for the branch admin.</p>
+        </div>
+
+        <div class="branch-tabs-grid" id="branch-tabs-grid" role="tablist" aria-label="Select Little Star branch"></div>
+        <div class="branch-workspace" id="branch-workspace" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SKRINING MILESTONE ANAK -->
+    <section id="view-skrining" class="view-panel">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Initial Child Milestone Screening</h2>
+          </div>
+          <p>A structured 3-step guide to help parents map observation priorities before an in-clinic assessment.</p>
+        </div>
+
+        <div class="screening-shell">
+          <div class="stepper" id="scr-stepper">
+            <div class="step-indicator current" data-step-ind="1">1. Select Age Range</div>
+            <div class="step-indicator" data-step-ind="2">2. Check Observations</div>
+            <div class="step-indicator" data-step-ind="3">3. Assessment Recommendation</div>
+          </div>
+
+          <!-- Step 1 -->
+          <div id="scr-step-1">
+            <h3 style="font-size:20px;">How old is your child right now?</h3>
+            <p style="font-size:14px; color:var(--muted); margin-top:4px;">Choosing an age band adjusts the most relevant developmental milestone indicators.</p>
+            <div class="age-band-grid" id="age-band-grid">
+              <button type="button" class="age-card selected" data-age="1-3">
+                <strong>1–3 Years</strong>
+                <span>Early speech foundations, eye contact, sensory regulation, and basic motor skills.</span>
+              </button>
+              <button type="button" class="age-card" data-age="4-6">
+                <strong>4–6 Years</strong>
+                <span>Preschool stage: sentence fluency, task focus, self-care independence, and peer play.</span>
+              </button>
+              <button type="button" class="age-card" data-age="7+">
+                <strong>7+ Years</strong>
+                <span>Primary school stage: academic readiness, complex articulation, emotion regulation, and attention.</span>
+              </button>
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" id="scr-to-2">Continue to Step 2 →</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div id="scr-step-2" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h3 style="font-size:20px;">What have you observed most often in the past 3 months?</h3>
+                <p style="font-size:14px; color:var(--muted); margin-top:4px;">Select one or more matching items (this tool is an initial guide, not a medical diagnosis).</p>
+              </div>
+              <span class="meta-tag" id="scr-age-badge">Ages 1–3 Years</span>
+            </div>
+            <div class="obs-grid" id="scr-obs-grid"></div>
+            <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" id="scr-back-1">← Change Age</button>
+              <button type="button" class="btn btn-primary" id="scr-to-3">View Recommended Next Steps →</button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div id="scr-step-3" style="display:none;">
+            <div class="screening-result-box" id="scr-result-box"></div>
+            <div style="margin-top:16px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" id="scr-back-2">← Edit Observations</button>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="scr-send-to-booking">Forward to Assessment Booking →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: BOOKING ASESMEN -->
+    <section id="view-booking" class="view-panel">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Assessment Booking &amp; Branch Routing</h2>
+          </div>
+          <p>This form routes your child's observation context and chosen branch directly to the corresponding branch WhatsApp admin.</p>
+        </div>
+
+        <div class="booking-grid">
+          <form class="form-card" id="booking-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="bk-parent">Parent / Guardian Name</label>
+                <input id="bk-parent" type="text" placeholder="e.g., Nadia Kusuma" required />
+              </div>
+              <div class="field">
+                <label for="bk-wa">Active WhatsApp Number</label>
+                <input id="bk-wa" type="tel" placeholder="0812-xxxx-xxxx" required />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="bk-child">Child's Nickname &amp; Age</label>
+                <input id="bk-child" type="text" placeholder="e.g., Rafa, 3 years 4 months" required />
+              </div>
+              <div class="field">
+                <label for="bk-branch">Preferred Branch</label>
+                <select id="bk-branch">
+                  <option value="bandung">Bandung — Jl. Ir. H. Juanda (Dago)</option>
+                  <option value="cimahi">Cimahi — Jl. Gandawijaya</option>
+                  <option value="buahbatu">Buahbatu — Jl. Terusan Buahbatu</option>
+                  <option value="bsd">BSD City — Ruko Golden Boulevard</option>
+                  <option value="bintaro">Bintaro Jaya — Sector 7</option>
+                  <option value="bekasi">Bekasi — Galaxy / Grand Kamala</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="bk-service">Service / Primary Focus</label>
+                <select id="bk-service">
+                  <option value="Comprehensive Child Development Assessment">Comprehensive Child Development Assessment</option>
+                  <option value="Speech Therapy">Speech Therapy</option>
+                  <option value="Occupational Therapy">Occupational Therapy</option>
+                  <option value="Sensory Integration">Sensory Integration</option>
+                  <option value="Pediatric Physiotherapy">Pediatric Physiotherapy</option>
+                  <option value="Child Psychology">Child Psychology</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bk-slot">Preferred Day &amp; Time</label>
+                <select id="bk-slot">
+                  <option value="Mon–Fri Morning (09:00–12:00)">Mon–Fri Morning (09:00–12:00)</option>
+                  <option value="Mon–Fri Afternoon (13:30–17:00)">Mon–Fri Afternoon (13:30–17:00)</option>
+                  <option value="Saturday Morning (08:30–12:00)">Saturday Morning (08:30–12:00)</option>
+                  <option value="Saturday Afternoon (13:00–16:30)">Saturday Afternoon (13:00–16:30)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bk-notes">Brief Parent Notes</label>
+              <textarea id="bk-notes" rows="3" placeholder="Briefly describe behaviors observed at home or school..."></textarea>
+            </div>
+            <div id="bk-error" style="display:none; padding:10px 14px; border-radius:10px; background:#FEE2E2; color:#991B1B; font-size:13.5px; font-weight:600;"></div>
+            <button type="submit" class="btn btn-primary">Generate Summary &amp; Route to Branch Admin</button>
+          </form>
+
+          <div>
+            <div class="receipt-box" id="bk-receipt" aria-live="polite">
+              <strong style="font-family:var(--font-display); font-size:19px;">Branch Routing Summary</strong>
+              <p style="font-size:14px; color:var(--ink-soft);">Select a branch or submit the form beside to prepare a structured assessment booking message for the right branch admin.</p>
+              <div id="bk-routing-preview" style="background:var(--surface); border:1px solid var(--line-warm); border-radius:12px; padding:14px; font-size:13.5px;"></div>
+            </div>
+
+            <div class="faq-list" aria-label="Assessment FAQs">
+              <details class="faq-item" open>
+                <summary>How long is the initial assessment session? <span>+</span></summary>
+                <div class="faq-body">Observation and the parent interview take 60 minutes, followed by initial findings and a measurable program plan.</div>
+              </details>
+              <details class="faq-item">
+                <summary>Do we need a pediatrician referral letter? <span>+</span></summary>
+                <div class="faq-body">You may bring a pediatrician referral or school evaluation if you have one, though parents can also book directly without a prior referral.</div>
+              </details>
+              <details class="faq-item">
+                <summary>Can parents stay with their child during the session? <span>+</span></summary>
+                <div class="faq-body">During the initial observation and selected sessions, parents are invited to accompany their child and discuss follow-up exercises for home.</div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--font-display); font-size:20px; color:#FFFFFF;">Little Star Child Development Center</strong>
+          <p style="margin-top:8px; font-size:14px; color:#CBD5E1; max-width:44ch;">
+            Multidisciplinary child development clinic with a measurable clinical approach and warm family communication.
+          </p>
+        </div>
+        <div>
+          <strong style="color:#FFFFFF; font-size:14px;">Service Navigation</strong>
+          <div style="margin-top:10px; display:grid; gap:6px; font-size:13.5px; color:#CBD5E1;">
+            <a href="#program" data-nav-view="program">Therapy Programs</a>
+            <a href="#cabang" data-nav-view="cabang">6-Branch Directory</a>
+            <a href="#skrining" data-nav-view="skrining">Milestone Screening</a>
+            <a href="#booking" data-nav-view="booking">Book Assessment</a>
+          </div>
+        </div>
+        <div>
+          <strong style="color:#FFFFFF; font-size:14px;">Active Service Areas</strong>
+          <p style="margin-top:10px; font-size:13.5px; color:#CBD5E1;">
+            Bandung (Dago) · Cimahi · Buahbatu · BSD City · Bintaro Jaya · Bekasi
+          </p>
+          <p style="margin-top:6px; font-size:13px; color:#94A3B8;">Mon–Sat · 08:00–17:30 WIB</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Little Star Child Development Center. All rights reserved.</span>
+        <span>Speech Therapy · Occupational Therapy · Sensory Integration · Pediatric Physiotherapy · Child Psychology</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const BRANCHES = {
+        bandung: {
+          id: "bandung",
+          name: "Bandung (Dago)",
+          short: "Bandung",
+          address: "Jl. Ir. H. Juanda No. 184, Dago, Coblong, Bandung 40135",
+          hours: "Mon–Sat · 08:00–17:30 WIB",
+          rooms: "6 Individual Therapy Rooms + 1 Sensory Integration Gym",
+          waNumber: "6281122001101",
+          waDisplay: "+62 811-2200-1101",
+          adminName: "Admin Sinta (Dago)",
+          therapists: [
+            { name: "Amanda Wijaya, M.Psi., Psikolog", role: "Child Clinical Psychologist & Assessment Lead", str: "SIPP 20190812 · 9 yrs experience", photo: "/images/demo/doctor-amanda.webp" },
+            { name: "Dian Kartika, S.Tr.Kes", role: "Senior Speech Therapist", str: "STR 14095212 · Speech Delay & Oral Motor Focus", photo: "/images/demo/doctor-dian.webp" }
+          ]
+        },
+        cimahi: {
+          id: "cimahi",
+          name: "Cimahi",
+          short: "Cimahi",
+          address: "Jl. Gandawijaya No. 72B, Setiamanah, Central Cimahi, Cimahi 40524",
+          hours: "Mon–Sat · 08:00–17:00 WIB",
+          rooms: "4 Therapy Rooms + Gross Motor Play Area",
+          waNumber: "6281122001102",
+          waDisplay: "+62 811-2200-1102",
+          adminName: "Admin Rara (Cimahi)",
+          therapists: [
+            { name: "Rahma Putri, S.Ft., Ftr", role: "Pediatric Physiotherapist", str: "STR 12084119 · Posture & Gross Motor", photo: "/images/demo/doctor-rahma.webp" },
+            { name: "Budi Santoso, A.Md.OT", role: "Occupational Therapist", str: "STR 11076214 · Self-Care & Graphomotor", photo: "/images/demo/doctor-budi.webp" }
+          ]
+        },
+        buahbatu: {
+          id: "buahbatu",
+          name: "Buahbatu",
+          short: "Buahbatu",
+          address: "Jl. Terusan Buahbatu No. 219, Cipagalo, Bojongsoang, Bandung 40287",
+          hours: "Mon–Sat · 08:00–17:30 WIB",
+          rooms: "5 Therapy Rooms + Tactile & Vestibular Sensory Room",
+          waNumber: "6281122001103",
+          waDisplay: "+62 811-2200-1103",
+          adminName: "Admin Melisa (Buahbatu)",
+          therapists: [
+            { name: "Dian Kartika, S.Tr.Kes", role: "Speech Therapist (Tue–Thu Schedule)", str: "STR 14095212 · Social Communication", photo: "/images/demo/doctor-dian.webp" },
+            { name: "Rahma Putri, S.Ft., Ftr", role: "Sensory Integration & Physio Therapist", str: "STR 12084119 · Sensory Regulation", photo: "/images/demo/doctor-rahma.webp" }
+          ]
+        },
+        bsd: {
+          id: "bsd",
+          name: "BSD City",
+          short: "BSD",
+          address: "Ruko Golden Boulevard Block F2 No. 18, Serpong, South Tangerang 15322",
+          hours: "Mon–Sat · 08:30–17:30 WIB",
+          rooms: "7 Sound-Dampened Therapy Rooms + 2 Sensory Gyms",
+          waNumber: "6281122001104",
+          waDisplay: "+62 811-2200-1104",
+          adminName: "Admin Tari (BSD)",
+          therapists: [
+            { name: "Amanda Wijaya, M.Psi., Psikolog", role: "School Readiness Assessment Lead", str: "SIPP 20190812 · Cognitive & Emotional", photo: "/images/demo/doctor-amanda.webp" },
+            { name: "Budi Santoso, A.Md.OT", role: "Occupational & Sensory Integration", str: "STR 11076214 · Focus & Learning Attention", photo: "/images/demo/doctor-budi.webp" }
+          ]
+        },
+        bintaro: {
+          id: "bintaro",
+          name: "Bintaro Jaya",
+          short: "Bintaro",
+          address: "Ruko Emerald Avenue 2 Block EB No. 11, Sector 7, Bintaro Jaya 15224",
+          hours: "Mon–Sat · 08:30–17:30 WIB",
+          rooms: "5 Therapy Rooms + Parent Counseling Room",
+          waNumber: "6281122001105",
+          waDisplay: "+62 811-2200-1105",
+          adminName: "Admin Lutfi (Bintaro)",
+          therapists: [
+            { name: "Rahma Putri, S.Ft., Ftr", role: "Physiotherapy & Motor Coordinator", str: "STR 12084119 · Balance & Coordination", photo: "/images/demo/doctor-rahma.webp" },
+            { name: "Dian Kartika, S.Tr.Kes", role: "Speech & Feeding Therapist", str: "STR 14095212 · Oral Sensory & Articulation", photo: "/images/demo/doctor-dian.webp" }
+          ]
+        },
+        bekasi: {
+          id: "bekasi",
+          name: "Bekasi",
+          short: "Bekasi",
+          address: "Jl. Boulevard Barat Grand Galaxy City Block RGC 3 No. 25, South Bekasi 17147",
+          hours: "Mon–Sat · 08:00–17:30 WIB",
+          rooms: "6 Therapy Rooms + Sensory Integration Gym",
+          waNumber: "6281122001106",
+          waDisplay: "+62 811-2200-1106",
+          adminName: "Admin Putri (Bekasi)",
+          therapists: [
+            { name: "Budi Santoso, A.Md.OT", role: "Occupational Therapy Coordinator", str: "STR 11076214 · Fine Motor & ADL", photo: "/images/demo/doctor-budi.webp" },
+            { name: "Amanda Wijaya, M.Psi., Psikolog", role: "Child Developmental Psychologist", str: "SIPP 20190812 · Behavior & Regulation", photo: "/images/demo/doctor-amanda.webp" }
+          ]
+        }
+      };
+
+      const PROGRAMS = [
+        {
+          id: "wicara",
+          title: "Speech Therapy",
+          subtitle: "Receptive, expressive communication & oral motor",
+          ageTarget: "18 months – 12 years",
+          format: "45 min individual + 10 min parent briefing",
+          fee: "From Rp 210.000 / session",
+          summary: "Helps children build instruction comprehension, functional vocabulary, clear speech articulation, and oral muscle coordination for both speaking and feeding.",
+          targets: [
+            "No meaningful words yet at 18–24 months",
+            "Difficulty forming age-appropriate 2–3 word phrases",
+            "Unclear pronunciation of certain sounds or situational stuttering",
+            "Difficulty with two-way conversation and turn-taking"
+          ],
+          flow: [
+            "Receptive-expressive language observation and oral mechanism check",
+            "Setting 3-month goals around daily home communication",
+            "Structured play-based and visual-cue exercises"
+          ]
+        },
+        {
+          id: "okupasi",
+          title: "Occupational Therapy",
+          subtitle: "Fine motor, task focus & daily independence",
+          ageTarget: "2 – 12 years",
+          format: "45 min individual · ADL & graphomotor tools",
+          fee: "From Rp 210.000 / session",
+          summary: "Trains finger-hand coordination, pencil grip, seated task endurance, and independence in daily activities (eating, dressing, tidying up).",
+          targets: [
+            "Tires quickly or feels awkward holding pencils, scissors, or spoons",
+            "Easily distracted and struggles to finish tasks to completion",
+            "Not yet independent with buttons, zippers, or shoelaces",
+            "Eye-hand coordination not yet aligned when copying shapes"
+          ],
+          flow: [
+            "Assessment of finger tone, bilateral coordination, and attention span",
+            "Gradual exercises from functional play to pre-writing readiness",
+            "Recommendations for seating posture and home activities"
+          ]
+        },
+        {
+          id: "sensori",
+          title: "Sensory Integration",
+          subtitle: "Tactile, vestibular & proprioceptive regulation",
+          ageTarget: "2 – 10 years",
+          format: "45 min in safety-certified sensory gym",
+          fee: "From Rp 235.000 / session",
+          summary: "Harmonizes how the child's brain receives and responds to touch, sound, balance, and movement cues so they feel safe, calm, and ready to learn.",
+          targets: [
+            "Highly sensitive to food textures, clothing tags, or loud noises",
+            "Constantly seeking rough movement/crashing or fearful of swings & heights",
+            "Prone to intense meltdowns in crowded places or routine changes",
+            "Unstable body awareness (frequently tripping or dropping items)"
+          ],
+          flow: [
+            "Parent sensory profile & observation of sensory responses in the gym",
+            "Designing a measured sensory diet tailored to regulation needs",
+            "Tracking reduced sensitivity and improved emotional stability"
+          ]
+        },
+        {
+          id: "fisio",
+          title: "Pediatric Physiotherapy",
+          subtitle: "Gross motor, posture & body balance",
+          ageTarget: "6 months – 12 years",
+          format: "45 min individual · core strength & movement",
+          fee: "From Rp 220.000 / session",
+          summary: "Supports foundational movement milestones from rolling, sitting, crawling, and steady walking to jumping agility and healthy posture.",
+          targets: [
+            "Delayed sitting, standing, or walking milestones",
+            "Persistent toe-walking pattern or visibly flat arches",
+            "Weak core muscles causing frequent slouching",
+            "Balance coordination issues when running, climbing stairs, or throwing"
+          ],
+          flow: [
+            "Joint range-of-motion, muscle strength, and gait evaluation",
+            "Targeted play-based exercise program without over-fatigue",
+            "Safe stretching and stimulation guide for parents at home"
+          ]
+        },
+        {
+          id: "psikologi",
+          title: "Child Psychology",
+          subtitle: "Cognitive, emotional assessment & parenting consult",
+          ageTarget: "3 – 15 years",
+          format: "60 min assessment / family counseling",
+          fee: "From Rp 350.000 / session",
+          summary: "Helps parents understand cognitive profiles, learning styles, emotion regulation, primary school readiness, and child behavior dynamics with empathy.",
+          targets: [
+            "Difficulty managing frustration, separation anxiety, or emotional outbursts",
+            "Need for school readiness evaluation or learning potential testing",
+            "Social adjustment challenges in kindergarten or primary school",
+            "Parents seeking consistent, practical parenting strategies at home"
+          ],
+          flow: [
+            "In-depth developmental history interview & child interaction observation",
+            "Administration of standardized psychological instruments when needed",
+            "Written feedback session and family parenting alignment"
+          ]
+        }
+      ];
+
+      const SCREENING_DATA = {
+        "1-3": {
+          label: "Ages 1–3 Years",
+          options: [
+            { id: "s1", text: "Does not consistently turn when called by name from close range", track: "wicara" },
+            { id: "s2", text: "Very limited meaningful vocabulary (<15 words by age 2)", track: "wicara" },
+            { id: "s3", text: "Strongly rejects certain food textures, grass, or hairdryer sounds", track: "sensori" },
+            { id: "s4", text: "Walking balance is still unsteady or frequently walks on tiptoes", track: "fisio" },
+            { id: "s5", text: "Not yet interested in imitating pointing, waving, or interactive play", track: "psikologi" },
+            { id: "s6", text: "Struggles to pick up small items (like biscuits/blocks) with fingertips", track: "okupasi" }
+          ]
+        },
+        "4-6": {
+          label: "Ages 4–6 Years",
+          options: [
+            { id: "s7", text: "Sentences are still fragmented or hard for people outside family to understand", track: "wicara" },
+            { id: "s8", text: "Hard to sit calmly for 10–15 minute group activity instructions", track: "sensori" },
+            { id: "s9", text: "Still uses a full-fist pencil grip and tires quickly when coloring", track: "okupasi" },
+            { id: "s10", text: "Frequent intense tantrums when requests are delayed or routines shift", track: "psikologi" },
+            { id: "s11", text: "Not yet steady jumping with two feet or alternating feet on stairs", track: "fisio" },
+            { id: "s12", text: "Not yet independent dressing, removing shoes, or tidying up toys", track: "okupasi" }
+          ]
+        },
+        "7+": {
+          label: "Ages 7+ Years",
+          options: [
+            { id: "s13", text: "Difficulty retelling a reading passage or following multi-step instructions", track: "wicara" },
+            { id: "s14", text: "Uneven handwriting, presses too hard/light, or slow when copying", track: "okupasi" },
+            { id: "s15", text: "Easily overwhelmed in noisy classrooms and fidgets constantly in seat", track: "sensori" },
+            { id: "s16", text: "Excessive anxiety over schoolwork or difficulty making peer friends", track: "psikologi" },
+            { id: "s17", text: "Visibly slouching posture or fatigues quickly during sports", track: "fisio" },
+            { id: "s18", text: "Needs learning style and attention evaluation for classroom support", track: "psikologi" }
+          ]
+        }
+      };
+
+      const SERVICE_MAP = {
+        wicara: "Speech Therapy",
+        okupasi: "Occupational Therapy",
+        sensori: "Sensory Integration",
+        fisio: "Pediatric Physiotherapy",
+        psikologi: "Child Psychology"
+      };
+
+      let state = {
+        view: "beranda",
+        branch: "bandung",
+        program: "wicara",
+        ageBand: "1-3",
+        selectedObs: new Set(),
+        scrStep: 1
+      };
+
+      const viewPanels = document.querySelectorAll(".view-panel");
+      const navButtons = document.querySelectorAll("[data-nav-view]");
+      const globalSelect = document.getElementById("global-branch-select");
+      const bkBranch = document.getElementById("bk-branch");
+      const bkService = document.getElementById("bk-service");
+
+      function switchView(viewName) {
+        state.view = viewName;
+        viewPanels.forEach((p) => p.classList.toggle("active", p.id === "view-" + viewName));
+        navButtons.forEach((b) => {
+          if (b.classList.contains("nav-tab") || b.classList.contains("drawer-link")) {
+            b.classList.toggle("active", b.dataset.navView === viewName);
+          }
+        });
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function setActiveBranch(branchId) {
+        if (!BRANCHES[branchId]) return;
+        state.branch = branchId;
+        globalSelect.value = branchId;
+        bkBranch.value = branchId;
+        renderHeroBranch();
+        renderBranchDirectory();
+        renderRoutingPreview();
+      }
+
+      function buildWaLink(branchId, customText) {
+        const b = BRANCHES[branchId];
+        return "https://wa.me/" + b.waNumber + "?text=" + encodeURIComponent(customText);
+      }
+
+      function renderHeroBranch() {
+        const pillsEl = document.getElementById("hero-branch-pills");
+        const detailEl = document.getElementById("hero-branch-detail");
+        pillsEl.innerHTML = Object.values(BRANCHES).map((b) =>
+          `<button type="button" class="branch-pill ${b.id === state.branch ? "active" : ""}" data-hero-branch="${b.id}">${b.short}</button>`
+        ).join("");
+
+        const active = BRANCHES[state.branch];
+        const waMsg = `Hello ${active.adminName}, I am a parent inquiring about child development assessment schedules at Little Star ${active.name}.`;
+        detailEl.innerHTML = `
+          <div>
+            <strong style="color:var(--ink); display:block;">Little Star ${active.name}</strong>
+            <span>${active.address}</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-sage btn-sm" href="${buildWaLink(active.id, waMsg)}" target="_blank" rel="noopener">WA ${active.short}</a>
+            <button type="button" class="btn btn-outline btn-sm" id="hero-go-branch-dir">Branch Profile</button>
+          </div>
+        `;
+        pillsEl.querySelectorAll("[data-hero-branch]").forEach((btn) => {
+          btn.addEventListener("click", () => setActiveBranch(btn.dataset.heroBranch));
+        });
+        document.getElementById("hero-go-branch-dir").addEventListener("click", () => switchView("cabang"));
+      }
+
+      function renderPrograms() {
+        const nav = document.getElementById("program-nav");
+        const card = document.getElementById("program-detail-card");
+        nav.innerHTML = PROGRAMS.map((p) => `
+          <button type="button" class="program-btn ${p.id === state.program ? "active" : ""}" role="tab" aria-selected="${p.id === state.program}" data-prog="${p.id}">
+            <span>
+              <strong>${p.title}</strong>
+              <span>${p.subtitle}</span>
+            </span>
+            <span aria-hidden="true">→</span>
+          </button>
+        `).join("");
+
+        const p = PROGRAMS.find((x) => x.id === state.program) || PROGRAMS[0];
+        const b = BRANCHES[state.branch];
+        const waMsg = `Hello ${b.adminName}, I would like to consult about scheduling for the ${p.title} program at the ${b.name} branch.`;
+
+        card.innerHTML = `
+          <h3 style="font-size:26px;">${p.title}</h3>
+          <p style="margin-top:8px; color:var(--ink-soft); font-size:15.5px;">${p.summary}</p>
+          <div class="program-meta-row">
+            <span class="meta-tag">Ages: ${p.ageTarget}</span>
+            <span class="meta-tag sage">${p.format}</span>
+            <span class="meta-tag amber tabular">${p.fee}</span>
+          </div>
+          <div class="program-two-col">
+            <div>
+              <h4 style="font-size:16px;">When Is an Assessment Recommended?</h4>
+              <ul class="checklist">
+                ${p.targets.map((t) => `<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>${t}</span></li>`).join("")}
+              </ul>
+            </div>
+            <div>
+              <h4 style="font-size:16px;">Clinical Care Pathway</h4>
+              <ul class="checklist">
+                ${p.flow.map((f, idx) => `<li><strong style="color:var(--cobalt); font-size:13px; margin-top:1px;">0${idx + 1}.</strong><span>${f}</span></li>`).join("")}
+              </ul>
+            </div>
+          </div>
+          <div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--line); display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+            <span style="font-size:13.5px; color:var(--muted);">Selected branch: <strong style="color:var(--ink);">${b.name}</strong></span>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn-sage btn-sm" href="${buildWaLink(b.id, waMsg)}" target="_blank" rel="noopener">Ask Schedule via WA ${b.short}</a>
+              <button type="button" class="btn btn-primary btn-sm" id="prog-book-btn">Book This Program's Assessment</button>
+            </div>
+          </div>
+        `;
+        nav.querySelectorAll("[data-prog]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.program = btn.dataset.prog;
+            renderPrograms();
+          });
+        });
+        document.getElementById("prog-book-btn").addEventListener("click", () => {
+          bkService.value = p.title;
+          switchView("booking");
+        });
+      }
+
+      function renderBranchDirectory() {
+        const tabs = document.getElementById("branch-tabs-grid");
+        const ws = document.getElementById("branch-workspace");
+        tabs.innerHTML = Object.values(BRANCHES).map((b) => `
+          <button type="button" class="branch-tab-card ${b.id === state.branch ? "active" : ""}" role="tab" aria-selected="${b.id === state.branch}" data-dir-branch="${b.id}">
+            <strong>${b.short}</strong>
+            <span>${b.therapists.length} Lead Practitioners</span>
+          </button>
+        `).join("");
+
+        const b = BRANCHES[state.branch];
+        const waMsg = `Hello ${b.adminName}, I would like to ask about assessment slot availability at Little Star ${b.name}.`;
+        ws.innerHTML = `
+          <div class="branch-info-box">
+            <h3 style="font-size:24px;">Little Star ${b.name} Branch</h3>
+            <p style="color:var(--ink-soft); margin-top:6px; font-size:14.5px;">Inquiries are routed directly to <strong>${b.adminName}</strong> without central call queues.</p>
+            <div class="info-rows">
+              <div class="info-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cobalt)" stroke-width="2" style="flex:none;margin-top:2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div><strong>Clinic Address</strong><br>${b.address}</div>
+              </div>
+              <div class="info-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cobalt)" stroke-width="2" style="flex:none;margin-top:2px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div><strong>Operating Hours</strong><br>${b.hours}</div>
+              </div>
+              <div class="info-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cobalt)" stroke-width="2" style="flex:none;margin-top:2px;"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+                <div><strong>Branch Facilities</strong><br>${b.rooms}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn-sage" href="${buildWaLink(b.id, waMsg)}" target="_blank" rel="noopener">Chat ${b.adminName} (${b.waDisplay})</a>
+              <button type="button" class="btn btn-outline" id="dir-book-btn">Fill Assessment Form for This Branch</button>
+            </div>
+          </div>
+
+          <div class="therapist-list">
+            <h3 style="font-size:19px;">Therapists &amp; Psychologists at ${b.short}</h3>
+            ${b.therapists.map((t) => `
+              <article class="therapist-card">
+                <img src="${t.photo}" alt="${t.name}" loading="eager" />
+                <div>
+                  <h4>${t.name}</h4>
+                  <div class="therapist-role">${t.role}</div>
+                  <div class="therapist-str tabular">${t.str}</div>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        `;
+        tabs.querySelectorAll("[data-dir-branch]").forEach((btn) => {
+          btn.addEventListener("click", () => setActiveBranch(btn.dataset.dirBranch));
+        });
+        document.getElementById("dir-book-btn").addEventListener("click", () => switchView("booking"));
+      }
+
+      /* Screening 3-step */
+      function setScrStep(step) {
+        state.scrStep = step;
+        document.getElementById("scr-step-1").style.display = step === 1 ? "block" : "none";
+        document.getElementById("scr-step-2").style.display = step === 2 ? "block" : "none";
+        document.getElementById("scr-step-3").style.display = step === 3 ? "block" : "none";
+        document.querySelectorAll("[data-step-ind]").forEach((el) => {
+          const n = Number(el.dataset.stepInd);
+          el.classList.remove("current", "done");
+          if (n === step) el.classList.add("current");
+          if (n < step) el.classList.add("done");
+        });
+      }
+
+      function renderObsOptions() {
+        const data = SCREENING_DATA[state.ageBand];
+        document.getElementById("scr-age-badge").textContent = data.label;
+        const grid = document.getElementById("scr-obs-grid");
+        grid.innerHTML = data.options.map((opt) => `
+          <label class="obs-item">
+            <input type="checkbox" value="${opt.id}" data-track="${opt.track}" ${state.selectedObs.has(opt.id) ? "checked" : ""} />
+            <span>${opt.text}</span>
+          </label>
+        `).join("");
+        grid.querySelectorAll("input").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            if (inp.checked) state.selectedObs.add(inp.value);
+            else state.selectedObs.delete(inp.value);
+          });
+        });
+      }
+
+      function renderScreeningResult() {
+        const data = SCREENING_DATA[state.ageBand];
+        const chosen = data.options.filter((o) => state.selectedObs.has(o.id));
+        const tracks = [...new Set(chosen.map((c) => SERVICE_MAP[c.track]))];
+        const primaryService = tracks[0] || "Comprehensive Child Development Assessment";
+        const b = BRANCHES[state.branch];
+        const box = document.getElementById("scr-result-box");
+
+        const summaryList = tracks.length
+          ? tracks.map((t) => `<span class="meta-tag sage">${t}</span>`).join(" ")
+          : `<span class="meta-tag">General Preventive Observation</span>`;
+
+        const desc = chosen.length
+          ? `Based on ${chosen.length} observation note(s) in the <strong>${data.label}</strong> band, the most relevant initial assessment focuses to discuss are:`
+          : `You did not select specific indicators in the <strong>${data.label}</strong> band. If you would like to confirm your child's development is on track, you can book a preventive consultation.`;
+
+        box.innerHTML = `
+          <h3 style="font-size:21px; color:var(--sage);">Recommended Initial Observation Plan</h3>
+          <p style="margin-top:8px; color:var(--ink-soft); font-size:14.5px;">${desc}</p>
+          <div style="margin:14px 0; display:flex; flex-wrap:wrap; gap:8px;">${summaryList}</div>
+          <div style="background:var(--surface); border:1px solid #BBF7D0; border-radius:12px; padding:14px; font-size:14px; color:var(--ink-soft);">
+            <strong>Next Steps at ${b.name} Branch:</strong>
+            <ol style="margin:8px 0 0 18px; padding:0; display:grid; gap:4px;">
+              <li>Schedule a 60-minute Initial Assessment with ${b.therapists[0].name}.</li>
+              <li>Prepare a short 1–2 minute home activity video if helpful.</li>
+              <li>Receive a written recommendation summary right after observation.</li>
+            </ol>
+          </div>
+        `;
+        box.dataset.recommendedService = primaryService;
+        box.dataset.notesSummary = chosen.map((c) => c.text).join("; ");
+      }
+
+      document.querySelectorAll("#age-band-grid .age-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll("#age-band-grid .age-card").forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          state.ageBand = card.dataset.age;
+          state.selectedObs.clear();
+        });
+      });
+
+      document.getElementById("scr-to-2").addEventListener("click", () => {
+        renderObsOptions();
+        setScrStep(2);
+      });
+      document.getElementById("scr-back-1").addEventListener("click", () => setScrStep(1));
+      document.getElementById("scr-to-3").addEventListener("click", () => {
+        renderScreeningResult();
+        setScrStep(3);
+      });
+      document.getElementById("scr-back-2").addEventListener("click", () => setScrStep(2));
+      document.getElementById("scr-send-to-booking").addEventListener("click", () => {
+        const box = document.getElementById("scr-result-box");
+        const rec = box.dataset.recommendedService;
+        if (rec) {
+          Array.from(bkService.options).forEach((o) => {
+            if (o.value === rec) bkService.value = rec;
+          });
+        }
+        if (box.dataset.notesSummary) {
+          document.getElementById("bk-notes").value = "Screening Result (" + SCREENING_DATA[state.ageBand].label + "): " + box.dataset.notesSummary;
+        }
+        switchView("booking");
+      });
+
+      /* Booking & routing preview */
+      function renderRoutingPreview() {
+        const b = BRANCHES[bkBranch.value || state.branch];
+        const preview = document.getElementById("bk-routing-preview");
+        preview.innerHTML = `
+          <div><strong>Routing Destination:</strong> ${b.name} Branch</div>
+          <div style="margin-top:4px;"><strong>Admin PIC:</strong> ${b.adminName} (${b.waDisplay})</div>
+          <div style="margin-top:4px;"><strong>Address:</strong> ${b.address}</div>
+        `;
+      }
+
+      bkBranch.addEventListener("change", () => setActiveBranch(bkBranch.value));
+
+      document.getElementById("booking-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const parent = document.getElementById("bk-parent").value.trim();
+        const wa = document.getElementById("bk-wa").value.trim();
+        const child = document.getElementById("bk-child").value.trim();
+        const branchId = bkBranch.value;
+        const service = bkService.value;
+        const slot = document.getElementById("bk-slot").value;
+        const notes = document.getElementById("bk-notes").value.trim();
+        const errBox = document.getElementById("bk-error");
+
+        if (!parent || !wa || !child) {
+          errBox.textContent = "Please complete parent name, WhatsApp number, and child's name & age before generating the summary.";
+          errBox.style.display = "block";
+          return;
+        }
+        errBox.style.display = "none";
+
+        const b = BRANCHES[branchId];
+        const msg = [
+          `Hello ${b.adminName}, I would like to book an assessment at Little Star ${b.name}:`,
+          `- Parent: ${parent} (${wa})`,
+          `- Child: ${child}`,
+          `- Service: ${service}`,
+          `- Preferred Slot: ${slot}`,
+          notes ? `- Notes: ${notes}` : ""
+        ].filter(Boolean).join("\n");
+
+        const receipt = document.getElementById("bk-receipt");
+        receipt.innerHTML = `
+          <span class="meta-tag sage" style="width:fit-content;">Ready to Send to ${b.short} Branch</span>
+          <strong style="font-family:var(--font-display); font-size:20px;">Routing Ticket #LS-${branchId.toUpperCase().slice(0, 3)}-${String(Date.now()).slice(-4)}</strong>
+          <div style="background:var(--surface); border:1px solid var(--line-warm); border-radius:12px; padding:14px; font-size:13.5px; display:grid; gap:6px;">
+            <div><strong>Parent:</strong> ${parent}</div>
+            <div><strong>Child:</strong> ${child}</div>
+            <div><strong>Branch:</strong> Little Star ${b.name} (${b.adminName})</div>
+            <div><strong>Service:</strong> ${service}</div>
+            <div><strong>Preference:</strong> ${slot}</div>
+          </div>
+          <a class="btn btn-sage" href="${buildWaLink(branchId, msg)}" target="_blank" rel="noopener">Send Structured Message to ${b.short} WhatsApp →</a>
+        `;
+      });
+
+      /* Navigation & mobile drawer */
+      const drawer = document.getElementById("nav-drawer");
+      const toggleBtn = document.getElementById("nav-toggle");
+      function openDrawer() {
+        drawer.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+        toggleBtn.setAttribute("aria-expanded", "true");
+      }
+      function closeDrawer() {
+        drawer.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        toggleBtn.setAttribute("aria-expanded", "false");
+      }
+
+      toggleBtn.addEventListener("click", openDrawer);
+      document.getElementById("nav-drawer-close").addEventListener("click", closeDrawer);
+      drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          if (btn.tagName === "A") e.preventDefault();
+          switchView(btn.dataset.navView);
+        });
+      });
+
+      globalSelect.addEventListener("change", () => setActiveBranch(globalSelect.value));
+
+      renderHeroBranch();
+      renderPrograms();
+      renderBranchDirectory();
+      renderRoutingPreview();
+    })();
+  </script>
+</body>
+</html>

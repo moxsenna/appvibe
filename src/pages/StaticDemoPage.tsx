@@ -24,6 +24,39 @@ const FILENAMES: Record<string, string> = {
   "zorro-rental": "14-zorro-rental.html",
   "fwk-leather": "15-fwk-leather.html",
   "digicubes-sr12": "digicubes-sr12.html",
+  "motor-city-auto-repair": "motor-city-auto-repair/index.html",
+  "als-auto-repair": "als-auto-repair/index.html",
+  "worth-automotive-exhaust": "worth-automotive-exhaust/index.html",
+  "teds-garage": "teds-garage/index.html",
+  "ecs-auto-repair": "ecs-auto-repair/index.html",
+  "jn-auto-service": "jn-auto-service/index.html",
+  "garage360-mechanics": "garage360-mechanics/index.html",
+  "castanedas-auto-repair": "castanedas-auto-repair/index.html",
+  "rs-automotive-works": "rs-automotive-works/index.html",
+  "paradise-hvac": "paradise-hvac/index.html",
+  "olveras-auto-repair": "olveras-auto-repair/index.html",
+  "keith-hvac": "keith-hvac/index.html",
+  "rockys-automotive": "rockys-automotive/index.html",
+  "ac-assistance": "ac-assistance/index.html",
+  "keans-auto-repair": "keans-auto-repair/index.html",
+  "electrician-on-call": "electrician-on-call/index.html",
+  "texas-mobile-mechanics": "texas-mobile-mechanics/index.html",
+  "auto-1-repair-center": "auto-1-repair-center/index.html",
+  "temp-pro-mechanical": "temp-pro-mechanical/index.html",
+  "douglas-electrical-services": "douglas-electrical-services/index.html",
+  "beattie-automotive": "beattie-automotive/index.html",
+  "fort-worth-mechanical-group": "fort-worth-mechanical-group/index.html",
+  "specialty-z": "specialty-z/index.html",
+  "river-oaks-car-care": "river-oaks-car-care/index.html",
+  "affordable-heating-air-simi": "affordable-heating-air-simi/index.html",
+  "thompsons-cooling-heating": "thompsons-cooling-heating/index.html",
+  "appliance-air-care-experts": "appliance-air-care-experts/index.html",
+  "all-aire-heating-cooling": "all-aire-heating-cooling/index.html",
+  "harlen-johnson-hvac": "harlen-johnson-hvac/index.html",
+  "mba-mechanical-hvac-solar": "mba-mechanical-hvac-solar/index.html",
+  "all-weather-air-dfw": "all-weather-air-dfw/index.html",
+  "gravity-electric": "gravity-electric/index.html",
+  "lone-wolf-electric": "lone-wolf-electric/index.html",
 };
 
 export function StaticDemoPage() {
@@ -72,7 +105,11 @@ export function StaticDemoPage() {
   return (
     <div className="fixed inset-0 z-[60] bg-white">
       <iframe
-        src={`/demo-pages/${htmlFile}`}
+        src={
+          htmlFile.endsWith("/index.html") || lang !== "en"
+            ? `/demo-pages/${htmlFile}`
+            : `/demo-pages/en/${htmlFile}`
+        }
         className="h-full w-full border-0"
         title={item?.title[lang] ?? slug}
       />

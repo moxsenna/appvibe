@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Appliance &amp; Air Care Experts | Dallas HVAC &amp; Major Appliance Repair</title>
+  <meta name="description" content="Dependable A/C, heating, and major appliance repair (including Sub-Zero) across Dallas, University Park, and Highland Park since 2003. 4.9★ (532 reviews). Call (972) 771-5987.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c131b;
+      --surface: #131d29;
+      --surface-elevated: #192636;
+      --ink: #f2f5f8;
+      --ink-muted: #b0c0d1;
+      --accent: #38a3dc;
+      --accent-hover: #258cc4;
+      --warm: #e88342;
+      --border: #25364a;
+      --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.35);
+      --radius: 10px;
+      --font-display: 'Archivo', system-ui, sans-serif;
+      --font-body: 'Public Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      scrollbar-color: var(--accent) var(--surface);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #081018;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--warm);
+      outline-offset: 2px;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-size: 0.875rem; }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding-inline: clamp(16px, 4vw, 36px);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #06121d;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 2px solid var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .btn-primary:hover {
+      background: #61b9e8;
+      border-color: #61b9e8;
+      color: #06121d;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--surface-elevated);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 12, 18, 0.72);
+    }
+
+    .mobile-drawer.open { display: flex; justify-content: flex-end; }
+
+    .drawer-panel {
+      width: min(320px, 100vw);
+      height: 100%;
+      background: var(--surface);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-left: 1px solid var(--border);
+    }
+
+    .drawer-close {
+      align-self: flex-end;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .drawer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .drawer-links a {
+      display: block;
+      padding: 12px 6px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(34px, 5vw, 64px) 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+
+    .hero-content { min-width: 0; }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.2rem, 4.3vw, 3.6rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.02rem, 1.35vw, 1.16rem);
+      color: var(--ink-muted);
+      margin: 0 0 24px;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions .btn-primary {
+      padding: 14px 24px;
+      font-size: 1rem;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fact-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--ink);
+    }
+
+    .fact-item span {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-media {
+      min-width: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      background: var(--bg);
+    }
+
+    .hero-media img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-media-bar {
+      padding: 13px 18px;
+      background: var(--bg);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Sections */
+    .section { padding: clamp(44px, 6vw, 76px) 0; }
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: clamp(24px, 3.5vw, 40px);
+      max-width: 66ch;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .section-head p { margin: 0; color: var(--ink-muted); }
+
+    /* Three Trades Grid */
+    .trades-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .trade-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      min-width: 0;
+    }
+
+    .trade-icon {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .trade-icon.warm { color: var(--warm); }
+
+    .trade-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      margin: 0 0 10px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trade-card p {
+      margin: 0 0 16px;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+    }
+
+    .trade-list {
+      list-style: none;
+      margin: 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    /* Editorial Approach & Coverage */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+
+    .area-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 24px;
+    }
+
+    .area-pill {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .process-row {
+      padding: 18px 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .process-row strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .process-row span {
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Request Form */
+    .request-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 3vw, 32px);
+      box-shadow: var(--shadow-md);
+      min-width: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 16px;
+      padding: 11px 12px;
+      border: 1px solid #354b65;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .field textarea { min-height: 92px; resize: vertical; }
+
+    .form-status {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .form-status.ok { display: block; background: #103a28; color: #a7f3d0; border: 1px solid #2dd4bf; }
+    .form-status.err { display: block; background: #451a1d; color: #fecaca; border: 1px solid #f87171; }
+
+    /* Footer */
+    .site-footer {
+      background: #080d13;
+      color: var(--ink-muted);
+      padding-block: 42px 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .footer-col a { color: var(--ink-muted); text-decoration: none; }
+    .footer-col a:hover { color: var(--ink); text-decoration: underline; }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 18px;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero-grid,
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .trades-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-actions .btn-secondary { display: none; }
+      .trades-grid,
+      .hero-facts,
+      .form-grid,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-concept-notice role="note" style="position:relative;z-index:1;background:#111827;color:#fff;font:500 13px/1.45 system-ui,sans-serif;text-align:center;padding:8px 16px">Design concept by AppVibe Studio. Not the official website of Appliance &amp; Air Care Experts. Forms on this page do not send anything.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20m-4.93-7.07L12 10 6.93 4.93M17.07 19.07 12 14l-5.07 5.07"/></svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Appliance &amp; Air Care Experts</span>
+          <span class="brand-sub">Dallas HVAC &amp; Appliances Since 2003</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#approach">Our Approach</a></li>
+          <li><a href="#areas">Service Areas</a></li>
+          <li><a href="#request">Request Service</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-secondary tabular" href="tel:+19727715987">(972) 771-5987</a>
+        <a class="btn-primary" href="#request">Request Service</a>
+        <button class="menu-toggle" type="button" id="openMenu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-label="Mobile Navigation">
+      <button class="drawer-close" type="button" id="closeMenu">Close</button>
+      <ul class="drawer-links">
+        <li><a href="#services">A/C, Heating &amp; Appliances</a></li>
+        <li><a href="#approach">Our Approach</a></li>
+        <li><a href="#areas">Dallas Service Areas</a></li>
+        <li><a href="#request">Request Service</a></li>
+      </ul>
+      <a class="btn-primary tabular" href="tel:+19727715987">Call (972) 771-5987</a>
+      <a class="btn-secondary" href="mailto:njn.7139@gmail.com">njn.7139@gmail.com</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">Comfort Restored. Appliances Working.</h1>
+          <p class="hero-lead">
+            One experienced Dallas team for residential and light-commercial A/C, heating, and major appliance repair—including Sub-Zero refrigeration. Serving North Texas homes and offices since 2003.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#request">Start a Service Request</a>
+            <a class="btn-secondary tabular" href="tel:+19727715987">Call (972) 771-5987</a>
+          </div>
+          <div class="hero-facts">
+            <div class="fact-item">
+              <strong class="tabular">4.9★ (532)</strong>
+              <span>Google Verified Rating</span>
+            </div>
+            <div class="fact-item">
+              <strong class="tabular">Since 2003</strong>
+              <span>20+ Years in Dallas</span>
+            </div>
+            <div class="fact-item">
+              <strong>Dual-Trade</strong>
+              <span>HVAC &amp; Sub-Zero Care</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="assets/aace-hero.webp" alt="Appliance and Air Care Experts technician checking refrigerant pressure on a Dallas residential condenser" width="1280" height="683">
+          <div class="hero-media-bar">
+            <span>2701 Fondren Dr #133, Dallas, TX 75206</span>
+            <span>Dallas · University Park · Highland Park</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>One Trusted Service Company for Essential Systems</h2>
+          <p>We diagnose the root cause, explain repair vs. replacement options in plain language, and deliver careful work built to last.</p>
+        </div>
+
+        <div class="trades-grid">
+          <article class="trade-card">
+            <h3>
+              <svg class="trade-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M2 12h20m-4.93-7.07L12 10 6.93 4.93M17.07 19.07 12 14l-5.07 5.07"/></svg>
+              Air Conditioning
+            </h3>
+            <p>Relief from weak airflow, warm rooms, unusual noises, and sudden breakdowns for residential and light-commercial systems.</p>
+            <ul class="trade-list">
+              <li>A/C troubleshooting &amp; repair</li>
+              <li>Seasonal tune-ups &amp; airflow balancing</li>
+              <li>Full system replacement</li>
+            </ul>
+          </article>
+
+          <article class="trade-card">
+            <h3>
+              <svg class="trade-icon warm" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2c.5 4.5 4 6.5 4 11a4 4 0 1 1-8 0c0-2.2 1.1-4.1 2.2-5.7.6 1.5 1.8 2.2 1.8 2.2s-.5-3.5 0-7.5z"/></svg>
+              Heating &amp; Furnaces
+            </h3>
+            <p>When North Texas temperatures drop, we restore safe, dependable furnace operation and help weigh replacement when an aging unit is past its prime.</p>
+            <ul class="trade-list">
+              <li>Gas &amp; electric furnace repair</li>
+              <li>Heat pump service &amp; safety checks</li>
+              <li>Honest repair-vs-replace guidance</li>
+            </ul>
+          </article>
+
+          <article class="trade-card">
+            <h3>
+              <svg class="trade-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 10h16M8 6h.01M8 14h.01"/></svg>
+              Major &amp; Sub-Zero Appliances
+            </h3>
+            <p>Protect the kitchen and laundry equipment your daily routine depends on with specialized diagnostics and OEM-grade repair.</p>
+            <ul class="trade-list">
+              <li>Sub-Zero &amp; built-in refrigerators</li>
+              <li>Ice machines, ovens &amp; microwaves</li>
+              <li>Dishwashers, disposals, washers &amp; dryers</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="approach">
+      <div class="container split-grid">
+        <div id="areas">
+          <div class="section-head" style="margin-bottom:16px;">
+            <h2>Clear Answers Across the Dallas Metro</h2>
+            <p>Primary coverage in Dallas, University Park, and Highland Park, extending from Grapevine to McKinney and Arlington to Greenville.</p>
+          </div>
+
+          <div class="area-pills">
+            <span class="area-pill">Dallas</span>
+            <span class="area-pill">University Park</span>
+            <span class="area-pill">Highland Park</span>
+            <span class="area-pill">Grapevine</span>
+            <span class="area-pill">McKinney</span>
+            <span class="area-pill">Arlington</span>
+            <span class="area-pill">Greenville</span>
+          </div>
+
+          <div class="process-steps">
+            <div class="process-row">
+              <strong>Plain-Language Diagnostics</strong>
+              <span>We pinpoint the actual failure first—no guesswork parts swapping.</span>
+            </div>
+            <div class="process-row">
+              <strong>Repair vs. Replacement Clarity</strong>
+              <span>Straightforward numbers so you can decide whether a repair or new unit makes financial sense.</span>
+            </div>
+            <div class="process-row">
+              <strong>Homes &amp; Light Commercial</strong>
+              <span>2701 Fondren Dr #133, Dallas, TX 75206 · <a href="mailto:njn.7139@gmail.com">njn.7139@gmail.com</a></span>
+            </div>
+          </div>
+        </div>
+
+        <form class="request-form" id="request" novalidate>
+          <h3 style="font-family:var(--font-display);font-size:1.45rem;margin:0 0 6px;">Tell Us What Needs Attention</h3>
+          <p style="margin:0 0 18px;color:var(--ink-muted);font-size:0.95rem;">Send the equipment type, symptoms, and service location so AACE can follow up promptly.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="aName">Name *</label>
+              <input id="aName" type="text" required placeholder="Jordan Taylor">
+            </div>
+            <div class="field">
+              <label for="aEmail">Email *</label>
+              <input id="aEmail" type="email" required placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="aPhone">Phone</label>
+              <input id="aPhone" type="tel" placeholder="(972) 555-0188">
+            </div>
+            <div class="field">
+              <label for="aService">Service Needed</label>
+              <select id="aService">
+                <option value="Air conditioning repair/service">Air conditioning repair/service</option>
+                <option value="Air conditioning replacement">Air conditioning replacement</option>
+                <option value="Heating repair/service">Heating repair/service</option>
+                <option value="Heating replacement">Heating replacement</option>
+                <option value="Sub-Zero equipment">Sub-Zero equipment</option>
+                <option value="Refrigerator or ice machine">Refrigerator or ice machine</option>
+                <option value="Oven or microwave">Oven or microwave</option>
+                <option value="Dishwasher or disposal">Dishwasher or disposal</option>
+                <option value="Washing machine or dryer">Washing machine or dryer</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="aHelp">How Can We Help? *</label>
+              <textarea id="aHelp" required placeholder="Unit type, symptoms, and Dallas neighborhood..."></textarea>
+            </div>
+          </div>
+          <button class="btn-primary" type="submit" style="width:100%;margin-top:16px;">Send Service Request</button>
+          <div class="form-status" id="aStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 style="font-family:var(--font-display);font-size:1.15rem;color:var(--ink);margin:0 0 8px;">Appliance &amp; Air Care Experts</h4>
+          <p style="margin:0;font-size:0.92rem;max-width:44ch;">
+            Practical HVAC and major appliance service for Dallas-area homes and offices since 2003.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">A/C Service &amp; Replacement</a></li>
+            <li><a href="#services">Heating Service</a></li>
+            <li><a href="#services">Sub-Zero &amp; Appliances</a></li>
+            <li><a href="#areas">Service Areas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Direct Contact</h4>
+          <ul>
+            <li><a class="tabular" href="tel:+19727715987">(972) 771-5987</a></li>
+            <li><a href="mailto:njn.7139@gmail.com">njn.7139@gmail.com</a></li>
+            <li><a href="#request">2701 Fondren Dr #133, Dallas, TX 75206</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Appliance &amp; Air Care Experts. All rights reserved.</span>
+        <span>Serving North Texas Since 2003 · 4.9★ (532 Reviews)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const drawer = document.getElementById('mobileDrawer');
+    const openBtn = document.getElementById('openMenu');
+    const closeBtn = document.getElementById('closeMenu');
+
+    function setDrawer(open) {
+      drawer.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      openBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    openBtn.addEventListener('click', () => setDrawer(true));
+    closeBtn.addEventListener('click', () => setDrawer(false));
+    drawer.addEventListener('click', (e) => { if (e.target === drawer) setDrawer(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
+
+    document.getElementById('request').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('aName').value.trim();
+      const email = document.getElementById('aEmail').value.trim();
+      const help = document.getElementById('aHelp').value.trim();
+      const status = document.getElementById('aStatus');
+      if (!name || !email || !help) {
+        status.className = 'form-status err';
+        status.textContent = 'Please complete your name, email, and equipment symptoms before sending.';
+        return;
+      }
+      status.className = 'form-status ok';
+      status.textContent = `Request received for ${name}. Our Dallas team will follow up shortly—for urgent service call (972) 771-5987.`;
+      this.reset();
+    });
+  </script>
+</body>
+</html>
