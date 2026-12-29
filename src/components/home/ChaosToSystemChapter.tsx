@@ -25,11 +25,12 @@ import {
 } from "@/lib/motion";
 import { playUiClick, playUiHover } from "@/lib/sound";
 import { buildWhatsAppUrl, getHomeConsultationMessage } from "@/lib/whatsapp";
+import { ChaosMobileScene, useChaosMobileScene } from "./ChaosMobileScene";
 import "@/styles/studio-hero.css";
 
 type TransformationPhase = "chaos" | "convergence" | "system";
 
-interface TransformationNodeSpec {
+export interface TransformationNodeSpec {
   id: string;
   index: string;
   chaosTag: Localized<string>;
@@ -162,6 +163,7 @@ export function ChaosToSystemChapter() {
   const isId = lang === "id";
   const { scrollTo } = useSmoothScroll();
   const { reducedMotion } = useMotionCapabilities();
+  const mobileScene = useChaosMobileScene(reducedMotion);
 
   const [phase, setPhase] = useState<TransformationPhase>("chaos");
   const [mobileView, setMobileView] = useState<"chaos" | "system">("chaos");
@@ -433,6 +435,42 @@ export function ChaosToSystemChapter() {
 
   const phaseMeta = getPhaseLabel(phase, isId);
   const showMobileSystem = mobileView === "system";
+  const mobileActions = (
+    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-mint-rim/20 pt-5">
+      <a
+        href="#studio-instrument"
+        onClick={(e) => {
+          e.preventDefault();
+          playUiClick();
+          scrollTo("#studio-instrument", {
+            offset: -64,
+            immediate: reducedMotion,
+          });
+        }}
+        className="inline-flex min-h-[44px] items-center gap-2 border border-mint-rim/45 bg-petrol-deep px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-mint-glow transition-colors hover:bg-mint-glow hover:text-obsidian"
+      >
+        {isId ? "Lihat 5 Demo Live" : "Explore 5 Live Demos"}
+        <ArrowDown size={14} aria-hidden="true" />
+      </a>
+
+      <a
+        href={buildWhatsAppUrl(getHomeConsultationMessage(lang))}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => {
+          playUiClick();
+          trackEvent("cta_whatsapp_click", {
+            location: "home_chaos_to_system_mobile",
+          });
+        }}
+        className="inline-flex min-h-[44px] items-center gap-2 bg-mint-glow px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] text-obsidian"
+      >
+        <MessageCircle size={14} aria-hidden="true" />
+        {isId ? "Konsultasi WhatsApp" : "WhatsApp Consultation"}
+        <ArrowUpRight size={14} aria-hidden="true" />
+      </a>
+    </div>
+  );
 
   return (
     <section
@@ -742,8 +780,17 @@ export function ChaosToSystemChapter() {
         </div>
       )}
 
-      {/* Mobile (< 1024px) & Reduced-Motion Clean 2-Tab Morph Switch */}
-      <div className={cn("studio-chaos__fallback", !reducedMotion && "lg:hidden")}>
+      {/* Phones and tablets: sticky scene scrubbed by scroll */}
+      {mobileScene && (
+        <>
+          <ChaosMobileScene nodes={TRANSFORMATION_NODES} />
+          <Container className="relative z-10 pb-10 lg:hidden">{mobileActions}</Container>
+        </>
+      )}
+
+      {/* Reduced motion and very short screens: 2-tab switch */}
+      {!mobileScene && (
+        <div className={cn("studio-chaos__fallback", !reducedMotion && "lg:hidden")}>
         <div className="pointer-events-none absolute inset-0 bg-arch-grid" aria-hidden="true" />
         <Container className="relative z-10">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -911,42 +958,10 @@ export function ChaosToSystemChapter() {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-mint-rim/20 pt-5">
-            <a
-              href="#studio-instrument"
-              onClick={(e) => {
-                e.preventDefault();
-                playUiClick();
-                scrollTo("#studio-instrument", {
-                  offset: -64,
-                  immediate: reducedMotion,
-                });
-              }}
-              className="inline-flex min-h-[44px] items-center gap-2 border border-mint-rim/45 bg-petrol-deep px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-mint-glow transition-colors hover:bg-mint-glow hover:text-obsidian"
-            >
-              {isId ? "Lihat 5 Demo Live" : "Explore 5 Live Demos"}
-              <ArrowDown size={14} aria-hidden="true" />
-            </a>
-
-            <a
-              href={buildWhatsAppUrl(getHomeConsultationMessage(lang))}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                playUiClick();
-                trackEvent("cta_whatsapp_click", {
-                  location: "home_chaos_to_system_mobile",
-                });
-              }}
-              className="inline-flex min-h-[44px] items-center gap-2 bg-mint-glow px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] text-obsidian"
-            >
-              <MessageCircle size={14} aria-hidden="true" />
-              {isId ? "Konsultasi WhatsApp" : "WhatsApp Consultation"}
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          </div>
+          {mobileActions}
         </Container>
       </div>
+      )}
     </section>
   );
 }

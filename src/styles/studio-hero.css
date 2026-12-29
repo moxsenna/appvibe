@@ -511,7 +511,36 @@
   padding-top: 0.9rem;
 }
 
-/* Mobile & Reduced-Motion Chaos -> System Fallback */
+/* Phone and tablet scroll scene: the track is one screen plus the distance that is scrubbed */
+.studio-chaos__track {
+  height: calc(100svh - 4rem + 46rem);
+}
+
+.studio-chaos__sticky {
+  position: sticky;
+  top: 4rem;
+  height: calc(100svh - 4rem);
+  overflow: clip;
+}
+
+.studio-chaos__mini {
+  will-change: transform;
+}
+
+.studio-chaos__mini-chaos,
+.studio-chaos__mini-system {
+  background: linear-gradient(160deg, #131a22 0%, #0d1116 100%);
+}
+
+.studio-chaos__mini-chaos {
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.studio-chaos__mini-system {
+  border-color: rgba(127, 179, 188, 0.52);
+}
+
+/* Reduced motion and very short screens: two tabs */
 .studio-chaos__fallback {
   position: relative;
   background-color: #0d1116;
